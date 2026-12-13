@@ -1,0 +1,64 @@
+# Delivery roadmap
+
+Proceed in order. A check means the phase output has been prepared. Review each exit gate with the owner before starting the next phase. Use [P1–P9](PRD.md) for the release journeys and the [decision log](DECISIONS.md) for pending input.
+
+## [x] 1. Planning and documentation
+
+Inspect the workspace, review the three references and branding board, define scope, write the two root guides and seven planning documents. **Exit** — all nine files are readable and cross-linked, 24 unique sound briefs cover six categories, and assumptions and open decisions are explicit. No installation or implementation.
+
+## [ ] 2. Design foundations
+
+- Confirm artwork source, type licensing, wordmark direction and the hero silhouette.
+- Produce light and dark token sheets, type specimens, spacing, borders, motion and responsive grid examples. Check text, focus and control contrast.
+- **Exit** — owner reviews visual samples at compact and wide sizes, contrast results and reduced-motion rules. Resolve token gaps in [the specification](DESIGN_SYSTEM.md).
+
+## [ ] 3. Design components
+
+- Draw the full component inventory in both themes. Include happy, listening and success poses, real sound names and long code.
+- Specify keyboard order, screen reader labels, touch areas and unavailable, muted, busy, empty and retry states.
+- **Exit** — every component has anatomy, states and behavior. A reviewer can follow play, customize, copy and download using only the component designs.
+
+## [ ] 4. High-fidelity UI design
+
+- Compose Home, Sounds, Playground and Docs at phone, tablet and desktop widths. Prototype a featured preview, filtered search, advanced edit, reset, copy and export.
+- **Exit** — review P1–P6 and P9 in both themes, including a 320px layout and error recovery. Record approval and update component decisions before coding.
+
+## [ ] 5. Project scaffolding
+
+- Resolve license, package boundaries and adapter scope. Check current stable tool compatibility and package names. Initialize version control if authorized, workspace, static app shell, strict TS, package builds and test scripts.
+- **Exit** — clean frozen installation, type checks, package builds and static shell build succeed. Document actual commands and verify dependency direction.
+
+## [ ] 6. Core sound engine
+
+- Freeze the API contract. Implement validated settings, gesture-driven playback, shared scheduling, envelopes, voice limits, mute, cleanup and unsupported states with a test tone.
+- **Exit** — Node import creates no context. Tests cover invalid options, suspended and blocked playback, rapid replacement, cleanup and maximum concurrency. No playback on page load.
+
+## [ ] 7. Original sound presets
+
+- Design and audition each [catalog entry](SOUND_GUIDELINES.md). Add metadata, tags and typed IDs. Test offline buffers and refine timing and levels.
+- **Exit** — 24 distinct presets, four per group, pass signal checks and recorded listening review. Paired actions are distinguishable. Update actual durations and descriptions.
+
+## [ ] 8. Website implementation
+
+- Build shared UI from approved designs, responsive landing page, search, category filters, waveform generation, previews, monitor settings and themes. Connect GitHub once verified.
+- **Exit** — P1–P3 and P6 work for browsing and playback on mobile and desktop. Verify counts, route transitions, focus and muted behavior. Keep unfinished actions out of public builds until Phase 9.
+
+## [ ] 9. Playground and export
+
+- Connect library actions and selected preset routing. Implement basic and advanced controls, live audition, reset, code serialization, offline WAV encoding and download.
+- **Exit** — P3–P5 pass end to end. Decode every default WAV and edited samples. Check simultaneous edits, muted export, clipboard denial and render failure recovery.
+
+## [ ] 10. Developer documentation
+
+- Write all P8 topics using the real API. Include accessible visual feedback, a custom variant, a React button and verified package names. Update README.
+- **Exit** — P7–P8 pass with packed artifacts in clean JS, strict TS and React consumers. Generated snippets compile and play on interaction. Check every link.
+
+## [ ] 11. Testing and accessibility review
+
+- Run unit, package and browser suites. Test all P1–P9 journeys, keyboard, screen reader, zoom, reduced motion, contrast and both themes. Review physical-device audio, download behavior and sustained playback resource use.
+- **Exit** — record browser/device versions, listening results and known limits. Resolve release-blocking defects, rerun affected tests and publish the tested compatibility matrix in docs.
+
+## [ ] 12. Package publication and deployment
+
+- Recheck registry availability, rights, notices, package contents, secrets, owner permissions and versioned release notes. Dry-run packaging and preview the static site. Prepare rollback to the previous site build and a package correction plan.
+- **Exit** — after explicit release authorization, publish approved packages to npm and deploy to Vercel. Verify public installation, playback, WAV, docs, repository and deep links from a clean environment. Record released versions and URLs.
