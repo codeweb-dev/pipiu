@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <title>Pipiu</title>
+  <rect width="16" height="16" rx="4" fill="#FFFFFF"/>
+  <path d="M2 9C2 0 14 0 14 9" stroke="#333333" stroke-width="1.5" fill="none"/>
+  <path d="M14 9C14 16 3 16 3 10Q3 6 7 5L9 3V5Q14 5 14 9Z" fill="#FFFFFF" stroke="#333333"/>
+  <rect x="1" y="7" width="4" height="5" rx="2" fill="#333333"/>
+  <path d="M6 9Q7 7 8 9M10 9Q11 7 12 9M9 10V11" stroke="#333333" stroke-linecap="round" fill="none"/>
+</svg>

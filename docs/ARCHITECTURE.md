@@ -7,10 +7,10 @@ A pnpm workspace keeps the public audio library independent from the website. Us
 | Path | Responsibility | Allowed dependencies |
 | --- | --- | --- |
 | packages/core | Typed catalog, validation, synthesis, playback and WAV export | Browser APIs only at call time |
-| packages/react | Optional useSound adapter | React and core as peers to avoid duplicate runtimes and audio state |
+| packages/react | v1 useSound adapter, optional for consumers | React and core as peers to avoid duplicate runtimes and audio state |
 | packages/ui | Private tokens, controls, player and presentational components | React, Lucide and styling. Accept data and callbacks, never own audio |
-| apps/web | Next.js App Router, static content, search, settings, editor and download coordination | Core, UI, React adapter if approved, Tailwind CSS |
-| docs | Product and engineering specifications | Markdown |
+| apps/web | Next.js App Router, static content, search, settings, editor and download coordination | Core, UI, React adapter, Tailwind CSS |
+| docs | Product and engineering specifications, design foundations | Markdown, JSON, SVG and local HTML proofs |
 
 Start core with a public index and focused modules for presets, engine and export. Keep types near their owner. Split effects only when shared. Build public packages as ESM with declarations using tsup if compatible. Keep export code tree-shakable. Prefer CSS for simple transitions. Evaluate Motion only for approved complex reactions.
 
@@ -36,7 +36,7 @@ await pipiu.play("bubble", { volume: 0.35, pitch: 1.2, duration: 150 })
 - Proposed play result is a promise reporting started, muted, blocked or unavailable. Resolve when scheduling succeeds, independent of cue completion. Surface invalid arguments as documented errors. The site tracks the latest preview by ID and a completion callback or handle, clearing stale indicators on replacement.
 - configure merges validated global settings without initializing audio. Proposed defaults are volume 0.4, muted false and four concurrent voices. Validate the polyphony ceiling during stress tests. The site uses one preview voice at a time.
 - The same options describe volume, pitch, duration, waveform, attack, decay, sustain and release in [sound units](SOUND_GUIDELINES.md). Serialize only intentional overrides from validated state. A separate WAV export function accepts the same ID and options and returns a promise of a Blob. Finalize signatures and failure types before Phase 6 implementation.
-- In React, useSound("success") would return a callback for an event handler. Never play in render or an effect. A direct core call from a client button remains sufficient for the MVP if the adapter is deferred.
+- In React, useSound("success") would return a callback for an event handler. Never play in render or an effect. Ship the adapter alongside core and document direct calls too.
 
 ## Audio lifecycle and failure handling
 

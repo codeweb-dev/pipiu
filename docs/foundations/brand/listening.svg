@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220">
+  <title>Pipiu · listening</title>
+  <g id="listening" stroke="#333333" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF" transform="rotate(-10 120 110)">
+    <path id="Band" d="M41 93C46 -8 185 -9 199 93L188 94C174 8 65 11 52 96Z" fill="#333333"/>
+    <path id="Far-cup" d="M176 74C207 56 220 121 191 126Z"/>
+    <path id="Far-wing" d="M181 141Q226 180 176 167Z"/>
+    <ellipse id="Far-foot" cx="147" cy="190" rx="11" ry="18" transform="rotate(32 147 190)" fill="#999999"/>
+    <path id="Body" d="M102 54C115 21 161 18 136 48 158 36 166 52 153 60 212 84 207 186 137 193 78 201 37 171 41 119 43 87 68 60 102 54Z"/>
+    <path id="Belly" d="M65 169Q144 212 188 140C174 202 91 201 65 169Z" fill="#E5E5E5" stroke="none"/>
+    <ellipse id="Near-foot" cx="94" cy="190" rx="11" ry="19" transform="rotate(-30 94 190)" fill="#999999"/>
+    <g id="Near-cup">
+      <ellipse cx="58" cy="106" rx="29" ry="32" fill="#333333" transform="rotate(14 58 106)"/>
+      <ellipse cx="49" cy="105" rx="23" ry="29" transform="rotate(14 49 105)"/>
+      <path d="M47 111V94L58 91V106" fill="none" stroke-width="4"/>
+      <ellipse cx="43" cy="111" rx="5" ry="4" fill="#333333" stroke="none"/>
+    </g>
+    <path id="Near-wing" d="M69 151C17 144 19 177 65 168"/>
+    <g id="Cheeks" stroke="none" fill="#E5E5E5">
+      <ellipse cx="101" cy="124" rx="12" ry="6"/><ellipse cx="181" cy="124" rx="9" ry="6"/>
+    </g>
+    <path id="Eyes" d="M107 102Q119 123 131 102M160 102Q170 121 180 102" fill="none" stroke-width="5.5"/>
+    <path id="Smile" d="M137 116Q145 125 153 116" stroke-width="4" fill="none"/>
+    <path id="Music" d="M204 62V45L218 42V57M204 62h-5M218 57h-5" stroke-width="5" fill="none"/>
+  </g>
+</svg>

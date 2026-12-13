@@ -1,35 +1,38 @@
 # Design system specification
 
-Phase 1 proposes values for review in Phase 2. Verify them in a foundation sheet, then test components in isolation before composing pages.
+Phase 2 is ready for foundation review. Open the [local proof sheet](foundations/review.html) in a browser. Check the [logo masters](BRANDING.md) and [bird](foundations/MASCOT.md) against the approved board. The component contracts below remain planning notes for Phase 3.
 
 ## Foundations
 
-| Semantic role | Light | Dark |
-| --- | --- | --- |
-| canvas | #FFFFFF | #000000 |
-| surface | #FFFFFF | #161616 |
-| subtle / hover | #F5F5F5 | #333333 |
-| text / primary fill | #000000 | #FFFFFF |
-| on-primary | #FFFFFF | #000000 |
-| secondary text | #333333 | #E5E5E5 |
-| divider | #E5E5E5 | #333333 |
-| control edge | #666666 | #999999 |
-| decorative detail | #999999 | #999999 |
-| focus | #000000 | #FFFFFF |
+| Reference | Implementation contract |
+| --- | --- |
+| [Colors](foundations/COLORS.md) | Light and dark roles, feedback and state pairings |
+| [Typography](foundations/TYPOGRAPHY.md) | Nunito, IBM Plex Mono and compact display |
+| [Spacing, radius, borders and elevation](foundations/SPACING.md) | Insets, nesting, focus and two shadow levels |
+| [Layout](foundations/LAYOUT.md) | Mobile through wide desktop, track calculations |
+| [Motion](foundations/MOTION.md) | Timing, spring, waveform and reduced motion |
+| [Accessibility](foundations/ACCESSIBILITY.md) | Measured contrast and interaction acceptance checks |
 
-Default to the system theme with an explicit override. Use only neutral shades. Mid gray on white is decorative. Use a strong edge where a boundary conveys interaction. Target WCAG 2.2 AA with 4.5:1 normal text, 3:1 large text and 3:1 essential graphics and control states. Pair status icons with words.
+### Iconography
 
-- **Type.** Review Nunito as the web face with a rounded system fallback and sans-serif. Use SF Pro Rounded only where locally available and permitted. Never ship Apple font files. Verify font license and notices before distribution. Use system monospace for code.
-- **Scale** in size/line height at a 16px root, implemented in rem. Hero 56/60 bold, compact 36/40. Page 36/44 bold, section 24/32 medium, label 16/22 semibold, body 16/24 regular, metadata and code 14/20. Weights 400, 500, 600, 700. Test long names and font fallback.
-- **Space** in px equivalents of 4, 8, 12, 16, 24, 32, 48, 64. Use 12 for control gaps, 16–24 for card padding and 48–64 between sections.
-- **Geometry.** Radius 8 for code, 12 for inputs, 20 for cards and dialogs, full for pills and circular actions. One-pixel borders. Flat resting surfaces. Reserve a soft 0 4px 12px black at 8% for floating layers.
-- **Grid.** Below 640px use four tracks, 16px margins and one card across. From 640 use eight tracks, 24px margins and two cards. From 1024 use twelve tracks, 32px margins and three cards. Center at 1152px max, with 16–24px gutters. Collapse sooner if text needs space.
-- **Icons.** Lucide, 20px with rounded 2px strokes, 16px inline, 24px primary playback. Hide redundant icons from assistive technology.
-- **Motion.** Press 100ms, state changes 160ms, one mascot reaction 280ms. Ease out, limit press scale to 0.98 and lift to 4px. Reduced motion uses instant still states. No idle loops or flashing.
+Use Lucide outlines with round ends and joins. Size inline symbols at 16px, common actions at 20px and principal playback at 24px. Keep rendered strokes at 2px. Center by optical mass inside the square and align with the label's line box, leaving 8px between them. Preserve the 44px target independent of glyph size.
+
+Reserve solid silhouettes for Play and a selected state with a visible label and programmatic state. Keep focus on the control. Hide decorative SVGs from assistive technology. Name standalone controls with action and object. Keep the bird, drawn note and three logo rays separate from the functional set.
+
+### Token and Figma handoff
+
+[JSON](foundations/tokens.json) is the numeric source. Lengths use px, time uses ms, colors use sRGB hex. Weight, scale, opacity, spring parameters and column counts are unitless. Space entries are named by value. Theme strings reference neutral keys. Motion waveform references the effective cue duration. Use slash paths for Figma groups and kebab-case for future web names, e.g. theme/interactiveBorder → --theme-interactive-border.
+
+The [Figma file](https://www.figma.com/design/ZoZOWhLNszahLpGH6pvqYC) contains an unverified generated draft. MCP quota blocked canvas access. The following is a transfer specification.
+
+1. Create 00 — Cover, 01 — Branding, 02 — Foundations, 03 — Components, 04 — Patterns, 05 — Website, 06 — Playground, 07 — Assets and 99 — Archive in order. Leave the last six empty.
+2. On Cover place the lockup and tagline. On Branding import the local SVG masters as editable layers. Show clear space, minimum sizes, both backgrounds and all three poses. Use these masters in place of the generated draft.
+3. On Foundations use vertical Auto Layout with 48px padding and 64px section gaps. Name frames Colors, Typography, Spacing, Radius, Borders, Elevation, Layout, Iconography, Motion and Accessibility. Use horizontal specimen rows with 16px gaps and name layers by role. Pair light and dark specimens with text labels.
+4. Create a neutral Color collection and alias semantic colors in Light and Dark modes, or two parallel collections if modes are limited. Scope by text, fill and stroke use. Bind spacing to gaps and padding, radius to corners and border widths to strokes. Create text styles from type, shadow styles from elevation and grid styles from layout. Include still motion endpoints, durations and contrast minima.
 
 ## Component contracts
 
-All controls need resting, hover, pressed, focus-visible and disabled treatments as applicable. Aim for 44px minimum touch areas. Use a 2px focus outline with 3px offset and contrasting gap. Prefer native semantics. Never hide essential actions behind hover.
+All controls need resting, hover, pressed, focus-visible and disabled treatments as applicable. Provide 44px minimum touch areas. Use a 2px focus outline with 3px offset and contrasting gap. Prefer native semantics. Never hide essential actions behind hover.
 
 | Component | Anatomy and behavior |
 | --- | --- |
@@ -46,6 +49,6 @@ All controls need resting, hover, pressed, focus-visible and disabled treatments
 | Navigation | Wordmark home link, current route indication, skip link, GitHub and shared theme/audio controls. Compact menu exposes expanded state and returns focus on Escape. |
 | Code block | Selectable preformatted code, language label, local overflow, copy and fallback instructions. |
 | Empty / loading | Explain missing matches and offer clear filters. During rendering show busy text and prevent duplicate exports. Preserve the last settings on error. |
-| Mascot | Use [approved poses](BRANDING.md) with stable dimensions. Empty alt for redundant artwork. Describe meaningful content once. |
+| Mascot | Use [review poses](foundations/MASCOT.md) with stable dimensions. Empty alt for redundant artwork. Describe meaningful content once. |
 
 Specify every component before page work. Implement only components exercised by approved flows. Phase 3 review includes populated, muted, unavailable, empty, busy, success and failure states in both themes.

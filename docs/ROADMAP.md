@@ -6,11 +6,11 @@ Proceed in order. A check means the phase output has been prepared. Review each 
 
 Inspect the workspace, review the three references and branding board, define scope, write the two root guides and seven planning documents. **Exit** — all nine files are readable and cross-linked, 24 unique sound briefs cover six categories, and assumptions and open decisions are explicit. No installation or implementation.
 
-## [ ] 2. Design foundations
+## [x] 2. Design foundations
 
-- Confirm artwork source, type licensing, wordmark direction and the hero silhouette.
-- Produce light and dark token sheets, type specimens, spacing, borders, motion and responsive grid examples. Check text, focus and control contrast.
-- **Exit** — owner reviews visual samples at compact and wide sizes, contrast results and reduced-motion rules. Resolve token gaps in [the specification](DESIGN_SYSTEM.md).
+Prepared [brand vectors](BRANDING.md), [proofs](foundations/review.html), [tokens](foundations/tokens.json) and [foundation specifications](DESIGN_SYSTEM.md). [Contrast results](foundations/ACCESSIBILITY.md) cover both themes. Figma file creation succeeded, but MCP quota blocked page and style authoring. Use the local handoff.
+
+**Exit review pending** — compare compact and wide samples with the board, review expressions, type, contrast and reduced motion. Check intended fonts when available. Wait for explicit approval before Phase 3.
 
 ## [ ] 3. Design components
 
@@ -25,7 +25,7 @@ Inspect the workspace, review the three references and branding board, define sc
 
 ## [ ] 5. Project scaffolding
 
-- Resolve license, package boundaries and adapter scope. Check current stable tool compatibility and package names. Initialize version control if authorized, workspace, static app shell, strict TS, package builds and test scripts.
+- Confirm MIT copyright details, package boundaries and adapter peer versions. Check current stable tool compatibility and package names. Initialize version control if needed and authorized, workspace, static app shell, strict TS, package builds and test scripts.
 - **Exit** — clean frozen installation, type checks, package builds and static shell build succeed. Document actual commands and verify dependency direction.
 
 ## [ ] 6. Core sound engine

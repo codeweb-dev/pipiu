@@ -22,13 +22,22 @@ Phase 1 records owner requirements and working recommendations separately. For c
 | R05 | Use Nunito for public web typography and original lettering for the mark | Stable cross-platform proportions. Check license notices and small-size legibility in Phase 2. |
 | R06 | Tune by ear with quantitative guardrails | Durations, editor bounds and WAV format are proposals. Revisit them after the first listening pass. |
 
-## Owner decisions
+## Phase 2 decisions
+
+| ID | Decision | Reason and consequence |
+| --- | --- | --- |
+| D05 | Owner approved Pipiu, “Little sounds. Big feelings.”, custom lettering, Nunito and SF Pro Rounded as direction. Supersedes R05. | Preserve the board's character across platforms. Use original vector paths and IBM Plex Mono for code. Retain the OFL notices when bundling fonts. |
+| D06 | Ship the separate React adapter in v1. | Support React users from launch while keeping core framework independent. Include a packed React consumer in acceptance tests. |
+| D07 | Owner selected MIT as the code license direction. | Confirm copyright and separate sound and brand terms before distribution. No license grant added here. |
+| D08 | Use Figma and a framework-independent JSON source. | Starter MCP quota interrupted file setup. Local SVGs, proofs and transfer instructions carry the review until canvas access returns. |
+| D09 | Light first, monochrome feedback, strong edge on pressed secondary controls. | The normal dark edge fails against pressed fill. Strong ink preserves contrast. Pair statuses with shapes and text. |
+
+## Owner decisions still needed
 
 | Needed by | Question | Recommendation |
 | --- | --- | --- |
-| Phase 2 | Is there editable approved artwork, and who controls redistribution rights? | Use the supplied board as direction. If no master exists, draw original vectors for owner review. |
-| Phase 5 | Should the React hook ship alongside core in v1? | Include the small adapter if the scope is available. Keep direct React integration documented either way. |
-| Phase 5 | Which license and copyright holder should the repository use? How should WAV outputs and brand assets be treated? | Consider MIT for code, explicit permission for commercial use of exported sounds without attribution, and separate terms for the mark and mascot. Confirm before adding LICENSE. |
+| Phase 2 review | Do the drawn masters, proportions and type samples match the board? | Review the local proof sheet. Approve or revise before component design. |
+| Phase 5 | Who holds code copyright and what terms cover WAV outputs and brand assets? | Confirm MIT notice details and separate permissions for sounds and artwork before adding license files. |
 | Before public links and publication | Which GitHub owner, npm account or scope and Vercel project should be used? | Verify pipiu and @pipiu/react, ownership and publish permissions. If unavailable, agree on scoped names and update examples together. |
 
 No registry reservation, license grant, public repository or deployment is implied by these proposals.

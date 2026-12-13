@@ -12,7 +12,26 @@ The supplied concept places a chunky black wordmark opposite an airborne white b
 - **Themes.** Reverse wordmark ink on dark surfaces. Keep the bird white with dark facial features and sufficient edge separation around the headphones. No color accents, gradients, glossy effects or deep shadows.
 - **Composition.** Use occasional notes and short sound rays near the hero. Leave the library quiet. The board’s labeled panels organize the reference sheet and do not prescribe the page layout.
 
-Use the [design system](DESIGN_SYSTEM.md) for the monochrome palette and rounded type. The board is attached to the original brief. No production artwork is present in this workspace. Confirm rights and retain approved source artwork before shipping.
+## Logo masters for review
+
+Open the [proof sheet](foundations/review.html) locally. The original vector studies use the approved Pipiu Monochrome Brand Guide as direction. Confirm the new drawings and brand asset rights before distribution.
+
+| Master | Minimum rendered width | Placement |
+| --- | ---: | --- |
+| [Primary monochrome](foundations/brand/wordmark.svg) | 96px | Black on white or a light neutral. Use this as the one-ink signature. |
+| [Inverted](foundations/brand/inverted.svg) | 96px | White on charcoal or black. Keep counters open. |
+| [Wordmark with mascot](foundations/brand/lockup.svg) | 180px | Light background. Keep the 388 × 164 lettering centered vertically beside the 240 × 220 bird with 32 units between artboards. |
+| [Standalone mascot](foundations/brand/happy.svg) | 64px | Use [the dark variant](foundations/brand/happy-dark.svg) on dark surfaces. |
+| [Profile](foundations/brand/profile.svg) | 48px | 512 square with a white field. Preserve the inset for circular crops. |
+| [Favicon](foundations/brand/favicon.svg) | 16px | Dedicated small silhouette on a white tile. Export at 16 and 32. |
+
+Use the custom outlines. The capital P leans into a low, rounded bowl. Match both 34-unit i dots, retain the descending p, open u and three separate round-ended rays. Set the tagline as live text outside the mark. At narrow widths break after “sounds.” Give a linked logo the name “Pipiu home” once.
+
+**Clear space.** Leave one i-dot diameter (34/388 of the rendered lettering width) around all edges, including rays and the entire lockup. For the standalone bird reserve one eighth of its width. Profile and favicon have built-in padding. Keep navigation hit areas at least 44px tall.
+
+**Incorrect use.** Never typeset the mark, rearrange the letters, omit or rotate rays, distort, add a keyline, use shadows, tint the bird, invert the whole lockup or crop the tuft. Switch masters below the size limits. Keep brand artwork out of functional icon slots.
+
+See [mascot construction](foundations/MASCOT.md) and the [design system](DESIGN_SYSTEM.md).
 
 ## Reference study
 

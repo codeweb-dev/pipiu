@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="388" height="164" viewBox="0 0 388 164">
+  <title>Pipiu</title>
+  <g id="Lettering" fill="#FFFFFF" fill-rule="evenodd">
+    <path id="Capital-P" d="M9 130 3 65C0 37 24 26 50 26 80 26 95 46 95 69 95 97 76 113 43 111L45 130C47 157 12 159 9 130ZM36 70C37 87 65 86 64 68 63 50 34 52 36 70Z"/>
+    <circle cx="115" cy="43" r="17"/>
+    <path d="M100 82C100 61 130 61 130 82V121C130 142 100 142 100 121Z"/>
+    <path id="Lowercase-p" d="M137 143V93C137 46 216 40 216 93 216 123 192 136 168 130V144C168 166 137 165 137 143ZM165 93C165 109 188 109 188 93 188 77 165 77 165 93Z"/>
+    <circle cx="237" cy="43" r="17"/>
+    <path d="M222 82C222 61 252 61 252 82V122C252 143 222 143 222 122Z"/>
+    <path id="Cup-u" d="M260 76C263 54 293 58 290 79L288 96C286 114 309 115 308 97L307 82C306 62 336 60 337 81L338 98C341 151 256 154 257 98Z"/>
+  </g>
+  <path id="Three-rays" d="M318 34 327 10M341 47 361 29M355 68 377 64" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
+</svg>

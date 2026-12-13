@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220">
+  <title>Pipiu · happy on dark</title>
+  <g id="happy" stroke="#333333" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+    <path id="Band" d="M41 93C46 -8 185 -9 199 93L188 94C174 8 65 11 52 96Z" fill="#333333" stroke="#FFFFFF"/>
+    <path id="Far-cup" d="M176 74C207 56 220 121 191 126Z"/>
+    <path id="Far-wing" d="M184 121C231 78 244 134 180 151Z"/>
+    <ellipse id="Far-foot" cx="133" cy="190" rx="11" ry="18" transform="rotate(48 133 190)" fill="#999999"/>
+    <path id="Body" d="M102 54C115 21 161 18 136 48 158 36 166 52 153 60 212 84 207 186 137 193 78 201 37 171 41 119 43 87 68 60 102 54Z"/>
+    <path id="Belly" d="M65 169Q144 212 188 140C174 202 91 201 65 169Z" fill="#E5E5E5" stroke="none"/>
+    <ellipse id="Near-foot" cx="97" cy="181" rx="11" ry="19" transform="rotate(39 97 181)" fill="#999999"/>
+    <g id="Near-cup">
+      <ellipse cx="58" cy="106" rx="29" ry="32" fill="#333333" transform="rotate(14 58 106)"/>
+      <ellipse cx="49" cy="105" rx="23" ry="29" transform="rotate(14 49 105)"/>
+      <path d="M47 111V94L58 91V106" fill="none" stroke-width="4"/>
+      <ellipse cx="43" cy="111" rx="5" ry="4" fill="#333333" stroke="none"/>
+    </g>
+    <path id="Near-wing" d="M68 134C-9 96 8 168 65 157"/>
+    <g id="Cheeks" stroke="none" fill="#E5E5E5">
+      <ellipse cx="101" cy="124" rx="12" ry="6"/><ellipse cx="181" cy="124" rx="9" ry="6"/>
+    </g>
+    <path id="Eyes" d="M106 108C108 88 127 88 130 106M159 106C161 88 176 89 180 108" fill="none" stroke-width="5.5"/>
+    <path id="Beak" d="M136 109Q145 102 154 109C154 143 135 140 136 109Z" fill="#333333"/>
+    <path id="Tongue" d="M139 119Q146 119 150 123Q143 139 139 119Z" fill="#999999" stroke="none"/>
+    
+  </g>
+</svg>
