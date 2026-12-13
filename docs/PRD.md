@@ -18,6 +18,8 @@ Let a developer add subtle feedback to an action and a designer export that same
 | P8 | Learn | Docs cover installation, quick start, catalog, configuration and units, JavaScript, TypeScript, React, accessibility, supported browsers, creating a custom variant, export and API return/error behavior. Examples are checked against release artifacts. |
 | P9 | Use inclusively | All journeys work by keyboard and touch in light and dark themes. At 320 CSS px and 200% zoom controls stay reachable. Reduced motion keeps status legible. With sound unavailable, search, docs and copying still work. |
 
+The [component review](components/README.md) illustrates these journeys with simulated previews and WAV outcomes. Product acceptance still requires working playback, export and tested integrations.
+
 ## Boundaries
 
 The first release is a static website and a browser sound library. Custom creation means shaping an existing preset. No arbitrary graph editor, saved collections, account, cloud storage, subscription, MCP server, community sharing or native SDK. No backend, paid API or tracking service is required.

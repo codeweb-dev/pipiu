@@ -1,6 +1,6 @@
 # Typography
 
-Use Nunito for its open counters and rounded terminals. SF Pro Rounded is the design reference only. Never bundle Apple fonts. Use [Nunito](https://github.com/google/fonts/blob/main/ofl/nunito/OFL.txt) and [IBM Plex Mono](https://github.com/google/fonts/blob/main/ofl/ibmplexmono/OFL.txt) under SIL OFL 1.1. Preserve the copyright and license files with each family when distributing. No font binaries are included.
+Use Nunito for its open counters and rounded terminals. SF Pro Rounded is the design reference only. Never bundle Apple fonts. Use [Nunito](https://github.com/google/fonts/blob/main/ofl/nunito/OFL.txt) and [IBM Plex Mono](https://github.com/google/fonts/blob/main/ofl/ibmplexmono/OFL.txt) under SIL OFL 1.1. Preserve the copyright and license files with each family when distributing. The Phase 2 sheet uses system fallbacks. The [component sheet](../components/review.html) includes Latin webfonts with the [Nunito](../components/fonts/Nunito-OFL.txt) and [IBM Plex Mono](../components/fonts/IBMPlexMono-OFL.txt) notices.
 
 | Token | Family | Size px | Weight | Line px | Tracking px |
 | --- | --- | ---: | ---: | ---: | ---: |

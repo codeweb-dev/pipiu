@@ -32,11 +32,21 @@ Phase 1 records owner requirements and working recommendations separately. For c
 | D08 | Use Figma and a framework-independent JSON source. | Starter MCP quota interrupted file setup. Local SVGs, proofs and transfer instructions carry the review until canvas access returns. |
 | D09 | Light first, monochrome feedback, strong edge on pressed secondary controls. | The normal dark edge fails against pressed fill. Strong ink preserves contrast. Pair statuses with shapes and text. |
 
+## Phase 3 decisions
+
+| ID | Decision | Reason and consequence |
+| --- | --- | --- |
+| D10 | Owner approved the local Phase 2 artwork and foundations on 2026-12-13. | Use the existing masters, white bird, monochrome roles and type scale. This completes the foundation review in D05 and D08. |
+| D11 | Keep a local, directly openable [component proof](components/review.html) and a [sync check](components/sync.py). | Figma Starter MCP quota still blocks discovery. Generate review CSS and examples from the local sources so file access needs no server. Bundle the two Latin webfonts with their OFL notices. No canvas changes claimed. |
+| D12 | Use sibling actions, one visible preview at a time and separate monitor and recipe controls. Refines R02 and R03. | People can compare sounds and export defaults or edits independent of listening levels. Keep playback, copy and export feedback separate. |
+| D13 | Demonstrate pause and resume on a slowed visual clock with an optional target-time mode. | Most cues finish before a second tap. Confirm this transport proposal with the owner and revisit scheduler feasibility in Phase 6. No public API change here. |
+| D14 | Grid, compact and list are review variants. Favorite stays future-only. | These examples do not add saved collections, persistence or new MVP routes. |
+
 ## Owner decisions still needed
 
 | Needed by | Question | Recommendation |
 | --- | --- | --- |
-| Phase 2 review | Do the drawn masters, proportions and type samples match the board? | Review the local proof sheet. Approve or revise before component design. |
+| Phase 3 review | Are the component designs and playback interactions approved for page design? | Review the [sheet](components/review.html), especially pause and replay at target timing, then approve or request revisions. |
 | Phase 5 | Who holds code copyright and what terms cover WAV outputs and brand assets? | Confirm MIT notice details and separate permissions for sounds and artwork before adding license files. |
 | Before public links and publication | Which GitHub owner, npm account or scope and Vercel project should be used? | Verify pipiu and @pipiu/react, ownership and publish permissions. If unavailable, agree on scoped names and update examples together. |
 

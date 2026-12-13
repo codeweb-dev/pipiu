@@ -1,0 +1,19 @@
+{
+  "card": {
+    "radius": "radius.xl",
+    "activeEdge": "theme.strongBorder",
+    "symbolSize": "space.40"
+  },
+  "player": {
+    "buttonSize": "target",
+    "peakHeight": "space.48",
+    "compactHeight": "space.24",
+    "playhead": "theme.waveformActive"
+  },
+  "range": {
+    "track": "space.4",
+    "thumb": "space.20",
+    "remaining": "theme.interactiveBorder",
+    "level": "theme.text"
+  }
+}

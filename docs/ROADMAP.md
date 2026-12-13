@@ -6,17 +6,17 @@ Proceed in order. A check means the phase output has been prepared. Review each 
 
 Inspect the workspace, review the three references and branding board, define scope, write the two root guides and seven planning documents. **Exit** — all nine files are readable and cross-linked, 24 unique sound briefs cover six categories, and assumptions and open decisions are explicit. No installation or implementation.
 
-## [x] 2. Design foundations
+## [x] 2. Design foundations — approved and complete
 
 Prepared [brand vectors](BRANDING.md), [proofs](foundations/review.html), [tokens](foundations/tokens.json) and [foundation specifications](DESIGN_SYSTEM.md). [Contrast results](foundations/ACCESSIBILITY.md) cover both themes. Figma file creation succeeded, but MCP quota blocked page and style authoring. Use the local handoff.
 
-**Exit review pending** — compare compact and wide samples with the board, review expressions, type, contrast and reduced motion. Check intended fonts when available. Wait for explicit approval before Phase 3.
+**Approved by the owner on 2026-12-13.** Use the local drawings and foundations for component design. The approval covers the local handoff only.
 
-## [ ] 3. Design components
+## [x] 3. Design components — ready for review
 
-- Draw the full component inventory in both themes. Include happy, listening and success poses, real sound names and long code.
-- Specify keyboard order, screen reader labels, touch areas and unavailable, muted, busy, empty and retry states.
-- **Exit** — every component has anatomy, states and behavior. A reviewer can follow play, customize, copy and download using only the component designs.
+Prepared [component specifications and validation](components/README.md), [semantic aliases](components/component-tokens.json) and the [local review sheet](components/review.html). The sheet demonstrates both themes and the 24 presets. Playback and WAV export are simulated. Figma MCP access remains quota-limited.
+
+**Exit review pending** — inspect grid, compact and list variants, keyboard access, pause and replay, editing, copy and export recovery. Approve or revise the components before Phase 4. No production code or sound engine yet.
 
 ## [ ] 4. High-fidelity UI design
 

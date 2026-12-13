@@ -12,9 +12,9 @@ The supplied concept places a chunky black wordmark opposite an airborne white b
 - **Themes.** Reverse wordmark ink on dark surfaces. Keep the bird white with dark facial features and sufficient edge separation around the headphones. No color accents, gradients, glossy effects or deep shadows.
 - **Composition.** Use occasional notes and short sound rays near the hero. Leave the library quiet. The board’s labeled panels organize the reference sheet and do not prescribe the page layout.
 
-## Logo masters for review
+## Approved local logo masters
 
-Open the [proof sheet](foundations/review.html) locally. The original vector studies use the approved Pipiu Monochrome Brand Guide as direction. Confirm the new drawings and brand asset rights before distribution.
+Open the [proof sheet](foundations/review.html) locally. The original vector studies use the approved Pipiu Monochrome Brand Guide as direction. The owner approved these drawings for component design. Confirm brand asset rights before distribution.
 
 | Master | Minimum rendered width | Placement |
 | --- | ---: | --- |
