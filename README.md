@@ -4,7 +4,7 @@
 
 Pipiu is a planned open-source library of 24 original UI sounds for developers and designers. Find a cue by the action it accompanies, hear it, adjust it, then copy the code or take a WAV into a prototype.
 
-**Phase 8 · Production website.** The owner approved all [24 original sounds](docs/CATALOG.md) in Phase 7. The local static website implements the [approved page designs](docs/pages/review.html) with live previews, real waveforms, search and code copying. Playground shows preset defaults and previews. Editing, pause/resume controls and WAV export arrive in Phase 9.
+**Phase 9 · Sound Playground and WAV export.** The owner approved the production website in Phase 8. The [24 original sounds](docs/CATALOG.md) now support browser-local customization, playback, integration examples and WAV downloads. The website follows the [approved page designs](docs/pages/review.html).
 
 ## Review the audio
 
@@ -41,7 +41,9 @@ The [architecture](docs/ARCHITECTURE.md) describes the static routes, waveform c
 
 ## Phase 9 workflow
 
-A designer searches for “bubble”, lowers its pitch and exports a WAV. A developer copies the same settings into a button handler. Both hear the same cue, even if the designer had turned down the site's preview volume.
+Open [Bubble](http://127.0.0.1:3000/playground/?sound=bubble), lower its pitch and press Play. Play original lets you compare with the preset. Expand Advanced to change the waveform or envelope. Edits stay in this browser by preset. Reset clears the selected preset’s saved overrides.
+
+Copy a JavaScript, TypeScript or React example for use with the unpublished workspace packages. Download WAV saves mono, 16-bit PCM at 44.1 kHz for direct use in projects. The file uses Sound volume even while previews are muted. Library downloads always use the approved preset settings. See the [audio API](docs/ENGINE.md#offline-rendering-and-wav).
 
 ## Project guide
 

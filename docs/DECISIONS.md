@@ -90,6 +90,16 @@ Phase 1 records owner requirements and working recommendations separately. For c
 
 **D35 · Production page boundaries.** Preserve the approved composition and replace simulation labels and diagnostics with real outcomes. Show original defaults and a live preview in Playground. Mark WAV controls unavailable until Phase 9. The installation example uses the local checkout and the verified repository is the only external navigation link.
 
+**D36 · 2026-12-14.** The owner approved Phase 8, including the production website, responsive layouts, sound library, React adapter, real audio integration and waveforms, branding implementation and reported validation. The owner authorized Phase 9.
+
+## Phase 9 decisions
+
+**D37 · Audition.** A parameter edit or preset change stops active and pending playback. Play original auditions the approved recipe. Replay restarts the active audition from zero, and Resume applies to the current paused handle. ADSR time requests stay within catalog ranges and the scheduler fits them proportionally to each note.
+
+**D38 · Recipe overrides.** Store validated differences from preset defaults per sound under a versioned browser key. Reset removes only that sound’s overrides. Invalid entries fall back to the catalog. The site keeps theme and listening settings in their existing storage keys.
+
+**D39 · Offline output.** Use the same scheduler for preview, waveform and export. The site generates mono 16-bit PCM at 44.1 kHz. The core also renders at 48 kHz. WAV encoding preserves recipe gain and bypasses the live master gain and voice fader. Default peaks come from the static cache. Edited peaks come from debounced renders, and an eight-buffer cache lets export reuse that audio. Keep the prepared download link available for browsers that require another gesture.
+
 ## Owner decisions still needed
 
 | Needed by                           | Question                                                                                                                      | Recommendation                                                                                                                        |

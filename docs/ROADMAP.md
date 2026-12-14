@@ -61,16 +61,20 @@ Implemented [24 original procedural presets](CATALOG.md), four per category. The
 
 **Approved by the owner on 2026-12-14.** Approval covers all 24 production presets, their sound identities and procedural recipes, the production catalog, listening review harness and technical validation. Physical hardware and mobile interruption checks remain release work.
 
-## [ ] 8. Production website implementation — owner review pending
+## [x] 8. Production website implementation — approved and complete
 
 - The local static export implements the four approved routes, six featured presets, 24-sound library, reusable UI and preview controls, persistent themes, private React adapter, offline waveform cache and verified GitHub navigation.
 - **Review scope** — P1–P3 and P6 browsing and playback. Playground can open and preview a stable sound ID. Editing, pause/resume controls and WAV export remain in Phase 9. Public installation and full documentation remain in Phase 10.
 - See [website verification](ARCHITECTURE.md#phase-8-validation) for build measurements, supported test engines and review limits.
 
-## [ ] 9. Playground and export
+**Approved by the owner on 2026-12-14.** Approval covers the production website, responsive layouts, sound library, React adapter, real audio integration and waveforms, branding implementation and reported validation.
 
-- Connect library actions and selected preset routing. Implement basic and advanced controls, live audition, reset, code serialization, offline WAV encoding and download.
-- **Exit** — P3–P5 pass end to end. Decode every default WAV and edited samples. Check simultaneous edits, muted export, clipboard denial and render failure recovery.
+## [x] 9. Sound Playground and WAV export — owner review pending
+
+- The existing static Playground route supports all 24 presets, basic and advanced editing, original and customized audition, per-preset reset and storage, rendered waveforms, three code examples and WAV downloads. Library download actions use preset defaults. See [the audio API](ENGINE.md#offline-rendering-and-wav).
+- **Local exit evidence** — Formatting, lint, strict type checking, design sync, static export and ESM imports passed. The 42 unit checks include generated JavaScript, TypeScript and React examples checked against the built declarations. The 77 browser checks passed in Chromium, Firefox and WebKit, with four Chromium-only permutations skipped in the other engines.
+- Every default WAV decoded at both 44.1 and 48 kHz in each browser. The suite also checked edited export and PCM bounds, mute and listening-volume independence, pause and resume, corrupted settings, clipboard denial, failed render recovery, stale request cancellation and object URL cleanup.
+- Physical-device listening, downloads and assistive technology review remain release gates. Submit this phase for owner review before advancing.
 
 ## [ ] 10. Developer documentation
 

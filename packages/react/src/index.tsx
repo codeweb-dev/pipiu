@@ -24,5 +24,12 @@ export function usePipiu() {
   const store = useContext(Audio)
   if (!store) throw new Error("usePipiu requires PipiuProvider")
   const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot)
-  return { ...snapshot, configure: store.configure, play: store.play, stop: store.stop }
+  return {
+    ...snapshot,
+    configure: store.configure,
+    play: store.play,
+    stop: store.stop,
+    pause: store.pause,
+    resume: store.resume,
+  }
 }

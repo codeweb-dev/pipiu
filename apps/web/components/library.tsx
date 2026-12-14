@@ -98,7 +98,6 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
           <strong role="status">
             {matches.length} {matches.length === 1 ? "sound" : "sounds"}
           </strong>
-          <small>WAV export in Phase 9</small>
         </div>
         <div className="segment" role="group" aria-label="Sound layout">
           <IconButton

@@ -1,6 +1,6 @@
 # Core sound engine
 
-The private `pipiu` workspace is dependency-free ESM. The [entry point](../packages/core/src/index.ts) exposes `pipiu`, `createPipiu()`, `catalog` and types. Run `pnpm audio` for [production review](http://127.0.0.1:4174/catalog.html). See [listening instructions](LISTENING.md) and [measurement tables](CATALOG.md).
+The private `pipiu` workspace is dependency-free ESM. The [entry point](../packages/core/src/index.ts) exposes the catalog, playback, offline rendering, WAV encoding and their types. Run `pnpm audio` for [production review](http://127.0.0.1:4174/catalog.html). See [listening instructions](LISTENING.md) and [measurement tables](CATALOG.md).
 
 ## Discover presets
 
@@ -97,7 +97,21 @@ ADSR reserves up to 2 ms or a quarter note length at each edge, whichever is sho
 
 Live sources feed filters, envelope gain, a [voice fader and master gain](../packages/core/src/engine/output.ts). Each sounding voice targets an equal share of unity. Changes ramp over 4 ms. The layer budget and mix prevent coherent summing at full level without a compressor. At most eight retiring graphs are retained during fades. The last source's ended event disconnects the graph. Interruption and disposal explicitly clear remaining connections.
 
-[Pause](../packages/core/src/engine/playback.ts) saves the audio-clock offset and retires that voice alone. First resume renders the same mono recipe at the device rate and starts a new buffer source at the saved offset. Later resumes reuse that handle's buffer. A stop during rendering invalidates the result. Browser rendering already underway may finish. Audio-clock precision, render startup and fades mean no promise of sample-perfect splicing. The [offline path](../packages/core/src/engine/schedule.ts) rounds total frames to the nearest integer. WAV encoding remains in Phase 9.
+[Pause](../packages/core/src/engine/playback.ts) saves the audio-clock offset and retires that voice alone. First resume renders the same mono recipe at the device rate and starts a new buffer source at the saved offset. Later resumes reuse that handle's buffer. A stop during rendering invalidates the result. Browser rendering already underway may finish. Audio-clock precision, render startup and fades mean no promise of sample-perfect splicing.
+
+## Offline rendering and WAV
+
+```ts
+import { exportWav, renderSound, validateSoundOptions } from "pipiu"
+
+const options = validateSoundOptions("bubble", { volume: 0.8, pitch: 1.2, duration: 150 })
+const signal = await renderSound("bubble", options) // mono AudioBuffer
+const file = new Blob([await exportWav("bubble", options)], { type: "audio/wav" })
+```
+
+`validateSoundOptions` checks inputs synchronously and returns canonical overrides relative to the preset. `renderSound` and `exportWav` return promises and use 44,100 Hz by default. Pass 48,000 Hz as their third argument for that rate. They reject invalid settings, unsupported sample rates and browser rendering failures. The [offline scheduler](../packages/core/src/engine/schedule.ts) rounds duration to the nearest frame, seeds noise and uses the same recipe as live playback. Small sample differences are possible across browser implementations.
+
+`encodeWav(buffer)` takes a mono buffer at either supported rate and returns an `ArrayBuffer` with a little-endian RIFF/WAVE header and signed 16-bit PCM. Encode a buffer you already rendered to avoid rendering twice. Sound volume changes those samples. Listening volume, mute and playback state have no effect on either offline function. Importing the module works in Node. Rendering requires browser support for `OfflineAudioContext`.
 
 ## Production verification · 2026-12-14
 
@@ -156,10 +170,10 @@ export function App() {
 | `configure(patch)`   | Set preview mute and listening gain. A muted or zero-gain preview settles immediately. Unmuting remains silent.                                                                                        |
 | `stop()`             | Clears the current preview and cancels pending playback. The engine can be reused after this call.                                                                                                     |
 
-The adapter is single-preview transport. The core factory remains available to consumers who need independent engines or deliberate polyphony. Provider cleanup stops voices and disposes its context. Strict Mode effect cleanup can reconnect the store with its existing configuration and a fresh, silent engine. The website owns local preference persistence. Phase 9 will connect the core pause/resume handle and edited recipes to Playground.
+The adapter is single-preview transport. The core factory remains available to consumers who need independent engines or deliberate polyphony. Provider cleanup stops voices and disposes its context. Strict Mode effect cleanup can reconnect the store with its existing configuration and a fresh, silent engine. The website owns local preference persistence. Its `pause()` and `resume()` methods operate on the current preview handle. Active preview state exposes the audio clock via `preview.clock?.position` in milliseconds.
 
 ### Static waveform generation
 
 With `pnpm audio` running from the checkout, run `pnpm waveforms` using the pinned Playwright Chromium installation. It renders each catalog default at 44.1 kHz through the review harness and [shared offline scheduler](../packages/core/src/engine/schedule.ts). It takes the maximum absolute sample in each bin, merges adjacent bins into 40, normalizes per sound and rounds to integer percentages. The [cache](../apps/web/lib/waveforms.json) stores only display peaks by stable sound ID. Duration and recipe gain still come from the core catalog.
 
-The SVG draws these peaks with an optional decorative playhead. Web Audio completion clears the playing state. A missing cache entry displays “Waveform unavailable” and leaves preview available. Generation errors fail before the cache is written. Playwright compares a fresh Chromium render with the cache. The browser needs no offline renderer for a default waveform. This strategy leaves edited waveform rendering to Phase 9.
+The SVG draws these peaks with an optional decorative playhead. Web Audio completion clears the playing state. A missing cache entry displays “Waveform unavailable” and leaves preview available. Generation errors fail before the cache is written. Playwright compares a fresh Chromium render with the cache. The browser needs no offline renderer for a default waveform. The cache also records each default’s absolute peak so Playground can show defaults and edits on the same amplitude scale. Edited plots come from the browser’s silent offline renderer.

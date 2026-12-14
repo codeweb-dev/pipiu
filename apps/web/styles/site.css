@@ -361,6 +361,9 @@ a.cta {
   background: var(--player-playhead);
   box-shadow: 0 0 0 var(--space-2) var(--color-surface);
 }
+.playhead.positioned {
+  animation: none;
+}
 @media (prefers-reduced-motion: no-preference) {
   .playhead {
     animation: playhead var(--motion-waveform) linear forwards;
@@ -402,6 +405,9 @@ a.cta {
 .actions pre {
   grid-row: 3;
 }
+.actions .wav-result {
+  grid-row: 4;
+}
 .actions .edit {
   @apply font-label text-label;
   justify-self: start;
@@ -432,9 +438,23 @@ a.cta {
 .route-status {
   margin-block: 0 var(--space-16);
 }
-.defaults > div {
+.editor-settings details {
   border-top: var(--border-standard) solid var(--color-border);
-  padding-block: var(--space-12);
+  padding-top: var(--space-8);
+}
+.editor-fields {
+  display: grid;
+  gap: var(--space-8);
+}
+.editor-field label {
+  @apply font-label text-label;
+}
+.editor-wave {
+  flex: 1;
+  min-width: 0;
+}
+.editor-wave .wave {
+  height: var(--space-64);
 }
 .editor .panel {
   border: 0;

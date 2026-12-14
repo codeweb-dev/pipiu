@@ -8,7 +8,7 @@ The [MIT license](../LICENSE) covers Pipiu source code and its accompanying tech
 
 You may use, edit and include sounds exported from Pipiu in personal and commercial projects, including applications, games, videos and prototypes. You may distribute the sounds as part of those projects. This permission covers the audio output. If you distribute Pipiu code, the MIT notice still applies to that code.
 
-There is no exporter in Phase 5. The owner still needs to decide terms for standalone sound packs, resale of raw files and any attribution requirements before release.
+The owner still needs to decide terms for standalone sound packs, resale of raw files and any attribution requirements before release.
 
 ## Name, logos and mascot
 

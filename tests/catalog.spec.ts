@@ -61,7 +61,7 @@ test("both sample rates, every preset, signal quality and combined boundaries", 
       },
       { volume: 0 },
     ]
-    for (const rate of [44100, 48000])
+    for (const rate of [44100, 48000] as const)
       for (const { id, defaults: base } of catalog) {
         const normal = await measure(id, {}, rate)
         defaults.push({ ...normal, duration: base.duration })

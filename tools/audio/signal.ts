@@ -1,9 +1,12 @@
-import { render } from "../../packages/core/src/engine/schedule"
-import { resolve } from "../../packages/core/src/presets/registry"
-import type { SoundId, SoundOptions } from "../../packages/core/src"
+import {
+  renderSound,
+  type SoundId,
+  type SoundOptions,
+  type SampleRate,
+} from "../../packages/core/src"
 
-export async function measure(id: SoundId, options: SoundOptions, rate = 44100) {
-  const buffer = await render(resolve(id, options), rate)
+export async function measure(id: SoundId, options: SoundOptions, rate: SampleRate = 44100) {
+  const buffer = await renderSound(id, options, rate)
   const data = buffer.getChannelData(0)
   let sum = 0,
     energy = 0,

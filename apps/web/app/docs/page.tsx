@@ -104,8 +104,9 @@ export default function Page() {
           <section id="variants" tabIndex={-1}>
             <h2>Custom sounds and WAV</h2>
             <p>
-              Open a preset in Playground to hear it and see its current defaults. Editing, saving
-              settings and WAV export arrive in Phase 9.
+              Open a preset in Playground to hear the original and adjust its settings. Copy the
+              current settings or download a mono, 16-bit WAV at 44.1 kHz. The file uses sound
+              volume and plays in other tools without Pipiu.
             </p>
             <Link className={actionClass()} href={playgroundHref("bubble")}>
               Customize Bubble <ArrowRight aria-hidden="true" />

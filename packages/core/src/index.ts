@@ -5,6 +5,13 @@ export { catalog, type SoundId, type Preset } from "./presets/registry"
 export type { Configuration, SoundOptions } from "./engine/settings"
 export type { Playback, Completion, PlaybackState, PlayResult } from "./engine/playback"
 export type { Initialization } from "./engine/context"
+export {
+  validateSoundOptions,
+  renderSound,
+  exportWav,
+  encodeWav,
+  type SampleRate,
+} from "./export/audio"
 
 export function createPipiu() {
   return createEngine(resolve)

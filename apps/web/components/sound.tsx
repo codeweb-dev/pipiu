@@ -7,7 +7,6 @@ import {
   actionClass,
   Bell,
   ChevronRight,
-  Download,
   MousePointer2,
   Play,
   SlidersHorizontal,
@@ -19,6 +18,7 @@ import type { Preset, SoundId } from "pipiu"
 import type { CSSProperties } from "react"
 import { playCode, playgroundHref } from "../lib/sounds"
 import waveforms from "../lib/waveforms.json"
+import { WavDownload } from "./wav-download"
 
 const icons = {
   Interaction: MousePointer2,
@@ -42,12 +42,15 @@ export function Waveform({
   id,
   preview,
   duration,
+  bars = waveforms[id].bars,
+  position,
 }: {
   id: SoundId
   preview?: Preview
   duration?: number
+  bars?: readonly number[]
+  position?: number
 }) {
-  const bars = waveforms[id]
   if (!bars?.length) return <small className="wave-missing">Waveform unavailable</small>
   const path = bars
     .map((peak, bin) => {
@@ -60,12 +63,16 @@ export function Waveform({
       <svg viewBox={`0 0 ${bars.length * 3} 100`} preserveAspectRatio="none">
         <path d={path} />
       </svg>
-      {preview?.state === "playing" && (
-        <span
-          className="playhead"
-          key={preview.request}
-          style={{ "--cue-duration": `${duration}ms` } as CSSProperties}
-        />
+      {position !== undefined ? (
+        <span className="playhead positioned" style={{ left: `${position}%` }} />
+      ) : (
+        preview?.state === "playing" && (
+          <span
+            className="playhead"
+            key={preview.request}
+            style={{ "--cue-duration": `${duration}ms` } as CSSProperties}
+          />
+        )
       )}
     </span>
   )
@@ -77,6 +84,10 @@ export function playbackText(preview: Preview | undefined, volume: number) {
       return "Starting preview…"
     case "playing":
       return "Playing"
+    case "paused":
+      return "Paused"
+    case "resuming":
+      return "Resuming preview…"
     case "ended":
       return "Finished"
     case "muted":
@@ -105,11 +116,13 @@ export function PlayButton({
   preview,
   onPlay,
   describedBy,
+  disabled,
 }: {
   sound: Preset
   preview?: Preview
   onPlay: () => void
   describedBy?: string
+  disabled?: boolean
 }) {
   const label = playLabel(sound.name, preview)
   return (
@@ -119,22 +132,10 @@ export function PlayButton({
       title={label}
       aria-label={label}
       aria-describedby={describedBy}
+      disabled={disabled}
       onClick={onPlay}
     >
       <Play aria-hidden="true" />
-    </Button>
-  )
-}
-
-export function DownloadAction({ name }: { name: string }) {
-  return (
-    <Button
-      className="icon"
-      disabled
-      aria-label={`Download ${name} WAV (Phase 9)`}
-      title="WAV export in Phase 9"
-    >
-      <Download aria-hidden="true" />
     </Button>
   )
 }
@@ -188,7 +189,7 @@ export function SoundCard({
           <SlidersHorizontal aria-hidden="true" /> Customize
         </Link>
         <CodeCopy iconOnly label={`Copy ${sound.name} code`} text={playCode(sound.id)} />
-        <DownloadAction name={sound.name} />
+        <WavDownload sound={sound} iconOnly />
       </div>
     </article>
   )

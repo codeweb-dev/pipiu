@@ -15,6 +15,7 @@ export {
   List,
   MousePointer2,
   Play,
+  RotateCcw,
   Search,
   SlidersHorizontal,
   Sparkles,

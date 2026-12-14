@@ -2,42 +2,19 @@
 
 import { useId, useRef, useState } from "react"
 import { Button, CodeBlock, CodeCopy } from "@pipiu/ui"
-import { buttonCode } from "../lib/sounds"
+import type { SoundId, SoundOptions } from "pipiu"
+import { integrationExamples } from "../lib/sounds"
 
-const examples = {
-  JavaScript: buttonCode("bubble"),
-  TypeScript: `import { pipiu, type SoundId } from "pipiu"
+const languages = ["JavaScript", "TypeScript", "React"] as const
 
-const sound: SoundId = "bubble"
-button.addEventListener("click", async () => {
-  const result = await pipiu.play(sound)
-  if (result.status === "started") {
-    await result.playback.finished
-  }
-})`,
-  React: `import { PipiuProvider, usePipiu } from "@pipiu/react"
-
-function SoundButton() {
-  const { play } = usePipiu()
-  return (
-    <button onClick={() => void play("bubble")}>
-      Play Bubble
-    </button>
-  )
-}
-
-export function App() {
-  return (
-    <PipiuProvider>
-      <SoundButton />
-    </PipiuProvider>
-  )
-}`,
-}
-
-const languages = Object.keys(examples) as (keyof typeof examples)[]
-
-export function Frameworks() {
+export function Frameworks({
+  sound = "bubble",
+  options = {},
+}: {
+  sound?: SoundId
+  options?: SoundOptions
+}) {
+  const examples = integrationExamples(sound, options)
   const [index, setIndex] = useState(0)
   const id = useId()
   const buttons = useRef<(HTMLButtonElement | null)[]>([])

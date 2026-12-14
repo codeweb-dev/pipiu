@@ -60,7 +60,7 @@ test("catalog data, search, category, layouts, empty reset and preset links", as
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("d")))
   expect(new Set(paths).size).toBe(24)
   for (const [index, sound] of catalog.entries()) {
-    expect(paths[index]?.match(/M/g)).toHaveLength(waveforms[sound.id].length)
+    expect(paths[index]?.match(/M/g)).toHaveLength(waveforms[sound.id].bars.length)
     await expect(cards.nth(index)).toContainText(sound.name)
     await expect(cards.nth(index)).toContainText(sound.defaults.duration + " ms")
   }
@@ -94,7 +94,7 @@ test("catalog data, search, category, layouts, empty reset and preset links", as
   await page.getByRole("link", { name: "Customize Send" }).click()
   await expect(page).toHaveURL(/\/playground\/\?sound=send/)
   await expect(page.getByRole("combobox", { name: "Sound" })).toHaveValue("send")
-  await expect(page.getByRole("button", { name: "Download WAV" })).toBeDisabled()
+  await expect(page.getByRole("button", { name: "Download WAV" })).toBeEnabled()
   await page.getByRole("link", { name: /Back to sounds/ }).click()
   await expect(page.getByRole("link", { name: "Customize Send" })).toBeFocused()
   await page.goto("/playground/?sound=unknown")
@@ -264,9 +264,12 @@ test("production waveform cache matches offline recipe samples in Chromium", asy
       const { bars, peak } = await measure(id, {}, 44100)
       entries.push([
         id,
-        bars.flatMap((bar, index) =>
-          index % 2 === 0 ? [Math.round((Math.max(bar, bars[index + 1]!) / peak) * 100)] : [],
-        ),
+        {
+          bars: bars.flatMap((bar, index) =>
+            index % 2 === 0 ? [Math.round((Math.max(bar, bars[index + 1]!) / peak) * 100)] : [],
+          ),
+          peak: Number(peak.toFixed(6)),
+        },
       ])
     }
     return Object.fromEntries(entries)

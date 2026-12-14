@@ -1,5 +1,6 @@
 import {
   catalog,
+  exportWav,
   pipiu,
   type Preset,
   type SoundId,
@@ -9,7 +10,7 @@ import { measure } from "./signal"
 import { marked, showReview } from "./notes"
 
 // Local Playwright checks use the same instance as the controls.
-export { catalog, pipiu, measure }
+export { catalog, exportWav, pipiu, measure }
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 const menu = (id: string) => byId<HTMLSelectElement>(id)
 const category = menu("category"),

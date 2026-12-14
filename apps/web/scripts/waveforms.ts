@@ -10,7 +10,7 @@ try {
   const peaks = await page.evaluate(async (path) => {
     const { catalog, measure }: typeof import("../../../tools/audio/catalog") = await import(path)
     if (catalog.length !== 24) throw new Error("Expected 24 production presets")
-    const data: Partial<Record<SoundId, number[]>> = {}
+    const data: Partial<Record<SoundId, { bars: number[]; peak: number }>> = {}
     for (const { id } of catalog) {
       const { peak, bars } = await measure(id, {}, 44100)
       if (
@@ -21,9 +21,12 @@ try {
       ) {
         throw new Error("Invalid waveform for " + id)
       }
-      data[id] = bars.flatMap((bar, index) =>
-        index % 2 === 0 ? [Math.round((Math.max(bar, bars[index + 1]!) / peak) * 100)] : [],
-      )
+      data[id] = {
+        bars: bars.flatMap((bar, index) =>
+          index % 2 === 0 ? [Math.round((Math.max(bar, bars[index + 1]!) / peak) * 100)] : [],
+        ),
+        peak: Number(peak.toFixed(6)),
+      }
     }
     return data
   }, "/dist/catalog.js")

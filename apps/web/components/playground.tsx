@@ -2,11 +2,17 @@
 
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Button, CodePanel, actionClass, ArrowRight, Download } from "@pipiu/ui"
+import { useLayoutEffect, useRef, useState } from "react"
+import { Button, IconButton, actionClass, ArrowRight, RotateCcw } from "@pipiu/ui"
 import { usePipiu } from "@pipiu/react"
-import type { Preset } from "pipiu"
-import { playCode, playgroundHref } from "../lib/sounds"
-import { Duration, PlayButton, Waveform, playbackText } from "./sound"
+import type { Preset, SoundOptions } from "pipiu"
+import { usePlaygroundEdits } from "../hooks/playground-edits"
+import { playgroundHref } from "../lib/sounds"
+import { PlayButton, playbackText } from "./sound"
+import { PlaygroundSettings } from "./playground-settings"
+import { PlaygroundWaveform } from "./playground-waveform"
+import { Frameworks } from "./frameworks"
+import { WavDownload } from "./wav-download"
 
 export function Playground({ sounds, fallback }: { sounds: readonly Preset[]; fallback: Preset }) {
   const params = useSearchParams()
@@ -14,6 +20,11 @@ export function Playground({ sounds, fallback }: { sounds: readonly Preset[]; fa
   const { stop } = usePipiu()
   const id = params.get("sound")
   const selected = sounds.find((sound) => sound.id === id)
+  const previous = useRef(id)
+  useLayoutEffect(() => {
+    if (previous.current !== id) stop()
+    previous.current = id
+  }, [id, stop])
   return (
     <PlaygroundView
       sounds={sounds}
@@ -38,9 +49,6 @@ export function PlaygroundView({
   unknown?: boolean
   choose?: (id: Preset["id"]) => void
 }) {
-  const { play, preview, configuration } = usePipiu()
-  const current = preview?.id === sound.id ? preview : undefined
-  const { defaults } = sound
   return (
     <>
       <div className="between page-title">
@@ -68,59 +76,104 @@ export function PlaygroundView({
           That sound isn’t in the library. Showing {sound.name}.
         </p>
       )}
-      <div className="split">
-        <section className="panel" aria-labelledby="settings">
-          <h2 id="settings">Customize {sound.name}</h2>
-          <p>
-            Sound editing, reset and pause/resume arrive in Phase 9. You can preview the preset now.
-          </p>
-          <dl className="defaults">
-            <div className="between">
-              <dt>Sound volume</dt>
-              <dd>{defaults.volume}</dd>
-            </div>
-            <div className="between">
-              <dt>Pitch</dt>
-              <dd>{defaults.pitch}×</dd>
-            </div>
-            <div className="between">
-              <dt>Duration</dt>
-              <dd>{defaults.duration} ms</dd>
-            </div>
-          </dl>
-          <small>Preview volume and mute only affect listening here.</small>
-        </section>
-        <section className="panel editor" aria-labelledby="preview">
-          <div className="between">
-            <h2 id="preview">Preview</h2>
-            <Duration sound={sound} />
-          </div>
-          <div className="transport">
-            <PlayButton
-              sound={sound}
-              preview={current}
-              describedBy="editor-status"
-              onPlay={() => {
-                void play(sound.id).catch(console.error)
-              }}
-            />
-            <Waveform id={sound.id} preview={current} duration={defaults.duration} />
-          </div>
-          <div className="status editor-status" id="editor-status" role="status">
-            {playbackText(current, configuration.volume) || "Ready"}
-          </div>
-          <CodePanel title="Integration code" text={playCode(sound.id)} />
-          <div className="row">
-            <Button variant="outline" disabled>
-              <Download aria-hidden="true" /> Download WAV
-            </Button>
-            <small>Available in Phase 9.</small>
-          </div>
-        </section>
-      </div>
+      <Editor key={sound.id} sound={sound} ready={Boolean(choose)} />
       <Link className={actionClass("ghost", "return")} href={`/sounds/#${sound.id}`}>
         Back to sounds <ArrowRight aria-hidden="true" />
       </Link>
     </>
+  )
+}
+
+function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
+  const { play, pause, resume, stop, preview, configuration } = usePipiu()
+  const [edits, update] = usePlaygroundEdits(sound.id)
+  const options = ready ? edits : {}
+  const [original, setOriginal] = useState(false)
+  const current = preview?.id === sound.id ? preview : undefined
+  const state = current?.state
+  const active =
+    state === "starting" || state === "playing" || state === "paused" || state === "resuming"
+  const showOriginal = original && active
+  const duration = (showOriginal ? undefined : options.duration) ?? sound.defaults.duration
+  const key = JSON.stringify(options)
+  const previous = useRef(key)
+  useLayoutEffect(() => {
+    if (previous.current !== key) stop()
+    previous.current = key
+  }, [key, stop])
+
+  function listen(toOriginal = false) {
+    setOriginal(toOriginal)
+    void play(sound.id, toOriginal ? {} : options).catch(console.error)
+  }
+
+  function change(next: SoundOptions) {
+    stop()
+    update(next)
+  }
+
+  return (
+    <div className="split">
+      <PlaygroundSettings sound={sound} options={options} change={ready ? change : undefined} />
+      <section className="panel editor" aria-labelledby="preview">
+        <div className="between">
+          <h2 id="preview">Preview</h2>
+          <span className="duration meta">
+            {showOriginal && "Original · "}
+            {duration} ms
+          </span>
+        </div>
+        <div className="transport">
+          <PlayButton
+            sound={sound}
+            preview={current}
+            describedBy="editor-status"
+            onPlay={() => listen()}
+            disabled={!ready}
+          />
+          <PlaygroundWaveform
+            id={sound.id}
+            options={options}
+            preview={current}
+            duration={duration}
+            original={showOriginal}
+          />
+          <IconButton
+            aria-label="Replay from start"
+            title="Replay from start"
+            onClick={() => listen(showOriginal)}
+            disabled={!ready}
+          >
+            <RotateCcw aria-hidden="true" />
+          </IconButton>
+        </div>
+        <div className="row">
+          <Button
+            variant="secondary"
+            disabled={state !== "paused" && !(state === "playing" && current?.canPause)}
+            onClick={() => (state === "paused" ? void resume() : pause())}
+          >
+            {state === "paused" || state === "resuming" ? "Resume" : "Pause"}
+          </Button>
+          <Button variant="secondary" disabled={!active} onClick={stop}>
+            Stop
+          </Button>
+          <Button variant="ghost" disabled={!ready} onClick={() => listen(true)}>
+            Play original
+          </Button>
+        </div>
+        <div className="status editor-status" id="editor-status" role="status">
+          {playbackText(current, configuration.volume) || "Ready"}
+        </div>
+        <div className="between">
+          <strong>Integration code</strong>
+          <small>Unpublished workspace packages</small>
+        </div>
+        <Frameworks sound={sound.id} options={options} />
+        <div className="row">
+          <WavDownload sound={sound} options={options} disabled={!ready} />
+        </div>
+      </section>
+    </div>
   )
 }
