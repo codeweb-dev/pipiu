@@ -27,9 +27,12 @@ export default defineConfig({
     },
     { name: "webkit", use: { browserName: "webkit" } },
   ],
-  webServer: {
-    command: "python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web/out",
-    url: baseURL,
-    stderr: "ignore",
-  },
+  webServer: [
+    {
+      command: "python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web/out",
+      url: baseURL,
+      stderr: "ignore",
+    },
+    { command: "pnpm audio", url: "http://127.0.0.1:4174", stderr: "ignore" },
+  ],
 })

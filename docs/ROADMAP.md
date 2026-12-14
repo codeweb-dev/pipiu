@@ -24,7 +24,7 @@ Prepared the [interactive prototype](pages/review.html) and [review guide and ev
 
 **Approved by the owner on 2026-12-14.** The four local pages, layouts, branding, mascot, components and interaction designs are the visual reference for production. Keep immediate restart for short cues and pause and resume in Playground.
 
-## [x] 5. Project scaffolding — ready for owner review
+## [x] 5. Project scaffolding — approved and complete
 
 The [workspace](ARCHITECTURE.md) includes a static Next.js shell, strict TypeScript, two private ESM libraries, shared UI and JSON-generated styles. [Setup and commands](../README.md) cover a frozen install and local checks. The [licensing notes](LICENSING.md) separate exported sounds, branding and fonts from MIT code.
 
@@ -32,16 +32,23 @@ The [workspace](ARCHITECTURE.md) includes a static Next.js shell, strict TypeScr
 
 - A clean temporary checkout of the source files passed frozen installation using the local package cache. Verified all workspace links. ESLint, formatting, strict type checks, the design proof sync check and three Vitest tests passed. Both empty ESM entry points and declarations built. Node imported both packages without browser globals. A strict NodeNext TypeScript consumer resolved the built declarations.
 - Development returned HTTP 200 on all four routes. Static export passed 12 Playwright checks across Chromium 160, Firefox 162 and WebKit 27.2. Coverage includes deep links, font loading, SVGs, theme switching, keyboard focus, reduced motion and 320, 768, 1024 and 1440px layouts.
-- CI is configured locally. A hosted run, release packaging, physical devices and assistive technology are unverified. There is no playback, catalog implementation, editor or WAV export. See the [open decisions](DECISIONS.md) for rights and package names.
+- CI is configured locally. A hosted run, release packaging, physical devices and assistive technology are unverified. Phase 5 excluded playback, the catalog, editor and WAV export. See the [open decisions](DECISIONS.md) for rights and package names.
 
 **Tooling notes.** The first install logged slow registry requests. The final frozen run passed without retries. In a terminal the local pnpm 11 launcher reported using Node to start the pinned pnpm 12 executable. Next lists its disabled agent upgrade prompt under experiments. Playwright’s workers can report a harmless terminal color conflict when both NO_COLOR and FORCE_COLOR are set. Firefox uses a separate test home on macOS 27 to avoid the protected system profile directory.
 
-**Awaiting owner approval.** Stop here before Phase 6.
+**Approved by the owner on 2026-12-14.** Approval covers the monorepo, installed dependencies, development infrastructure, token integration, branding assets and validation results.
 
-## [ ] 6. Core sound engine
+## [x] 6. Core sound engine — ready for owner review
 
-- Freeze the API contract. Implement validated settings, gesture-driven playback, shared scheduling, envelopes, voice limits, mute, cleanup and unsupported states with a test tone.
-- **Exit** — Node import creates no context. Tests cover invalid options, suspended and blocked playback, rapid replacement, cleanup and maximum concurrency. No playback on page load.
+Implemented [the typed API, lifecycle, synthesis and transport](ENGINE.md) in the private core workspace. Run `pnpm audio` for [local audio review](http://127.0.0.1:4174/). The eight diagnostic examples are temporary. The production routes, design prototypes and React adapter are unchanged.
+
+**Local exit evidence · 2026-12-14**
+
+- The build, Node import traps, separate strict TypeScript consumer, lint, type checking, formatting, proof sync and 12 Vitest tests passed. No new dependency or lockfile change.
+- All 27 Playwright checks passed in Chromium, Firefox and WebKit. Live signals, monitor controls, interruption, bounded overlap, pause, resume, resource cleanup and offline buffers passed alongside all 12 existing site checks. See [the signal and package measurements](ENGINE.md#local-verification--2026-12-14).
+- Human listening and physical-device behavior remain unverified. No production presets, React hooks, WAV pipeline or website integration were added.
+
+**Awaiting owner approval and diagnostic listening review.** Stop here before Phase 7.
 
 ## [ ] 7. Original sound presets
 

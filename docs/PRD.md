@@ -18,7 +18,7 @@ Let a developer add subtle feedback to an action and a designer export that same
 | P8 | Learn | Docs cover installation, quick start, catalog, configuration and units, JavaScript, TypeScript, React, accessibility, supported browsers, creating a custom variant, export and API return/error behavior. Examples are checked against release artifacts. |
 | P9 | Use inclusively | All journeys work by keyboard and touch in light and dark themes. At 320 CSS px and 200% zoom controls stay reachable. Reduced motion keeps status legible. With sound unavailable, search, docs and copying still work. |
 
-The [component review](components/README.md) and [four-page prototype](pages/README.md) illustrate these journeys with simulated previews and WAV outcomes. Product acceptance still requires working playback, export and tested integrations.
+The [component review](components/README.md) and [four-page prototype](pages/README.md) illustrate these journeys with simulated previews and WAV outcomes. The [Phase 6 harness](ENGINE.md) verifies real playback and transport with temporary diagnostic IDs. Product acceptance still requires the catalog, website integration, export and listening review.
 
 ## Boundaries
 

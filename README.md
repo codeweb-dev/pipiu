@@ -4,7 +4,13 @@
 
 Pipiu is a planned open-source library of 24 original UI sounds for developers and designers. Find a cue by the action it accompanies, hear it, adjust it, then copy the code or take a WAV into a prototype.
 
-**Phase 5 · Scaffolding ready for owner review.** The [four approved page designs](docs/pages/review.html), [components](docs/components/review.html) and [foundations](docs/foundations/review.html) open directly from disk. The designs simulate playback and WAV actions. The app serves four infrastructure checks only. No engine, presets, downloads, published packages or live site exist yet.
+**Phase 6 · Core sound engine ready for owner review.** Phase 5 is approved. The [engine](docs/ENGINE.md) plays eight temporary diagnostics. The [approved page designs](docs/pages/review.html), [components](docs/components/review.html) and [foundations](docs/foundations/review.html) remain offline prototypes. The app serves four infrastructure checks only. Production presets, WAV files, publishing and deployment remain ahead.
+
+## Review the audio
+
+After the frozen install below, run `pnpm audio` and open [Audio diagnostics](http://127.0.0.1:4174/). Start with low Preview volume and press Play. Compare Soft sine with Slow attack. Choose Two notes for Pause, Resume and Replay. Try overlap, mute and Stop all. The waveform uses real rendered samples. Stop the server before `pnpm test:e2e`.
+
+The private workspace supports `await pipiu.play("test-sweep", { pitch: 1.2, duration: 150 })` inside a button handler. No package installation from the registry is needed. See [the API, test results and listening guide](docs/ENGINE.md). Production IDs such as `click` remain for Phase 7.
 
 ## Run locally
 
@@ -23,8 +29,8 @@ Open [Home](http://127.0.0.1:3000/), [Sounds](http://127.0.0.1:3000/sounds/), [P
 | `pnpm build`                              | Bundle both ESM libraries and declarations, export the app to `apps/web/out` and check package imports in Node |
 | `pnpm lint`                               | ESLint across source, tests and tooling with zero warnings allowed                                             |
 | `pnpm typecheck`                          | Generate Next route types and check the workspaces, scripts and tests                                          |
-| `pnpm test`                               | Run Vitest for Node imports, peer boundaries and token generation                                              |
-| `pnpm test:e2e`                           | Build, serve the export on loopback port 4173 and run Playwright in Chromium, Firefox and WebKit               |
+| `pnpm test`                               | Run Vitest for the engine, Node imports, peer boundaries and token generation                                  |
+| `pnpm test:e2e`                           | Build, serve the export and diagnostics on ports 4173 and 4174, then test Chromium, Firefox and WebKit         |
 | `pnpm format` / `pnpm format:check`       | Apply or check Prettier while preserving the approved design files                                             |
 | `python3 docs/components/sync.py --check` | Verify both offline proofs against the design sources                                                          |
 
@@ -46,7 +52,7 @@ A designer searches for “bubble”, lowers its pitch and exports a WAV. A deve
 | [Component specifications](docs/components/README.md) | Seven groups, interaction states and validation results      |
 | [Page review](docs/pages/README.md)                   | Four routes, interaction walkthrough and validation evidence |
 | [Sound guidelines](docs/SOUND_GUIDELINES.md)          | The 24 sound briefs, synthesis and listening tests           |
-| [Architecture](docs/ARCHITECTURE.md)                  | Package boundaries, browser limits and API proposal          |
+| [Architecture](docs/ARCHITECTURE.md)                  | Package boundaries, browser limits and audio lifecycle       |
 | [Roadmap](docs/ROADMAP.md)                            | Ordered phases and exit criteria                             |
 | [Decision log](docs/DECISIONS.md)                     | Rationale, assumptions and questions for the owner           |
 | [Agent guide](AGENTS.md)                              | Working agreements for contributors using AI                 |

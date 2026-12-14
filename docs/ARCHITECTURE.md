@@ -1,18 +1,18 @@
 # Workspace architecture
 
-Phase 5 establishes four private workspaces. The app verifies routing, shared styles, assets and themes. The audio behavior below is proposed for future phases. The [README](../README.md) contains setup, commands and build instructions.
+Phase 5 establishes four private workspaces. The app verifies routing, shared styles, assets and themes. Phase 6 adds the [core engine and standalone diagnostics](ENGINE.md). The [README](../README.md) contains setup, commands and build instructions.
 
 ## Ownership and dependencies
 
-| Path and local name                  | Present boundary                                                                                                                                                       | Later responsibility                                                         |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `packages/core` · `pipiu`            | No runtime dependencies. Empty ESM entry and declaration. `src/{engine,presets,effects,export,types,utils}` and `tests`                                                | Framework-independent Web Audio engine, typed catalog, validation and export |
-| `packages/react` · `@pipiu/react`    | Empty ESM entry and declaration. `src/{hooks,provider,types}` and `tests`. Host supplies React ^19 and core via workspace peer. Development links resolve both locally | React adapter without a second engine                                        |
-| `packages/ui` · `@pipiu/ui`          | Private source exports, React ^19 peer, Lucide and Motion. `src/{components,tokens,styles,types,utils}` and `tests`                                                    | Reusable presentation. Receive data and callbacks, never own audio           |
-| `apps/web` · `@pipiu/web`            | Next.js, React DOM, React and all three local packages via workspace links. Only UI is needed in the running shell                                                     | Catalog, site state and editor orchestration                                 |
-| `docs`, `tests`, `.github/workflows` | Specifications, approved proofs, browser checks and read-only CI                                                                                                       | Extend validation as features land                                           |
+| Path and local name                  | Present boundary                                                                                                                                                       | Later responsibility                                               |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `packages/core` · `pipiu`            | Dependency-free ESM engine, validated settings, diagnostic definitions, live and offline scheduling and declarations                                                   | Production catalog and WAV export                                  |
+| `packages/react` · `@pipiu/react`    | Empty ESM entry and declaration. `src/{hooks,provider,types}` and `tests`. Host supplies React ^19 and core via workspace peer. Development links resolve both locally | React adapter without a second engine                              |
+| `packages/ui` · `@pipiu/ui`          | Private source exports, React ^19 peer, Lucide and Motion. `src/{components,tokens,styles,types,utils}` and `tests`                                                    | Reusable presentation. Receive data and callbacks, never own audio |
+| `apps/web` · `@pipiu/web`            | Next.js, React DOM, React and all three local packages via workspace links. Only UI is needed in the running shell                                                     | Catalog, site state and editor orchestration                       |
+| `docs`, `tests`, `.github/workflows` | Specifications, approved proofs, browser checks and read-only CI                                                                                                       | Extend validation as features land                                 |
 
-All versions are pinned in the manifests and [lockfile](../pnpm-lock.yaml). The root sets strict TypeScript with unchecked indexed access checks. Core and adapter use tsup with a neutral target, ESM exports, `sideEffects: false` and declarations in each package’s `dist`. Both runtime bundles are intentionally empty. The build imports them by package name from the app with traps for browser globals. Next compiles the private UI source directly. No UI bundle or separate build orchestrator is needed.
+All versions are pinned in the manifests and [lockfile](../pnpm-lock.yaml). The root sets strict TypeScript with unchecked indexed access checks. Core and adapter use tsup with a neutral target, ESM exports, `sideEffects: false` and declarations in each package’s `dist`. The React entry remains empty. The build imports them by package name from the app with traps for browser globals. Next compiles the private UI source directly. No UI bundle or separate build orchestrator is needed.
 
 ## Verified toolchain · 2026-12-14
 
@@ -25,7 +25,7 @@ All versions are pinned in the manifests and [lockfile](../pnpm-lock.yaml). The 
 | Tests               | Vitest 5.1.2, @playwright/test 1.66.0                                                                                                          |
 | Formatting and lint | Prettier 3.10.2, ESLint 10.17.0, @eslint/js 10.0.1, typescript-eslint 8.75.0, @next/eslint-plugin-next 16.5.1, eslint-plugin-react-hooks 7.1.1 |
 
-The TypeScript lint tools require TypeScript below 6.1. The Next rule plugin and React Hooks rules work directly with ESLint 10. The full Next lint preset pulls in plugins whose peer ranges stop at ESLint 9. Keep strict pnpm peer checks enabled. Motion is available for later approved reactions and currently absent from the client implementation. Web Audio will use browser APIs with no library dependency.
+The TypeScript lint tools require TypeScript below 6.1. The Next rule plugin and React Hooks rules work directly with ESLint 10. The full Next lint preset pulls in plugins whose peer ranges stop at ESLint 9. Keep strict pnpm peer checks enabled. Motion is available for later approved reactions and currently absent from the client implementation. Core uses native Web Audio without a library dependency.
 
 ## Design inputs and outputs
 
@@ -44,34 +44,23 @@ Later, place interactive controls behind client boundaries. Use the shared layou
 
 Filter locally. Generate default waveform peak data from browser renders during the build pipeline in Phase 8, keyed by preset ID. Test for drift when recipes change. Refresh edited peaks after interaction with a bounded offline render, ignoring stale results. Keep playback usable if graphics fail. No audio constructor runs during static page generation.
 
-## Proposed public behavior
+## Core audio and site boundaries
 
-Package names below are examples pending registry and ownership checks. These calls illustrate the intended developer experience inside a user event handler.
+The [Phase 6 contract](ENGINE.md) covers types, units, playback outcomes, recovery and signal checks. Core exports a shared `pipiu` and a factory `createPipiu()`. Neither allocates audio on import. Configure volume, mute, overlap and the voice limit without activating playback. After a gesture, `initialize()` or `play()` creates or resumes one live context per instance. Play returns a promise. Successful scheduling gives the caller a handle with state, position, completion, stop, replay, pause and resume.
 
-```ts
-import { pipiu } from "pipiu"
+Use [the scheduler](../packages/core/src/engine/schedule.ts) for live graphs and offline buffers. Its inputs are independent of React, Next and site state. Default playback replaces the last voice. Intentional overlap uses bounded, oldest-first replacement. Each voice has a smoothed mix gain. Pause preserves an individual position and uses offline rendering on first resume. No shared context suspension is needed.
 
-pipiu.configure({ volume: 0.4, muted: false, maxPolyphony: 4 })
-await pipiu.play("click")
-await pipiu.play("bubble", { volume: 0.35, pitch: 1.2, duration: 150 })
-```
+[The local harness](../tools/audio/index.html) runs from `pnpm audio` on loopback port 4174. Its review bundle is generated under `tools/audio/dist`. It stays outside both package exports and the static website. Diagnostic IDs are temporary. Replace them with the typed catalog during Phase 7 and keep the fixtures available to tests. No public custom graph or WAV API exists yet.
 
-- Derive SoundId from the catalog. Expose read-only metadata for browsing. Keep synthesis recipes internal. Validate unknown IDs, waveform choices, finite numbers and bounds at runtime for JavaScript callers before scheduling or allocating buffers.
-- Proposed play result is a promise reporting started, muted, blocked or unavailable. Resolve when scheduling succeeds, independent of cue completion. Surface invalid arguments as documented errors. The site tracks the latest preview by ID and a completion callback or handle, clearing stale indicators on replacement.
-- configure merges validated global settings without initializing audio. Proposed defaults are volume 0.4, muted false and four concurrent voices. Validate the polyphony ceiling during stress tests. The site uses one preview voice at a time.
-- The same options describe volume, pitch, duration, waveform, attack, decay, sustain and release in [sound units](SOUND_GUIDELINES.md). Serialize only intentional overrides from validated state. A separate WAV export function accepts the same ID and options and returns a promise of a Blob. Finalize signatures and failure types before Phase 6 implementation.
-- In React, useSound("success") would return a callback for an event handler. Never play in render or an effect. Ship the adapter alongside core and document direct calls too.
+### Integration in later phases
 
-## Audio lifecycle and failure handling
+Use one site-owned engine with one active preview. Keep monitor volume and mute in the shared layout, separate from the recipe and generated snippet. Track the latest handle to avoid stale completion indicators. Coalesce committed edits only after explicit activation. In React, call playback in an event handler. Leave render, effects and navigation silent.
 
-1. Import and configuration remain side-effect free with respect to audio. On an explicit Play gesture, create or resume one AudioContext before awaiting other work. Follow [MDN playback guidance](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices). If suspended after interruption, require a fresh gesture. Never queue blocked previews for later.
-2. Resolve preset plus overrides into a bounded schedule. Pass a BaseAudioContext, destination and start time to the same scheduler for live and offline use. Route live voices through master gain and peak protection. Fade the oldest voice at capacity. Stop and disconnect ended nodes, including interrupted voices.
-3. For live edits, coalesce changes and preview on commit only after explicit playback activation. Keep a Play button available. On export, snapshot settings, allocate a fresh offline context and [render to an AudioBuffer](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/startRendering). Encode locally. Prevent duplicate jobs and revoke download URLs after use.
-4. Detect playback, offline rendering and clipboard support separately. Offer a text explanation, manual copy or retry as appropriate. If downloads require a second gesture, present a prepared file link. Keep settings in memory if browser storage is unavailable.
+For Phase 9, snapshot settings and render a fresh offline buffer before local encoding. Detect playback, offline and clipboard support independently. Prevent duplicate jobs and revoke download URLs. Provide manual copy and retry, and a prepared download link if the browser requires a second gesture.
 
 ## Verification boundaries
 
-Phase 5 verifies source imports and token generation with Vitest. Playwright uses Python’s standard static server against the built output. It tests all four deep links, locally loaded fonts, SVG decoding and byte equality, the favicon, focus, reduced motion, both themes and four grid widths. On macOS, Firefox uses project-local test data and WebKit uses Option+Tab to reach links. CI runs the build through `pnpm test:e2e`. See [Phase 5 evidence](ROADMAP.md) for coverage and remaining gates.
+Vitest verifies source imports, token generation and the core engine. Playwright uses Python’s standard static server against the built output. It tests all four deep links, locally loaded fonts, SVG decoding and byte equality, the favicon, focus, reduced motion, both themes and four grid widths. On macOS, Firefox uses project-local test data and WebKit uses Option+Tab to reach links. CI runs the build through `pnpm test:e2e`. Playwright also serves the standalone harness for live playback, interruption, cleanup and offline signal checks. See [Phase 5 and 6 evidence](ROADMAP.md).
 
 ### Later acceptance
 

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pipiu · Audio diagnostics</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font: 1rem/1.5 system-ui;
+        accent-color: currentColor;
+      }
+      body {
+        max-width: 42rem;
+        margin: clamp(1rem, 5vw, 4rem) auto;
+        padding: 0 1rem;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 5vw, 2.25rem);
+        margin: 0;
+      }
+      legend {
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      fieldset {
+        margin: 1rem 0;
+        border: 1px solid GrayText;
+        border-radius: 1rem;
+        padding: 1rem;
+        min-width: 0;
+      }
+      .row,
+      label {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      label {
+        min-height: 44px;
+      }
+      button,
+      select {
+        font: inherit;
+        min-height: 44px;
+        padding: 0.3rem 0.8rem;
+        border: 1px solid GrayText;
+        border-radius: 0.65rem;
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      button:enabled:hover {
+        border-color: currentColor;
+      }
+      #play {
+        background: CanvasText;
+        color: Canvas;
+        font-weight: 700;
+      }
+      :focus-visible {
+        outline: 2px solid CanvasText;
+        outline-offset: 3px;
+      }
+      input[type="range"] {
+        height: 44px;
+        min-width: 4rem;
+        flex: 1;
+      }
+      output {
+        font-variant-numeric: tabular-nums;
+        min-width: 3rem;
+        text-align: end;
+      }
+      canvas:not([hidden]) {
+        width: 100%;
+        height: 72px;
+        display: block;
+      }
+      small {
+        font-weight: 600;
+        letter-spacing: 0.07em;
+      }
+      p {
+        margin: 0.5rem 0 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>PIPIU · PHASE 6</small>
+      <h1>Audio diagnostics</h1>
+      <p>
+        Technical tests only. Start with a low listening level. Try Two notes for pause and resume.
+      </p>
+      <fieldset>
+        <legend>Test signal</legend>
+        <label
+          >Example
+          <select id="sound"></select
+        ></label>
+        <p id="about"></p>
+        <label
+          >Sound volume
+          <input id="volume" type="range" min="0" max="1" step=".01" value=".7" /><output
+            for="volume"
+          ></output
+        ></label>
+        <label
+          >Pitch <input id="pitch" type="range" min=".5" max="2" step=".05" value="1" /><output
+            for="pitch"
+          ></output
+        ></label>
+        <div class="row">
+          <button id="play">Play</button>
+          <button id="pause" disabled>Pause</button>
+          <button id="replay" disabled>Replay</button>
+          <button id="stop">Stop all</button>
+        </div>
+        <p role="status" id="status">Ready</p>
+        <canvas width="800" height="96" hidden aria-hidden="true"></canvas>
+        <div id="peak">Play to inspect the signal before listening gain.</div>
+      </fieldset>
+      <fieldset>
+        <legend>Listening</legend>
+        <label
+          >Preview volume
+          <input id="monitor" type="range" min="0" max="1" step=".01" value=".4" /><output
+            for="monitor"
+          ></output
+        ></label>
+        <label><input id="mute" type="checkbox" /> Mute previews</label>
+        <label><input id="overlap" type="checkbox" /> Allow overlapping voices</label>
+        <label
+          >Voice limit <input id="limit" type="range" min="1" max="8" step="1" value="4" /><output
+            for="limit"
+          ></output
+        ></label>
+      </fieldset>
+      <p>
+        Play uses the selected settings. Pause and Replay target the latest voice. Replay uses the
+        original settings for that voice. Listening changes apply immediately.
+      </p>
+    </main>
+    <script type="module" src="dist/review.js"></script>
+  </body>
+</html>

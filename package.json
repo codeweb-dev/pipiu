@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @pipiu/web dev",
+    "audio": "tsup tools/audio/review.ts --platform browser --format esm --out-dir tools/audio/dist && python3 -m http.server 4174 --bind 127.0.0.1 --directory tools/audio",
     "build": "pnpm -r build && node apps/web/scripts/check-exports.ts",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "pnpm -r typecheck && tsc -p tsconfig.json",

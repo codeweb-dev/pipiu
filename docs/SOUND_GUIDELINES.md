@@ -33,11 +33,15 @@ These are starting targets for listening tests. Names are the title-cased IDs wi
 | Communication | receive | 180 | Falling droplet with a cushioned stop | incoming, inbox |
 | Communication | message | 220 | Two conversational notes a step apart | chat, reply |
 
+## Phase 6 reference
+
+Use [the engine contract](ENGINE.md) for exact ranges, envelope fitting and review steps. The eight `test-*` IDs are temporary technical fixtures. They do not count toward the 24 briefs. The noise-only fixture isolates filtering. Production noise-led cues still need a tonal layer. The low-pass square test exercises an internal source. Public waveform overrides remain sine and triangle.
+
 ## Rendering rules
 
 - Start with sine or softened triangle tones. Add quiet harmonics, shallow frequency modulation or low-pass filtered noise only when useful. Seed any noise identically for preview and export. Keep pitch sweeps within the supported sample rate.
-- Proposed editor bounds are volume 0–1, pitch multiplier 0.5–2 and total duration 40–1000 ms. Waveform selects sine or triangle for tonal layers. Give even noise-led cues a tonal layer. Preserve the original recipe until an override is set.
-- Attack, decay and release are milliseconds. Sustain is a gain fraction from 0 to 1. Fit each envelope inside its note, scaling time segments proportionally when needed. Preserve a short attack and release even at zero settings. Hold sustain for the remainder. Show effective values or constraints in the editor.
+- Engine bounds are volume 0–1, pitch multiplier 0.5–2 and total duration 40–1000 ms. Waveform selects sine or triangle for tonal layers. Give even noise-led cues a tonal layer. Preserve the original recipe until an override is set.
+- Attack, decay and release are 0–1000 milliseconds each. Sustain is a gain fraction from 0 to 1. Fit each envelope inside its note. Reserve up to 2 ms on each edge and scale the remaining requested segments proportionally when needed. Preserve a short attack and release even at zero settings. Hold sustain for the remainder. Show effective values or constraints in the editor.
 - Scale note offsets and lengths with total duration, including tails. Start and end at zero gain. Use short gain ramps for changes, mute and voice replacement. Bound summed layer levels and reserve headroom for overlap. Avoid hard clipping and automatic normalization that cancels volume edits.
 - Proposed WAV format is mono 16-bit linear PCM at 44,100 Hz. Render through OfflineAudioContext with the shared scheduler, then encode a RIFF/WAVE header and little-endian samples. Round duration to the nearest frame. Site monitor gain is excluded.
 
