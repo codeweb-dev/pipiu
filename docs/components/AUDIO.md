@@ -29,6 +29,10 @@ Cards rest flat. Fine-pointer hover strengthens the edge. Focus within uses card
 
 Basic controls are Sound volume, Pitch and Duration (40–1000 ms in 5 ms steps). Advanced adds a native waveform choice and Attack, Decay, Sustain and Release. Illustrative time controls use 0–1000 ms by 1 and sustain uses 0–1 by 0.01. Show the fit constraint next to them. Retain minimum fades and fit time segments proportionally to each note in the future engine. Use validated effective settings for preview, code and offline render. The review values are proposed starting points. No envelope math or rendering runs here.
 
+## Page interactions
+
+The approved sheet demonstrates pause and resume on all player sizes. In the [page prototype](../pages/review.html), sampler pads and compact library Play buttons start immediately at target timing. Activating again during playback restarts at zero. Playground retains Pause, Resume and a separate Replay button. The optional three-second clock there is a review aid only. All surfaces share a single preview and preserve monitor settings. The table describes the full player where pause is available.
+
 ## Transitions and recovery
 
 | Event | What changes | What stays available |

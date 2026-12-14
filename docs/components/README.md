@@ -1,6 +1,6 @@
 # Pipiu components · Phase 3
 
-**Ready for owner review.** Open [review.html](review.html) directly from the checkout. Keep the surrounding docs folders together. It needs no build, server, network or package install. Playback is silent. WAV jobs generate status messages only. Copy writes example text to your clipboard if permitted.
+**Approved by the owner on 2026-12-14.** Open [review.html](review.html) directly from the checkout. Keep the surrounding docs folders together. It needs no build, server, network or package install. Playback is silent. WAV jobs generate status messages only. Copy writes example text to your clipboard if permitted.
 
 ## Review path
 
@@ -8,7 +8,7 @@
 2. Play Bubble. Pause and resume, then play Success. Only one item should remain active. Mute, unmute and check that nothing restarts.
 3. Customize Bubble. Adjust Pitch and expand Advanced. Change Preview volume and compare the code. Only sound edits belong in the snippet. Copy it, simulate a WAV download and reset.
 4. In Simulation settings try target timing, blocked playback, denied clipboard and failed export separately. Retry after clearing each switch. Test Tab, Shift+Tab, arrows, Space, Enter and Escape.
-5. Review the controls, feedback, code examples and expressions below the audio samples. Compare both themes at phone and desktop widths. Confirm the preferred card treatment and whether pause and resume are useful at actual cue lengths.
+5. Review the controls, feedback, code examples and expressions below the audio samples. Compare both themes at phone and desktop widths. The [page prototype](../pages/review.html) uses compact cards and reserves pause and resume for Playground.
 
 The sheet shows three featured examples initially so the full inventory stays easy to reach. All 24 [preset briefs](../SOUND_GUIDELINES.md) are searchable. The view switcher, density radios, pose buttons and failure switches are review controls. Favorites remain future-only. The scope in the [PRD](../PRD.md) is unchanged.
 
@@ -50,7 +50,7 @@ Each row in the group guides inherits the following rules unless it specifies a 
 | player | Tie playback targets, regular and compact peak heights and moving head to the same rules on cards and in the editor |
 | range | Share rail thickness, thumb and ink between monitor and editor while their values remain independent |
 
-Local file URLs can block JSON requests. [sync.py](sync.py) embeds a generated CSS block, catalog and two pose templates between the sync markers. Edit the sources, then run `python3 docs/components/sync.py` from the root. Run `python3 docs/components/sync.py --check` to verify references and freshness without writing. It uses the Python standard library. Do not edit generated data by hand.
+Local file URLs can block JSON requests. [sync.py](sync.py) generates [token CSS](tokens.css) and [catalog and pose data](data.js) for both proofs. Both also use the same [component styles](components.css) and [controls](components.js). Edit the sources, then run `python3 docs/components/sync.py` from the root. Run `python3 docs/components/sync.py --check` to verify references and freshness without writing. It uses the Python standard library. Do not edit generated data by hand.
 
 The [approved SVGs](../BRANDING.md) supply all brand artwork. The dark treatment changes the band edge and detached accents only. The sheet includes unmodified Google Fonts Latin WOFF2 resources for [Nunito](https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) and [IBM Plex Mono](https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2) with their [Nunito notice](fonts/Nunito-OFL.txt) and [IBM notice](fonts/IBMPlexMono-OFL.txt). No Apple fonts are included.
 
@@ -86,4 +86,4 @@ Minimum ratios, light / dark, rounded after evaluation.
 | focusRing on base and hover | 19.26 | 12.63 |
 | Waveform and active peaks on base | 5.74 | 8.09 |
 
-Still to verify in later phases are assistive technology, browser zoom, forced colors, Firefox, Safari, physical touch devices, real clipboard permissions, audio initialization, WAV integrity, compiled snippets and listening tests. The visual tests do not establish production accessibility or sound quality. Phase 4 awaits owner approval.
+Still to verify in later phases are assistive technology, browser zoom, forced colors, Firefox, Safari, physical touch devices, real clipboard permissions, audio initialization, WAV integrity, compiled snippets and listening tests. The visual tests do not establish production accessibility or sound quality. See the [Phase 4 review](../pages/README.md) for page-level checks.

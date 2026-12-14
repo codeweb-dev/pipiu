@@ -1,6 +1,6 @@
 # Design system specification
 
-The owner approved the [local foundations](foundations/review.html), [logo masters](BRANDING.md) and [bird](foundations/MASCOT.md). Phase 3 is ready for review. Open the [component sheet](components/review.html) from disk and use the [component specifications](components/README.md) to check both themes.
+The owner approved the [local foundations](foundations/review.html), [logo masters](BRANDING.md) and [bird](foundations/MASCOT.md). The owner also approved Phase 3 on 2026-12-14. Open the [component sheet](components/review.html) from disk and use the [component specifications](components/README.md) to check both themes.
 
 ## Foundations
 
@@ -45,4 +45,4 @@ The [shared component rules](components/README.md) and [aliases](components/comp
 | [Developer](components/DEVELOPER.md) | Copy, code, framework tabs and API table |
 | [Brand](components/BRAND.md) | Expression, white plumage and dark edge separation |
 
-Phase 4 requires owner approval of these components. The proof is a design artifact. Production Lucide icons, browser audio, verified calls and real downloads belong to later phases.
+The [Phase 4 prototype](pages/review.html) shares component styles, controls and generated data with the sheet. The [page guide](pages/README.md) records layout decisions and validation. The proof is a design artifact. Production Lucide icons, browser audio, verified calls and real downloads belong to later phases.

@@ -12,16 +12,17 @@ Prepared [brand vectors](BRANDING.md), [proofs](foundations/review.html), [token
 
 **Approved by the owner on 2026-12-13.** Use the local drawings and foundations for component design. The approval covers the local handoff only.
 
-## [x] 3. Design components — ready for review
+## [x] 3. Design components — approved and complete
 
 Prepared [component specifications and validation](components/README.md), [semantic aliases](components/component-tokens.json) and the [local review sheet](components/review.html). The sheet demonstrates both themes and the 24 presets. Playback and WAV export are simulated. Figma MCP access remains quota-limited.
 
-**Exit review pending** — inspect grid, compact and list variants, keyboard access, pause and replay, editing, copy and export recovery. Approve or revise the components before Phase 4. No production code or sound engine yet.
+**Approved by the owner on 2026-12-14.** Keep the local component set and tokens. Use compact sound cards, immediate replay for short cues and pause and resume in Playground.
 
-## [ ] 4. High-fidelity UI design
+## [x] 4. High-fidelity UI design — ready for owner review
 
-- Compose Home, Sounds, Playground and Docs at phone, tablet and desktop widths. Prototype a featured preview, filtered search, advanced edit, reset, copy and export.
-- **Exit** — review P1–P6 and P9 in both themes, including a 320px layout and error recovery. Record approval and update component decisions before coding.
+Prepared the [interactive prototype](pages/review.html) and [review guide and evidence](pages/README.md) for Landing Page, Sound Library, Playground and Documentation. The local design review covers P1–P6 and P9 in both themes, including 320px, tablet, desktop, enlarged text and failure recovery. The Starter quota still blocks Figma. Playback and export are simulations.
+
+**Exit review pending** — approve or revise the pages and transport behavior before Phase 5. No production scaffolding, engine or downloadable audio yet.
 
 ## [ ] 5. Project scaffolding
 

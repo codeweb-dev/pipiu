@@ -42,12 +42,21 @@ Phase 1 records owner requirements and working recommendations separately. For c
 | D13 | Demonstrate pause and resume on a slowed visual clock with an optional target-time mode. | Most cues finish before a second tap. Confirm this transport proposal with the owner and revisit scheduler feasibility in Phase 6. No public API change here. |
 | D14 | Grid, compact and list are review variants. Favorite stays future-only. | These examples do not add saved collections, persistence or new MVP routes. |
 
+## Phase 4 decisions
+
+| ID | Decision | Reason and consequence |
+| --- | --- | --- |
+| D15 | Owner approved the local Phase 3 components on 2026-12-14. Use the compact variant for the library. Refines D14. | Keep all metadata and actions visible while fitting three cards per desktop row. Reuse the approved local fonts, artwork, tokens and controls. |
+| D16 | Short cues restart on each activation. Reserve pause and resume for Playground. Refines D12 and D13. | Fast comparisons need immediate replacement. Keep one preview active and provide a separate Replay action in the editor. The slower review clock never changes the sound duration, copied settings or export. |
+| D17 | Lead with six sampler pads, one per category, and link the selection to a code example and Playground. | A visitor can try a sound in one step. The full library and Documentation remain reachable from the same header. The [page proof](pages/review.html) runs locally because the Figma Starter quota still blocks access. |
+| D18 | Link the prototype to the checkout’s [GitHub origin](https://github.com/codeweb-dev/pipiu). | Its public URL returned HTTP 200 during review. Recheck the release destination and publishing rights before launch. |
+
 ## Owner decisions still needed
 
 | Needed by | Question | Recommendation |
 | --- | --- | --- |
-| Phase 3 review | Are the component designs and playback interactions approved for page design? | Review the [sheet](components/review.html), especially pause and replay at target timing, then approve or request revisions. |
+| Phase 4 review | Are the four page designs and playback controls approved for scaffolding? | Try the [review path](pages/README.md) in both themes. Confirm or request revisions before Phase 5. |
 | Phase 5 | Who holds code copyright and what terms cover WAV outputs and brand assets? | Confirm MIT notice details and separate permissions for sounds and artwork before adding license files. |
 | Before public links and publication | Which GitHub owner, npm account or scope and Vercel project should be used? | Verify pipiu and @pipiu/react, ownership and publish permissions. If unavailable, agree on scoped names and update examples together. |
 
-No registry reservation, license grant, public repository or deployment is implied by these proposals.
+No registry reservation, license grant, publication permission or deployment is implied by these proposals.
