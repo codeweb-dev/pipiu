@@ -33,6 +33,11 @@ export default defineConfig({
       url: baseURL,
       stderr: "ignore",
     },
-    { command: "pnpm audio", url: "http://127.0.0.1:4174", stderr: "ignore" },
+    {
+      command: "pnpm audio",
+      url: "http://127.0.0.1:4174",
+      stderr: "ignore",
+      reuseExistingServer: process.env.PIPIU_REUSE_AUDIO === "1",
+    },
   ],
 })

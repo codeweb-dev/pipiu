@@ -4,7 +4,7 @@
 
 Pipiu is a planned open-source library of 24 original UI sounds for developers and designers. Find a cue by the action it accompanies, hear it, adjust it, then copy the code or take a WAV into a prototype.
 
-**Phase 7 · Ready for owner listening review.** Phase 6 is approved. The private core now plays the [24 production sounds](docs/CATALOG.md). The [approved page designs](docs/pages/review.html), [components](docs/components/review.html) and [foundations](docs/foundations/review.html) remain offline prototypes. The app serves four infrastructure checks. Website implementation awaits explicit catalog approval.
+**Phase 8 · Production website.** The owner approved all [24 original sounds](docs/CATALOG.md) in Phase 7. The local static website implements the [approved page designs](docs/pages/review.html) with live previews, real waveforms, search and code copying. Playground shows preset defaults and previews. Editing, pause/resume controls and WAV export arrive in Phase 9.
 
 ## Review the audio
 
@@ -21,7 +21,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [Home](http://127.0.0.1:3000/), [Sounds](http://127.0.0.1:3000/sounds/), [Playground](http://127.0.0.1:3000/playground/) or [Docs](http://127.0.0.1:3000/docs/). The theme button overrides the system setting until reload. Use the approved page prototype to review the future UI.
+Open [Home](http://127.0.0.1:3000/), [Sounds](http://127.0.0.1:3000/sounds/), [Playground](http://127.0.0.1:3000/playground/) or [Docs](http://127.0.0.1:3000/docs/). The theme follows your system until you select a mode. Theme, preview volume and mute persist in the current browser. Listening volume starts at 40% and is independent of recipe volume.
 
 | Command                                   | Result                                                                                                         |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -31,14 +31,15 @@ Open [Home](http://127.0.0.1:3000/), [Sounds](http://127.0.0.1:3000/sounds/), [P
 | `pnpm typecheck`                          | Generate Next route types and check the workspaces, scripts and tests                                          |
 | `pnpm test`                               | Run Vitest for the engine, Node imports, peer boundaries and token generation                                  |
 | `pnpm test:e2e`                           | Build, serve the export and both audio tools on ports 4173 and 4174, then test Chromium, Firefox and WebKit    |
+| `pnpm waveforms`                          | Regenerate the static waveform cache with Chromium while `pnpm audio` is running                               |
 | `pnpm format` / `pnpm format:check`       | Apply or check Prettier while preserving the approved design files                                             |
 | `python3 docs/components/sync.py --check` | Verify both offline proofs against the design sources                                                          |
 
-Install browsers once per Playwright version with `pnpm exec playwright install --only-shell chromium firefox webkit`. On Linux add `--with-deps` for missing system libraries. The [CI workflow](.github/workflows/ci.yml) runs the checks on pushes and pull requests. For a manual static preview after building, run `python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web/out` and open [the export](http://127.0.0.1:4173/). Stop the manual server before the browser suite.
+Install browsers once per Playwright version with `pnpm exec playwright install --only-shell chromium firefox webkit`. On Linux add `--with-deps` for missing system libraries. The [CI workflow](.github/workflows/ci.yml) runs the checks on pushes and pull requests. For a manual static preview after building, run `python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web/out` and open [the export](http://127.0.0.1:4173/). Stop the manual server before the browser suite. To reuse the local audio review server during a test run, use `PIPIU_REUSE_AUDIO=1 pnpm test:e2e` after rebuilding the harness from this checkout.
 
-The [architecture](docs/ARCHITECTURE.md) lists workspace paths, pinned versions, generated outputs and testing boundaries. Code is [MIT licensed](LICENSE). See [separate permissions](docs/LICENSING.md) for exported audio, branding, mascot and fonts.
+The [architecture](docs/ARCHITECTURE.md) describes the static routes, waveform cache and validation. The [engine guide](docs/ENGINE.md#react-adapter) documents the private React adapter. Code is [MIT licensed](LICENSE). See [separate permissions](docs/LICENSING.md) for exported audio, branding, mascot and fonts.
 
-## Try the idea on paper
+## Phase 9 workflow
 
 A designer searches for “bubble”, lowers its pitch and exports a WAV. A developer copies the same settings into a button handler. Both hear the same cue, even if the designer had turned down the site's preview volume.
 

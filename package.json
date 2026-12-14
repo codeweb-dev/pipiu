@@ -7,12 +7,14 @@
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @pipiu/web dev",
+    "dev": "pnpm build:packages && pnpm --filter @pipiu/web dev",
     "audio": "tsup tools/audio/review.ts tools/audio/catalog.ts --platform browser --format esm --out-dir tools/audio/dist && cp -R docs/components/tokens.css docs/components/components.css docs/components/fonts docs/foundations/brand tools/audio/dist/ && python3 -m http.server 4174 --bind 127.0.0.1 --directory tools/audio",
+    "waveforms": "node apps/web/scripts/waveforms.ts",
+    "build:packages": "pnpm --filter pipiu --filter @pipiu/react build",
     "build": "pnpm -r build && node apps/web/scripts/check-exports.ts",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "pnpm -r typecheck && tsc -p tsconfig.json",
-    "test": "vitest run packages",
+    "typecheck": "pnpm build:packages && pnpm -r typecheck && tsc -p tsconfig.json",
+    "test": "pnpm build:packages && vitest run packages",
     "test:e2e": "pnpm build && playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

@@ -1,4 +1,4 @@
-# Core sound engine · Phase 7
+# Core sound engine
 
 The private `pipiu` workspace is dependency-free ESM. The [entry point](../packages/core/src/index.ts) exposes `pipiu`, `createPipiu()`, `catalog` and types. Run `pnpm audio` for [production review](http://127.0.0.1:4174/catalog.html). See [listening instructions](LISTENING.md) and [measurement tables](CATALOG.md).
 
@@ -122,3 +122,44 @@ The baseline below used the same toolchain. Measure the normal `pnpm build` outp
 - At 44,100 Hz the eight default recipes gave finite, non-silent peaks of about 0.0936–0.2796 with endpoint magnitudes below 0.0001. The 40 ms stress variants produced 1,764 frames each with peaks ≤0.4001 and endpoint magnitudes below 0.0042. No tested signal clipped. Zero gain rendered exact silence. Zero crossings confirmed 440 Hz and 660 Hz at 1.5× pitch. Two 48 kHz noise renders matched within each browser. Firefox's triangle peaked at 0.2769 versus 0.2747 in the other engines.
 - The normal core build produced 19,662 bytes of ESM and 2,564 bytes of declarations. Repeating the same tsup build with `--minify` into a temporary directory yielded 10,445 JS bytes, 4,514 with Node gzip level 9 and 4,096 with Brotli defaults. This includes the eight diagnostics. No framework, harness, source maps or future catalog is counted. A separate strict NodeNext consumer resolved the declarations and rejected a missing ID.
 - These are local technical checks. Device latency, speaker output, mobile interruptions, assistive technology and listening quality require human review. No claim of identical output across engines or physical devices.
+
+## React adapter
+
+`@pipiu/react` is a private React 19 peer package. Add one `PipiuProvider` for a preview surface and call `usePipiu()` from a descendant. The provider owns one engine while mounted. Import, server rendering, render and hydration remain silent. Configuration is safe before a gesture.
+
+```tsx
+import { PipiuProvider, usePipiu } from "@pipiu/react"
+
+function Bubble() {
+  const { play, preview } = usePipiu()
+  return (
+    <button onClick={() => void play("bubble")}>
+      {preview?.state === "playing" ? "Replay Bubble" : "Play Bubble"}
+    </button>
+  )
+}
+
+export function App() {
+  return (
+    <PipiuProvider>
+      <Bubble />
+    </PipiuProvider>
+  )
+}
+```
+
+| Hook field           | Contract                                                                                                                                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `play(id, options?)` | Call directly from a gesture. Resolves to the core `PlayResult`. Replaces the previous preview, including a pending start. Invalid arguments reject. The result's handle exposes the engine transport. |
+| `preview`            | The current or latest `{ id, request, state }`. State includes starting, playing, the playback outcome and the terminal completion reason. An obsolete promise cannot update this snapshot.            |
+| `configuration`      | Current configuration snapshot. Default volume is 0.4 and mute is off.                                                                                                                                 |
+| `configure(patch)`   | Set preview mute and listening gain. A muted or zero-gain preview settles immediately. Unmuting remains silent.                                                                                        |
+| `stop()`             | Clears the current preview and cancels pending playback. The engine can be reused after this call.                                                                                                     |
+
+The adapter is single-preview transport. The core factory remains available to consumers who need independent engines or deliberate polyphony. Provider cleanup stops voices and disposes its context. Strict Mode effect cleanup can reconnect the store with its existing configuration and a fresh, silent engine. The website owns local preference persistence. Phase 9 will connect the core pause/resume handle and edited recipes to Playground.
+
+### Static waveform generation
+
+With `pnpm audio` running from the checkout, run `pnpm waveforms` using the pinned Playwright Chromium installation. It renders each catalog default at 44.1 kHz through the review harness and [shared offline scheduler](../packages/core/src/engine/schedule.ts). It takes the maximum absolute sample in each bin, merges adjacent bins into 40, normalizes per sound and rounds to integer percentages. The [cache](../apps/web/lib/waveforms.json) stores only display peaks by stable sound ID. Duration and recipe gain still come from the core catalog.
+
+The SVG draws these peaks with an optional decorative playhead. Web Audio completion clears the playing state. A missing cache entry displays “Waveform unavailable” and leaves preview available. Generation errors fail before the cache is written. Playwright compares a fresh Chromium render with the cache. The browser needs no offline renderer for a default waveform. This strategy leaves edited waveform rendering to Phase 9.

@@ -3,17 +3,43 @@
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { ThemeToggle } from "@pipiu/ui"
+import { useRef } from "react"
+import { ThemeToggle, ArrowUpRight } from "@pipiu/ui"
+import { usePipiu } from "@pipiu/react"
+import { PreviewControls } from "./monitor"
+
+const routes = [
+  ["Sounds", "/sounds/"],
+  ["Playground", "/playground/"],
+  ["Docs", "/docs/"],
+] as const
 
 export function Header() {
-  const path = usePathname().replace(/\/$/, "")
+  const path = usePathname()
+  const menu = useRef<HTMLDetailsElement>(null)
+  const { stop } = usePipiu()
+
+  function navigate() {
+    if (menu.current) menu.current.open = false
+    stop()
+  }
+
   return (
-    <header className="frame grid grid-cols-[1fr_auto] items-center tablet:flex tablet:flex-wrap tablet:justify-between">
+    <header
+      className="frame site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menu.current?.open) {
+          menu.current.open = false
+          menu.current.querySelector("summary")?.focus()
+        }
+      }}
+    >
       <Link
-        className="justify-self-start"
+        className="brand"
         href="/"
         aria-label="Pipiu home"
-        aria-current={path === "" ? "page" : undefined}
+        aria-current={path === "/" ? "page" : undefined}
+        onNavigate={navigate}
       >
         <Image
           className="light-art"
@@ -34,16 +60,25 @@ export function Header() {
           unoptimized
         />
       </Link>
-      <nav aria-label="Main" className="col-span-full row-start-2 flex flex-wrap">
-        {["Sounds", "Playground", "Docs"].map((label) => {
-          const href = "/" + label.toLowerCase()
-          return (
-            <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>
-              {label}
-            </Link>
-          )
-        })}
+      <details ref={menu} className="mobile-menu">
+        <summary aria-controls="main-nav">Menu</summary>
+      </details>
+      <nav id="main-nav" aria-label="Main">
+        {routes.map(([label, href]) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={path.replace(/\/$/, "") === href.slice(0, -1) ? "page" : undefined}
+            onNavigate={navigate}
+          >
+            {label}
+          </Link>
+        ))}
+        <a href="https://github.com/codeweb-dev/pipiu" target="_blank" rel="noopener">
+          GitHub <ArrowUpRight aria-hidden="true" />
+        </a>
       </nav>
+      <PreviewControls />
       <ThemeToggle />
     </header>
   )

@@ -50,7 +50,7 @@ Implemented [the typed API, lifecycle, synthesis and transport](ENGINE.md) in th
 
 **Approved by the owner on 2026-12-14.** Approval covers the engine, public API, diagnostics, synthesis architecture, resource management and validation results.
 
-## [ ] 7. Original sound presets — technically ready for listening review
+## [x] 7. Original sound presets — approved and complete
 
 Implemented [24 original procedural presets](CATALOG.md), four per category. Their [typed metadata and constraints](ENGINE.md) match the approved briefs. The eight diagnostic definitions stay internal. Start `pnpm audio` for [sound review](http://127.0.0.1:4174/catalog.html) and follow the [listening guide](LISTENING.md).
 
@@ -59,12 +59,13 @@ Implemented [24 original procedural presets](CATALOG.md), four per category. The
 - Build, ESM import, formatting, lint, strict type checking, design sync, 37 unit checks and 39 Playwright checks passed. The three desktop engines exercised live playback, signal quality at 44.1 and 48 kHz, transport, review tools and regressions in the original harness and site.
 - [Signal results](CATALOG.md) and [package size](ENGINE.md#core-build-sizes-in-bytes) cover production defaults and the change from Phase 6. No dependencies, samples or public pages were added.
 
-**Awaiting personal owner listening approval.** Record refinements or explicit acceptance of the complete set before Phase 8. Physical hardware, mobile interruptions and sustained listening comfort still require review.
+**Approved by the owner on 2026-12-14.** Approval covers all 24 production presets, their sound identities and procedural recipes, the production catalog, listening review harness and technical validation. Physical hardware and mobile interruption checks remain release work.
 
-## [ ] 8. Website implementation
+## [ ] 8. Production website implementation — owner review pending
 
-- Build shared UI from approved designs, responsive landing page, search, category filters, waveform generation, previews, monitor settings and themes. Connect GitHub once verified.
-- **Exit** — P1–P3 and P6 work for browsing and playback on mobile and desktop. Verify counts, route transitions, focus and muted behavior. Keep unfinished actions out of public builds until Phase 9.
+- The local static export implements the four approved routes, six featured presets, 24-sound library, reusable UI and preview controls, persistent themes, private React adapter, offline waveform cache and verified GitHub navigation.
+- **Review scope** — P1–P3 and P6 browsing and playback. Playground can open and preview a stable sound ID. Editing, pause/resume controls and WAV export remain in Phase 9. Public installation and full documentation remain in Phase 10.
+- See [website verification](ARCHITECTURE.md#phase-8-validation) for build measurements, supported test engines and review limits.
 
 ## [ ] 9. Playground and export
 

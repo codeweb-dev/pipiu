@@ -1,6 +1,6 @@
 # Listening review · Phase 7
 
-The owner approves the complete catalog after listening. Local checkmarks record feedback only. Phase 8 stays on hold until that decision.
+The owner approved the complete catalog on 2026-12-14. Local checkmarks in this harness record review feedback. The same approved recipes power the production previews.
 
 ## Start
 

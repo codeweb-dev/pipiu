@@ -80,11 +80,20 @@ Phase 1 records owner requirements and working recommendations separately. For c
 
 **D31 · Internal review.** Reuse the diagnostic server and approved local assets for a [separate review page](LISTENING.md). Sequence playback waits for real completion, with 600 ms between cues. Set preview gain to 30% here. Keep reviews and their sound settings on this browser, with manual copy for feedback. This adds no public route or storage requirement to the product.
 
+**D32 · 2026-12-14.** The owner approved Phase 7, including all 24 original production sound presets, their sound identities, procedural synthesis recipes, production catalog, listening review harness and technical validation. Phase 8 uses these approved defaults.
+
+## Phase 8 decisions
+
+**D33 · Shared preview transport.** A layout-owned React provider wraps one core engine. Navigation stops its active and pending preview while preserving the context and configuration. The newest request owns its playback indicator. Completion comes from the core handle. Browser-local preferences persist monitor settings independently of recipes and snippets.
+
+**D34 · Static waveform cache.** Render every production default with the shared offline scheduler at 44.1 kHz in Chromium. Store normalized, quantized peaks in the app and verify them against a fresh render in Playwright. Static builds and visitors can display the waveforms without launching an offline or live context.
+
+**D35 · Production page boundaries.** Preserve the approved composition and replace simulation labels and diagnostics with real outcomes. Show original defaults and a live preview in Playground. Mark WAV controls unavailable until Phase 9. The installation example uses the local checkout and the verified repository is the only external navigation link.
+
 ## Owner decisions still needed
 
 | Needed by                           | Question                                                                                                                      | Recommendation                                                                                                                        |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase 7 review                      | Is the complete catalog approved after personal listening?                                                                    | [Review all 24 sounds](LISTENING.md) before Phase 8.                                                                                  |
 | Before distribution                 | Should the MIT notice name a specific holder? What attribution, standalone audio resale and public artwork permissions apply? | Confirm or replace “2026 Pipiu contributors” and finalize the separate terms.                                                         |
 | Before public links and publication | Which GitHub owner, npm account or scope and Vercel project should be used?                                                   | Verify pipiu and @pipiu/react, ownership and publish permissions. If unavailable, agree on scoped names and update examples together. |
 

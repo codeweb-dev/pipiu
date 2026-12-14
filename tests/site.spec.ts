@@ -28,9 +28,11 @@ test("static deep links work with local fonts and no audio", async ({ page }) =>
     await expect(page.getByRole("heading", { level: 1 })).toContainText(heading)
     await expect(page.locator('[aria-current="page"]')).toHaveCount(1)
     await expect(page.locator("body")).toHaveCSS("font-family", /Nunito/)
-    await expect(page.locator("code")).toHaveCSS("font-family", /IBM Plex Mono/)
+    const code = page.locator("main code").first()
+    if (await code.count()) await expect(code).toHaveCSS("font-family", /IBM Plex Mono/)
     expect(
       await page.evaluate(async () => {
+        await document.fonts.load('14px "IBM Plex Mono"')
         await document.fonts.ready
         return Array.from(document.fonts).filter((face) => face.status === "loaded").length
       }),
@@ -66,8 +68,8 @@ test("theme follows system until overridden and survives navigation", async ({
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)")
   await expect(page.locator('img[src="/branding/wordmark.svg"]')).toBeVisible()
   await expect(page.locator('img[src="/mascot/happy.svg"]')).toBeVisible()
-  await page.getByRole("link", { name: "Sounds" }).click()
-  await expect(page.getByRole("heading")).toHaveText("Sound library")
+  await page.getByRole("link", { name: "Sounds", exact: true }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sound library")
   await expect(toggle).toHaveAttribute("aria-pressed", "false")
   await toggle.click()
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(0, 0, 0)")

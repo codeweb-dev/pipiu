@@ -46,3 +46,17 @@ The [shared component rules](components/README.md) and [aliases](components/comp
 | [Brand](components/BRAND.md) | Expression, white plumage and dark edge separation |
 
 The [Phase 4 prototype](pages/review.html) shares component styles, controls and generated data with the sheet. The [page guide](pages/README.md) records layout decisions and validation. The proof is a design artifact. Production Lucide icons, browser audio, verified calls and real downloads belong to later phases.
+
+
+## Production website implementation
+
+The approved [Phase 4 prototype](pages/review.html) remains the visual source. The production site uses the same generated foundation and component tokens, local fonts and original SVG masters. Both themes keep the bird white. Shared [UI styles](../packages/ui/src/styles/components.css) cover actions, panels, ranges, filters, tabs and selectable code. The app composes these into the header, footer, sampler, library, preview and documentation.
+
+The production differences follow the live feature boundary.
+
+- The six approved pads retain their order and layout. Playback state changes the bird pose and updates the selected sound, duration, code and Playground link. Actual audio peaks replace illustrative waveforms, including the decorative hero signal.
+- The compact catalog adds a Grid/List switch from the approved component set. The selected filters and results count remain adjacent. WAV actions use the disabled state with an availability message. Clipboard recovery exposes exact selectable code.
+- Playground retains the preset selector and two-panel layout. Editing controls are represented by the current defaults. The preview and code are live. Editing, pause/resume controls and WAV export are scheduled for Phase 9.
+- Docs retain the contents and framework tabs. Installation copies the local workspace command. The footer uses Docs in place of prototype failure switches.
+
+Reduced motion removes the decorative playhead and button scaling. Text states and browser focus remain available. See [website verification](ARCHITECTURE.md#phase-8-validation) for implementation evidence.

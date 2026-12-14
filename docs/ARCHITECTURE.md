@@ -1,69 +1,65 @@
 # Workspace architecture
 
-Phase 5 establishes four private workspaces. The app verifies routing, shared styles, assets and themes. The [Phase 6 engine](ENGINE.md) now powers the [Phase 7 catalog](CATALOG.md) and two standalone review pages. The [README](../README.md) contains setup, commands and build instructions.
+Pipiu runs as a static website and private ESM workspaces. The [README](../README.md) lists setup and commands. The [approved designs](pages/review.html) and [approved production catalog](CATALOG.md) govern the two main implementation surfaces.
 
-## Ownership and dependencies
+| Workspace                         | Responsibility                                                                                                          |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `packages/core` · `pipiu`         | Typed catalog, validated settings, browser lifecycle, signal scheduling and transport. Framework-independent.           |
+| `packages/react` · `@pipiu/react` | React 19 provider and hook. The current preview, configuration and playback methods share one owned engine.             |
+| `packages/ui` · `@pipiu/ui`       | Presentation, local icons, actions, code copying, theme initialization and generated tokens. No engine dependency.      |
+| `apps/web` · `@pipiu/web`         | Next.js pages, navigation, local preview preferences, catalog controls and waveform rendering.                          |
+| `tools/audio`                     | Standalone signal diagnostics and listening review. Both use the same scheduler and are served separately on port 4174. |
 
-| Path and local name                  | Present boundary                                                                                                                                                       | Later responsibility                                               |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `packages/core` · `pipiu`            | Dependency-free ESM engine, validated settings, typed production catalog, live and offline scheduling and declarations                                                 | WAV export                                                         |
-| `packages/react` · `@pipiu/react`    | Empty ESM entry and declaration. `src/{hooks,provider,types}` and `tests`. Host supplies React ^19 and core via workspace peer. Development links resolve both locally | React adapter without a second engine                              |
-| `packages/ui` · `@pipiu/ui`          | Private source exports, React ^19 peer, Lucide and Motion. `src/{components,tokens,styles,types,utils}` and `tests`                                                    | Reusable presentation. Receive data and callbacks, never own audio |
-| `apps/web` · `@pipiu/web`            | Next.js, React DOM, React and all three local packages via workspace links. Only UI is needed in the running shell                                                     | Catalog, site state and editor orchestration                       |
-| `docs`, `tests`, `.github/workflows` | Specifications, approved proofs, browser checks and read-only CI                                                                                                       | Extend validation as features land                                 |
+Node 22.22.1 and pnpm 12.29.0 drive the local verification. Exact library versions live in the workspace manifests and lockfile. The root sets strict TypeScript with unchecked indexed access checks. Core and adapter use tsup with a neutral target, ESM and declarations. Both import in Node with traps for browser globals. Next compiles the private UI source directly. The existing icon library is tree-shaken. Motion remains outside the client bundle.
 
-All versions are pinned in the manifests and [lockfile](../pnpm-lock.yaml). The root sets strict TypeScript with unchecked indexed access checks. Core and adapter use tsup with a neutral target, ESM exports, `sideEffects: false` and declarations in each package’s `dist`. The React entry remains empty. The build imports them by package name from the app with traps for browser globals. Next compiles the private UI source directly. No UI bundle or separate build orchestrator is needed.
+## Design inputs and asset preparation
 
-## Verified toolchain · 2026-12-14
+[prepare.ts](../apps/web/scripts/prepare.ts) runs before development and the production build. It generates the ignored token CSS from the [foundation JSON](foundations/tokens.json) and [component aliases](components/component-tokens.json). It copies the nine [original SVGs](foundations/brand), two WOFF2 fonts and OFL notices byte-for-byte. Nunito and IBM Plex Mono are served locally with optional font display. The app preloads both fonts and switches original assets with the theme. The [offline proof sync tool](components/sync.py) stays independent.
 
-| Scope               | Versions                                                                                                                                       |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Local runtime       | Node 22.22.1, pnpm 12.29.0                                                                                                                     |
-| App                 | Next.js 16.5.1, React and React DOM 19.3.1                                                                                                     |
-| Styling and UI      | Tailwind CSS and @tailwindcss/postcss 4.3.5, PostCSS 8.5.35, Motion 15.0.2, lucide-react 1.91.0                                                |
-| Build and types     | TypeScript 6.0.3, tsup 9.0.0, @types/node 22.20.8, @types/react 19.3.3, @types/react-dom 19.3.0                                                |
-| Tests               | Vitest 5.1.2, @playwright/test 1.66.0                                                                                                          |
-| Formatting and lint | Prettier 3.10.2, ESLint 10.17.0, @eslint/js 10.0.1, typescript-eslint 8.75.0, @next/eslint-plugin-next 16.5.1, eslint-plugin-react-hooks 7.1.1 |
+The server renders the theme initializer in the document head. It applies a validated browser-local choice before paint. CSS follows the system theme when no valid choice exists. The interactive switch reconciles its pressed state after hydration. The root allows the intentional pre-hydration theme attribute change.
 
-The TypeScript lint tools require TypeScript below 6.1. The Next rule plugin and React Hooks rules work directly with ESLint 10. The full Next lint preset pulls in plugins whose peer ranges stop at ESLint 9. Keep strict pnpm peer checks enabled. Motion is available for later approved reactions and currently absent from the client implementation. Core uses native Web Audio without a library dependency.
+## Static routes
 
-## Design inputs and outputs
+All four routes use trailing slashes for directory indexes. The shared server layout provides the frame with a client provider, menu and monitor controls. Route files render static content and pass only needed catalog metadata into client components.
 
-The [approved page prototype](pages/review.html) guides production work in Phase 8. `apps/web/app` currently holds a shared layout and four placeholder pages. The app has local `components`, `hooks`, `lib`, `styles` and build `scripts`. Development and builds both run [prepare.ts](../apps/web/scripts/prepare.ts). Restart development after editing design inputs.
+| Route                       | Local implementation                                                                                                                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                         | Approved hero and six featured cards. Client selection drives playback, waveform state, the code example and Playground link.                                                                                                   |
+| `/sounds/`                  | 24 core presets, case-insensitive local search, category intersection, grid/list layout, waveform peaks, retry, copying and sound-specific links.                                                                               |
+| `/playground/?sound=bubble` | Validated query ID after hydration. The static shell shows Bubble by default. Unknown IDs show a fallback explanation. The selected preset can play and be copied. A library return link focuses that sound's Customize action. |
+| `/docs/`                    | Anchored contents, private workspace setup, keyboard framework tabs and examples using the real API. Release instructions are scheduled for Phase 10.                                                                           |
 
-1. [generate.ts](../packages/ui/src/tokens/generate.ts) reads [foundation JSON](foundations/tokens.json) and [component aliases](components/component-tokens.json). It writes ignored `packages/ui/src/tokens/generated.css`. Tailwind consumes these declarations through `@pipiu/ui/styles.css`. Use `var(--color-secondary-text)`, `var(--space-12)` or `var(--card-radius)`. Pair font family and type size classes such as `font-code text-code`. Type sizes and tracking are in rem, leading is unitless, geometry uses px and durations use ms. Layout rules and Tailwind variants share the JSON minima.
-2. The shared stylesheet uses system color scheme with light fallback and honors an explicit theme through in-app navigation. The shared button exposes pressed state. Reduced motion zeros duration tokens. Semantic color aliases, borders, focus width and offset, elevation and spring values come from the same inputs. The UI package also exports both source objects as `foundations` and `components`.
-3. The preparation script copies the nine original [SVGs](foundations/brand), both Latin WOFF2 fonts and OFL notices byte-for-byte into ignored `apps/web/public/{branding,mascot,fonts}`. The shell switches masters for the wordmark and happy bird. It preloads Nunito and uses optional font display to avoid late swaps. A slow first load may retain the system fallback until the next navigation. No remote font fetch or Apple font file is needed.
-4. The existing [proof generator](components/sync.py) stays independent of application builds. After approved input changes, refresh the offline proofs with `python3 docs/components/sync.py` and check with `--check`.
+[Shared components](../packages/ui/src/components) render actions, icon buttons, code blocks, copy states and the theme control. The application composes compact cards, list rows, waveform and duration, preview controls, search, category filters, layout segments, Play/Replay and the status and empty states. Native disclosure, select, range and radio elements establish keyboard behavior. The website uses inline copy and error feedback.
 
-## Website
+## Audio and preview preferences
 
-The four [Next.js static export](https://nextjs.org/docs/app/guides/static-exports) routes use trailing slashes so a plain file server can resolve directory indexes. The layout and page content render at build time. Navigation and theme controls hydrate on the client. Project-owned agent instructions stay in the root guide. The Next CLI’s automatic agent rule and upgrade reminder edits are disabled.
+The root [React provider](ENGINE.md#react-adapter) owns one core engine. Only an explicit play action initializes audio. The core reuses its context and schedules one preview by default. New requests cancel older starts and replace playback. Native completion and context interruption reach the UI through the core handle. Route changes stop playing and pending previews while retaining the context. Provider cleanup disposes it. Both default and adjusted listening gain live on the output bus, independent of recipe gain.
 
-Later, place interactive controls behind client boundaries. Use the shared layout for monitor state. Resolve a playground query such as /playground?sound=bubble on the client, validate it against the catalog and offer a clear fallback for unknown IDs. No server routes, database, authentication or remote audio files.
+The header restores valid volume and mute preferences from `pipiu-preview` in local storage and writes on user changes. Invalid stored fields use the core defaults. Storage unavailability keeps the session functional. The adapter does not depend on browser storage. Library and sampler use the same preferences.
 
-Filter locally. Generate default waveform peak data from browser renders during the build pipeline in Phase 8, keyed by preset ID. Test for drift when recipes change. Refresh edited peaks after interaction with a bounded offline render, ignoring stale results. Keep playback usable if graphics fail. No audio constructor runs during static page generation.
+Waveforms use [quantized offline peak data](ENGINE.md#static-waveform-generation). Default signals are rendered once during cache generation, and browsers display the same small SVG paths without allocating audio to produce graphics. The regeneration command uses the existing harness and validates a complete render before writing. Browser compatibility for sound playback is independent of clipboard and offline rendering support.
 
-## Core audio and site boundaries
+## Phase 8 validation
 
-The [engine contract](ENGINE.md) covers types, units, playback outcomes, recovery and signal checks. Core exports a shared `pipiu` and a factory `createPipiu()`. Neither allocates audio on import. Configure volume, mute, overlap and the voice limit without activating playback. After a gesture, `initialize()` or `play()` creates or resumes one live context per instance. Play returns a promise. Successful scheduling gives the caller a handle with state, position, completion, stop, replay, pause and resume.
+Use `pnpm test:e2e` to build, check package imports and serve the static export through Python. The test suite covers the original diagnostics and production catalog review in all three installed desktop browser engines. It also checks the page routes, responsive layouts, real audio, navigation, clipboard denial and theme and listening preferences. The [roadmap](ROADMAP.md) records the approval gate.
 
-Use [the scheduler](../packages/core/src/engine/schedule.ts) for live graphs and offline buffers. Its inputs are independent of React, Next and site state. Default playback replaces the last voice. Intentional overlap uses bounded, oldest-first replacement. Each voice has a smoothed mix gain. Pause preserves an individual position and uses offline rendering on first resume. No shared context suspension is needed.
+- The static build and Node ESM import checks, ESLint, strict TypeScript, Prettier, design proof synchronization and 39 unit checks passed.
+- Playwright passed 62 checks in desktop Chromium 160.0.8195.19, Firefox 162.0 and WebKit 27.2. A waveform cache check and a clipboard round trip ran in Chromium. Their four Firefox and WebKit permutations were skipped. Offline signal and clipboard recovery tests ran in all three.
+- Each engine checked the four routes at 320, 390, 768, 1024 and 1440 CSS px in light and dark themes at 100% and 200% root text sizing. The 390px and 1440px Chromium captures document the visual comparison. Screen readers, browser zoom and physical devices still need review.
 
-The [production registry](../packages/core/src/presets/registry.ts) assembles six category modules. An internal [factory](../packages/core/src/engine/create.ts) takes a typed resolver from the [shared registry validator](../packages/core/src/engine/registry.ts). The root export binds only the production resolver. The separate diagnostic module binds the same factory to its eight fixtures. The public catalog is frozen metadata with constraints, separate from layers and engine state. Neither tests nor diagnostic definitions enter the core build.
+### Static build measurements
 
-Run `pnpm audio` on loopback port 4174 for [diagnostics](../tools/audio/index.html) and [catalog review](../tools/audio/catalog.html). The script bundles two browser entries under ignored `tools/audio/dist` and copies approved proof styles, fonts with notices and brand masters there. Both tools stay outside the app and package exports. The catalog tool invokes the same live instance as its browser tests and imports offline rendering internally for signal inspection. A generation counter cancels sequences and another discards stale renders. Local storage holds only per-cue reviews and their sound overrides. Monitor state and active edits live in memory. Neither page uploads data. No public graph, offline renderer or WAV API was added.
+Measured `apps/web/out` after the Phase 8 production build. Sizes are bytes. Each script total counts the unique modern JavaScript files referenced by that route’s HTML and excludes the legacy `nomodule` script. Compression is gzip level 6 on each file. The local Python server serves the raw files.
 
-### Integration in later phases
+| Route      |  HTML raw / gzip | JavaScript raw / gzip | CSS raw / gzip |
+| ---------- | ---------------: | --------------------: | -------------: |
+| Home       |   32,145 / 7,226 |     521,303 / 161,228 | 37,840 / 7,331 |
+| Sounds     | 121,426 / 14,403 |     522,333 / 161,739 | 37,840 / 7,331 |
+| Playground |   25,867 / 6,692 |     521,645 / 161,440 | 37,840 / 7,331 |
+| Docs       |   24,100 / 6,013 |     511,995 / 158,002 | 37,840 / 7,331 |
 
-Use one site-owned engine with one active preview. Keep monitor volume and mute in the shared layout, separate from the recipe and generated snippet. Track the latest handle to avoid stale completion indicators. Coalesce committed edits only after explicit activation. In React, call playback in an event handler. Leave render, effects and navigation silent.
+The export contains 52 files totaling 1,132,477 bytes, including route payloads, legacy assets, fonts and SVGs. The two fonts total 49,168 bytes. Seven of eight modern script files are shared across all four routes. The standalone ESM core is 31,615 bytes raw and 8,989 bytes gzip. The adapter is 2,949 bytes raw and 1,033 bytes gzip. The waveform JSON source is 4,357 bytes. Lighthouse and field performance were outside this review.
 
-For Phase 9, snapshot settings and render a fresh offline buffer before local encoding. Detect playback, offline and clipboard support independently. Prevent duplicate jobs and revoke download URLs. Provide manual copy and retry, and a prepared download link if the browser requires a second gesture.
+### Phase 9 handoff
 
-## Verification boundaries
-
-Vitest verifies source imports, token generation and the core engine. Playwright uses Python’s standard static server against the built output. It tests all four deep links, locally loaded fonts, SVG decoding and byte equality, the favicon, focus, reduced motion, both themes and four grid widths. On macOS, Firefox uses project-local test data and WebKit uses Option+Tab to reach links. CI runs the build through `pnpm test:e2e`. Playwright also serves both standalone harnesses for live playback, interruption, cleanup and offline signal checks. See [Phase 5–7 evidence](ROADMAP.md).
-
-### Later acceptance
-
-Vitest covers catalog consistency, validation, scheduling math, code generation and PCM encoding. Test Node import with no browser globals. Playwright covers real rendering, site journeys and static deep links in Chromium, Firefox and WebKit. Supplement with Safari on iOS and Chrome on Android for gesture, interruption and download behavior. Publish a compatibility matrix only after testing. Browser engines may differ in resampling, timing and output hardware. Test perceptual agreement and bounded measurements without promising bit-identical files.
+Keep the query ID and validated settings as the editor's entry. Connect the controls for volume, pitch, duration and advanced ADSR and waveform overrides. Wire pause and resume using the returned handle. Persist settings and regenerate edited preview peaks with stale-result protection. Render the validated recipe offline, encode its samples as WAV and expose an accessible local download. Test decoded duration, sample rate and PCM bounds across defaults and edited settings. Cover export while muted, interrupted audio, failed offline renders and URL cleanup. Physical-device listening, interruption and download testing are release gates.

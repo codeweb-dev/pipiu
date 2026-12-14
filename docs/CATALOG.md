@@ -1,6 +1,6 @@
 # Pipiu production sounds · Phase 7
 
-**Owner listening approval is pending for every row.** [Open the local review](http://127.0.0.1:4174/catalog.html) after starting `pnpm audio`. See the [listening guide](LISTENING.md) for the review procedure.
+**The owner approved all 24 presets on 2026-12-14.** [Open the local review](http://127.0.0.1:4174/catalog.html) after starting `pnpm audio`. See the [decision log](DECISIONS.md#phase-7-decisions) for approval and the [listening guide](LISTENING.md) for the review procedure.
 
 ## Recipes
 

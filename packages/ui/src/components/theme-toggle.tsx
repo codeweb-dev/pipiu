@@ -1,38 +1,49 @@
 "use client"
 
-import { useState, useSyncExternalStore } from "react"
+import { useSyncExternalStore } from "react"
 import { Moon } from "lucide-react"
-import foundations from "../../../../docs/foundations/tokens.json"
+import { IconButton } from "./actions"
 
-const darkQuery = "(prefers-color-scheme: dark)"
+const query = "(prefers-color-scheme: dark)"
+import { themeKey } from "./theme-init"
+const event = "pipiu-theme-change"
+
+function darkMode() {
+  const choice = document.documentElement.dataset.theme
+  return choice ? choice === "dark" : window.matchMedia(query).matches
+}
+
 function subscribe(onChange: () => void) {
-  const media = window.matchMedia(darkQuery)
+  const media = window.matchMedia(query)
   media.addEventListener("change", onChange)
-  return () => media.removeEventListener("change", onChange)
+  window.addEventListener(event, onChange)
+  return () => {
+    media.removeEventListener("change", onChange)
+    window.removeEventListener(event, onChange)
+  }
 }
 
 export function ThemeToggle() {
-  const systemDark = useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(darkQuery).matches,
-    () => false,
-  )
-  const [choice, setChoice] = useState<boolean>()
-  const dark = choice ?? systemDark
+  const dark = useSyncExternalStore(subscribe, darkMode, () => false)
   function toggle() {
-    document.documentElement.dataset.theme = dark ? "light" : "dark"
-    setChoice(!dark)
+    const theme = dark ? "light" : "dark"
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem(themeKey, theme)
+    } catch {
+      /* The current tab keeps its theme. */
+    }
+    window.dispatchEvent(new Event(event))
   }
   return (
-    <button
+    <IconButton
       className="theme-toggle"
-      type="button"
       aria-label="Dark mode"
       title="Dark mode"
       aria-pressed={dark}
       onClick={toggle}
     >
-      <Moon size={foundations.icon.default} absoluteStrokeWidth aria-hidden="true" />
-    </button>
+      <Moon aria-hidden="true" />
+    </IconButton>
   )
 }
