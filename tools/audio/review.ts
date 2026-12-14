@@ -1,12 +1,13 @@
+import { type Playback, type PlayResult, type SoundOptions } from "../../packages/core/src"
 import {
-  pipiu,
-  type Playback,
-  type PlayResult,
+  createDiagnostics,
+  diagnostics,
+  resolve,
   type SoundId,
-  type SoundOptions,
-} from "../../packages/core/src"
-import { diagnostics, resolve } from "../../packages/core/src/presets/diagnostics"
+} from "../../packages/core/src/presets/diagnostics"
 import { render } from "../../packages/core/src/engine/schedule"
+
+const pipiu = createDiagnostics()
 
 // Only the local review bundle exposes these to the browser tests.
 export { pipiu, render, resolve, diagnostics }

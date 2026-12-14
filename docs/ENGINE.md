@@ -1,8 +1,24 @@
-# Core sound engine · Phase 6 review
+# Core sound engine · Phase 7
 
-The private `pipiu` workspace is dependency-free ESM. The [entry point](../packages/core/src/index.ts) exposes `pipiu`, `createPipiu()` and types. The only IDs in this build are disposable diagnostic fixtures. The 24 [production briefs](SOUND_GUIDELINES.md) remain for Phase 7.
+The private `pipiu` workspace is dependency-free ESM. The [entry point](../packages/core/src/index.ts) exposes `pipiu`, `createPipiu()`, `catalog` and types. Run `pnpm audio` for [production review](http://127.0.0.1:4174/catalog.html). See [listening instructions](LISTENING.md) and [measurement tables](CATALOG.md).
 
-## Listen locally
+## Discover presets
+
+```ts
+import { catalog, type Preset, type SoundId } from "pipiu"
+
+const ids: SoundId[] = catalog.map((sound) => sound.id)
+const bubble: Preset | undefined = catalog.find((sound) => sound.id === "bubble")
+if (bubble) {
+  const { name, category, description, tags, defaults, parameters } = bubble
+  console.log(name, category, description, tags, defaults.duration)
+  console.log(parameters.pitch, parameters.waveform)
+}
+```
+
+The frozen catalog lists 24 presets in brief order. Numeric parameters are inclusive minimum/maximum pairs. Waveform lists allowed overrides. A missing default waveform preserves the layered recipe. Reading metadata needs no browser or audio setup. `SoundId` is the literal union of production IDs. The eight prior `test-*` values now belong exclusively to [internal diagnostics](../packages/core/src/presets/diagnostics.ts). The package still has one root entry point.
+
+## Listen to diagnostics
 
 Run `pnpm audio` from the repository root and open [Audio diagnostics](http://127.0.0.1:4174/). This builds [the harness](../tools/audio/review.ts) and serves only its directory on loopback. Restart after edits. Stop it with Ctrl+C before running the full browser suite. It is independent of Next, the public export and the silent design prototypes.
 
@@ -21,7 +37,7 @@ import { pipiu } from "pipiu"
 pipiu.configure({ volume: 0.4, muted: false, maxPolyphony: 4 })
 
 button.addEventListener("click", async () => {
-  const result = await pipiu.play("test-sweep", { volume: 0.35, pitch: 1.2, duration: 150 })
+  const result = await pipiu.play("bubble", { volume: 0.35, pitch: 1.2, duration: 150 })
   if (result.status !== "started") {
     statusLine.textContent = result.status
     return
@@ -44,7 +60,7 @@ The snippet assumes a button and a text status element. For rapid interactions, 
 | `stopAll()`                    | Stops owned handles and invalidates pending play requests. No restart on recovery.                                                                                                                  |
 | `dispose()`                    | Terminal. Disconnects nodes and closes the owned context. Resolves to `disposed` or `failed` if close fails. Use `createPipiu()` for a fresh independent engine.                                    |
 
-The exported types are `SoundId`, `SoundOptions`, `Configuration`, `Initialization`, `PlayResult`, `Playback`, `PlaybackState` and `Completion`. IDs are inferred from the internal registry. See [diagnostic definitions](../packages/core/src/presets/diagnostics.ts) for the temporary IDs and defaults.
+The exported types are `Preset`, `SoundId`, `SoundOptions`, `Configuration`, `Initialization`, `PlayResult`, `Playback`, `PlaybackState` and `Completion`. IDs are inferred from the internal registry.
 
 ### Handle and interruption semantics
 
@@ -63,11 +79,11 @@ The exported types are `SoundId`, `SoundOptions`, `Configuration`, `Initializati
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Global volume, muted, overlap | Linear gain 0–1, default 0.4. Both flags are boolean and default false.                                                                       |
 | maxPolyphony                  | Integer 1–8, default 4. Applies with overlap enabled.                                                                                         |
-| Sound volume, pitch           | Gain 0–1, multiplier 0.5–2. Diagnostics default to 0.7 and 1. Pitch scales oscillator frequency and noise filter cutoffs.                     |
-| duration                      | Total 40–1000 ms, including the tail. Defaults vary by diagnostic.                                                                            |
+| Sound volume, pitch           | Gain 0–1, multiplier 0.5–2. Preset-specific gain and 1× pitch. Pitch scales oscillator frequency and noise filter cutoffs.                    |
+| duration                      | Total 40–1000 ms, including the tail. Defaults vary by preset.                                                                                |
 | waveform                      | Omit to retain each layer's original timbre. Sine or triangle overrides all tonal layers. Pure noise rejects waveform. Square is recipe-only. |
-| attack, decay, release        | Each 0–1000 ms. Diagnostics normally use 5, 30 and 40 ms. Slow attack uses 180 and 220 ms for attack and release.                             |
-| sustain                       | Gain 0–1, default 0.6.                                                                                                                        |
+| attack, decay, release        | Each 0–1000 ms. See [preset defaults](CATALOG.md).                                                                                            |
+| sustain                       | Gain 0–1, preset-specific default.                                                                                                            |
 
 Editor step sizes are presentation choices. The engine accepts fractional values within the ranges. Muting or zero global gain fades current voices, clears paused voices and suppresses new plays. Sound volume zero is a valid silent recipe. Use the site's own engine instance and configure its global gain from Preview volume. Never serialize monitor settings into a recipe. Offline rendering bypasses all live gain and mute.
 
@@ -77,13 +93,29 @@ Editor step sizes are presentation choices. The engine accepts fractional values
 
 The [scheduler](../packages/core/src/engine/schedule.ts) accepts a BaseAudioContext, destination, start in seconds and validated recipe. It converts ms to seconds once per timing calculation. Pitched layers use 40–4000 Hz control points. Seeded noise requires a low-pass filter. Low-pass cutoffs are 40–8000 Hz and optional high-pass cutoffs 20–8000 Hz, below the low-pass. Effective frequencies must stay below half the context sample rate. AudioParam ramps linearly join 2–32 time/value pairs spanning each note from 0 to 1 with at least 0.001 separation.
 
-ADSR reserves up to 2 ms or a quarter note length at each edge, whichever is shorter. Decay starts with a minimum request of 0.5 ms. Remaining attack, decay and release scale proportionally to fit. Sustain fills spare time. A custom 0–1 amplitude curve takes precedence on that layer, with zero endpoints and nonzero points confined to 5–95% of the note. The diagnostic octave uses this exception.
+ADSR reserves up to 2 ms or a quarter note length at each edge, whichever is shorter. Decay starts with a minimum request of 0.5 ms. Remaining attack, decay and release scale proportionally to fit. Sustain fills spare time. A custom 0–1 amplitude curve takes precedence on that layer, with zero endpoints and nonzero points confined to 5–95% of the note. Open and Send use this for air, Bubble for an upper tone and the harmonic diagnostic for its octave.
 
 Live sources feed filters, envelope gain, a [voice fader and master gain](../packages/core/src/engine/output.ts). Each sounding voice targets an equal share of unity. Changes ramp over 4 ms. The layer budget and mix prevent coherent summing at full level without a compressor. At most eight retiring graphs are retained during fades. The last source's ended event disconnects the graph. Interruption and disposal explicitly clear remaining connections.
 
 [Pause](../packages/core/src/engine/playback.ts) saves the audio-clock offset and retires that voice alone. First resume renders the same mono recipe at the device rate and starts a new buffer source at the saved offset. Later resumes reuse that handle's buffer. A stop during rendering invalidates the result. Browser rendering already underway may finish. Audio-clock precision, render startup and fades mean no promise of sample-perfect splicing. The [offline path](../packages/core/src/engine/schedule.ts) rounds total frames to the nearest integer. WAV encoding remains in Phase 9.
 
-## Local verification · 2026-12-14
+## Production verification · 2026-12-14
+
+All 37 unit checks and 39 desktop browser checks passed locally. The production checks add signal, playback, transport, review, storage and error handling coverage. [Measurements and caveats](CATALOG.md) include frame rounding, peak, RMS, DC, edges, frequency and parameter stress. Approval remains with the owner.
+
+### Core build sizes in bytes
+
+| Artifact          | Phase 6 diagnostics | Phase 7 production | Increase |
+| ----------------- | ------------------: | -----------------: | -------: |
+| ESM               |              19,662 |             31,615 |   11,953 |
+| Minified ESM      |              10,445 |             16,109 |    5,664 |
+| Gzip              |               4,514 |              7,043 |    2,529 |
+| Brotli            |               4,096 |              6,081 |    1,985 |
+| Type declarations |               2,564 |              3,858 |    1,294 |
+
+The baseline below used the same toolchain. Measure the normal `pnpm build` outputs in `packages/core/dist`, then run `pnpm --filter pipiu exec tsup src/index.ts --platform neutral --format esm --minify --out-dir .cache/min`. Compress just the minified JS using Node zlib gzip at level 9 and Brotli defaults. No samples, diagnostic fixtures, review tools, React, website or maps enter these production sizes.
+
+## Phase 6 verification · 2026-12-14
 
 - All 12 Vitest tests passed, including the existing import and token checks. The new tests exercise invalid input, note timing, envelopes, interrupted initialization, gain ramps, 100 triggers, replacement, cancellation and cleanup.
 - All 27 Playwright tests passed in Chromium 160, Firefox 162 and WebKit 27.2 on macOS. [Audio tests](../tests/audio.spec.ts) use actual contexts, an analyser and native connections. They cover keyboard activation, 80 rapid requests limited to eight voices, 25 replays, pausing, saved position, pending resume cancellation, suspension, closure, recovery, mute, volume and cleanup. Only failure injection substitutes unavailable or throwing constructors. The other 12 checks cover the static website.

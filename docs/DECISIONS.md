@@ -70,11 +70,21 @@ Phase 1 records owner requirements and working recommendations separately. For c
 | D26 | Schedule live sources directly. On first resume, render the same recipe offline and start at the saved offset. Resolves D13.                                    | Avoid rendering on ordinary triggers. Pause affects only one voice. First resume incurs render latency and requires offline support.                                                           |
 | D27 | Use temporary diagnostic IDs and [a local review harness](ENGINE.md) outside the site.                                                                          | Exercise the real API and measure signals before tuning the production catalog. Monitor gain stays outside the recipe. Keep the production catalog and WAV encoding in their scheduled phases. |
 
+## Phase 7 decisions
+
+**D28 · 2026-12-14.** The owner approved Phase 6 including the core engine, public API, diagnostic harness, procedural synthesis architecture, resource management and validation. Preserve the asynchronous contract and shared scheduler for production.
+
+**D29 · Production registry.** Supersedes the temporary public IDs in D27. Bind one shared engine factory to separate production and diagnostic registries. Expose only frozen metadata, ranges and waveform choices alongside the existing production playback API. This preserves diagnostic tests without shipping the fixtures.
+
+**D30 · Tuning.** Refines R06. Preserve all brief timings and tags. Use register, note spacing, bends and selective upper layers to distinguish related actions. Keep frequent controls quieter than rewards. [Measured levels](CATALOG.md) guide tuning and leave room for overlap. Owner listening remains the acceptance gate.
+
+**D31 · Internal review.** Reuse the diagnostic server and approved local assets for a [separate review page](LISTENING.md). Sequence playback waits for real completion, with 600 ms between cues. Set preview gain to 30% here. Keep reviews and their sound settings on this browser, with manual copy for feedback. This adds no public route or storage requirement to the product.
+
 ## Owner decisions still needed
 
 | Needed by                           | Question                                                                                                                      | Recommendation                                                                                                                        |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase 6 review                      | Are the engine contract and diagnostic audio approved for Phase 7?                                                            | [Listen locally](ENGINE.md) and review the transport, levels, overlap and failure behavior.                                           |
+| Phase 7 review                      | Is the complete catalog approved after personal listening?                                                                    | [Review all 24 sounds](LISTENING.md) before Phase 8.                                                                                  |
 | Before distribution                 | Should the MIT notice name a specific holder? What attribution, standalone audio resale and public artwork permissions apply? | Confirm or replace “2026 Pipiu contributors” and finalize the separate terms.                                                         |
 | Before public links and publication | Which GitHub owner, npm account or scope and Vercel project should be used?                                                   | Verify pipiu and @pipiu/react, ownership and publish permissions. If unavailable, agree on scoped names and update examples together. |
 

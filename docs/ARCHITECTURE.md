@@ -1,12 +1,12 @@
 # Workspace architecture
 
-Phase 5 establishes four private workspaces. The app verifies routing, shared styles, assets and themes. Phase 6 adds the [core engine and standalone diagnostics](ENGINE.md). The [README](../README.md) contains setup, commands and build instructions.
+Phase 5 establishes four private workspaces. The app verifies routing, shared styles, assets and themes. The [Phase 6 engine](ENGINE.md) now powers the [Phase 7 catalog](CATALOG.md) and two standalone review pages. The [README](../README.md) contains setup, commands and build instructions.
 
 ## Ownership and dependencies
 
 | Path and local name                  | Present boundary                                                                                                                                                       | Later responsibility                                               |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `packages/core` · `pipiu`            | Dependency-free ESM engine, validated settings, diagnostic definitions, live and offline scheduling and declarations                                                   | Production catalog and WAV export                                  |
+| `packages/core` · `pipiu`            | Dependency-free ESM engine, validated settings, typed production catalog, live and offline scheduling and declarations                                                 | WAV export                                                         |
 | `packages/react` · `@pipiu/react`    | Empty ESM entry and declaration. `src/{hooks,provider,types}` and `tests`. Host supplies React ^19 and core via workspace peer. Development links resolve both locally | React adapter without a second engine                              |
 | `packages/ui` · `@pipiu/ui`          | Private source exports, React ^19 peer, Lucide and Motion. `src/{components,tokens,styles,types,utils}` and `tests`                                                    | Reusable presentation. Receive data and callbacks, never own audio |
 | `apps/web` · `@pipiu/web`            | Next.js, React DOM, React and all three local packages via workspace links. Only UI is needed in the running shell                                                     | Catalog, site state and editor orchestration                       |
@@ -46,11 +46,13 @@ Filter locally. Generate default waveform peak data from browser renders during 
 
 ## Core audio and site boundaries
 
-The [Phase 6 contract](ENGINE.md) covers types, units, playback outcomes, recovery and signal checks. Core exports a shared `pipiu` and a factory `createPipiu()`. Neither allocates audio on import. Configure volume, mute, overlap and the voice limit without activating playback. After a gesture, `initialize()` or `play()` creates or resumes one live context per instance. Play returns a promise. Successful scheduling gives the caller a handle with state, position, completion, stop, replay, pause and resume.
+The [engine contract](ENGINE.md) covers types, units, playback outcomes, recovery and signal checks. Core exports a shared `pipiu` and a factory `createPipiu()`. Neither allocates audio on import. Configure volume, mute, overlap and the voice limit without activating playback. After a gesture, `initialize()` or `play()` creates or resumes one live context per instance. Play returns a promise. Successful scheduling gives the caller a handle with state, position, completion, stop, replay, pause and resume.
 
 Use [the scheduler](../packages/core/src/engine/schedule.ts) for live graphs and offline buffers. Its inputs are independent of React, Next and site state. Default playback replaces the last voice. Intentional overlap uses bounded, oldest-first replacement. Each voice has a smoothed mix gain. Pause preserves an individual position and uses offline rendering on first resume. No shared context suspension is needed.
 
-[The local harness](../tools/audio/index.html) runs from `pnpm audio` on loopback port 4174. Its review bundle is generated under `tools/audio/dist`. It stays outside both package exports and the static website. Diagnostic IDs are temporary. Replace them with the typed catalog during Phase 7 and keep the fixtures available to tests. No public custom graph or WAV API exists yet.
+The [production registry](../packages/core/src/presets/registry.ts) assembles six category modules. An internal [factory](../packages/core/src/engine/create.ts) takes a typed resolver from the [shared registry validator](../packages/core/src/engine/registry.ts). The root export binds only the production resolver. The separate diagnostic module binds the same factory to its eight fixtures. The public catalog is frozen metadata with constraints, separate from layers and engine state. Neither tests nor diagnostic definitions enter the core build.
+
+Run `pnpm audio` on loopback port 4174 for [diagnostics](../tools/audio/index.html) and [catalog review](../tools/audio/catalog.html). The script bundles two browser entries under ignored `tools/audio/dist` and copies approved proof styles, fonts with notices and brand masters there. Both tools stay outside the app and package exports. The catalog tool invokes the same live instance as its browser tests and imports offline rendering internally for signal inspection. A generation counter cancels sequences and another discards stale renders. Local storage holds only per-cue reviews and their sound overrides. Monitor state and active edits live in memory. Neither page uploads data. No public graph, offline renderer or WAV API was added.
 
 ### Integration in later phases
 
@@ -60,7 +62,7 @@ For Phase 9, snapshot settings and render a fresh offline buffer before local en
 
 ## Verification boundaries
 
-Vitest verifies source imports, token generation and the core engine. Playwright uses Python’s standard static server against the built output. It tests all four deep links, locally loaded fonts, SVG decoding and byte equality, the favicon, focus, reduced motion, both themes and four grid widths. On macOS, Firefox uses project-local test data and WebKit uses Option+Tab to reach links. CI runs the build through `pnpm test:e2e`. Playwright also serves the standalone harness for live playback, interruption, cleanup and offline signal checks. See [Phase 5 and 6 evidence](ROADMAP.md).
+Vitest verifies source imports, token generation and the core engine. Playwright uses Python’s standard static server against the built output. It tests all four deep links, locally loaded fonts, SVG decoding and byte equality, the favicon, focus, reduced motion, both themes and four grid widths. On macOS, Firefox uses project-local test data and WebKit uses Option+Tab to reach links. CI runs the build through `pnpm test:e2e`. Playwright also serves both standalone harnesses for live playback, interruption, cleanup and offline signal checks. See [Phase 5–7 evidence](ROADMAP.md).
 
 ### Later acceptance
 

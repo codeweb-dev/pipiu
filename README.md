@@ -4,13 +4,13 @@
 
 Pipiu is a planned open-source library of 24 original UI sounds for developers and designers. Find a cue by the action it accompanies, hear it, adjust it, then copy the code or take a WAV into a prototype.
 
-**Phase 6 · Core sound engine ready for owner review.** Phase 5 is approved. The [engine](docs/ENGINE.md) plays eight temporary diagnostics. The [approved page designs](docs/pages/review.html), [components](docs/components/review.html) and [foundations](docs/foundations/review.html) remain offline prototypes. The app serves four infrastructure checks only. Production presets, WAV files, publishing and deployment remain ahead.
+**Phase 7 · Ready for owner listening review.** Phase 6 is approved. The private core now plays the [24 production sounds](docs/CATALOG.md). The [approved page designs](docs/pages/review.html), [components](docs/components/review.html) and [foundations](docs/foundations/review.html) remain offline prototypes. The app serves four infrastructure checks. Website implementation awaits explicit catalog approval.
 
 ## Review the audio
 
-After the frozen install below, run `pnpm audio` and open [Audio diagnostics](http://127.0.0.1:4174/). Start with low Preview volume and press Play. Compare Soft sine with Slow attack. Choose Two notes for Pause, Resume and Replay. Try overlap, mute and Stop all. The waveform uses real rendered samples. Stop the server before `pnpm test:e2e`.
+After the frozen install below, run `pnpm audio` and open [Sound review](http://127.0.0.1:4174/catalog.html). Start with low preview volume. Play a sound, compare A/B, or choose a category and play the results. Mark each verdict, add notes and copy the JSON. See [listening instructions](docs/LISTENING.md) and [the measured catalog](docs/CATALOG.md). The eight internal [diagnostic signals](http://127.0.0.1:4174/) remain available on the same server. Stop it before `pnpm test:e2e`.
 
-The private workspace supports `await pipiu.play("test-sweep", { pitch: 1.2, duration: 150 })` inside a button handler. No package installation from the registry is needed. See [the API, test results and listening guide](docs/ENGINE.md). Production IDs such as `click` remain for Phase 7.
+In the private workspace, import `catalog` and `pipiu` from `"pipiu"`. Read `catalog` without activating audio. Call `await pipiu.play("bubble", { pitch: 1.2, duration: 150 })` inside a button handler. See [types, settings and playback outcomes](docs/ENGINE.md). No registry install is required.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ Open [Home](http://127.0.0.1:3000/), [Sounds](http://127.0.0.1:3000/sounds/), [P
 | `pnpm lint`                               | ESLint across source, tests and tooling with zero warnings allowed                                             |
 | `pnpm typecheck`                          | Generate Next route types and check the workspaces, scripts and tests                                          |
 | `pnpm test`                               | Run Vitest for the engine, Node imports, peer boundaries and token generation                                  |
-| `pnpm test:e2e`                           | Build, serve the export and diagnostics on ports 4173 and 4174, then test Chromium, Firefox and WebKit         |
+| `pnpm test:e2e`                           | Build, serve the export and both audio tools on ports 4173 and 4174, then test Chromium, Firefox and WebKit    |
 | `pnpm format` / `pnpm format:check`       | Apply or check Prettier while preserving the approved design files                                             |
 | `python3 docs/components/sync.py --check` | Verify both offline proofs against the design sources                                                          |
 

@@ -4,7 +4,7 @@ Each cue should be recognizable at modest volume and comfortable after repeated 
 
 ## Original design briefs
 
-These are starting targets for listening tests. Names are the title-cased IDs with hyphens replaced by spaces. Each recipe will also carry a plain description, tags and measured duration. The catalog below fixes membership, not final tuning.
+These are starting targets for listening tests. Names are the title-cased IDs with hyphens replaced by spaces. The [production catalog](CATALOG.md) records the actual durations, settings, levels and recipe choices. The catalog below fixes membership, not final tuning.
 
 | Category | ID | Target ms | Intended gesture | Seed tags |
 | --- | --- | ---: | --- | --- |
@@ -33,9 +33,19 @@ These are starting targets for listening tests. Names are the title-cased IDs wi
 | Communication | receive | 180 | Falling droplet with a cushioned stop | incoming, inbox |
 | Communication | message | 220 | Two conversational notes a step apart | chat, reply |
 
+## Phase 7 sonic vocabulary
+
+Use a short rounded pitch gesture like a bird lifting off and settling. Favor a clear sine body with one smaller detail, such as a triangle tick, a short octave, or a puff of seeded air. Place that detail before or after the body’s loudest point. Let the body finish on its own. Reserve long overlaps for rewards.
+
+- **Interaction and Controls** use quick attacks and light tails. Click leaves room for a lower, heavier Tap. Pop starts below the toggle pair. The toggles share tick placement and opposite bends. A faint stretched octave distinguishes Select from the more muted Deselect.
+- **Feedback and Delight** share pitches around 311, 415, 466, 554, 622 and 740 Hz, with short scoops into the notes. Success rises a major third. Sparkle leaps up then answers lower. Bubble dawdles below 320 Hz before accelerating into its crest. Heart pulses unevenly while Warning keeps time. Error settles downward instead of demanding attention.
+- **Navigation and Communication** use filtered air to trace movement. Swipe has the largest noise contribution. Open spreads out, Send leaves a breath behind, and Receive lands on a soft low pulse. Message uses a narrower interval and a lower register than Success.
+
+Keep monitor gain out of the score. Compare isolated RMS, energy distribution, length and repeated use at the same monitor setting. A high, brief sound can stand out even at a low peak. Use [the review workflow](LISTENING.md) for listening decisions. All 24 still require owner approval.
+
 ## Phase 6 reference
 
-Use [the engine contract](ENGINE.md) for exact ranges, envelope fitting and review steps. The eight `test-*` IDs are temporary technical fixtures. They do not count toward the 24 briefs. The noise-only fixture isolates filtering. Production noise-led cues still need a tonal layer. The low-pass square test exercises an internal source. Public waveform overrides remain sine and triangle.
+Use [the engine contract](ENGINE.md) for exact ranges, envelope fitting and review steps. The eight `test-*` IDs remain internal technical fixtures. They do not count toward the 24 briefs. The noise-only fixture isolates filtering. Production noise-led cues include a tonal layer. The low-pass square test exercises an internal source. Public waveform overrides remain sine and triangle.
 
 ## Rendering rules
 

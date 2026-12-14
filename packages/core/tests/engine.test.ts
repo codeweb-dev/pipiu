@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from "vitest"
-import { createPipiu, type PlayResult } from "../src"
+import { createDiagnostics } from "../src/presets/diagnostics"
+import type { PlayResult } from "../src"
 
 class NodeStub {
   gain = {
@@ -41,7 +42,7 @@ function setup() {
     return ctx
   })
   vi.stubGlobal("AudioContext", constructor)
-  const engine = createPipiu()
+  const engine = createDiagnostics()
   return { ctx, engine, nodes, sources, constructor }
 }
 function handle(result: PlayResult) {

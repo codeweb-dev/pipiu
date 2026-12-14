@@ -1,4 +1,6 @@
-import { validate, type Definition, type Layer } from "../engine/definition"
+import { createEngine } from "../engine/create"
+import { registry } from "../engine/registry"
+import { type Definition, type Layer } from "../engine/definition"
 import { bounds, settings, type SoundOptions } from "../engine/settings"
 
 const tone: Layer = {
@@ -98,18 +100,6 @@ export const diagnostics = [
   ]),
 ] satisfies Definition[]
 
-const ids = diagnostics.map((sound) => {
-  validate(sound)
-  return sound.id
-})
-if (new Set(ids).size !== ids.length) throw new RangeError("Duplicate sound ID")
-export type SoundId = (typeof ids)[number]
-
-export function resolve(id: SoundId, options: SoundOptions) {
-  const sound = diagnostics[ids.indexOf(id)]
-  if (!sound) throw new RangeError("Unknown sound ID: " + String(id))
-  const config = settings(sound.defaults, options)
-  if (config.waveform && !("waveform" in sound.parameters))
-    throw new TypeError("Noise has no oscillator waveform")
-  return { sound, config }
-}
+export type SoundId = (typeof diagnostics)[number]["id"]
+export const resolve = registry(diagnostics)
+export const createDiagnostics = () => createEngine(resolve)

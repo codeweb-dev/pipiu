@@ -38,22 +38,28 @@ The [workspace](ARCHITECTURE.md) includes a static Next.js shell, strict TypeScr
 
 **Approved by the owner on 2026-12-14.** Approval covers the monorepo, installed dependencies, development infrastructure, token integration, branding assets and validation results.
 
-## [x] 6. Core sound engine — ready for owner review
+## [x] 6. Core sound engine — approved and complete
 
 Implemented [the typed API, lifecycle, synthesis and transport](ENGINE.md) in the private core workspace. Run `pnpm audio` for [local audio review](http://127.0.0.1:4174/). The eight diagnostic examples are temporary. The production routes, design prototypes and React adapter are unchanged.
 
 **Local exit evidence · 2026-12-14**
 
 - The build, Node import traps, separate strict TypeScript consumer, lint, type checking, formatting, proof sync and 12 Vitest tests passed. No new dependency or lockfile change.
-- All 27 Playwright checks passed in Chromium, Firefox and WebKit. Live signals, monitor controls, interruption, bounded overlap, pause, resume, resource cleanup and offline buffers passed alongside all 12 existing site checks. See [the signal and package measurements](ENGINE.md#local-verification--2026-12-14).
+- All 27 Playwright checks passed in Chromium, Firefox and WebKit. Live signals, monitor controls, interruption, bounded overlap, pause, resume, resource cleanup and offline buffers passed alongside all 12 existing site checks. See [the signal and package measurements](ENGINE.md#phase-6-verification--2026-12-14).
 - Human listening and physical-device behavior remain unverified. No production presets, React hooks, WAV pipeline or website integration were added.
 
-**Awaiting owner approval and diagnostic listening review.** Stop here before Phase 7.
+**Approved by the owner on 2026-12-14.** Approval covers the engine, public API, diagnostics, synthesis architecture, resource management and validation results.
 
-## [ ] 7. Original sound presets
+## [ ] 7. Original sound presets — technically ready for listening review
 
-- Design and audition each [catalog entry](SOUND_GUIDELINES.md). Add metadata, tags and typed IDs. Test offline buffers and refine timing and levels.
-- **Exit** — 24 distinct presets, four per group, pass signal checks and recorded listening review. Paired actions are distinguishable. Update actual durations and descriptions.
+Implemented [24 original procedural presets](CATALOG.md), four per category. Their [typed metadata and constraints](ENGINE.md) match the approved briefs. The eight diagnostic definitions stay internal. Start `pnpm audio` for [sound review](http://127.0.0.1:4174/catalog.html) and follow the [listening guide](LISTENING.md).
+
+**Local exit evidence · 2026-12-14**
+
+- Build, ESM import, formatting, lint, strict type checking, design sync, 37 unit checks and 39 Playwright checks passed. The three desktop engines exercised live playback, signal quality at 44.1 and 48 kHz, transport, review tools and regressions in the original harness and site.
+- [Signal results](CATALOG.md) and [package size](ENGINE.md#core-build-sizes-in-bytes) cover production defaults and the change from Phase 6. No dependencies, samples or public pages were added.
+
+**Awaiting personal owner listening approval.** Record refinements or explicit acceptance of the complete set before Phase 8. Physical hardware, mobile interruptions and sustained listening comfort still require review.
 
 ## [ ] 8. Website implementation
 

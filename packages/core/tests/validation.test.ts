@@ -1,12 +1,12 @@
 import { expect, test } from "vitest"
-import { createPipiu, type Configuration, type SoundOptions } from "../src"
+import { type Configuration, type SoundOptions } from "../src"
 import { validate, type Layer } from "../src/engine/definition"
 import { envelope, seconds } from "../src/engine/schedule"
 import { bounds } from "../src/engine/settings"
-import { diagnostics, resolve } from "../src/presets/diagnostics"
+import { createDiagnostics, diagnostics, resolve } from "../src/presets/diagnostics"
 
 test("configuration validates atomically and never requires audio", async () => {
-  const engine = createPipiu()
+  const engine = createDiagnostics()
   expect(engine.available()).toBe(false)
   expect(await engine.initialize()).toBe("unavailable")
   expect(engine.configuration).toEqual({
@@ -34,8 +34,8 @@ test("configuration validates atomically and never requires audio", async () => 
 })
 
 test("public input is strict before any allocation, including unsupported IDs and keys", () => {
-  const engine = createPipiu()
-  // @ts-expect-error Production presets are not defined yet.
+  const engine = createDiagnostics()
+  // @ts-expect-error Production presets are unavailable in the diagnostic registry.
   expect(() => engine.play("click")).toThrow(/Unknown sound/)
   for (const options of [
     null,
