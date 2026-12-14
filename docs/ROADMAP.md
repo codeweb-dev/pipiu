@@ -18,16 +18,25 @@ Prepared [component specifications and validation](components/README.md), [seman
 
 **Approved by the owner on 2026-12-14.** Keep the local component set and tokens. Use compact sound cards, immediate replay for short cues and pause and resume in Playground.
 
-## [x] 4. High-fidelity UI design — ready for owner review
+## [x] 4. High-fidelity UI design — approved and complete
 
 Prepared the [interactive prototype](pages/review.html) and [review guide and evidence](pages/README.md) for Landing Page, Sound Library, Playground and Documentation. The local design review covers P1–P6 and P9 in both themes, including 320px, tablet, desktop, enlarged text and failure recovery. The Starter quota still blocks Figma. Playback and export are simulations.
 
-**Exit review pending** — approve or revise the pages and transport behavior before Phase 5. No production scaffolding, engine or downloadable audio yet.
+**Approved by the owner on 2026-12-14.** The four local pages, layouts, branding, mascot, components and interaction designs are the visual reference for production. Keep immediate restart for short cues and pause and resume in Playground.
 
-## [ ] 5. Project scaffolding
+## [x] 5. Project scaffolding — ready for owner review
 
-- Confirm MIT copyright details, package boundaries and adapter peer versions. Check current stable tool compatibility and package names. Initialize version control if needed and authorized, workspace, static app shell, strict TS, package builds and test scripts.
-- **Exit** — clean frozen installation, type checks, package builds and static shell build succeed. Document actual commands and verify dependency direction.
+The [workspace](ARCHITECTURE.md) includes a static Next.js shell, strict TypeScript, two private ESM libraries, shared UI and JSON-generated styles. [Setup and commands](../README.md) cover a frozen install and local checks. The [licensing notes](LICENSING.md) separate exported sounds, branding and fonts from MIT code.
+
+**Local exit evidence · 2026-12-14**
+
+- A clean temporary checkout of the source files passed frozen installation using the local package cache. Verified all workspace links. ESLint, formatting, strict type checks, the design proof sync check and three Vitest tests passed. Both empty ESM entry points and declarations built. Node imported both packages without browser globals. A strict NodeNext TypeScript consumer resolved the built declarations.
+- Development returned HTTP 200 on all four routes. Static export passed 12 Playwright checks across Chromium 160, Firefox 162 and WebKit 27.2. Coverage includes deep links, font loading, SVGs, theme switching, keyboard focus, reduced motion and 320, 768, 1024 and 1440px layouts.
+- CI is configured locally. A hosted run, release packaging, physical devices and assistive technology are unverified. There is no playback, catalog implementation, editor or WAV export. See the [open decisions](DECISIONS.md) for rights and package names.
+
+**Tooling notes.** The first install logged slow registry requests. The final frozen run passed without retries. In a terminal the local pnpm 11 launcher reported using Node to start the pinned pnpm 12 executable. Next lists its disabled agent upgrade prompt under experiments. Playwright’s workers can report a harmless terminal color conflict when both NO_COLOR and FORCE_COLOR are set. Firefox uses a separate test home on macOS 27 to avoid the protected system profile directory.
+
+**Awaiting owner approval.** Stop here before Phase 6.
 
 ## [ ] 6. Core sound engine
 

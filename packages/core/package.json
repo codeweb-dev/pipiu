@@ -1,0 +1,21 @@
+{
+  "name": "pipiu",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --platform neutral --format esm --dts --clean",
+    "typecheck": "tsc --noEmit"
+  }
+}

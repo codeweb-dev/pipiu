@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@pipiu/ui/styles.css";
+@source "../../../packages/ui/src";
+
+.skip {
+  z-index: 1;
+  position: absolute;
+  top: var(--space-8);
+  left: var(--layout-margin);
+  padding: var(--space-12);
+  background: var(--color-surface);
+}
+
+header,
+nav {
+  gap: var(--space-12);
+}
+header {
+  padding-block: var(--space-16);
+}
+nav {
+  column-gap: var(--space-24);
+}
+header a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target);
+  min-height: var(--target);
+}
+nav a {
+  @apply font-button text-button;
+  text-underline-offset: var(--space-4);
+}
+nav a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+}
+main {
+  padding-block: var(--space-40);
+}
+main p {
+  margin-top: var(--space-12);
+  color: var(--color-secondary-text);
+}
+main img {
+  margin: var(--space-16);
+}
+.dark-art,
+[data-theme="dark"] .light-art {
+  display: none;
+}
+[data-theme="dark"] .dark-art {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .light-art {
+    display: none;
+  }
+  :root:not([data-theme]) .dark-art {
+    display: block;
+  }
+}

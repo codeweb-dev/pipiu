@@ -1,0 +1,24 @@
+{
+  "name": "@pipiu/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:assets": "node scripts/prepare.ts",
+    "dev": "pnpm prepare:assets && next dev --hostname 127.0.0.1",
+    "build": "pnpm prepare:assets && next build",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@pipiu/react": "workspace:*",
+    "@pipiu/ui": "workspace:*",
+    "next": "16.5.1",
+    "pipiu": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5"
+  }
+}

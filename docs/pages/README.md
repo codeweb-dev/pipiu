@@ -1,6 +1,6 @@
 # Pipiu · Phase 4 review
 
-**Ready for owner review.** Open [review.html](review.html) from disk with the surrounding docs folders intact. No server, installation or account is required. The header switches theme, mute and preview volume. Use Menu on a phone. The Pipiu mark returns home.
+**Approved by the owner on 2026-12-14.** Open [review.html](review.html) from disk with the surrounding docs folders intact. No server, installation or account is required. The header switches theme, mute and preview volume. Use Menu on a phone. The Pipiu mark returns home.
 
 This is a silent design prototype. Waveforms are illustrative. WAV actions show preparation, success or failure without writing files. Copy uses your clipboard when available. Package names, code and settings are proposals. The Figma Starter quota blocked design-system discovery on 2026-12-14. No canvas changes were made.
 
@@ -40,4 +40,4 @@ Tested the local file with the installed Playwright runtime and headless Chromiu
 
 Still unverified are browser-level zoom, screen readers, other engines, physical devices and clipboard permissions. Audio quality, actual pause scheduling, WAV integrity and working package examples require later phases. Listening and real-device review remain release gates.
 
-**Owner decision** — approve the four pages and the playback behavior or request revisions. Phase 5 has not started.
+Use this approved local proof as the visual source of truth for website implementation in Phase 8.
