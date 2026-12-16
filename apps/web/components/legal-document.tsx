@@ -29,7 +29,7 @@ export function LegalExternalLink({ href, children }: { href: string; children: 
       target="_blank"
       rel="noopener noreferrer"
       onClick={(event) => playUi("click", event)}
-      className="group inline-flex items-center gap-0.5 font-medium text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+      className="group inline-flex items-center gap-0.5 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
     >
       {children}
       <ArrowUpRight
@@ -70,18 +70,13 @@ export function LegalDocument({
   return (
     <article className="legal-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
       <header>
-        <h1
-          tabIndex={-1}
-          className="font-sans text-[20px] leading-tight font-semibold tracking-[-0.02em] text-foreground"
-        >
+        <h1 tabIndex={-1} className="text-foreground">
           {title}
         </h1>
-        <p className="mt-1.5 font-sans text-[13px] leading-normal tracking-[-0.008em] text-muted-foreground">
+        <p className="mt-1.5 text-muted-foreground">
           Last updated <time dateTime={updatedDateTime}>{updatedLabel}</time>
         </p>
-        <p className="mt-4 font-sans text-[14.5px] leading-[1.65] tracking-[-0.01em] text-secondary-text">
-          {intro}
-        </p>
+        <p className="mt-4 text-secondary-text">{intro}</p>
       </header>
 
       <Collapsible
@@ -93,7 +88,7 @@ export function LegalDocument({
           <button
             ref={triggerRef}
             type="button"
-            className="group flex min-h-[32px] w-full cursor-pointer items-center justify-between gap-3 text-left font-sans text-[13.5px] font-medium tracking-[-0.01em] text-foreground"
+            className="group flex min-h-9 w-full cursor-pointer items-center justify-between gap-3 text-left text-foreground"
           >
             <span>Plain-language summary</span>
             <ChevronRight
@@ -106,7 +101,7 @@ export function LegalDocument({
           </button>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <ul className="mt-3 grid list-disc gap-1.5 border-t border-black/[0.06] pt-3 pl-4 font-sans text-[13.5px] leading-[1.6] tracking-[-0.008em] text-secondary-text">
+          <ul className="mt-3 grid list-disc gap-1.5 border-t border-black/[0.06] pt-3 pl-4 text-secondary-text">
             {summary.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -128,7 +123,7 @@ export function LegalDocument({
                 ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
               window.history.replaceState(null, "", `#${section.id}`)
             }}
-            className="inline-flex min-h-[32px] items-center rounded-full border border-black/[0.06] bg-[#F5F5F5] px-3 py-1 font-sans text-[13px] font-medium tracking-[-0.008em] text-secondary-text no-underline transition-colors duration-150 hover:border-black/[0.1] hover:bg-[#ECECEC] hover:text-foreground"
+            className="inline-flex min-h-9 items-center rounded-full border border-black/[0.06] bg-[#F5F5F5] px-3.5 py-1 text-secondary-text no-underline transition-colors duration-150 hover:border-black/[0.1] hover:bg-[#ECECEC] hover:text-foreground"
           >
             {section.title}
           </a>
@@ -138,12 +133,8 @@ export function LegalDocument({
       <div className="mt-9 grid gap-9 border-t border-black/[0.06] pt-9">
         {sections.map((section) => (
           <section key={section.id} id={section.id} tabIndex={-1} className="grid min-w-0 gap-3">
-            <h2 className="font-sans text-[15px] leading-snug font-semibold tracking-[-0.015em] text-foreground">
-              {section.title}
-            </h2>
-            <div className="grid gap-3 font-sans text-[14.5px] leading-[1.65] tracking-[-0.01em] text-secondary-text">
-              {section.content}
-            </div>
+            <h2 className="text-foreground">{section.title}</h2>
+            <div className="grid gap-3 text-secondary-text">{section.content}</div>
           </section>
         ))}
       </div>
@@ -153,7 +144,7 @@ export function LegalDocument({
           href={relatedLink.href}
           onNavigate={stop}
           onClick={(event) => playUi("tap", event)}
-          className="group inline-flex min-h-[36px] items-center gap-1.5 font-sans text-[14px] font-medium tracking-[-0.01em] text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+          className="group inline-flex min-h-9 items-center gap-1.5 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
         >
           {relatedLink.label}
           <ArrowRight
@@ -169,7 +160,7 @@ export function LegalDocument({
             const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
             window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
           }}
-          className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 font-sans text-[14px] tracking-[-0.01em] text-muted-foreground transition-colors duration-150 hover:text-foreground"
+          className="inline-flex min-h-9 cursor-pointer items-center gap-1 text-muted-foreground transition-colors duration-150 hover:text-foreground"
         >
           Back to top
         </button>

@@ -116,7 +116,7 @@ export function Contents({
               key={id}
               href={`#${id}`}
               onClick={(event) => playUi("tap", event)}
-              className="inline-flex h-8 shrink-0 items-center rounded-full border border-black/[0.07] bg-[#F5F5F5] px-3 font-sans text-[13px] font-medium whitespace-nowrap tracking-[-0.008em] text-secondary-text no-underline transition-[color,background-color,border-color,transform] duration-150 hover:border-black/[0.12] hover:bg-[#ECECEC] hover:text-foreground active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
+              className="inline-flex min-h-9 shrink-0 items-center rounded-full border border-black/[0.07] bg-[#F5F5F5] px-3.5 py-1 whitespace-nowrap text-secondary-text no-underline transition-[color,background-color,border-color,transform] duration-150 hover:border-black/[0.12] hover:bg-[#ECECEC] hover:text-foreground active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               {label}
             </a>
@@ -171,10 +171,10 @@ export function Contents({
                   }
                 }}
                 className={cn(
-                  "flex w-full cursor-pointer items-center gap-2.5 py-0.5 text-left font-sans text-[13.5px] tracking-[-0.01em] transition-colors",
+                  "flex w-full cursor-pointer items-center gap-2.5 py-0.5 text-left transition-colors",
                   isOpen || hasActive
-                    ? "font-medium text-foreground"
-                    : "font-normal text-muted-foreground hover:text-foreground",
+                    ? "font-semibold text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Icon
@@ -201,10 +201,10 @@ export function Contents({
                           playUi("tap", event)
                         }}
                         className={cn(
-                          "font-sans text-[13.5px] leading-snug tracking-[-0.01em] no-underline transition-colors",
+                          "no-underline transition-colors",
                           isActive
-                            ? "font-medium text-foreground"
-                            : "font-normal text-muted-foreground hover:text-foreground",
+                            ? "text-foreground"
+                            : "text-muted-foreground hover:text-foreground",
                         )}
                       >
                         {item.label}

@@ -74,13 +74,10 @@ export function PlaygroundView({
   return (
     <div className="playground-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1
-          tabIndex={-1}
-          className="font-sans text-[20px] leading-tight font-semibold tracking-[-0.02em] text-foreground"
-        >
+        <h1 tabIndex={-1} className="text-foreground">
           Playground
         </h1>
-        <div className="inline-flex max-w-full items-center gap-2 text-[13px] font-medium text-muted-foreground">
+        <div className="inline-flex max-w-full items-center gap-2 text-muted-foreground">
           <span id="playground-sound-label">Sound</span>
           <Select
             value={sound.id}
@@ -105,7 +102,7 @@ export function PlaygroundView({
             <SelectTrigger
               ref={soundTriggerRef}
               aria-labelledby="playground-sound-label"
-              className="h-9 w-40 max-w-full rounded-full border-black/[0.08] bg-[#FAFAFA] pr-3 pl-3.5 text-[13.5px] font-medium text-foreground hover:border-black/[0.14]"
+              className="w-44 max-w-full rounded-full border-black/[0.08] bg-[#FAFAFA] pr-3 pl-4 text-foreground hover:border-black/[0.14]"
             >
               <SelectValue />
             </SelectTrigger>
@@ -119,12 +116,12 @@ export function PlaygroundView({
           </Select>
         </div>
       </div>
-      <p className="mt-1.5 font-sans text-[14.5px] leading-[1.55] tracking-[-0.01em] text-secondary-text">
+      <p className="mt-1.5 text-secondary-text">
         Shape pitch, timing, envelope, and spatial position, then copy the code or download a WAV.
       </p>
       {unknown && (
         <p
-          className="mt-3 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-2 text-[13px] text-secondary-text"
+          className="mt-3 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-2 text-secondary-text"
           role="status"
         >
           That sound isn’t in the library. Showing {sound.name}.
@@ -132,7 +129,7 @@ export function PlaygroundView({
       )}
       <Editor key={sound.id} sound={sound} ready={Boolean(choose)} />
       <Link
-        className="return group mt-7 -ml-3 inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-sans text-[13.5px] font-medium text-muted-foreground no-underline transition-[color,background-color,transform] duration-150 hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+        className="return group mt-7 -ml-3 inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1.5 text-muted-foreground no-underline transition-[color,background-color,transform] duration-150 hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
         href={`/sounds/#${sound.id}`}
         onClick={(event) => {
           stop()
@@ -222,19 +219,15 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
             </span>
             <div className="min-w-0">
               <div className="flex items-baseline gap-2">
-                <span className="truncate font-sans text-[15px] leading-5 font-semibold tracking-[-0.015em] text-foreground">
-                  {sound.name}
-                </span>
+                <span className="truncate font-semibold text-foreground">{sound.name}</span>
                 <h2 id="preview" className="sr-only">
                   Preview
                 </h2>
               </div>
-              <p className="mt-0.5 truncate font-sans text-[13px] leading-snug text-muted-foreground">
-                {sound.description}
-              </p>
+              <p className="mt-0.5 truncate text-muted-foreground">{sound.description}</p>
             </div>
           </div>
-          <span className="duration shrink-0 rounded-full border border-black/[0.06] bg-background px-2.5 py-1 font-sans text-[12px] font-medium text-secondary-text tabular-nums">
+          <span className="duration shrink-0 rounded-full border border-black/[0.06] bg-background px-3 py-1 text-secondary-text tabular-nums">
             {showOriginal && "Original · "}
             {duration} ms
           </span>
@@ -281,7 +274,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
             <Button
               variant="outline"
               size="sm"
-              className="h-8 rounded-full border-black/[0.08] bg-background px-3 text-[13px] font-medium shadow-none hover:bg-[#F3F3F3]"
+              className="rounded-full border-black/[0.08] bg-background px-3.5 shadow-none hover:bg-[#F3F3F3]"
               disabled={state !== "paused" && !(state === "playing" && current?.canPause)}
               onClick={() => (state === "paused" ? void resume() : pause())}
             >
@@ -300,7 +293,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
             <Button
               variant="outline"
               size="sm"
-              className="h-8 rounded-full border-black/[0.08] bg-background px-3 text-[13px] font-medium shadow-none hover:bg-[#F3F3F3]"
+              className="rounded-full border-black/[0.08] bg-background px-3.5 shadow-none hover:bg-[#F3F3F3]"
               disabled={!active}
               onClick={(event) => {
                 stop()
@@ -313,7 +306,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 rounded-full px-3 text-[13px] font-medium text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground"
+              className="rounded-full px-3.5 text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground"
               disabled={!ready}
               onClick={() => listen(true)}
             >
@@ -322,7 +315,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
           </div>
 
           <div
-            className="status editor-status text-[12px] text-muted-foreground"
+            className="status editor-status text-muted-foreground"
             id="editor-status"
             role="status"
           >
@@ -350,9 +343,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
 
       <section className="mt-8 border-t border-black/[0.06] pt-7">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-sans text-[15px] font-semibold tracking-[-0.015em] text-foreground">
-            Use {sound.name}
-          </h2>
+          <h2 className="text-foreground">Use {sound.name}</h2>
           <div className="flex flex-wrap items-center justify-end gap-2.5">
             <WavDownload sound={sound} options={options} disabled={!ready} />
           </div>

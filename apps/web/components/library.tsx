@@ -94,16 +94,10 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
     <div className="sounds-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-baseline gap-2">
-          <h1
-            tabIndex={-1}
-            className="font-sans text-[20px] leading-tight font-semibold tracking-[-0.02em] text-foreground"
-          >
+          <h1 tabIndex={-1} className="text-foreground">
             Sound library
           </h1>
-          <span
-            className="text-[13.5px] font-normal text-muted-foreground tabular-nums"
-            aria-hidden="true"
-          >
+          <span className="text-muted-foreground tabular-nums" aria-hidden="true">
             {matches.length === sounds.length
               ? sounds.length
               : `${matches.length} / ${sounds.length}`}
@@ -164,7 +158,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
         </div>
       </div>
 
-      <p className="mt-1.5 font-sans text-[14.5px] leading-[1.55] tracking-[-0.01em] text-secondary-text">
+      <p className="mt-1.5 text-secondary-text">
         Tap any sound to preview. Copy the call, customize it, or download a WAV.
       </p>
 
@@ -188,7 +182,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
               playUi("error", event)
             }
           }}
-          className="h-10 rounded-full border-black/[0.08] bg-[#FAFAFA] pr-9 pl-10 text-[14.5px] tracking-[-0.01em] shadow-none transition-[border-color,background-color] duration-150 placeholder:text-muted-foreground hover:border-black/[0.14] focus-visible:bg-background"
+          className="h-10 rounded-full border-black/[0.08] bg-[#FAFAFA] pr-9 pl-10 shadow-none transition-[border-color,background-color] duration-150 placeholder:text-muted-foreground hover:border-black/[0.14] focus-visible:bg-background"
         />
         {query && (
           <IconButton
@@ -228,7 +222,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                     }
                   }}
                   className={cn(
-                    "choice inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium whitespace-nowrap tracking-[-0.008em] transition-[color,background-color,border-color,transform] duration-150 select-none active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
+                    "choice inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1 whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 select-none active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
                     active
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-black/[0.07] bg-[#F5F5F5] text-secondary-text hover:border-black/[0.12] hover:bg-[#ECECEC] hover:text-foreground",
@@ -259,7 +253,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                   <span>{name}</span>
                   <span
                     className={cn(
-                      "text-[12px] tabular-nums",
+                      "tabular-nums",
                       active ? "text-primary-foreground/70" : "text-muted-foreground",
                     )}
                   >
@@ -309,16 +303,12 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
 
       {matches.length === 0 && (
         <div className="mt-5 rounded-2xl border border-black/[0.07] bg-[#FAFAFA]/60 px-6 py-12 text-center">
-          <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-foreground">
-            No matching sounds
-          </h2>
-          <p className="mt-1 text-[13.5px] text-muted-foreground">
-            Try a shorter name or clear your filters.
-          </p>
+          <h2 className="text-foreground">No matching sounds</h2>
+          <p className="mt-1 text-muted-foreground">Try a shorter name or clear your filters.</p>
           <Button
             variant="outline"
             size="sm"
-            className="mt-4 h-9 rounded-full border-black/[0.09] px-4 text-[13.5px]"
+            className="mt-4 rounded-full border-black/[0.09] px-4"
             onClick={(event) => {
               playUi("deselect", event)
               clear("")

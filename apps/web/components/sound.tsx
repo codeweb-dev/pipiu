@@ -105,7 +105,7 @@ export function SoundIcon({ id }: { id: SoundId }) {
 
 export function Duration({ sound }: { sound: Preset }) {
   return (
-    <span className="duration text-[12px] leading-4 text-muted-foreground tabular-nums">
+    <span className="duration text-muted-foreground tabular-nums">
       {sound.defaults.duration} ms
     </span>
   )
@@ -276,24 +276,16 @@ export function SoundCard({
             </span>
           </Button>
         </TooltipTrigger>
-        <TooltipContent
-          sideOffset={6}
-          className="rounded-lg px-2.5 py-1 font-sans text-[12.5px] font-medium shadow-sm"
-        >
+        <TooltipContent sideOffset={6} className="rounded-lg shadow-sm">
           {label}
         </TooltipContent>
       </Tooltip>
 
       <div className="sounds-identity min-w-0">
-        <h3
-          id={title}
-          className="truncate font-sans text-[14.5px] leading-5 font-medium tracking-[-0.012em] text-foreground"
-        >
+        <h3 id={title} className="truncate font-semibold text-foreground">
           {sound.name}
         </h3>
-        <p className="mt-0.5 truncate font-sans text-[13px] leading-[1.45] tracking-[-0.008em] text-muted-foreground">
-          {sound.description}
-        </p>
+        <p className="mt-0.5 truncate text-muted-foreground">{sound.description}</p>
       </div>
 
       <div className="sounds-preview min-w-0">
@@ -302,9 +294,7 @@ export function SoundCard({
       </div>
 
       <span
-        className={
-          isNotice ? "sounds-status text-[12px] leading-4 text-muted-foreground" : "sr-only"
-        }
+        className={isNotice ? "sounds-status text-muted-foreground" : "sr-only"}
         id={output}
         role="status"
       >
@@ -312,7 +302,7 @@ export function SoundCard({
       </span>
 
       <div className="sounds-footer">
-        <span className="sounds-category text-[12px] text-muted-foreground">{sound.category}</span>
+        <span className="sounds-category text-muted-foreground">{sound.category}</span>
         <div className="actions">
           <Tooltip>
             <TooltipTrigger asChild>

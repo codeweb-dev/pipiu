@@ -183,18 +183,15 @@ export function SpatialPreview({
     <section className="spatial-settings mt-7 grid gap-4" aria-labelledby="spatial-heading">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-          <h2
-            id="spatial-heading"
-            className="font-sans text-[15px] font-semibold tracking-[-0.015em] text-foreground"
-          >
+          <h2 id="spatial-heading" className="text-foreground">
             Spatial position
           </h2>
-          <span className="text-[12.5px] text-muted-foreground">{sound.spatial.label}</span>
+          <span className="text-muted-foreground">{sound.spatial.label}</span>
         </div>
         <Button
           variant="ghost"
           size="sm"
-          className="group h-8 rounded-full px-3 text-[13px] text-muted-foreground hover:bg-[#F3F3F3] hover:text-foreground"
+          className="group rounded-full px-3 text-muted-foreground hover:bg-[#F3F3F3] hover:text-foreground"
           disabled={disabled || !canReset}
           onClick={(event) => {
             onReset()
@@ -245,25 +242,25 @@ export function SpatialPreview({
           aria-hidden="true"
         />
         <span
-          className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 text-[11px] font-medium tracking-[-0.005em] text-muted-foreground/75"
+          className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 text-muted-foreground/75"
           aria-hidden="true"
         >
           Up
         </span>
         <span
-          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 text-[11px] font-medium tracking-[-0.005em] text-muted-foreground/75"
+          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 text-muted-foreground/75"
           aria-hidden="true"
         >
           Down
         </span>
         <span
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[11px] font-medium tracking-[-0.005em] text-muted-foreground/75"
+          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground/75"
           aria-hidden="true"
         >
           Left
         </span>
         <span
-          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[11px] font-medium tracking-[-0.005em] text-muted-foreground/75"
+          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground/75"
           aria-hidden="true"
         >
           Right
@@ -296,13 +293,10 @@ export function SpatialPreview({
           return (
             <div key={key} className="editor-field grid gap-1.5">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor={id} className="text-[13.5px] font-medium text-foreground">
+                <label htmlFor={id} className="text-foreground">
                   {label}
                 </label>
-                <span
-                  className="text-[13px] font-medium text-muted-foreground tabular-nums"
-                  aria-hidden="true"
-                >
+                <span className="text-muted-foreground tabular-nums" aria-hidden="true">
                   {format(value)}
                 </span>
               </div>

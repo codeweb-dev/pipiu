@@ -58,13 +58,10 @@ export function PlaygroundSettings({
     return (
       <div key={key} className="editor-field grid gap-1.5">
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor={id} className="text-[13.5px] font-medium text-foreground">
+          <label htmlFor={id} className="text-foreground">
             {label}
           </label>
-          <span
-            className="text-[13px] font-medium text-muted-foreground tabular-nums"
-            aria-hidden="true"
-          >
+          <span className="text-muted-foreground tabular-nums" aria-hidden="true">
             {format(value)}
           </span>
         </div>
@@ -91,16 +88,13 @@ export function PlaygroundSettings({
   return (
     <section className="editor-settings mt-7 grid gap-4" aria-labelledby="settings">
       <div className="flex items-center justify-between gap-3">
-        <h2
-          id="settings"
-          className="font-sans text-[15px] font-semibold tracking-[-0.015em] text-foreground"
-        >
+        <h2 id="settings" className="text-foreground">
           Customize {sound.name}
         </h2>
         <Button
           variant="ghost"
           size="sm"
-          className="group h-8 rounded-full px-3 text-[13px] text-muted-foreground hover:bg-[#F3F3F3] hover:text-foreground"
+          className="group rounded-full px-3 text-muted-foreground hover:bg-[#F3F3F3] hover:text-foreground"
           disabled={!change || !Object.keys(options).length}
           onClick={(event) => {
             change?.({})
@@ -130,7 +124,7 @@ export function PlaygroundSettings({
             ref={advancedTriggerRef}
             variant="ghost"
             size="sm"
-            className="group -ml-2.5 h-8 rounded-full px-2.5 text-[13.5px] font-medium text-secondary-text hover:bg-[#F3F3F3] hover:text-foreground"
+            className="group -ml-2.5 rounded-full px-2.5 text-secondary-text hover:bg-[#F3F3F3] hover:text-foreground"
           >
             <ChevronRight
               className="size-4 text-muted-foreground transition-transform duration-150 group-data-[state=open]:rotate-90 motion-reduce:transition-none"
@@ -142,10 +136,7 @@ export function PlaygroundSettings({
         <CollapsibleContent className="grid gap-4 pt-3">
           {shapes && (
             <div className="grid gap-2">
-              <label
-                htmlFor="editor-waveform"
-                className="text-[13.5px] font-medium text-foreground"
-              >
+              <label htmlFor="editor-waveform" className="text-foreground">
                 Waveform
               </label>
               <Select
@@ -171,7 +162,7 @@ export function PlaygroundSettings({
                   ref={waveformTriggerRef}
                   id="editor-waveform"
                   aria-describedby="waveform-help"
-                  className="h-9 w-full rounded-xl border-black/[0.08] bg-[#FAFAFA] text-[13.5px] hover:border-black/[0.14]"
+                  className="w-full rounded-xl border-black/[0.08] bg-[#FAFAFA] hover:border-black/[0.14]"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -186,20 +177,20 @@ export function PlaygroundSettings({
                     ))}
                 </SelectContent>
               </Select>
-              <small id="waveform-help" className="text-xs text-muted-foreground">
+              <small id="waveform-help" className="text-muted-foreground">
                 Sine sounds softer. Triangle sounds brighter.
               </small>
             </div>
           )}
           {advanced.map(control)}
-          <small className="text-xs text-muted-foreground">
+          <small className="text-muted-foreground">
             Attack fades in. Decay lowers the volume to the sustain level. Release fades out. Each
             note fits these stages into its duration.
           </small>
         </CollapsibleContent>
       </Collapsible>
 
-      <small className="text-xs text-muted-foreground">
+      <small className="text-muted-foreground">
         Sound volume changes your WAV and code. Use the speaker at the top to mute previews.
       </small>
     </section>

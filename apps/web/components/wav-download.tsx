@@ -119,7 +119,7 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
         <Button
           ref={buttonRef}
           variant="default"
-          className="group/wav h-9 rounded-full px-4 text-[13.5px] font-medium shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+          className="group/wav rounded-full px-4 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
           aria-busy={busy}
           disabled={disabled}
           onClick={() => void download()}

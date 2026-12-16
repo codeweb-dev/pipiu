@@ -6,7 +6,7 @@ import { Toggle as TogglePrimitive } from "radix-ui"
 import { cn } from "../../lib/utils"
 
 const toggleVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-[color,box-shadow,background-color,border-color,transform] duration-150 ease-[var(--motion-ease-out)] select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md text-base leading-6 font-medium tracking-normal whitespace-nowrap transition-[color,box-shadow,background-color,border-color,transform] duration-150 ease-[var(--motion-ease-out)] select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -18,8 +18,8 @@ const toggleVariants = cva(
           "bg-transparent text-muted-foreground hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm",
       },
       size: {
-        default: "h-9 min-w-9 px-2.5",
-        sm: "h-8 min-w-8 px-2 text-[13px]",
+        default: "min-h-9 min-w-9 px-2.5 py-1.5",
+        sm: "min-h-8 min-w-8 px-2 py-1",
         icon: "size-8 rounded-md",
         "icon-round": "size-8 rounded-full",
       },

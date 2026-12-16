@@ -44,7 +44,7 @@ export function PipiuLogo({ playing }: { playing?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2" data-playing={playing || undefined}>
       <PipiuMark />
-      <span className="font-sans text-[15px] leading-none font-semibold tracking-[-0.02em] text-foreground">
+      <span className="font-sans text-base leading-6 font-semibold tracking-normal text-foreground">
         Pipiu
       </span>
     </span>

@@ -130,7 +130,7 @@ h2 {
   @apply font-h2 text-h2;
 }
 h3 {
-  @apply font-h4 text-h4;
+  @apply font-h3 text-h3;
 }
 p {
   color: var(--color-secondary-text);
@@ -506,7 +506,7 @@ input[type="search"]::-webkit-search-cancel-button {
   flex: none;
 }
 .sounds-collection.list .sounds-preview .duration {
-  min-width: 44px;
+  min-width: 58px;
   text-align: right;
 }
 .sounds-collection.list .sounds-status {
@@ -618,8 +618,6 @@ input[type="search"]::-webkit-search-cancel-button {
   grid-column: 1 / -1;
   justify-self: end;
   text-align: right;
-  font-size: 12px;
-  line-height: 16px;
   color: var(--color-muted-text);
 }
 .sounds-collection.list .sounds-item:has(.actions pre) .actions {
@@ -712,7 +710,7 @@ input[type="search"]::-webkit-search-cancel-button {
 @media (min-width: 48rem) {
   .docs-layout {
     display: grid;
-    grid-template-columns: 184px minmax(0, 1fr);
+    grid-template-columns: 210px minmax(0, 1fr);
     column-gap: clamp(2.5rem, 7vw, 5rem);
     align-items: start;
   }
@@ -737,10 +735,9 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--color-muted-text);
   box-shadow: none;
   height: auto;
-  min-height: 28px;
+  min-height: 32px;
   padding-inline: 8px;
   border-radius: var(--radius-full);
-  font-size: 13px;
 }
 @media (hover: hover) {
   .docs-page :is(.framework-copy, .docs-copy) button:hover {
@@ -849,7 +846,6 @@ input[type="search"]::-webkit-search-cancel-button {
     gap: var(--space-4);
     padding: var(--space-8) 2px;
     border-radius: var(--radius-md);
-    font-size: 0.75rem;
     overflow-wrap: normal;
   }
   .pad-tile svg {

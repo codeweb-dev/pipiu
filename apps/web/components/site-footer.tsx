@@ -97,7 +97,7 @@ export function SiteFooter() {
             <PipiuLogo playing={preview?.state === "playing"} />
           </Link>
 
-          <div className="mt-3 max-w-[300px] font-sans text-[14.5px] leading-[1.55] tracking-[-0.01em] text-muted-foreground">
+          <div className="mt-3 max-w-[340px] text-muted-foreground">
             24 playful UI sounds that bring your interfaces to life.
           </div>
 
@@ -105,7 +105,7 @@ export function SiteFooter() {
             <Button
               asChild
               variant="secondary"
-              className="group h-10 rounded-full border border-black/[0.06] bg-[#F3F3F3] px-5 font-sans text-[14px] font-medium tracking-[-0.01em] text-foreground shadow-none transition-[background-color,border-color,transform] duration-150 hover:border-black/[0.1] hover:bg-[#EAEAEA] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
+              className="group min-h-10 rounded-full border border-black/[0.06] bg-[#F3F3F3] px-5 text-foreground shadow-none transition-[background-color,border-color,transform] duration-150 hover:border-black/[0.1] hover:bg-[#EAEAEA] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               <Link
                 href="/sounds/"
@@ -134,7 +134,7 @@ export function SiteFooter() {
                 <div key={column.id} className="min-w-0">
                   <div
                     id={column.id}
-                    className="flex items-center gap-2 font-sans text-[13.5px] leading-none font-medium tracking-[-0.01em] text-foreground"
+                    className="flex items-center gap-2 font-semibold text-foreground"
                   >
                     <Icon className="size-3.5 shrink-0 text-foreground/85" aria-hidden="true" />
                     <span>{column.title}</span>
@@ -149,7 +149,7 @@ export function SiteFooter() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(event) => playUi("click", event)}
-                              className="group inline-flex w-fit items-center gap-1 py-0.5 font-sans text-[13.5px] leading-[1.4] tracking-[-0.01em] text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+                              className="group inline-flex w-fit items-center gap-1 py-0.5 text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                             >
                               {item.label}
                               <ArrowUpRight
@@ -174,9 +174,9 @@ export function SiteFooter() {
                               if (!isCurrent) playUi("tap", event)
                             }}
                             className={cn(
-                              "inline-flex w-fit items-center py-0.5 font-sans text-[13.5px] leading-[1.4] tracking-[-0.01em] no-underline transition-[color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
+                              "inline-flex w-fit items-center py-0.5 no-underline transition-[color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                               isCurrent
-                                ? "font-medium text-foreground"
+                                ? "text-foreground"
                                 : "text-muted-foreground hover:text-foreground",
                             )}
                           >
@@ -191,10 +191,9 @@ export function SiteFooter() {
             })}
           </nav>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-sans text-[13px] leading-normal tracking-[-0.01em] text-muted-foreground sm:mt-14">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted-foreground sm:mt-14">
             <span>
-              © 2026 Pipiu by{" "}
-              <span className="font-medium text-secondary-text">Allen Labrague</span>
+              © 2026 Pipiu by <span className="text-secondary-text">Allen Labrague</span>
             </span>
             <span>Made to be heard.</span>
           </div>

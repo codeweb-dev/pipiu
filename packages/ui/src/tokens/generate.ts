@@ -22,7 +22,10 @@ export function tokenCss() {
     vars.set("text-" + name, t.size / 16 + "rem")
     vars.set("text-" + name + "--font-weight", t.weight)
     vars.set("text-" + name + "--line-height", t.lineHeight / t.size)
-    vars.set("text-" + name + "--letter-spacing", t.letterSpacing / 16 + "rem")
+    vars.set(
+      "text-" + name + "--letter-spacing",
+      t.letterSpacing === 0 ? "normal" : t.letterSpacing / 16 + "rem",
+    )
   }
   for (const size of base.space) vars.set("space-" + size, px(size))
   for (const group of ["radius", "border", "icon"] as const) {

@@ -34,7 +34,7 @@ export function CodeBlock({
       tabIndex={0}
       aria-label={label}
       className={cn(
-        "m-0 rounded-md border border-border bg-muted/40 p-4 font-mono text-[13px] leading-[21px] tracking-[-0.006em] text-foreground",
+        "m-0 rounded-md border border-border bg-muted/40 p-4 font-code text-code text-foreground",
         className,
       )}
     >

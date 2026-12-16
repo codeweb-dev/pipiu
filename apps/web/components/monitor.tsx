@@ -121,7 +121,7 @@ export function SoundToggle() {
           onPressedChange={(nextOn) => toggleSound(nextOn, toggleRef.current)}
           aria-label={soundOn ? "Sound on. Turn sound off" : "Sound off. Turn sound on"}
           className={cn(
-            "h-8 rounded-full px-2.5 text-[13.5px] font-medium tracking-[-0.01em] shadow-none transition-[color,background-color,border-color,transform] duration-150 min-[480px]:px-3",
+            "min-h-9 rounded-full px-2.5 py-1.5 shadow-none transition-[color,background-color,border-color,transform] duration-150 min-[480px]:px-3",
             "border-black/[0.08] bg-muted/70 text-muted-foreground hover:border-black/[0.12] hover:bg-muted hover:text-foreground",
             "data-[state=on]:border-black/[0.08] data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:hover:border-black/[0.14] data-[state=on]:hover:bg-muted/60",
           )}
@@ -136,7 +136,7 @@ export function SoundToggle() {
           <span className="hidden min-[480px]:inline">{soundOn ? "Sound on" : "Sound off"}</span>
         </Toggle>
       </TooltipTrigger>
-      <TooltipContent sideOffset={6} className="rounded-lg px-2.5 py-1 text-[12.5px]">
+      <TooltipContent sideOffset={6} className="rounded-lg">
         {soundOn ? "Turn sound off" : "Turn sound on"}
       </TooltipContent>
     </Tooltip>

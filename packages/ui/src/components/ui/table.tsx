@@ -9,7 +9,10 @@ function Table({ className, ...props }: ComponentProps<"table">) {
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-top border-collapse text-sm", className)}
+        className={cn(
+          "w-full caption-top border-collapse text-base leading-6 font-medium tracking-normal",
+          className,
+        )}
         {...props}
       />
     </div>
@@ -74,7 +77,7 @@ function TableCaption({ className, ...props }: ComponentProps<"caption">) {
     <caption
       data-slot="table-caption"
       className={cn(
-        "border-b border-border px-3 py-2.5 text-left text-sm font-medium text-foreground",
+        "border-b border-border px-3 py-2.5 text-left text-base leading-6 font-medium tracking-normal text-foreground",
         className,
       )}
       {...props}

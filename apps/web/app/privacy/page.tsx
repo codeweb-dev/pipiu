@@ -61,13 +61,13 @@ const sections: readonly LegalSection[] = [
           </TableCaption>
           <TableHeader className="bg-transparent [&_tr]:border-black/[0.06]">
             <TableRow className="border-black/[0.06] hover:bg-transparent">
-              <TableHead scope="col" className="pl-0 text-[13px] font-medium text-muted-foreground">
+              <TableHead scope="col" className="pl-0 text-muted-foreground">
                 Key
               </TableHead>
-              <TableHead scope="col" className="text-[13px] font-medium text-muted-foreground">
+              <TableHead scope="col" className="text-muted-foreground">
                 Purpose
               </TableHead>
-              <TableHead scope="col" className="pr-0 text-[13px] font-medium text-muted-foreground">
+              <TableHead scope="col" className="pr-0 text-muted-foreground">
                 Stored values
               </TableHead>
             </TableRow>
@@ -76,28 +76,24 @@ const sections: readonly LegalSection[] = [
             <TableRow className="border-black/[0.06] hover:bg-transparent">
               <th
                 scope="row"
-                className="py-3 pr-3 pl-0 text-left align-top font-mono text-[13px] font-normal text-foreground"
+                className="py-3 pr-3 pl-0 text-left align-top font-code text-code text-foreground"
               >
                 pipiu-preview
               </th>
-              <TableCell className="py-3 align-top text-[13.5px]">
-                Persists preview audio controls
-              </TableCell>
-              <TableCell className="py-3 pr-0 align-top text-[13.5px]">
+              <TableCell className="py-3 align-top">Persists preview audio controls</TableCell>
+              <TableCell className="py-3 pr-0 align-top">
                 <code>muted</code> boolean and preview <code>volume</code> (0–1)
               </TableCell>
             </TableRow>
             <TableRow className="border-black/[0.06] hover:bg-transparent">
               <th
                 scope="row"
-                className="py-3 pr-3 pl-0 text-left align-top font-mono text-[13px] font-normal text-foreground"
+                className="py-3 pr-3 pl-0 text-left align-top font-code text-code text-foreground"
               >
                 pipiu-playground
               </th>
-              <TableCell className="py-3 align-top text-[13.5px]">
-                Saves per-preset Playground edits
-              </TableCell>
-              <TableCell className="py-3 pr-0 align-top text-[13.5px]">
+              <TableCell className="py-3 align-top">Saves per-preset Playground edits</TableCell>
+              <TableCell className="py-3 pr-0 align-top">
                 Schema <code>version</code> and validated sound parameter overrides
               </TableCell>
             </TableRow>
@@ -106,8 +102,8 @@ const sections: readonly LegalSection[] = [
         <p>
           If <code>localStorage</code> is blocked or unavailable, Pipiu falls back to temporary
           in-memory preferences for the current visit. You can clear saved sound edits per preset
-          with the Playground <strong className="font-medium text-foreground">Reset</strong> button
-          or clear both keys at any time through your browser&apos;s site-data settings.
+          with the Playground <strong className="font-semibold text-foreground">Reset</strong>{" "}
+          button or clear both keys at any time through your browser&apos;s site-data settings.
         </p>
       </>
     ),
@@ -118,21 +114,21 @@ const sections: readonly LegalSection[] = [
     content: (
       <ul className="grid list-disc gap-2 pl-5">
         <li>
-          <strong className="font-medium text-foreground">Cookies:</strong> Pipiu sets no
+          <strong className="font-semibold text-foreground">Cookies:</strong> Pipiu sets no
           first-party or third-party cookies in application code.
         </li>
         <li>
-          <strong className="font-medium text-foreground">Analytics and tracking:</strong> Pipiu
+          <strong className="font-semibold text-foreground">Analytics and tracking:</strong> Pipiu
           does not include analytics, advertising, or cross-site tracking scripts.
         </li>
         <li>
-          <strong className="font-medium text-foreground">Self-hosted fonts:</strong> The Geist and
-          IBM Plex Mono fonts are served directly from Pipiu&apos;s own static assets (
+          <strong className="font-semibold text-foreground">Self-hosted fonts:</strong> The Geist
+          and IBM Plex Mono fonts are served directly from Pipiu&apos;s own static assets (
           <code>/fonts/</code>), so loading pages does not contact external font providers.
         </li>
         <li>
-          <strong className="font-medium text-foreground">Clipboard access:</strong> Clicking a Copy
-          button writes the selected code snippet to your clipboard using{" "}
+          <strong className="font-semibold text-foreground">Clipboard access:</strong> Clicking a
+          Copy button writes the selected code snippet to your clipboard using{" "}
           <code>navigator.clipboard.writeText()</code>. Pipiu never reads your clipboard.
         </li>
       </ul>
@@ -150,7 +146,7 @@ const sections: readonly LegalSection[] = [
           microphone access, records audio, or uploads sound settings.
         </p>
         <p>
-          When you click <strong className="font-medium text-foreground">Download WAV</strong>,
+          When you click <strong className="font-semibold text-foreground">Download WAV</strong>,
           Pipiu renders the sound locally at 44.1 kHz, 16-bit PCM (stereo when native spatial audio
           is active, or mono when spatial audio is disabled), creates a temporary in-memory{" "}
           <code>Blob</code> URL (<code>URL.createObjectURL</code>) to trigger the file download, and
@@ -167,13 +163,13 @@ const sections: readonly LegalSection[] = [
     content: (
       <ul className="grid list-disc gap-2 pl-5">
         <li>
-          <strong className="font-medium text-foreground">GitHub:</strong> Pipiu links to its source
-          repository on{" "}
+          <strong className="font-semibold text-foreground">GitHub:</strong> Pipiu links to its
+          source repository on{" "}
           <LegalExternalLink href="https://github.com/codeweb-dev/pipiu">GitHub</LegalExternalLink>.
           If you follow an external link, GitHub&apos;s own privacy policy governs your visit.
         </li>
         <li>
-          <strong className="font-medium text-foreground">Static hosting logs:</strong> When the
+          <strong className="font-semibold text-foreground">Static hosting logs:</strong> When the
           static site is served over the internet, the hosting provider delivering the files may
           automatically process standard technical request metadata (such as IP address, timestamp,
           requested path, and user agent) for delivery, reliability, and security.

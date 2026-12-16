@@ -43,7 +43,7 @@ export function Frameworks({
               <TabsTrigger
                 key={item}
                 value={item}
-                className="h-auto flex-none rounded-none border-0 bg-transparent p-0 font-sans text-[13.5px] font-normal text-muted-foreground shadow-none hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:font-medium data-[state=active]:text-foreground data-[state=active]:shadow-none"
+                className="h-auto flex-none rounded-none border-0 bg-transparent p-0 text-muted-foreground shadow-none hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none"
               >
                 {item}
               </TabsTrigger>
@@ -58,7 +58,7 @@ export function Frameworks({
             <CodeBlock
               label={item + " button example"}
               text={examples[item]}
-              className="rounded-2xl border border-black/[0.06] bg-[#F6F6F7] px-5 py-4 text-[13.5px] leading-[1.65]"
+              className="rounded-2xl border border-black/[0.06] bg-[#F6F6F7] px-5 py-4"
             />
           </TabsContent>
         ))}
@@ -75,10 +75,10 @@ export function Frameworks({
             <TabsList
               ref={listRef}
               aria-label="Integration"
-              className="h-8 flex-wrap rounded-full bg-[#F3F3F3] p-0.5"
+              className="min-h-10 flex-wrap rounded-full bg-[#F3F3F3] p-0.5"
             >
               {languages.map((item) => (
-                <TabsTrigger key={item} value={item} className="rounded-full px-3 text-[13px]">
+                <TabsTrigger key={item} value={item} className="rounded-full px-3">
                   {item}
                 </TabsTrigger>
               ))}

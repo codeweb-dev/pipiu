@@ -44,7 +44,7 @@ const sections: readonly LegalSection[] = [
       <>
         <p>
           Pipiu&apos;s source code and accompanying technical documentation are licensed under the{" "}
-          <strong className="font-medium text-foreground">MIT License</strong> (
+          <strong className="font-semibold text-foreground">MIT License</strong> (
           <code>Copyright (c) 2026 Pipiu contributors</code>, subject to final release notice
           confirmation). Under the MIT License, you may use, copy, modify, merge, publish,
           distribute, sublicense, and sell copies of the software, provided that the copyright
@@ -53,8 +53,8 @@ const sections: readonly LegalSection[] = [
         </p>
         <p>
           Third-party dependencies retain their own licenses. The website self-hosts the{" "}
-          <strong className="font-medium text-foreground">Geist</strong> and{" "}
-          <strong className="font-medium text-foreground">IBM Plex Mono</strong> typefaces
+          <strong className="font-semibold text-foreground">Geist</strong> and{" "}
+          <strong className="font-semibold text-foreground">IBM Plex Mono</strong> typefaces
           unmodified under the SIL Open Font License 1.1 (with &ldquo;Plex&rdquo; as a reserved font
           name); their respective license notices are preserved alongside the font files.
         </p>
@@ -72,7 +72,7 @@ const sections: readonly LegalSection[] = [
         </p>
         <ul className="grid list-disc gap-2 pl-5">
           <li>
-            <strong className="font-medium text-foreground">
+            <strong className="font-semibold text-foreground">
               Personal and commercial projects:
             </strong>{" "}
             You may use, edit, and include sounds exported from Pipiu in personal and commercial
@@ -80,12 +80,14 @@ const sections: readonly LegalSection[] = [
             distribute those sounds as part of your projects.
           </li>
           <li>
-            <strong className="font-medium text-foreground">Modification:</strong> You may adjust
+            <strong className="font-semibold text-foreground">Modification:</strong> You may adjust
             synthesis settings (such as pitch, duration, envelope, waveform, and spatial position)
             in Pipiu or edit exported WAV files to fit your project.
           </li>
           <li>
-            <strong className="font-medium text-foreground">Redistribution and attribution:</strong>{" "}
+            <strong className="font-semibold text-foreground">
+              Redistribution and attribution:
+            </strong>{" "}
             If you distribute Pipiu&apos;s source code or synthesis engine, the MIT License
             copyright and permission notice still applies to that code. Separate terms for
             standalone sound packs, resale or redistribution of raw audio files on their own, and

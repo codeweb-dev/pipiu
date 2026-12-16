@@ -103,10 +103,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       </span>
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent
-                    sideOffset={6}
-                    className="rounded-lg px-2.5 py-1 font-sans text-[12.5px] font-medium shadow-sm"
-                  >
+                  <TooltipContent sideOffset={6} className="rounded-lg shadow-sm">
                     {sound.name}
                   </TooltipContent>
                 </Tooltip>
@@ -116,7 +113,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
         </TooltipProvider>
 
         <div
-          className="mt-3 flex min-h-6 items-center justify-between gap-3 font-sans text-[13.5px] leading-5 tracking-[-0.008em] text-muted-foreground"
+          className="mt-3 flex min-h-8 items-center justify-between gap-3 text-muted-foreground"
           role="status"
           aria-live="polite"
         >
@@ -151,7 +148,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     type="button"
                     aria-label={`Code snippet for ${selection.name}`}
                     onPointerEnter={onIconHover}
-                    className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-2.5 text-[12px] font-medium text-muted-foreground transition-[color,background-color,border-color,transform] duration-150 hover:border-black/[0.13] hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                    className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3 py-1 text-muted-foreground transition-[color,background-color,border-color,transform] duration-150 hover:border-black/[0.13] hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                   >
                     <Code2 className="size-3" aria-hidden="true" />
                     Code
@@ -159,9 +156,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                 </PopoverTrigger>
                 <PopoverContent align="end" sideOffset={8} className="w-80 p-3">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="font-sans text-[12.5px] font-medium text-foreground">
-                      {selection.name}
-                    </span>
+                    <span className="font-semibold text-foreground">{selection.name}</span>
                     <div className="flex items-center gap-1">
                       <Link
                         href={playgroundHref(selection.id)}
@@ -169,7 +164,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                           setCodeOpen(false)
                           playUi("tap", event)
                         }}
-                        className="inline-flex h-7 items-center gap-1 rounded-full px-2 font-sans text-[12px] font-medium text-muted-foreground no-underline transition-colors hover:bg-[#F3F3F3] hover:text-foreground"
+                        className="inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 py-1 text-muted-foreground no-underline transition-colors hover:bg-[#F3F3F3] hover:text-foreground"
                       >
                         <SlidersHorizontal className="size-3" aria-hidden="true" />
                         Customize
@@ -181,7 +176,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       />
                     </div>
                   </div>
-                  <pre className="m-0 overflow-x-auto rounded-xl border border-black/[0.06] bg-[#FAFAFA] px-3 py-2 font-mono text-[12px] leading-[1.55] text-foreground">
+                  <pre className="m-0 overflow-x-auto rounded-xl border border-black/[0.06] bg-[#FAFAFA] px-3 py-2 font-code text-code text-foreground">
                     <code className="border-0 bg-transparent p-0">{playCode(selection.id)}</code>
                   </pre>
                 </PopoverContent>
@@ -192,25 +187,20 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
       </section>
 
       <section className="home-copy mt-8 sm:mt-10" aria-label="Introduction">
-        <h1
-          tabIndex={-1}
-          className="font-sans text-[16px] leading-[1.65] font-normal tracking-[-0.012em] text-secondary-text"
-        >
+        <h1 tabIndex={-1} className="font-medium text-secondary-text">
           <strong className="font-semibold text-foreground">Little sounds. Big feelings.</strong> A
           collection of 24 playful UI sounds that bring your interfaces to life.
         </h1>
-        <p className="mt-4 font-sans text-[16px] leading-[1.65] font-normal tracking-[-0.012em] text-secondary-text">
+        <p className="mt-4 text-secondary-text">
           Preview, customize, and download sounds for your next project.
         </p>
-        <p className="mt-4 font-sans text-[16px] leading-[1.65] font-normal tracking-[-0.012em] text-secondary-text">
-          Make every interaction feel a little more human.
-        </p>
+        <p className="mt-4 text-secondary-text">Make every interaction feel a little more human.</p>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Button
             asChild
             variant="default"
-            className="h-10 rounded-full px-5 font-sans text-[15px] font-medium tracking-[-0.01em] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+            className="min-h-10 rounded-full px-5 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
           >
             <Link href="/sounds/" onClick={(event) => playUi("click", event)}>
               Browse sounds
@@ -219,7 +209,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           <Button
             asChild
             variant="outline"
-            className="h-10 rounded-full border-black/[0.09] bg-background px-5 font-sans text-[15px] font-medium tracking-[-0.01em] text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-black/[0.15] hover:bg-muted/80"
+            className="min-h-10 rounded-full border-black/[0.09] bg-background px-5 text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-black/[0.15] hover:bg-muted/80"
           >
             <Link
               href={selection ? playgroundHref(selection.id) : "/playground/"}

@@ -76,8 +76,8 @@ export function Header() {
                   }}
                   className={
                     isCurrent
-                      ? "inline-flex min-h-[34px] items-center rounded-full bg-muted/90 px-2.5 py-1.5 font-sans text-[14px] leading-none font-medium tracking-[-0.01em] text-foreground no-underline transition-[color,background-color,transform] duration-150 active:scale-[0.97] sm:px-3"
-                      : "inline-flex min-h-[34px] items-center rounded-full px-2.5 py-1.5 font-sans text-[14px] leading-none font-normal tracking-[-0.01em] text-muted-foreground no-underline transition-[color,background-color,transform] duration-150 hover:bg-muted/80 hover:text-foreground active:scale-[0.97] sm:px-3"
+                      ? "inline-flex min-h-9 items-center rounded-full bg-muted/90 px-2.5 py-1.5 font-sans text-base leading-6 font-medium tracking-normal text-foreground no-underline transition-[color,background-color,transform] duration-150 active:scale-[0.97] sm:px-3"
+                      : "inline-flex min-h-9 items-center rounded-full px-2.5 py-1.5 font-sans text-base leading-6 font-medium tracking-normal text-muted-foreground no-underline transition-[color,background-color,transform] duration-150 hover:bg-muted/80 hover:text-foreground active:scale-[0.97] sm:px-3"
                   }
                 >
                   {label}
@@ -132,7 +132,7 @@ export function Header() {
         ref={triggerRef}
         variant="outline"
         size="sm"
-        className="mobile-menu-trigger h-9 gap-1.5 px-3"
+        className="mobile-menu-trigger min-h-10 gap-1.5 px-3"
         aria-expanded={menuOpen}
         aria-controls="main-nav"
         onClick={(event) => {

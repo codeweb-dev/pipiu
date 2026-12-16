@@ -26,7 +26,7 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "group inline-flex h-9 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-black/[0.08] bg-[#FAFAFA] px-3.5 text-sm font-medium whitespace-nowrap text-foreground shadow-none transition-[color,background-color,border-color,transform] duration-150 ease-[var(--motion-ease-out)] select-none hover:border-black/[0.14] hover:bg-[#F5F5F5] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 data-[placeholder]:text-muted-foreground data-[state=open]:border-black/[0.18] data-[state=open]:bg-background motion-reduce:transition-none motion-reduce:active:scale-100 [&_span]:truncate [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "group inline-flex min-h-10 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-black/[0.08] bg-[#FAFAFA] px-3.5 py-2 text-base leading-6 font-medium tracking-normal whitespace-nowrap text-foreground shadow-none transition-[color,background-color,border-color,transform] duration-150 ease-[var(--motion-ease-out)] select-none hover:border-black/[0.14] hover:bg-[#F5F5F5] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 data-[placeholder]:text-muted-foreground data-[state=open]:border-black/[0.18] data-[state=open]:bg-background motion-reduce:transition-none motion-reduce:active:scale-100 [&_span]:truncate [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
       )}
       {...props}
@@ -118,7 +118,10 @@ function SelectLabel({ className, ...props }: ComponentProps<typeof SelectPrimit
   return (
     <SelectPrimitive.Label
       data-slot="select-label"
-      className={cn("px-2.5 py-1.5 text-xs font-medium text-muted-foreground", className)}
+      className={cn(
+        "px-2.5 py-1.5 text-base leading-6 font-medium tracking-normal text-muted-foreground",
+        className,
+      )}
       {...props}
     />
   )
@@ -133,7 +136,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-pointer items-center rounded-lg py-1.5 pr-8 pl-2.5 text-[13.5px] font-medium tracking-[-0.008em] text-foreground outline-none select-none transition-colors duration-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-[#F5F5F5] data-[highlighted]:text-foreground",
+        "relative flex w-full cursor-pointer items-center rounded-lg py-1.5 pr-8 pl-2.5 text-base leading-6 font-medium tracking-normal text-foreground outline-none select-none transition-colors duration-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-[#F5F5F5] data-[highlighted]:text-foreground",
         className,
       )}
       {...props}

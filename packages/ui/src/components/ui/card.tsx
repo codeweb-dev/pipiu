@@ -28,7 +28,7 @@ function CardTitle({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("text-base leading-none font-semibold tracking-tight", className)}
+      className={cn("text-base leading-6 font-semibold tracking-normal", className)}
       {...props}
     />
   )
@@ -38,7 +38,10 @@ function CardDescription({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn(
+        "text-base leading-6 font-medium tracking-normal text-muted-foreground",
+        className,
+      )}
       {...props}
     />
   )
