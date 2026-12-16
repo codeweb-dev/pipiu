@@ -4,7 +4,6 @@ import Link from "next/link"
 import type { CSSProperties } from "react"
 import {
   ArrowLeft,
-  Badge,
   Bell,
   Bubbles,
   Button,
@@ -71,6 +70,33 @@ const icons = {
   message: MessageCircle,
 } satisfies Record<SoundId, typeof Play>
 
+export const tileMotion: Record<SoundId, "tap" | "pop" | "nudge" | "shake"> = {
+  click: "tap",
+  tap: "tap",
+  hover: "tap",
+  pop: "pop",
+  success: "pop",
+  error: "shake",
+  warning: "shake",
+  complete: "pop",
+  open: "nudge",
+  close: "nudge",
+  back: "nudge",
+  swipe: "nudge",
+  "toggle-on": "tap",
+  "toggle-off": "tap",
+  select: "tap",
+  deselect: "tap",
+  sparkle: "pop",
+  bubble: "pop",
+  heart: "pop",
+  achievement: "pop",
+  notification: "shake",
+  send: "nudge",
+  receive: "nudge",
+  message: "shake",
+}
+
 export function SoundIcon({ id }: { id: SoundId }) {
   const Icon = icons[id]
   return <Icon aria-hidden="true" />
@@ -78,7 +104,7 @@ export function SoundIcon({ id }: { id: SoundId }) {
 
 export function Duration({ sound }: { sound: Preset }) {
   return (
-    <span className="duration text-[13px] leading-[18px] text-muted-foreground tabular-nums">
+    <span className="duration text-[12px] leading-4 text-muted-foreground tabular-nums">
       {sound.defaults.duration} ms
     </span>
   )
@@ -200,59 +226,109 @@ export function SoundCard({
 }) {
   const title = "title-" + sound.id
   const output = "preview-" + sound.id
+  const label = playLabel(sound.name, preview)
+  const isPlaying = preview?.state === "playing"
+  const isNotice =
+    preview?.state === "muted" ||
+    preview?.state === "blocked" ||
+    preview?.state === "unavailable" ||
+    preview?.state === "interrupted" ||
+    preview?.state === "failed" ||
+    preview?.state === "disposed"
+
   return (
     <article
-      className={cn("card group")}
+      className={cn("card sounds-item group cursor-pointer")}
       id={sound.id}
       data-state={preview?.state}
       aria-labelledby={title}
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest("a, button, pre, input")) return
+        onPlay()
+      }}
     >
-      <div className="identity">
-        <span className="tile">
-          <SoundIcon id={sound.id} />
-        </span>
-        <div className="info min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3
-              id={title}
-              className="text-[15px] leading-5 font-semibold tracking-[-0.012em] text-foreground"
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="secondary"
+            size="icon"
+            className={cn(
+              "play sounds-tile relative size-10 shrink-0 rounded-xl border border-black/[0.06] bg-[#FAFAFA] p-0 text-[#262626] shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.12] hover:bg-[#F3F3F3] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.94]",
+              !isPlaying &&
+                "group-hover:border-black/[0.12] group-hover:bg-[#F3F3F3] group-hover:text-foreground",
+              isPlaying &&
+                "border-primary bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:border-primary hover:bg-primary hover:text-primary-foreground",
+            )}
+            aria-label={label}
+            aria-describedby={output}
+            data-state={preview?.state}
+            data-motion={tileMotion[sound.id]}
+            onClick={onPlay}
+          >
+            <span
+              key={preview?.request ?? 0}
+              className="home-tile-icon inline-flex items-center justify-center"
             >
-              {sound.name}
-            </h3>
-            <Badge variant="secondary">{sound.category}</Badge>
-          </div>
-          <p className="mt-0.5 text-sm text-secondary-text">{sound.description}</p>
-          <span className="tags text-xs text-muted-foreground">{sound.tags.join(" · ")}</span>
-        </div>
+              <SoundIcon id={sound.id} />
+            </span>
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent
+          sideOffset={6}
+          className="rounded-lg px-2.5 py-1 font-sans text-[12.5px] font-medium shadow-sm"
+        >
+          {label}
+        </TooltipContent>
+      </Tooltip>
+
+      <div className="sounds-identity min-w-0">
+        <h3
+          id={title}
+          className="truncate font-sans text-[14.5px] leading-5 font-medium tracking-[-0.012em] text-foreground"
+        >
+          {sound.name}
+        </h3>
+        <p className="mt-0.5 truncate font-sans text-[13px] leading-[1.45] tracking-[-0.008em] text-muted-foreground">
+          {sound.description}
+        </p>
       </div>
-      <div className="listen min-w-0">
-        <div className="transport flex items-center gap-3">
-          <PlayButton sound={sound} preview={preview} describedBy={output} onPlay={onPlay} />
-          <Waveform id={sound.id} preview={preview} duration={sound.defaults.duration} />
-          <Duration sound={sound} />
-        </div>
-        <span className="status text-xs text-muted-foreground" id={output} role="status">
-          {status}
-        </span>
+
+      <div className="sounds-preview min-w-0">
+        <Waveform id={sound.id} preview={preview} duration={sound.defaults.duration} />
+        <Duration sound={sound} />
       </div>
-      <div className="actions">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Link
-              className={cn(
-                buttonVariants({ variant: "ghost", size: "sm" }),
-                "edit justify-start text-secondary-text hover:text-foreground",
-              )}
-              href={playgroundHref(sound.id)}
-              aria-label={`Customize ${sound.name}`}
-            >
-              <SlidersHorizontal className="size-4" aria-hidden="true" /> <span>Customize</span>
-            </Link>
-          </TooltipTrigger>
-          <TooltipContent>Open in Playground</TooltipContent>
-        </Tooltip>
-        <CodeCopy iconOnly label={`Copy ${sound.name} code`} text={playCode(sound.id)} />
-        <WavDownload sound={sound} iconOnly />
+
+      <span
+        className={
+          isNotice ? "sounds-status text-[12px] leading-4 text-muted-foreground" : "sr-only"
+        }
+        id={output}
+        role="status"
+      >
+        {status}
+      </span>
+
+      <div className="sounds-footer">
+        <span className="sounds-category text-[12px] text-muted-foreground">{sound.category}</span>
+        <div className="actions">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "icon-sm" }),
+                  "edit rounded-full text-muted-foreground hover:text-foreground",
+                )}
+                href={playgroundHref(sound.id)}
+                aria-label={`Customize ${sound.name}`}
+              >
+                <SlidersHorizontal className="size-4" aria-hidden="true" />
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent>Open in Playground</TooltipContent>
+          </Tooltip>
+          <CodeCopy iconOnly label={`Copy ${sound.name} code`} text={playCode(sound.id)} />
+          <WavDownload sound={sound} iconOnly />
+        </div>
       </div>
     </article>
   )

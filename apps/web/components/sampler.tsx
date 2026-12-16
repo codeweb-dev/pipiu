@@ -4,36 +4,9 @@ import Link from "next/link"
 import { useState } from "react"
 import { usePipiu } from "@pipiu/react"
 import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, cn } from "@pipiu/ui"
-import type { Preset, SoundId } from "pipiu"
+import type { Preset } from "pipiu"
 import { playgroundHref } from "../lib/sounds"
-import { SoundIcon, playbackText, playLabel } from "./sound"
-
-const tileMotion: Record<SoundId, "tap" | "pop" | "nudge" | "shake"> = {
-  click: "tap",
-  tap: "tap",
-  hover: "tap",
-  pop: "pop",
-  success: "pop",
-  error: "shake",
-  warning: "shake",
-  complete: "pop",
-  open: "nudge",
-  close: "nudge",
-  back: "nudge",
-  swipe: "nudge",
-  "toggle-on": "tap",
-  "toggle-off": "tap",
-  select: "tap",
-  deselect: "tap",
-  sparkle: "pop",
-  bubble: "pop",
-  heart: "pop",
-  achievement: "pop",
-  notification: "shake",
-  send: "nudge",
-  receive: "nudge",
-  message: "shake",
-}
+import { SoundIcon, playbackText, playLabel, tileMotion } from "./sound"
 
 export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const [selection, select] = useState<Preset>()

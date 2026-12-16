@@ -7,7 +7,9 @@ import { ArrowUpRight } from "@pipiu/ui"
 export function SiteFooter() {
   const path = usePathname()
 
-  if (path === "/") {
+  const isMinimal = path === "/" || path.replace(/\/$/, "") === "/sounds"
+
+  if (isMinimal) {
     return (
       <footer className="home-footer mt-auto w-full">
         <div className="mx-auto flex w-full max-w-[640px] items-center justify-between gap-4 px-5 pt-14 pb-10 sm:px-6 sm:pt-16 sm:pb-12">

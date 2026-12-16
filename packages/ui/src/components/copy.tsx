@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { Check, Copy } from "lucide-react"
 import { cn } from "../lib/utils"
 import { Button, CodeBlock, IconButton } from "./actions"
@@ -18,6 +18,13 @@ export function CodeCopy({
   children?: ReactNode
 }) {
   const [status, setStatus] = useState<"ready" | "copying" | "copied" | "manual">("ready")
+
+  useEffect(() => {
+    if (status !== "copied") return
+    const timer = window.setTimeout(() => setStatus("ready"), 1800)
+    return () => window.clearTimeout(timer)
+  }, [status])
+
   async function copy() {
     if (status === "copying") return
     setStatus("copying")
@@ -80,7 +87,10 @@ export function CodeCopy({
       ) : (
         button
       )}
-      <div className={status === "ready" ? "sr-only" : "result"} role="status">
+      <div
+        className={status === "ready" || (iconOnly && status !== "manual") ? "sr-only" : "result"}
+        role="status"
+      >
         {status === "copying" && "Copying…"}
         {status === "copied" && "Copied to clipboard."}
         {status === "manual" && "Clipboard unavailable. Select and copy this code."}

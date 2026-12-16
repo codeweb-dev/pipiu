@@ -26,30 +26,44 @@ export function Header() {
     stop()
   }
 
-  if (path === "/") {
+  const isMinimal = path === "/" || path.replace(/\/$/, "") === "/sounds"
+
+  if (isMinimal) {
     return (
-      <header className="home-header mx-auto flex w-full max-w-[640px] items-center justify-between gap-3 px-5 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-10">
+      <header className="home-header mx-auto flex w-full max-w-[640px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-10">
         <Link
           href="/"
           aria-label="Pipiu home"
-          aria-current="page"
+          aria-current={path === "/" ? "page" : undefined}
           onNavigate={navigate}
           className="group inline-flex min-h-[44px] shrink-0 items-center rounded-full py-1 text-foreground no-underline"
         >
           <PipiuLogo playing={preview?.state === "playing"} />
         </Link>
-        <div className="flex items-center gap-1 sm:gap-1.5">
-          <nav id="main-nav-home" aria-label="Main" className="flex items-center gap-0.5 sm:gap-1">
-            {routes.map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                onNavigate={navigate}
-                className="inline-flex min-h-[36px] items-center rounded-full px-2.5 py-1.5 font-sans text-[15px] leading-none font-normal tracking-[-0.01em] text-muted-foreground no-underline transition-colors duration-150 hover:bg-muted/80 hover:text-foreground sm:px-3"
-              >
-                {label}
-              </Link>
-            ))}
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+          <nav
+            id="main-nav-home"
+            aria-label="Main"
+            className="flex flex-wrap items-center gap-0.5 sm:gap-1"
+          >
+            {routes.map(([label, href]) => {
+              const isCurrent = path.replace(/\/$/, "") === href.slice(0, -1)
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={isCurrent ? "page" : undefined}
+                  onNavigate={navigate}
+                  className={
+                    isCurrent
+                      ? "inline-flex min-h-[36px] items-center rounded-full bg-muted/80 px-2.5 py-1.5 font-sans text-[15px] leading-none font-medium tracking-[-0.01em] text-foreground no-underline transition-colors duration-150 sm:px-3"
+                      : "inline-flex min-h-[36px] items-center rounded-full px-2.5 py-1.5 font-sans text-[15px] leading-none font-normal tracking-[-0.01em] text-muted-foreground no-underline transition-colors duration-150 hover:bg-muted/80 hover:text-foreground sm:px-3"
+                  }
+                >
+                  {label}
+                </Link>
+              )
+            })}
           </nav>
           <Separator
             orientation="vertical"
