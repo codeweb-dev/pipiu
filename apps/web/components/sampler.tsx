@@ -33,6 +33,7 @@ import {
 import waveforms from "../lib/waveforms.json"
 import { SiteCopy } from "./site-copy"
 import { SoundIcon, Waveform, playLabel, playbackText } from "./sound"
+import { SoundLink } from "./sound-link"
 
 const pitchOptions = [
   { value: 0.8, label: "0.8×" },
@@ -51,10 +52,12 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const [lastCoords, setLastCoords] = useState<SpatialOptions>()
   const [lastSpatial, setLastSpatial] = useState<{ id: SoundId; x: number; seq: number }>()
   const [codeOpen, setCodeOpen] = useState(false)
+  const [introCuePulse, setIntroCuePulse] = useState(0)
+  const [introSpatialStep, setIntroSpatialStep] = useState(0)
   const [pitchWaveform, setPitchWaveform] = useState<{ key: string; bars: number[] }>()
   const codeTriggerRef = useRef<HTMLButtonElement>(null)
 
-  const { play, preview, configuration, configure } = usePipiu()
+  const { play, playCue, stop, preview, configuration, configure } = usePipiu()
   const { playUi, onIconHover } = useUiSound()
 
   const selectedIndex = Math.max(
@@ -136,6 +139,23 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     audition(sounds[nextIndex]!, { pitch: 1, source: event })
   }
 
+  function auditionRandom(event: MouseEvent<HTMLButtonElement>) {
+    const others = sounds.filter((sound) => sound.id !== selected.id)
+    const nextSound = others[Math.floor(Math.random() * others.length)] ?? selected
+    setIntroCuePulse((count) => count + 1)
+    audition(nextSound, { pitch: 1, source: event })
+  }
+
+  function auditionIntroSpatial() {
+    const panValues = [-0.85, 0, 0.85] as const
+    const panX = panValues[introSpatialStep % panValues.length]!
+    setIntroSpatialStep((count) => count + 1)
+    stop()
+    void playCue("pop", {
+      spatial: { x: panX, y: 0, distance: 0.22, intensity: 1 },
+    }).catch(() => {})
+  }
+
   function turnSoundOn() {
     const nextVolume = configuration.volume > 0 ? configuration.volume : 0.4
     configure({ muted: false, volume: nextVolume })
@@ -159,12 +179,102 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
       <section className="home-intro" aria-label="Introduction">
         <h1 tabIndex={-1} className="font-medium text-secondary-text">
           <strong className="font-semibold text-foreground">Little sounds. Big feelings.</strong> A
-          compact sound studio of 24 procedural UI cues—synthesized in real time with native spatial
-          audio.
+          compact sound studio of{" "}
+          <span className="whitespace-nowrap">
+            <span className="inline-flex items-center gap-1.5">
+              <span>24 procedural UI cues</span>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label="Play a random sound cue"
+                    onPointerEnter={onIconHover}
+                    onClick={auditionRandom}
+                    className="inline-flex size-[22px] shrink-0 cursor-pointer items-center justify-center rounded-md border border-black/[0.08] bg-[#F5F5F5] text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.16] hover:bg-[#EFEFEF] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
+                  >
+                    <SoundIcon
+                      id={selected.id}
+                      playId={introCuePulse}
+                      duration={selected.defaults.duration}
+                      className="size-3.5"
+                    />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent sideOffset={6}>Play a random cue</TooltipContent>
+              </Tooltip>
+            </span>
+          </span>{" "}
+          synthesized live with{" "}
+          <span className="whitespace-nowrap">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="text-foreground">native spatial audio</span>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label="Hear native spatial audio pan"
+                    onPointerEnter={onIconHover}
+                    onClick={auditionIntroSpatial}
+                    className="inline-flex h-[22px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/[0.08] bg-[#F5F5F5] px-2 text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.16] hover:bg-[#EFEFEF] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
+                  >
+                    <span
+                      key={introSpatialStep}
+                      aria-hidden="true"
+                      className="inline-flex items-center gap-[2.5px]"
+                    >
+                      <span
+                        className={cn(
+                          "h-[7px] w-[2px] rounded-full bg-foreground",
+                          introSpatialStep > 0 && "intro-wave-bar-1",
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          "h-[12px] w-[2px] rounded-full bg-foreground",
+                          introSpatialStep > 0 && "intro-wave-bar-2",
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          "h-[8px] w-[2px] rounded-full bg-foreground",
+                          introSpatialStep > 0 && "intro-wave-bar-3",
+                        )}
+                      />
+                    </span>
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent sideOffset={6}>Hear spatial pan</TooltipContent>
+              </Tooltip>
+            </span>
+            .
+          </span>
         </h1>
-        <p className="mt-3 text-muted-foreground">
-          Audition any cue below, shape its character in the Playground, then drop it into code or
-          export a WAV.
+        <p className="mt-3.5 text-secondary-text">
+          Audition any sound below, shape its voice in the{" "}
+          <SoundLink
+            cue="tap"
+            href={playgroundHref(selected.id)}
+            className="font-medium text-foreground underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            Playground
+          </SoundLink>
+          , try{" "}
+          <a
+            href="#home-experience-heading"
+            onClick={(event) => playUi("tap", event)}
+            className="font-medium text-foreground underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            live controls
+          </a>
+          , or export{" "}
+          <a
+            href="#home-developer-heading"
+            onClick={(event) => playUi("tap", event)}
+            className="font-medium text-foreground underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            code &amp; WAV
+          </a>
+          .
         </p>
       </section>
 

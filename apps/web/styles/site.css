@@ -1124,4 +1124,30 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) ma
       transform: translateY(0) scale(1);
     }
   }
+  .intro-wave-bar-1,
+  .intro-wave-bar-2,
+  .intro-wave-bar-3 {
+    transform-origin: center;
+    animation: intro-wave-bar 360ms var(--motion-spring-ease);
+  }
+  .intro-wave-bar-2 {
+    animation-delay: 55ms;
+  }
+  .intro-wave-bar-3 {
+    animation-delay: 110ms;
+  }
+  @keyframes intro-wave-bar {
+    0% {
+      transform: scaleY(1);
+    }
+    35% {
+      transform: scaleY(1.55);
+    }
+    70% {
+      transform: scaleY(0.75);
+    }
+    100% {
+      transform: scaleY(1);
+    }
+  }
 }
