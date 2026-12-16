@@ -83,7 +83,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                     />
                     <span>{group.label}</span>
                   </div>
-                  <ul className="grid gap-0.5">
+                  <ul className="grid gap-0.5 pl-6">
                     {group.items.map((item) => {
                       const isCurrent = item.id === activeId
                       return (
@@ -162,7 +162,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                         />
                         <span>{group.label}</span>
                       </div>
-                      <ul className="grid gap-0.5">
+                      <ul className="grid gap-0.5 pl-6">
                         {group.items.map((item) => {
                           const isCurrent = item.id === activeId
                           return (

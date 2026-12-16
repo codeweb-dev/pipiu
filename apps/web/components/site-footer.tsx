@@ -141,7 +141,7 @@ export function SiteFooter() {
                     <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                     <span>{column.title}</span>
                   </div>
-                  <ul aria-labelledby={column.id} className="mt-3 flex flex-col gap-2">
+                  <ul aria-labelledby={column.id} className="mt-3 flex flex-col gap-2 pl-6">
                     {column.links.map((item) => {
                       if (item.external) {
                         return (

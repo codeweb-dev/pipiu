@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { usePipiu } from "@pipiu/react"
+import { cn } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { PreviewPreferencesSync, SoundToggle } from "./monitor"
 import { PipiuLogo } from "./pipiu-logo"
@@ -35,7 +36,10 @@ export function Header() {
         onClick={(event) => {
           if (path !== "/") playUi("tap", event)
         }}
-        className="group inline-flex min-h-[44px] shrink-0 items-center rounded-full py-1 text-foreground no-underline transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+        className={cn(
+          "group inline-flex min-h-[44px] shrink-0 items-center rounded-full py-1 text-foreground no-underline transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
+          isDocs && "pl-2.5",
+        )}
       >
         <PipiuLogo playing={preview?.state === "playing"} />
       </Link>
