@@ -16,8 +16,8 @@ function copy(source: string, directory: string, files: string[]) {
 copy("foundations/brand", "branding", ["wordmark.svg", "lockup.svg", "favicon.svg", "profile.svg"])
 copy("foundations/brand", "mascot", ["happy.svg", "listening.svg", "success.svg"])
 copy("components/fonts", "fonts", [
-  "GoogleSansFlex.woff2",
-  "GoogleSansFlex-OFL.txt",
+  "Geist.woff2",
+  "Geist-OFL.txt",
   "IBMPlexMono.woff2",
   "IBMPlexMono-OFL.txt",
 ])

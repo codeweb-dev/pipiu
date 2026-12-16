@@ -31,7 +31,7 @@ Each row in the group guides inherits the following rules unless it specifies a 
 | Applies to | Construction and behavior |
 | --- | --- |
 | Layout | Mobile, tablet, desktop and wide use [foundation tracks](../foundations/LAYOUT.md). Four tracks per card give 1 / 2 / 3 / 3 columns. Use gray card fill, xl corners and 16px padding. Separate groups with space. No shadow. Gaps are 12 between controls, 24 between groups. Height follows content. Stack before clipping and keep source order. |
-| Type | Use Google Sans Flex bodyMedium and text by default. Use h3 for group headings, h4 for item titles, label for field names, button for commands, secondaryText for explanations and mutedText for metadata. Code uses IBM Plex Mono. Allow names and instructions to wrap. |
+| Type | Use Geist bodyMedium and text by default. Use h3 for group headings, h4 for item titles, label for field names, button for commands, secondaryText for explanations and mutedText for metadata. Code uses IBM Plex Mono. Allow names and instructions to wrap. |
 | Static items | No padding, extra border, radius, motion or tab stop unless specified. A caption or glyph inherits the parent’s state. Reserve rounded silhouettes for meaningful shapes. |
 | Interactive items | Native semantics and visible labels first. Targets at least 44 × 44 including associated labels. Default → fine-pointer hover → held press → release or cancel. Use a 1px interactiveBorder for essential edges. Press keeps width and switches to strongBorder over pressed. Use onSecondary on hover and pressed. |
 | Focus and selection | Tab in reading order. Focus-visible adds a 2px focusRing at a 3px host-colored offset independent of hover or checked state. Never clip it. Mark selection with a check, outline, position or underline and programmatic state. Enter follows links. Enter or Space activates buttons. Escape dismisses overlays. |
@@ -53,7 +53,7 @@ Each row in the group guides inherits the following rules unless it specifies a 
 
 Local file URLs can block JSON requests. [sync.py](sync.py) generates [token CSS](tokens.css) and [catalog and pose data](data.js) for both proofs. Both also use the same [component styles](components.css) and [controls](components.js). Edit the sources, then run `python3 docs/components/sync.py` from the root. Run `python3 docs/components/sync.py --check` to verify references and freshness without writing. It uses the Python standard library. Do not edit generated data by hand.
 
-The [approved SVGs](../BRANDING.md) supply all brand artwork. The sheet includes unmodified Google Fonts Latin WOFF2 resources for [Google Sans Flex](../foundations/TYPOGRAPHY.md) and [IBM Plex Mono](https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2) with their [Google Sans Flex notice](fonts/GoogleSansFlex-OFL.txt) and [IBM notice](fonts/IBMPlexMono-OFL.txt). No Apple fonts are included.
+The [approved SVGs](../BRANDING.md) supply all brand artwork. The sheet includes unmodified Google Fonts Latin WOFF2 resources for [Geist](../foundations/TYPOGRAPHY.md) and [IBM Plex Mono](https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2) with their [Geist notice](fonts/Geist-OFL.txt) and [IBM notice](fonts/IBMPlexMono-OFL.txt). No Apple fonts are included.
 
 ### Figma transfer plan
 

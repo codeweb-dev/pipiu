@@ -16,4 +16,4 @@ The MIT grant excludes the Pipiu name as a mark, custom lettering, logo, favicon
 
 ## Fonts
 
-Google Sans Flex and IBM Plex Mono are bundled unmodified under the SIL Open Font License 1.1. Preserve the [Google Sans Flex](components/fonts/GoogleSansFlex-OFL.txt) and [IBM Plex Mono](components/fonts/IBMPlexMono-OFL.txt) notices. Plex is a reserved font name. No Apple fonts are bundled.
+Geist and IBM Plex Mono are bundled unmodified under the SIL Open Font License 1.1. Preserve the [Geist](components/fonts/Geist-OFL.txt) and [IBM Plex Mono](components/fonts/IBMPlexMono-OFL.txt) notices. Plex is a reserved font name. No Apple fonts are bundled.

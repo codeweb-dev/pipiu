@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link
           rel="preload"
-          href="/fonts/GoogleSansFlex.woff2"
+          href="/fonts/Geist.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

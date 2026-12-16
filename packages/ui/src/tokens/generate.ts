@@ -59,7 +59,7 @@ export function tokenCss() {
     }
   }
   const shadcn: Record<string, string> = {
-    "font-sans": '"Google Sans Flex", system-ui, sans-serif',
+    "font-sans": '"Geist", system-ui, sans-serif',
     "font-mono": '"IBM Plex Mono", ui-monospace, monospace',
     "color-foreground": "var(--neutral-n100)",
     "color-card": "var(--neutral-n1100)",

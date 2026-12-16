@@ -14,7 +14,7 @@ Node 22.22.1 and pnpm 12.29.0 drive the local verification. Exact library versio
 
 ## Design inputs and asset preparation
 
-[prepare.ts](../apps/web/scripts/prepare.ts) runs before development and the production build. It generates the ignored token CSS from the [foundation JSON](foundations/tokens.json) and [component aliases](components/component-tokens.json). It copies seven [original SVGs](foundations/brand), two WOFF2 fonts and OFL notices byte-for-byte. Variable Google Sans Flex and IBM Plex Mono are served locally with swap font display. The app preloads both fonts. The [offline proof sync tool](components/sync.py) stays independent.
+[prepare.ts](../apps/web/scripts/prepare.ts) runs before development and the production build. It generates the ignored token CSS from the [foundation JSON](foundations/tokens.json) and [component aliases](components/component-tokens.json). It copies seven [original SVGs](foundations/brand), two WOFF2 fonts and OFL notices byte-for-byte. Variable Geist and IBM Plex Mono are served locally with swap font display. The app preloads both fonts. The [offline proof sync tool](components/sync.py) stays independent.
 
 The document uses a fixed white canvas and light native controls. Storage is limited to preview settings and edits. No appearance script runs before hydration.
 

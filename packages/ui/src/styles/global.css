@@ -2,8 +2,8 @@
 @import "./components.css";
 
 @font-face {
-  font-family: "Google Sans Flex";
-  src: url("/fonts/GoogleSansFlex.woff2") format("woff2");
+  font-family: "Geist";
+  src: url("/fonts/Geist.woff2") format("woff2");
   font-weight: 400 600;
   font-display: swap;
 }

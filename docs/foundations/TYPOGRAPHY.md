@@ -1,6 +1,6 @@
 # Typography
 
-Use [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) for all interface text. Self-host the unmodified [Latin variable WOFF2](https://fonts.gstatic.com/s/googlesansflex/v28/t5svIQcYNIWbFgDgAAzZ34auoVyXkJCOvoOmPWNbN5hF8Ju1x5Vwd0N3l9sIcwowNJwGpVd4AZzz0v6lJ4qFXNZhGjLvDSkV4W6GGn9Q3I8i.woff2) from Google Fonts. Use regular (400), medium (500) and semibold (600). Keep the original vector wordmark. Only code uses IBM Plex Mono. Ship both [font notices](../LICENSING.md#fonts).
+Use [Geist](https://fonts.google.com/specimen/Geist) for all interface text. Self-host the unmodified [Latin variable WOFF2](https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFWNOITd.woff2) from Google Fonts. Use regular (400), medium (500) and semibold (600). Keep the original vector wordmark. Only code uses IBM Plex Mono. Ship both [font notices](../LICENSING.md#fonts).
 
 | Role | Size px | Weight | Line px | Tracking px |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,4 +18,4 @@ Use [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) for a
 | caption | 13 | 400 | 18 | -0.06 |
 | code | 13 | 400 | 21 | -0.10 |
 
-Use tight negative tracking for Google Sans Flex headings and UI labels, keeping IBM Plex Mono reserved exclusively for code. Convert sizes and tracking to rem against 16px and use unitless leading. Keep the tagline at paragraph scale. Let it break after “sounds.” when space is tight. Keep code selectable and scroll long lines inside the snippet. Check the [specimens](review.html) at twice the default text size.
+Use tight negative tracking for Geist headings and UI labels, keeping IBM Plex Mono reserved exclusively for code. Convert sizes and tracking to rem against 16px and use unitless leading. Keep the tagline at paragraph scale. Let it break after “sounds.” when space is tight. Keep code selectable and scroll long lines inside the snippet. Check the [specimens](review.html) at twice the default text size.

@@ -27,9 +27,9 @@ test("static deep links work with local fonts and no audio", async ({ page }) =>
     expect((await page.goto(route))?.status()).toBe(200)
     await expect(page.getByRole("heading", { level: 1 })).toContainText(heading)
     await expect(page.locator('[aria-current="page"]')).toHaveCount(1)
-    await expect(page.locator("body")).toHaveCSS("font-family", /Google Sans Flex/)
+    await expect(page.locator("body")).toHaveCSS("font-family", /Geist/)
     await expect(page.locator("h1")).toHaveCSS("font-weight", "600")
-    await expect(page.locator("header button").first()).toHaveCSS("font-family", /Google Sans Flex/)
+    await expect(page.locator("header button").first()).toHaveCSS("font-family", /Geist/)
     const code = page.locator("main code").first()
     if (await code.count()) await expect(code).toHaveCSS("font-family", /IBM Plex Mono/)
     expect(
@@ -123,7 +123,7 @@ test("all approved SVGs decode unchanged and fonts retain their notices", async 
       }, path)
     }
   }
-  for (const font of ["GoogleSansFlex", "IBMPlexMono"]) {
+  for (const font of ["Geist", "IBMPlexMono"]) {
     for (const suffix of [".woff2", "-OFL.txt"]) {
       const file = font + suffix
       expect(await (await request.get("/fonts/" + file)).body()).toEqual(

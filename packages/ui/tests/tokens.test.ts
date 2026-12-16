@@ -7,7 +7,7 @@ test("colors and component aliases resolve in the generated stylesheet", () => {
   expect(css).toContain("--color-background: var(--neutral-n1100)")
   expect(css).not.toContain("light-dark(")
   for (const [role, style] of Object.entries(tokens.type)) {
-    expect(style.family).toBe(role === "code" ? "IBM Plex Mono" : "Google Sans Flex")
+    expect(style.family).toBe(role === "code" ? "IBM Plex Mono" : "Geist")
     expect([400, 500, 600]).toContain(style.weight)
   }
   expect(css).not.toContain("undefined")

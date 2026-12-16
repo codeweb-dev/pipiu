@@ -224,7 +224,7 @@ test("all routes fit the requested widths and enlarged root text with either sys
     for (const route of ["/", "/sounds/", "/playground/", "/docs/"]) {
       await page.goto(route, { waitUntil: "domcontentloaded", timeout: 15_000 })
       await page.locator("main h1").waitFor()
-      await expect(page.locator("body")).toHaveCSS("font-family", /Google Sans Flex/)
+      await expect(page.locator("body")).toHaveCSS("font-family", /Geist/)
       await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)")
       await expect(page.locator("main")).not.toContainText(/phase \d|unpublished|proposed api/i)
       for (const size of [100, 200]) {

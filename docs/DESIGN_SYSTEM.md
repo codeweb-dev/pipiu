@@ -7,7 +7,7 @@ Review the [foundations](foundations/review.html), [brand masters](BRANDING.md),
 | Reference | Implementation contract |
 | --- | --- |
 | [Colors](foundations/COLORS.md) | Monochrome roles, feedback and state pairings |
-| [Typography](foundations/TYPOGRAPHY.md) | Google Sans Flex, IBM Plex Mono and compact display |
+| [Typography](foundations/TYPOGRAPHY.md) | Geist, IBM Plex Mono and compact display |
 | [Spacing, radius, borders and elevation](foundations/SPACING.md) | Insets, nesting, focus and flat surfaces |
 | [Layout](foundations/LAYOUT.md) | Mobile through wide desktop, track calculations |
 | [Motion](foundations/MOTION.md) | Timing, spring, waveform and reduced motion |

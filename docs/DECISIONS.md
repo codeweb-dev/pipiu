@@ -114,6 +114,8 @@ Phase 1 records owner requirements and working recommendations separately. For c
 
 **D45 · Tactile monochrome polish and mascot integration.** Refines D41–D44 after reviewing `jiggicons.com` and `madebyallen.fun`. Tighten Google Sans Flex scale and negative tracking while keeping IBM Plex Mono exclusively for code. Replace heavy gray slabs with pure white surfaces, `1px` hairline borders (`#EAEAEA`), crisp `#0F0F0F` ink, hardware-fader sliders, framed code blocks with `Copy` → `Check` confirmation, and subtle spring micro-interactions (`(0.34, 1.56, 0.64, 1)`). Pair the pitch workbench with a live waveform preview and integrate the reactive white headphone bird across Home, Sounds, Playground and Docs without adding audio initialization on load. Pending owner approval before Phase 10.
 
+**D46 · 2026-12-16 · Geist UI typography.** Supersedes the UI typeface portion of D41, D44 and D45. Replace Google Sans Flex with one self-hosted Geist variable WOFF2 file (weights 400–600 for UI, SIL OFL 1.1) while keeping IBM Plex Mono exclusively for code. Retain the existing type scale, negative tracking, fixed light canvas, mascot and audio behavior.
+
 ## Owner decisions still needed
 
 | Needed by                           | Question                                                                                                                      | Recommendation                                                                                                                        |
