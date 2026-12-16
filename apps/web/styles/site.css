@@ -577,6 +577,7 @@ input[type="search"]::-webkit-search-cancel-button {
   --wave-color: var(--color-waveform-active);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .play[data-playing="true"]::after,
   .editor[data-state="playing"] .play::after,
   .spatial-puck[data-playing="true"]::after {
     content: "";
@@ -1157,6 +1158,59 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) ma
     }
     100% {
       transform: scaleY(1);
+    }
+  }
+  .playground-reveal {
+    animation: playground-reveal 180ms var(--motion-ease-out);
+  }
+  @keyframes playground-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .spatial-ripple {
+    animation: spatial-ripple 520ms var(--motion-ease-out) forwards;
+  }
+  @keyframes spatial-ripple {
+    from {
+      opacity: 0.34;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(2.8);
+    }
+  }
+  .playground-live-dot {
+    animation: playground-live-dot 1.1s var(--motion-ease-out) infinite alternate;
+  }
+  @keyframes playground-live-dot {
+    from {
+      opacity: 0.35;
+      transform: scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+  .playground-reset-spin {
+    animation: playground-reset-spin 280ms var(--motion-spring-ease);
+  }
+  @keyframes playground-reset-spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    55% {
+      transform: rotate(-190deg);
+    }
+    100% {
+      transform: rotate(-360deg);
     }
   }
 }

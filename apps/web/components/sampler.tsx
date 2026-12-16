@@ -9,7 +9,6 @@ import {
   Button,
   Code2,
   IconButton,
-  Play,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -32,7 +31,7 @@ import {
 } from "../lib/spatial"
 import waveforms from "../lib/waveforms.json"
 import { SiteCopy } from "./site-copy"
-import { SoundIcon, Waveform, playLabel, playbackText } from "./sound"
+import { PlayButton, SoundIcon, SoundStageButton, Waveform, playLabel, playbackText } from "./sound"
 import { SoundLink } from "./sound-link"
 
 const pitchOptions = [
@@ -279,25 +278,21 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
       </section>
 
       <section className="home-studio mt-8" aria-label="Interactive sound sampler">
-        <div className="overflow-hidden rounded-2xl border border-black/[0.08] bg-[#FAFAFA]">
+        <div
+          data-state={selectedPreview?.state}
+          className="overflow-hidden rounded-2xl border border-black/[0.08] bg-[#FAFAFA] transition-[border-color,box-shadow] duration-200 data-[state=playing]:border-black/[0.2] data-[state=playing]:shadow-[0_3px_14px_rgba(0,0,0,0.05)]"
+        >
           <div className="bg-background p-4 sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3.5">
-                <button
-                  type="button"
-                  aria-label={playLabel(selected.name, selectedPreview)}
+                <SoundStageButton
+                  sound={selected}
+                  preview={selectedPreview}
+                  playId={stagePlayId}
+                  duration={selected.defaults.duration}
                   onPointerEnter={onIconHover}
-                  onClick={(event) => audition(selected, { source: event })}
-                  className="studio-stage-icon inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/[0.08] bg-[#FAFAFA] text-foreground transition-[border-color,box-shadow] duration-150 hover:border-black/[0.16] hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)]"
-                >
-                  <span className="home-tile-icon inline-flex items-center justify-center">
-                    <SoundIcon
-                      id={selected.id}
-                      playId={stagePlayId}
-                      duration={selected.defaults.duration}
-                    />
-                  </span>
-                </button>
+                  onPlay={(event) => audition(selected, { source: event })}
+                />
 
                 <div key={selected.id} className="selection-reveal min-w-0">
                   <div className="flex flex-wrap items-baseline gap-x-2">
@@ -308,23 +303,25 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                 </div>
               </div>
 
-              <span className="shrink-0 text-muted-foreground tabular-nums">
+              <span className="duration inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3 py-1 text-secondary-text tabular-nums">
+                {pitch !== 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-foreground"
+                    title="Pitch adjusted"
+                  />
+                )}
                 {selected.defaults.duration} ms
               </span>
             </div>
 
             <div className="mt-4 flex items-center gap-2 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-2 sm:gap-2.5 sm:px-3">
-              <Button
-                type="button"
-                variant="default"
-                size="icon"
-                className="play relative size-10 shrink-0 rounded-full p-0 hover:scale-[1.04] active:scale-[0.94] motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
-                aria-label={playLabel(selected.name, selectedPreview)}
+              <PlayButton
+                sound={selected}
+                preview={selectedPreview}
                 onPointerEnter={onIconHover}
-                onClick={(event) => audition(selected, { source: event })}
-              >
-                <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
-              </Button>
+                onPlay={(event) => audition(selected, { source: event })}
+              />
 
               <button
                 type="button"
@@ -348,7 +345,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     <IconButton
                       size="icon-sm"
                       variant="ghost"
-                      className="size-9 rounded-full text-muted-foreground hover:text-foreground"
+                      className="size-9 rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
                       aria-label="Previous sound"
                       onPointerEnter={onIconHover}
                       onClick={(event) => stepSound(-1, event)}
@@ -363,7 +360,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     <IconButton
                       size="icon-sm"
                       variant="ghost"
-                      className="size-9 rounded-full text-muted-foreground hover:text-foreground"
+                      className="size-9 rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
                       aria-label="Next sound"
                       onPointerEnter={onIconHover}
                       onClick={(event) => stepSound(1, event)}
@@ -394,7 +391,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                         audition(selected, { pitch: option.value, source: event })
                       }
                       className={cn(
-                        "min-h-8 cursor-pointer rounded-full px-3 tabular-nums transition-[color,background-color,box-shadow] duration-150",
+                        "min-h-8 cursor-pointer rounded-full px-3 tabular-nums transition-[color,background-color,box-shadow,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
                         active
                           ? "bg-background font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
                           : "text-muted-foreground hover:text-foreground",
@@ -530,9 +527,21 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
             <span>{playbackText(selectedPreview, configuration.volume)}</span>
           ) : lastSpatial ? (
             <>
-              <span key={lastSpatial.seq} className="selection-reveal">
-                Played <span className="font-code text-code text-foreground">{lastSpatial.id}</span>{" "}
-                · {formatHorizontal(lastSpatial.x)}
+              <span
+                key={lastSpatial.seq}
+                className="selection-reveal inline-flex items-center gap-2"
+              >
+                {selectedPreview?.state === "playing" && (
+                  <span
+                    aria-hidden="true"
+                    className="playground-live-dot size-1.5 rounded-full bg-foreground"
+                  />
+                )}
+                <span>
+                  Played{" "}
+                  <span className="font-code text-code text-foreground">{lastSpatial.id}</span> ·{" "}
+                  {formatHorizontal(lastSpatial.x)}
+                </span>
               </span>
               <span className="text-muted-foreground">{selected.spatial.label}</span>
             </>

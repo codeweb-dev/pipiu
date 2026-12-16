@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 import { Button, RotateCcw, Slider, cn } from "@pipiu/ui"
-import { spatialBounds, type Preset, type SpatialOptions } from "pipiu"
+import { spatialBounds, spatialDefaults, type Preset, type SpatialOptions } from "pipiu"
 import { useUiSound } from "../hooks/use-ui-sound"
 import {
   formatHorizontal,
@@ -50,6 +50,14 @@ const spatialSliders = [
   },
 ] as const
 
+const quickPositions = [
+  { label: "Left", coords: { x: -0.8, y: 0, distance: 0.3, intensity: 0.9 } },
+  { label: "Center", coords: { x: 0, y: 0, distance: 0.35, intensity: 0.75 } },
+  { label: "Right", coords: { x: 0.8, y: 0, distance: 0.3, intensity: 0.9 } },
+  { label: "Near", coords: { x: 0, y: 0.1, distance: 0.1, intensity: 0.85 } },
+  { label: "Far", coords: { x: 0, y: 0.25, distance: 0.85, intensity: 0.95 } },
+] as const
+
 function snap(value: number, min: number, max: number) {
   const clamped = Math.min(max, Math.max(min, value))
   return Math.round(clamped * 20) / 20
@@ -76,13 +84,30 @@ export function SpatialPreview({
 }) {
   const stageRef = useRef<HTMLDivElement>(null)
   const [isDragging, setIsDragging] = useState(false)
-  const { playUi } = useUiSound()
+  const [ripple, setRipple] = useState<{ seq: number; left: number; top: number }>({
+    seq: 0,
+    left: 50,
+    top: 50,
+  })
+  const [resetSpin, setResetSpin] = useState(0)
+  const { playUi, onIconHover } = useUiSound()
   const dragRef = useRef<{
     pointerId: number
     startX: number
     startY: number
     moved: boolean
   } | null>(null)
+
+  function emitPreview(coords: SpatialOptions) {
+    const x = coords.x ?? spatial.x
+    const y = coords.y ?? spatial.y
+    setRipple((prev) => ({
+      seq: prev.seq + 1,
+      left: ((x + 1) / 2) * 100,
+      top: ((1 - y) / 2) * 100,
+    }))
+    onPreview(coords)
+  }
 
   function coordsFromPointer(clientX: number, clientY: number) {
     const rect = stageRef.current?.getBoundingClientRect()
@@ -105,7 +130,7 @@ export function SpatialPreview({
       moved: false,
     }
     onChange(next)
-    onPreview(next)
+    emitPreview(next)
   }
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
@@ -134,7 +159,7 @@ export function SpatialPreview({
       const nextCoords = coordsFromPointer(event.clientX, event.clientY)
       const next: SpatialOptions = { ...spatial, ...nextCoords }
       onChange(next)
-      onPreview(next)
+      emitPreview(next)
     }
   }
 
@@ -161,7 +186,7 @@ export function SpatialPreview({
       nextY = 0
     } else if (event.key === " " || event.key === "Enter") {
       event.preventDefault()
-      onPreview(spatial)
+      emitPreview(spatial)
       return
     } else return
 
@@ -172,16 +197,20 @@ export function SpatialPreview({
     }
     const next: SpatialOptions = { ...spatial, x: nextX, y: nextY }
     onChange(next)
-    onPreview(next)
+    emitPreview(next)
   }
 
   const leftPercent = ((spatial.x + 1) / 2) * 100
   const topPercent = ((1 - spatial.y) / 2) * 100
   const puckScale = 1.12 - spatial.distance * 0.34
+  const auraScale = 1.3 + spatial.intensity * 0.9
 
   return (
-    <section className="spatial-settings mt-7 grid gap-4" aria-labelledby="spatial-heading">
-      <div className="flex items-center justify-between gap-3">
+    <section
+      className="spatial-settings mt-5 grid gap-4 rounded-2xl border border-black/[0.08] bg-[#FAFAFA] p-4 sm:p-5"
+      aria-labelledby="spatial-heading"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
           <h2 id="spatial-heading" className="text-foreground">
             Spatial position
@@ -191,15 +220,20 @@ export function SpatialPreview({
         <Button
           variant="ghost"
           size="sm"
-          className="group rounded-full px-3 text-muted-foreground hover:bg-[#F3F3F3] hover:text-foreground"
+          className="group rounded-full px-3 text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
           disabled={disabled || !canReset}
           onClick={(event) => {
+            setResetSpin((count) => count + 1)
             onReset()
             playUi("click", event)
           }}
         >
           <RotateCcw
-            className="size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+            key={resetSpin}
+            className={cn(
+              "size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
+              resetSpin > 0 && "playground-reset-spin",
+            )}
             aria-hidden="true"
           />{" "}
           Reset
@@ -217,8 +251,8 @@ export function SpatialPreview({
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
         className={cn(
-          "relative h-[184px] w-full overflow-hidden rounded-2xl border border-black/[0.07] bg-[#FAFAFA] touch-none select-none transition-[border-color,background-color] duration-150 focus-visible:border-black/25 sm:h-[196px]",
-          disabled ? "cursor-not-allowed opacity-50" : "cursor-crosshair hover:border-black/[0.13]",
+          "relative h-[184px] w-full overflow-hidden rounded-xl border border-black/[0.07] bg-background touch-none select-none transition-[border-color] duration-150 focus-visible:border-black/25 sm:h-[196px]",
+          disabled ? "cursor-not-allowed opacity-50" : "cursor-crosshair hover:border-black/[0.15]",
         )}
       >
         <div
@@ -266,6 +300,31 @@ export function SpatialPreview({
           Right
         </span>
 
+        {ripple.seq > 0 && (
+          <span
+            key={ripple.seq}
+            style={{ left: `${ripple.left}%`, top: `${ripple.top}%` }}
+            className="spatial-ripple pointer-events-none absolute size-8 rounded-full border border-black/45"
+            aria-hidden="true"
+          />
+        )}
+
+        <span
+          style={{
+            left: `${leftPercent}%`,
+            top: `${topPercent}%`,
+            opacity: 0.08 + spatial.intensity * 0.14,
+            transform: `translate(-50%, -50%) scale(${auraScale})`,
+          }}
+          className={cn(
+            "pointer-events-none absolute size-7 rounded-full border border-foreground/40 motion-reduce:transition-none",
+            isDragging
+              ? "transition-none"
+              : "transition-[left,top,transform,opacity] duration-150 ease-[var(--motion-ease-out)]",
+          )}
+          aria-hidden="true"
+        />
+
         <span
           data-playing={isPlaying ? "true" : undefined}
           style={{
@@ -285,16 +344,55 @@ export function SpatialPreview({
         </span>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 sm:gap-x-6">
+      <div
+        className="flex flex-wrap items-center gap-1.5"
+        role="group"
+        aria-label="Quick spatial presets"
+      >
+        {quickPositions.map((preset) => {
+          const active =
+            spatial.x === preset.coords.x &&
+            spatial.y === preset.coords.y &&
+            spatial.distance === preset.coords.distance &&
+            spatial.intensity === preset.coords.intensity
+          return (
+            <button
+              key={preset.label}
+              type="button"
+              disabled={disabled}
+              aria-pressed={active}
+              onPointerEnter={onIconHover}
+              onClick={() => {
+                onChange(preset.coords)
+                emitPreview(preset.coords)
+              }}
+              className={cn(
+                "min-h-8 cursor-pointer rounded-full border px-3 transition-[border-color,background-color,color,transform] duration-150 active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
+                active
+                  ? "border-black/[0.26] bg-background font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+                  : "border-black/[0.07] bg-background text-muted-foreground hover:border-black/[0.15] hover:text-foreground",
+              )}
+            >
+              {preset.label}
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="grid gap-4 rounded-xl border border-black/[0.06] bg-background p-4 sm:grid-cols-2 sm:gap-x-6">
         {spatialSliders.map(({ key, label, step, format, spoken }) => {
           const [min, max] = spatialBounds[key]
           const value = spatial[key]
+          const isModified = value !== spatialDefaults[key]
           const id = `spatial-${key}`
           return (
             <div key={key} className="editor-field grid gap-1.5">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor={id} className="text-foreground">
-                  {label}
+                <label htmlFor={id} className="inline-flex items-center gap-1.5 text-foreground">
+                  <span>{label}</span>
+                  {isModified && (
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
+                  )}
                 </label>
                 <span className="text-muted-foreground tabular-nums" aria-hidden="true">
                   {format(value)}

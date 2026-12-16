@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState, type CSSProperties, type MouseEvent } from "react"
+import { useState, type CSSProperties, type MouseEvent, type PointerEventHandler } from "react"
 import {
   Button,
   Play,
@@ -108,29 +108,70 @@ export function PlayButton({
   sound,
   preview,
   onPlay,
+  onPointerEnter,
   describedBy,
   disabled,
 }: {
   sound: Preset
   preview?: Preview
-  onPlay: () => void
+  onPlay: (event: MouseEvent<HTMLButtonElement>) => void
+  onPointerEnter?: PointerEventHandler<HTMLButtonElement>
   describedBy?: string
   disabled?: boolean
 }) {
   const label = playLabel(sound.name, preview)
+  const isPlaying = preview?.state === "playing"
   return (
     <Button
-      className="play relative size-10 shrink-0 rounded-full p-0 hover:scale-[1.04] active:scale-[0.94] motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+      className="play group/play relative size-10 shrink-0 rounded-full p-0 transition-transform duration-150 hover:scale-[1.04] active:scale-[0.94] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
       variant="default"
       size="icon"
       title={label}
       aria-label={label}
       aria-describedby={describedBy}
+      data-playing={isPlaying ? "true" : undefined}
       disabled={disabled}
+      onPointerEnter={onPointerEnter}
       onClick={onPlay}
     >
-      <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
+      <Play
+        className="ml-0.5 size-4 fill-current transition-transform duration-150 group-active/play:scale-90 motion-reduce:transition-none motion-reduce:group-active/play:scale-100"
+        aria-hidden="true"
+      />
     </Button>
+  )
+}
+
+export function SoundStageButton({
+  sound,
+  preview,
+  playId,
+  duration,
+  disabled,
+  onPlay,
+  onPointerEnter,
+}: {
+  sound: Preset
+  preview?: Preview
+  playId: number
+  duration?: number
+  disabled?: boolean
+  onPlay: (event: MouseEvent<HTMLButtonElement>) => void
+  onPointerEnter?: PointerEventHandler<HTMLButtonElement>
+}) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      aria-label={playLabel(sound.name, preview)}
+      onPointerEnter={onPointerEnter}
+      onClick={onPlay}
+      className="studio-stage-icon inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/[0.08] bg-[#FAFAFA] text-foreground transition-[border-color,box-shadow,transform] duration-150 hover:border-black/[0.16] hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100"
+    >
+      <span className="home-tile-icon inline-flex items-center justify-center">
+        <SoundIcon id={sound.id} playId={playId} duration={duration ?? sound.defaults.duration} />
+      </span>
+    </button>
   )
 }
 
