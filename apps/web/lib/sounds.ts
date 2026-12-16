@@ -61,6 +61,52 @@ export function App() {
     </PipiuProvider>
   )
 }`,
+    "Next.js": `"use client"
+
+import { SoundButton } from "@pipiu/next"
+
+export function PlayAction() {
+  return (
+    <SoundButton
+      sound={${preset}}${
+        edited ? `\n      soundOptions={${optionsCode.replaceAll("\n", "\n      ")}}` : ""
+      }
+    >
+      Play sound
+    </SoundButton>
+  )
+}`,
+    Vue: `<script setup lang="ts">
+import { useSound } from "@pipiu/vue"
+
+const { play } = useSound(${preset}${inline("")})
+</script>
+
+<template>
+  <button type="button" @click="(event) => void play(undefined, event)">
+    Play sound
+  </button>
+</template>`,
+    Nuxt: `<script setup lang="ts">
+import { useSound } from "@pipiu/nuxt"
+
+const { play } = useSound(${preset}${inline("")})
+</script>
+
+<template>
+  <button type="button" @click="(event) => void play(undefined, event)">
+    Play sound
+  </button>
+</template>`,
+    HTML: `<button id="sound-button">Play sound</button>
+
+<script type="module">
+  import { pipiu } from "./pipiu.mjs"
+
+  document.querySelector("#sound-button")?.addEventListener("click", () => {
+    void pipiu.play(${preset}${inline("    ")})
+  })
+</script>`,
   }
 }
 
