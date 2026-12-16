@@ -8,6 +8,7 @@ const publicRoutes = [
   { path: "/sounds/", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/playground/", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/docs/", changeFrequency: "weekly" as const, priority: 0.9 },
+  { path: "/releases/", changeFrequency: "weekly" as const, priority: 0.7 },
   { path: "/terms/", changeFrequency: "monthly" as const, priority: 0.4 },
   { path: "/privacy/", changeFrequency: "monthly" as const, priority: 0.4 },
   { path: "/license/", changeFrequency: "monthly" as const, priority: 0.4 },
@@ -16,7 +17,7 @@ const publicRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!getSiteUrl()) return []
 
-  const lastModified = new Date("2026-12-16T00:00:00.000Z")
+  const lastModified = new Date("2026-12-17T00:00:00.000Z")
 
   return publicRoutes.flatMap((route) => {
     const url = absoluteUrl(route.path)

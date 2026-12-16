@@ -400,14 +400,26 @@ if (result.status === "started") {
             Changelog
           </h1>
           <p className="mt-2 text-secondary-text">
-            Pre-launch engineering milestones tracked in <code>CHANGELOG.md</code>. All packages
-            remain private in the workspace until owner release authorization.
+            Pre-launch engineering milestones tracked in <code>CHANGELOG.md</code> and published on
+            the{" "}
+            <Link
+              href="/releases/"
+              onClick={(event) => playUi("tap", event)}
+              className="text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              Releases
+            </Link>{" "}
+            page. All packages remain private in the workspace until owner release authorization.
           </p>
         </header>
 
         <section className="grid gap-3">
           <h2 className="text-foreground">Unreleased (0.1.0 preparation)</h2>
           <ul className="grid list-disc gap-2 pl-5 text-secondary-text">
+            <li>
+              Re-voiced all 24 procedural presets with ASMR-inspired tactile sound design, colored
+              noise, bandpass sweeps, and refined spatial room intimacy.
+            </li>
             <li>
               Zero-dependency core Web Audio engine with 24 procedural presets and HRTF spatial
               audio.
@@ -422,6 +434,19 @@ if (result.status === "started") {
               Complete SEO, structured data, brand kit, accessibility, security headers, and docs.
             </li>
           </ul>
+          <div className="pt-1">
+            <Link
+              href="/releases/"
+              onClick={(event) => playUi("tap", event)}
+              className="group inline-flex w-fit items-center gap-1.5 font-medium text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              View the Releases page
+              <ArrowRight
+                className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
         </section>
       </div>
     )

@@ -18,7 +18,7 @@
 
 ## Documentation & Links
 
-- Website Routes: `/` (Studio Sampler), `/sounds/` (Sound Library), `/playground/` (Live Editor & WAV Export), `/docs/` (Developer Docs), `/terms/`, `/privacy/`, `/license/`
+- Website Routes: `/` (Studio Sampler), `/sounds/` (Sound Library), `/playground/` (Live Editor & WAV Export), `/docs/` (Developer Docs), `/releases/` (Releases & Changelog), `/terms/`, `/privacy/`, `/license/`
 - Repository: https://github.com/codeweb-dev/pipiu
 - Creator: Allen Labrague (https://www.madebyallen.fun/, X: https://x.com/a11endev)
 - Full AI Reference: `/llms-full.txt`

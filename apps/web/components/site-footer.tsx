@@ -50,6 +50,7 @@ const columns: readonly FooterColumn[] = [
       { label: "Installation", href: "/docs/#installation" },
       { label: "Quick start", href: "/docs/#quick-start" },
       { label: "Playback", href: "/docs/#playback" },
+      { label: "Releases", href: "/releases/" },
     ],
   },
   {

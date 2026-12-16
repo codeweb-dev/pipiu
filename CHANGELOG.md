@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pac
 - **Framework integrations**: `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` with SSR-safe imports, hydration-safe preferences, and route-change audio cleanup.
 - **Website & developer docs (`apps/web`)**: Static Next.js App Router website with 24-sound Studio Sampler, Sound Library, Playground (ADSR, waveform, 2D spatial pad, WAV download, multi-framework code snippets), expanded multi-group Docs, Terms of Use, Privacy Policy, License page, custom 404, and `global-error.tsx`.
 - **Launch & SEO infrastructure**: Environment-driven metadata (`robots.ts`, `sitemap.ts`, `manifest.webmanifest`), JSON-LD structured data (`WebSite`, `SoftwareApplication`, `Person`, `BreadcrumbList`), brand kit (`brand/`), deterministic 1200×630 Open Graph / Twitter social cards, `vercel.json` security & cache headers, AI-readable `llms.txt` / `llms-full.txt`, and open-source repository documentation.
+- **Releases page (`/releases/`)**: Dedicated monochrome release notes page backed by `apps/web/lib/releases.ts` with area filters, workspace package status table, copyable anchor links, and inline sound cue auditions.
 
 ### Changed
 

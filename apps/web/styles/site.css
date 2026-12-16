@@ -671,7 +671,8 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 .docs-page :not(pre) > code,
-.legal-page :not(pre) > code {
+.legal-page :not(pre) > code,
+.releases-page :not(pre) > code {
   border: 0;
   background: transparent;
   padding: 0;
@@ -679,7 +680,8 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--color-text);
 }
 .docs-page [data-slot="table-container"],
-.legal-page [data-slot="table-container"] {
+.legal-page [data-slot="table-container"],
+.releases-page [data-slot="table-container"] {
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -910,12 +912,13 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 /* Home, Sounds, Playground & Docs: Minimal Compact Redesign */
-body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) {
+body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page, .releases-page) {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
-body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) main.frame {
+body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page, .releases-page)
+  main.frame {
   width: 100%;
   max-width: none;
   margin-inline: 0;

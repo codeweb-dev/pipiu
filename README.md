@@ -47,7 +47,7 @@ pnpm build:packages
 pnpm dev
 ```
 
-Open `http://127.0.0.1:3000/` for Home, `/sounds/` for the Sound Library, `/playground/` for live customization and WAV export, and `/docs/` for developer documentation.
+Open `http://127.0.0.1:3000/` for Home, `/sounds/` for the Sound Library, `/playground/` for live customization and WAV export, `/docs/` for developer documentation, and `/releases/` for release notes and updates.
 
 ### JavaScript / TypeScript
 
