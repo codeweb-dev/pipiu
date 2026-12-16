@@ -1,21 +1,153 @@
 {
   "name": "pipiu",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
-  "license": "MIT",
-  "type": "module",
-  "sideEffects": false,
-  "files": [
-    "dist"
+  "description": "Framework-independent procedural UI sound library with 24 synthesized cues and native Web Audio spatialization.",
+  "keywords": [
+    "audio",
+    "sound",
+    "ui-sounds",
+    "web-audio",
+    "spatial-audio",
+    "hrtf",
+    "micro-interactions",
+    "typescript"
   ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codeweb-dev/pipiu.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./sounds": {
+      "types": "./dist/sounds/index.d.ts",
+      "import": "./dist/sounds/index.js"
+    },
+    "./sounds/click": {
+      "types": "./dist/sounds/click.d.ts",
+      "import": "./dist/sounds/click.js"
+    },
+    "./sounds/tap": {
+      "types": "./dist/sounds/tap.d.ts",
+      "import": "./dist/sounds/tap.js"
+    },
+    "./sounds/hover": {
+      "types": "./dist/sounds/hover.d.ts",
+      "import": "./dist/sounds/hover.js"
+    },
+    "./sounds/pop": {
+      "types": "./dist/sounds/pop.d.ts",
+      "import": "./dist/sounds/pop.js"
+    },
+    "./sounds/success": {
+      "types": "./dist/sounds/success.d.ts",
+      "import": "./dist/sounds/success.js"
+    },
+    "./sounds/error": {
+      "types": "./dist/sounds/error.d.ts",
+      "import": "./dist/sounds/error.js"
+    },
+    "./sounds/warning": {
+      "types": "./dist/sounds/warning.d.ts",
+      "import": "./dist/sounds/warning.js"
+    },
+    "./sounds/complete": {
+      "types": "./dist/sounds/complete.d.ts",
+      "import": "./dist/sounds/complete.js"
+    },
+    "./sounds/open": {
+      "types": "./dist/sounds/open.d.ts",
+      "import": "./dist/sounds/open.js"
+    },
+    "./sounds/close": {
+      "types": "./dist/sounds/close.d.ts",
+      "import": "./dist/sounds/close.js"
+    },
+    "./sounds/back": {
+      "types": "./dist/sounds/back.d.ts",
+      "import": "./dist/sounds/back.js"
+    },
+    "./sounds/swipe": {
+      "types": "./dist/sounds/swipe.d.ts",
+      "import": "./dist/sounds/swipe.js"
+    },
+    "./sounds/toggle-on": {
+      "types": "./dist/sounds/toggle-on.d.ts",
+      "import": "./dist/sounds/toggle-on.js"
+    },
+    "./sounds/toggle-off": {
+      "types": "./dist/sounds/toggle-off.d.ts",
+      "import": "./dist/sounds/toggle-off.js"
+    },
+    "./sounds/select": {
+      "types": "./dist/sounds/select.d.ts",
+      "import": "./dist/sounds/select.js"
+    },
+    "./sounds/deselect": {
+      "types": "./dist/sounds/deselect.d.ts",
+      "import": "./dist/sounds/deselect.js"
+    },
+    "./sounds/sparkle": {
+      "types": "./dist/sounds/sparkle.d.ts",
+      "import": "./dist/sounds/sparkle.js"
+    },
+    "./sounds/bubble": {
+      "types": "./dist/sounds/bubble.d.ts",
+      "import": "./dist/sounds/bubble.js"
+    },
+    "./sounds/heart": {
+      "types": "./dist/sounds/heart.d.ts",
+      "import": "./dist/sounds/heart.js"
+    },
+    "./sounds/achievement": {
+      "types": "./dist/sounds/achievement.d.ts",
+      "import": "./dist/sounds/achievement.js"
+    },
+    "./sounds/notification": {
+      "types": "./dist/sounds/notification.d.ts",
+      "import": "./dist/sounds/notification.js"
+    },
+    "./sounds/send": {
+      "types": "./dist/sounds/send.d.ts",
+      "import": "./dist/sounds/send.js"
+    },
+    "./sounds/receive": {
+      "types": "./dist/sounds/receive.d.ts",
+      "import": "./dist/sounds/receive.js"
+    },
+    "./sounds/message": {
+      "types": "./dist/sounds/message.d.ts",
+      "import": "./dist/sounds/message.js"
+    },
+    "./browser": {
+      "import": "./dist/browser/pipiu.mjs"
+    },
+    "./browser/global": {
+      "import": "./dist/browser/pipiu.global.js"
     }
   },
   "scripts": {
-    "build": "tsup src/index.ts --platform neutral --format esm --dts --clean",
+    "build": "tsup",
     "typecheck": "tsc --noEmit"
   }
 }

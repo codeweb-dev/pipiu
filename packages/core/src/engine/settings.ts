@@ -21,6 +21,8 @@ export interface Settings extends Envelope {
   pitch: number
   /** Total milliseconds including all tails. */
   duration: number
+  /** Optional start delay in milliseconds (0-5000). */
+  delay?: number
   waveform?: "sine" | "triangle"
   spatial?: boolean | SpatialOptions
 }
@@ -77,10 +79,16 @@ export function configure(current: Configuration, patch: Partial<Configuration>)
 }
 
 export function settings(base: Settings, patch: SoundOptions) {
-  const result = { ...base, ...snapshot(patch, { ...bounds, waveform: true, spatial: true }) }
+  const result = {
+    ...base,
+    ...snapshot(patch, { ...bounds, delay: true, waveform: true, spatial: true }),
+  }
   for (const key of Object.keys(bounds) as (keyof typeof bounds)[]) {
     const [min, max] = bounds[key]
     range(key, result[key], min, max)
+  }
+  if (Object.hasOwn(result, "delay")) {
+    range("delay", result.delay!, 0, 5000)
   }
   if (
     Object.hasOwn(result, "waveform") &&

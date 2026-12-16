@@ -12,5 +12,8 @@ for (const name of [
     },
   })
 }
-for (const name of ["pipiu", "@pipiu/react"]) await import(name)
+for (const name of ["pipiu", "pipiu/sounds", "pipiu/sounds/bubble", "@pipiu/react"]) {
+  await import(name)
+}
+await import("../../../packages/next/dist/index.js")
 export {}

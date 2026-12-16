@@ -2,9 +2,23 @@
 
 **Little sounds. Big feelings.**
 
-Pipiu is a library of 24 original UI sounds for developers and designers. Find a cue by the action it accompanies, hear it, adjust it, then copy the code or take a WAV into a prototype.
+Pipiu is a framework-independent, open-source UI sound library of 24 procedural cues with native Web Audio spatialization. Find a cue by the action it accompanies, audition it in your browser, customize its pitch, timing, or spatial position, then integrate it in React, Next.js, Vue, Nuxt, JavaScript/TypeScript, or plain HTML without a build step, or export a WAV file.
 
 **Phase 9 is approved.** The [redesigned website and screenshots](docs/pages/README.md) are ready for Phase 9.5 review. Phase 10 awaits owner approval.
+
+## Workspace packages
+
+All packages live inside this monorepo (`private: true`, prepared for npm distribution without being published yet):
+
+| Package        | Path             | Purpose                                                                                                |
+| -------------- | ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `pipiu`        | `packages/core`  | Zero-dependency core engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, browser/WAV     |
+| `@pipiu/react` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger` |
+| `@pipiu/next`  | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup             |
+| `@pipiu/vue`   | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive    |
+| `@pipiu/nuxt`  | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`    |
+
+Tree-shakeable single-sound imports (`import { bubble } from "pipiu/sounds/bubble"`) bundle only the selected cue, and `pnpm --filter pipiu build` also emits standalone browser bundles in `packages/core/dist/browser/pipiu.mjs` (ESM) and `packages/core/dist/browser/pipiu.global.js` (`window.Pipiu`).
 
 ## Review the audio
 
@@ -23,17 +37,18 @@ pnpm dev
 
 Open [Home](http://127.0.0.1:3000/), [Sounds](http://127.0.0.1:3000/sounds/), [Playground](http://127.0.0.1:3000/playground/) or [Docs](http://127.0.0.1:3000/docs/). The site always uses a light canvas. Preview volume and mute persist in the current browser. Listening volume starts at 40% and is independent of recipe volume.
 
-| Command                                   | Result                                                                                                         |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                                | Prepare design assets and start the App Router locally                                                         |
-| `pnpm build`                              | Bundle both ESM libraries and declarations, export the app to `apps/web/out` and check package imports in Node |
-| `pnpm lint`                               | ESLint across source, tests and tooling with zero warnings allowed                                             |
-| `pnpm typecheck`                          | Generate Next route types and check the workspaces, scripts and tests                                          |
-| `pnpm test`                               | Run Vitest for the engine, Node imports, peer boundaries and token generation                                  |
-| `pnpm test:e2e`                           | Build, serve the export and both audio tools on ports 4173 and 4174, then test Chromium, Firefox and WebKit    |
-| `pnpm waveforms`                          | Regenerate the static waveform cache with Chromium while `pnpm audio` is running                               |
-| `pnpm format` / `pnpm format:check`       | Apply or check Prettier while preserving the approved design files                                             |
-| `python3 docs/components/sync.py --check` | Verify both offline proofs against the design sources                                                          |
+| Command                                   | Result                                                                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                                | Prepare design assets and start the App Router locally                                                                    |
+| `pnpm build:packages`                     | Build all five library packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) and browser bundles |
+| `pnpm build`                              | Bundle all libraries and declarations, export the app to `apps/web/out` and check SSR package imports in Node             |
+| `pnpm lint`                               | ESLint across source, tests and tooling with zero warnings allowed                                                        |
+| `pnpm typecheck`                          | Generate Next route types and check the workspaces, scripts and tests                                                     |
+| `pnpm test`                               | Run Vitest for the engine, Node imports, peer boundaries and token generation                                             |
+| `pnpm test:e2e`                           | Build, serve the export and both audio tools on ports 4173 and 4174, then test Chromium, Firefox and WebKit               |
+| `pnpm waveforms`                          | Regenerate the static waveform cache with Chromium while `pnpm audio` is running                                          |
+| `pnpm format` / `pnpm format:check`       | Apply or check Prettier while preserving the approved design files                                                        |
+| `python3 docs/components/sync.py --check` | Verify both offline proofs against the design sources                                                                     |
 
 Install browsers once per Playwright version with `pnpm exec playwright install --only-shell chromium firefox webkit`. On Linux add `--with-deps` for missing system libraries. The [CI workflow](.github/workflows/ci.yml) runs the checks on pushes and pull requests. For a manual static preview after building, run `python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web/out` and open [the export](http://127.0.0.1:4173/). Stop the manual server before the browser suite. To reuse the local audio review server during a test run, use `PIPIU_REUSE_AUDIO=1 pnpm test:e2e` after rebuilding the harness from this checkout.
 

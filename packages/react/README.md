@@ -1,0 +1,65 @@
+# @pipiu/react
+
+React hooks, context provider, and accessible components for `pipiu`.
+
+## Hooks and components
+
+- `PipiuProvider` — Shares a single Pipiu sound engine across a React tree and cleans up on unmount.
+- `useSound(sound, defaultOptions?)` — Play, pause, resume, stop, and observe playback state for any sound ID or tree-shaken sound module.
+- `usePipiuControls()` — Reactive global mute, volume, spatial audio toggle, and `stopAll`.
+- `usePipiu()` — Full transport and preview store hook inside `PipiuProvider`.
+- `SoundButton` / `SoundTrigger` — Accessible UI triggers with automatic pointer/keyboard spatial positioning.
+
+## Quick start
+
+```tsx
+import { PipiuProvider, SoundButton, usePipiuControls, useSound } from "@pipiu/react"
+
+function SaveButton() {
+  const { play, isPlaying } = useSound("success")
+  return (
+    <button type="button" onClick={(event) => void play(undefined, event.nativeEvent)}>
+      {isPlaying ? "Playing..." : "Save changes"}
+    </button>
+  )
+}
+
+function MuteButton() {
+  const { muted, toggleMute } = usePipiuControls()
+  return (
+    <button type="button" onClick={toggleMute}>
+      {muted ? "Unmute" : "Mute"}
+    </button>
+  )
+}
+
+export function App() {
+  return (
+    <PipiuProvider defaults={{ volume: 0.45, spatial: true }}>
+      <SaveButton />
+      <SoundButton sound="pop">Open menu</SoundButton>
+      <MuteButton />
+    </PipiuProvider>
+  )
+}
+```
+
+## Tree-shaking with individual sound modules
+
+```tsx
+import { bubble } from "pipiu/sounds/bubble"
+import { useSound } from "@pipiu/react"
+
+function BubbleButton() {
+  const { play } = useSound(bubble, { pitch: 1.1 })
+  return (
+    <button type="button" onClick={() => void play()}>
+      Bubble
+    </button>
+  )
+}
+```
+
+## License
+
+MIT. See `docs/LICENSING.md` in the repository for audio, brand, and font terms.

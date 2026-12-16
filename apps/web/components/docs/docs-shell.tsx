@@ -1,0 +1,236 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import { ArrowLeft, ArrowRight, ChevronDown, cn } from "@pipiu/ui"
+import type { Preset } from "pipiu"
+import { useUiSound } from "../../hooks/use-ui-sound"
+import { docGroups, flatDocItems, resolveDocPageId, type DocPageId } from "./navigation"
+import { AudioPage, type AudioPageId } from "./pages-audio"
+import { FrameworkPage, type FrameworkPageId } from "./pages-frameworks"
+import { GettingStartedPage } from "./pages-getting-started"
+import { IconsPage, type IconsPageId } from "./pages-icons"
+import { ResourcePage, type ResourcePageId } from "./pages-resources"
+
+export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
+  const [activeId, setActiveId] = useState<DocPageId>("introduction")
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const { playUi, onIconHover } = useUiSound()
+
+  useEffect(() => {
+    function syncFromHash() {
+      if (!window.location.hash) return
+      setActiveId(resolveDocPageId(window.location.hash))
+    }
+    syncFromHash()
+    window.addEventListener("hashchange", syncFromHash)
+    window.addEventListener("popstate", syncFromHash)
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash)
+      window.removeEventListener("popstate", syncFromHash)
+    }
+  }, [])
+
+  function selectPage(id: DocPageId, event?: React.MouseEvent<HTMLElement>) {
+    setActiveId(id)
+    setMobileOpen(false)
+    playUi("tap", event)
+    window.history.replaceState(null, "", `#${id}`)
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+  }
+
+  const currentIndex = Math.max(
+    0,
+    flatDocItems.findIndex((item) => item.id === activeId),
+  )
+  const currentMeta = flatDocItems[currentIndex] ?? flatDocItems[0]!
+  const prevItem = currentIndex > 0 ? flatDocItems[currentIndex - 1] : undefined
+  const nextItem =
+    currentIndex < flatDocItems.length - 1 ? flatDocItems[currentIndex + 1] : undefined
+
+  return (
+    <div className="docs-page mx-auto w-full max-w-[960px] px-5 sm:px-6">
+      <div className="docs-layout">
+        <aside className="docs-sidebar sticky top-8 hidden md:block">
+          <nav aria-label="Documentation" className="grid gap-5 border-r border-black/[0.06] pr-6">
+            {docGroups.map((group) => (
+              <div key={group.id} className="grid gap-1.5">
+                <div className="px-2.5 font-semibold text-foreground">{group.label}</div>
+                <ul className="grid gap-0.5">
+                  {group.items.map((item) => {
+                    const isCurrent = item.id === activeId
+                    return (
+                      <li key={item.id}>
+                        <a
+                          href={`#${item.id}`}
+                          aria-current={isCurrent ? "page" : undefined}
+                          onPointerEnter={onIconHover}
+                          onClick={(event) => {
+                            event.preventDefault()
+                            selectPage(item.id, event)
+                          }}
+                          className={cn(
+                            "flex min-h-9 items-center rounded-lg px-2.5 py-1.5 no-underline transition-[background-color,color] duration-150",
+                            isCurrent
+                              ? "bg-[#F3F3F3] font-semibold text-foreground"
+                              : "text-muted-foreground hover:bg-[#FAFAFA] hover:text-foreground",
+                          )}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </aside>
+
+        <div className="min-w-0">
+          <div className="mb-6 md:hidden">
+            <button
+              type="button"
+              aria-expanded={mobileOpen}
+              onClick={(event) => {
+                const next = !mobileOpen
+                setMobileOpen(next)
+                playUi(next ? "open" : "close", event)
+              }}
+              className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-[#FAFAFA] px-4 py-2.5 text-left text-foreground"
+            >
+              <span className="truncate">
+                <span className="text-muted-foreground">{currentMeta.groupLabel} / </span>
+                <span className="font-semibold text-foreground">{currentMeta.label}</span>
+              </span>
+              <ChevronDown
+                className={cn(
+                  "size-4 shrink-0 text-muted-foreground transition-transform duration-150",
+                  mobileOpen && "rotate-180",
+                )}
+                aria-hidden="true"
+              />
+            </button>
+
+            {mobileOpen && (
+              <nav
+                aria-label="Documentation sections"
+                className="mt-2 grid gap-4 rounded-xl border border-black/[0.08] bg-background p-4"
+              >
+                {docGroups.map((group) => (
+                  <div key={group.id} className="grid gap-1">
+                    <div className="px-2 font-semibold text-foreground">{group.label}</div>
+                    <ul className="grid gap-0.5">
+                      {group.items.map((item) => {
+                        const isCurrent = item.id === activeId
+                        return (
+                          <li key={item.id}>
+                            <a
+                              href={`#${item.id}`}
+                              aria-current={isCurrent ? "page" : undefined}
+                              onClick={(event) => {
+                                event.preventDefault()
+                                selectPage(item.id, event)
+                              }}
+                              className={cn(
+                                "flex min-h-9 items-center rounded-lg px-2 py-1.5 no-underline",
+                                isCurrent
+                                  ? "bg-[#F3F3F3] font-semibold text-foreground"
+                                  : "text-muted-foreground hover:text-foreground",
+                              )}
+                            >
+                              {item.label}
+                            </a>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </nav>
+            )}
+          </div>
+
+          <article className="developer docs-content min-w-0 max-w-[640px]">
+            {(activeId === "introduction" ||
+              activeId === "installation" ||
+              activeId === "quick-start") && (
+              <GettingStartedPage
+                pageId={activeId}
+                sounds={sounds}
+                onNavigate={(id) => selectPage(id)}
+              />
+            )}
+
+            {(activeId === "react" ||
+              activeId === "nextjs" ||
+              activeId === "vue" ||
+              activeId === "nuxt" ||
+              activeId === "javascript" ||
+              activeId === "no-build-step") && (
+              <FrameworkPage pageId={activeId as FrameworkPageId} />
+            )}
+
+            {(activeId === "sound-library" ||
+              activeId === "spatial-audio" ||
+              activeId === "customization" ||
+              activeId === "playback-controls") && (
+              <AudioPage pageId={activeId as AudioPageId} sounds={sounds} />
+            )}
+
+            {(activeId === "icons-usage" ||
+              activeId === "icons-animations" ||
+              activeId === "sound-synchronization") && (
+              <IconsPage pageId={activeId as IconsPageId} sounds={sounds} />
+            )}
+
+            {(activeId === "api-reference" || activeId === "license" || activeId === "github") && (
+              <ResourcePage pageId={activeId as ResourcePageId} />
+            )}
+
+            <nav
+              aria-label="Documentation pagination"
+              className="mt-12 grid gap-3 border-t border-black/[0.06] pt-6 sm:grid-cols-2"
+            >
+              {prevItem ? (
+                <a
+                  href={`#${prevItem.id}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    selectPage(prevItem.id, event)
+                  }}
+                  className="group flex min-h-14 flex-col justify-center rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-4 py-3 no-underline transition-[border-color,background-color] duration-150 hover:border-black/[0.16] hover:bg-background"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                    <ArrowLeft className="size-3.5" aria-hidden="true" />
+                    Previous
+                  </span>
+                  <span className="mt-0.5 font-semibold text-foreground">{prevItem.label}</span>
+                </a>
+              ) : (
+                <div aria-hidden="true" />
+              )}
+
+              {nextItem && (
+                <a
+                  href={`#${nextItem.id}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    selectPage(nextItem.id, event)
+                  }}
+                  className="group flex min-h-14 flex-col items-end justify-center rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-4 py-3 text-right no-underline transition-[border-color,background-color] duration-150 hover:border-black/[0.16] hover:bg-background"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                    Next
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </span>
+                  <span className="mt-0.5 font-semibold text-foreground">{nextItem.label}</span>
+                </a>
+              )}
+            </nav>
+          </article>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1,18 +1,19 @@
 "use client"
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react"
+import { useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react"
+import { AudioContext } from "./context"
 import { createStore, type PreviewSettings } from "./store"
 
-export type { CueOptions, Preview, PreviewSettings } from "./store"
-
-const Audio = createContext<ReturnType<typeof createStore> | null>(null)
+export { createStore, type CueOptions, type Preview, type PreviewSettings } from "./store"
+export type { PipiuStore } from "./context"
+export { useSound, type UseSoundState } from "./use-sound"
+export { usePipiuControls } from "./use-controls"
+export {
+  SoundButton,
+  SoundTrigger,
+  type SoundButtonProps,
+  type SoundTriggerProps,
+} from "./components"
 
 export function PipiuProvider({
   children,
@@ -23,11 +24,11 @@ export function PipiuProvider({
 }) {
   const [store] = useState(() => createStore(defaults))
   useEffect(() => store.dispose, [store])
-  return <Audio.Provider value={store}>{children}</Audio.Provider>
+  return <AudioContext.Provider value={store}>{children}</AudioContext.Provider>
 }
 
 export function usePipiu() {
-  const store = useContext(Audio)
+  const store = useContext(AudioContext)
   if (!store) throw new Error("usePipiu requires PipiuProvider")
   const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot)
   return {

@@ -1,4 +1,4 @@
-import { schedule, type Recipe } from "./schedule"
+import { schedule, seconds, type Recipe } from "./schedule"
 
 const fade = 0.004
 
@@ -32,7 +32,7 @@ export function output(ctx: AudioContext, volume: number) {
     const node = ctx.createGain()
     const gain = fader(node, 0)
     node.connect(master)
-    const at = ctx.currentTime
+    const at = ctx.currentTime + seconds(offset > 0 ? 0 : (recipe.config.delay ?? 0))
     let graph: ReturnType<typeof schedule>
     function release() {
       fading.delete(release)
@@ -62,7 +62,7 @@ export function output(ctx: AudioContext, volume: number) {
     playing.add(gain)
     rebalance(at)
     return {
-      position: () => offset + (ctx.currentTime - at),
+      position: () => offset + Math.max(0, ctx.currentTime - at),
       stop() {
         const now = ctx.currentTime
         playing.delete(gain)

@@ -1,0 +1,64 @@
+{
+  "name": "@pipiu/nuxt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SSR-safe Nuxt 3 and Nuxt 4 plugin, composables, and directive for the Pipiu UI sound library.",
+  "keywords": [
+    "nuxt",
+    "nuxt3",
+    "vue",
+    "audio",
+    "sound",
+    "ui-sounds",
+    "ssr",
+    "pipiu"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codeweb-dev/pipiu.git",
+    "directory": "packages/nuxt"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./plugin": {
+      "types": "./dist/plugin.d.ts",
+      "import": "./dist/plugin.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "nuxt": "^3.0.0 || ^4.0.0",
+    "pipiu": "workspace:*",
+    "vue": "^3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "nuxt": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "pipiu": "workspace:*"
+  }
+}

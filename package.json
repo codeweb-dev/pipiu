@@ -10,7 +10,7 @@
     "dev": "pnpm build:packages && pnpm --filter @pipiu/web dev",
     "audio": "tsup tools/audio/review.ts tools/audio/catalog.ts --platform browser --format esm --out-dir tools/audio/dist && cp -R docs/components/tokens.css docs/components/components.css docs/components/fonts docs/foundations/brand tools/audio/dist/ && python3 -m http.server 4174 --bind 127.0.0.1 --directory tools/audio",
     "waveforms": "node apps/web/scripts/waveforms.ts",
-    "build:packages": "pnpm --filter pipiu --filter @pipiu/react build",
+    "build:packages": "pnpm --filter pipiu --filter @pipiu/react --filter @pipiu/next --filter @pipiu/vue --filter @pipiu/nuxt build",
     "build": "pnpm -r build && node apps/web/scripts/check-exports.ts",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "pnpm build:packages && pnpm -r typecheck && tsc -p tsconfig.json",
@@ -32,6 +32,7 @@
     "tsup": "9.0.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   }
 }

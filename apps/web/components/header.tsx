@@ -41,7 +41,7 @@ export function Header() {
   if (isMinimal) {
     return (
       <header
-        className={`home-header mx-auto flex w-full ${isDocs ? "max-w-[900px]" : "max-w-[640px]"} flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-10`}
+        className={`home-header mx-auto flex w-full ${isDocs ? "max-w-[960px]" : "max-w-[640px]"} flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-10`}
       >
         <PreviewPreferencesSync />
         <Link

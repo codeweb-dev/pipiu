@@ -1,0 +1,53 @@
+{
+  "name": "@pipiu/vue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vue 3 composables, plugin, directive, and components for the Pipiu UI sound library.",
+  "keywords": [
+    "vue",
+    "vue3",
+    "composables",
+    "audio",
+    "sound",
+    "ui-sounds",
+    "pipiu"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codeweb-dev/pipiu.git",
+    "directory": "packages/vue"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "pipiu": "workspace:*",
+    "vue": "^3.3.0"
+  },
+  "devDependencies": {
+    "pipiu": "workspace:*"
+  }
+}

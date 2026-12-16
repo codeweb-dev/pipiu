@@ -1,0 +1,267 @@
+"use client"
+
+import Link from "next/link"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@pipiu/ui"
+import { useUiSound } from "../../hooks/use-ui-sound"
+import { SoundLink } from "../sound-link"
+import { DocCodeCard } from "./code-card"
+import type { DocPageId } from "./navigation"
+
+export type ResourcePageId = Extract<DocPageId, "api-reference" | "license" | "github">
+
+export function ResourcePage({ pageId }: { pageId: ResourcePageId }) {
+  const { playUi } = useUiSound()
+
+  if (pageId === "api-reference") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Resources</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            API Reference
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Core functions, playback result states, and adapter exports across all supported
+            frameworks.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Core exports (pipiu)</h2>
+          <Table>
+            <TableCaption className="sr-only">Core package exports</TableCaption>
+            <TableHeader className="bg-transparent [&_tr]:border-black/[0.06]">
+              <TableRow className="border-black/[0.06] hover:bg-transparent">
+                <TableHead scope="col" className="pl-0 text-muted-foreground">
+                  Symbol
+                </TableHead>
+                <TableHead scope="col" className="text-muted-foreground">
+                  Purpose
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {[
+                ["pipiu / createPipiu()", "Play, configure, mute, stop, and dispose audio engines"],
+                [
+                  "pipiu/sounds/<id>",
+                  "Tree-shakeable single SoundModule (.play, .render, .exportWav)",
+                ],
+                [
+                  "createSoundPlayer(mods)",
+                  "Isolated engine bundling only the passed SoundModules",
+                ],
+                [
+                  "spatialFromInteraction(src)",
+                  "Compute { x, y, distance } from pointer or element",
+                ],
+                [
+                  "attachSound / bindSounds",
+                  "DOM listener and data-pipiu-sound attribute delegation",
+                ],
+                [
+                  "setMuted / toggleMute / setVolume",
+                  "Global runtime controls shared with single sounds",
+                ],
+                ["exportWav / renderSound", "Offline 16-bit PCM WAV export at 44.1 or 48 kHz"],
+                ["getAudioSupport()", "SSR-safe Web Audio, OfflineAudioContext, and HRTF checks"],
+              ].map(([symbol, purpose]) => (
+                <TableRow key={symbol} className="border-black/[0.06] hover:bg-transparent">
+                  <th
+                    scope="row"
+                    className="py-2.5 pr-3 pl-0 text-left align-middle font-code text-code text-foreground"
+                  >
+                    {symbol}
+                  </th>
+                  <TableCell>{purpose}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </section>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Playback result &amp; fallbacks</h2>
+          <p className="text-secondary-text">
+            <code>play()</code> never throws for browser autoplay blocks or missing Web Audio.
+            Inspect <code>result.status</code> to keep visual feedback consistent:
+          </p>
+          <DocCodeCard
+            title="playback-result.ts"
+            text={`const result = await pipiu.play("success")
+
+if (result.status === "started") {
+  const completion = await result.playback.finished
+  // "ended" | "stopped" | "replaced" | "muted" | "interrupted" | "disposed" | "failed"
+} else {
+  // "muted" | "blocked" | "unavailable" | "cancelled" | "failed" | "disposed"
+}`}
+          />
+        </section>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Framework adapters</h2>
+          <Table>
+            <TableCaption className="sr-only">Framework adapter exports</TableCaption>
+            <TableHeader className="bg-transparent [&_tr]:border-black/[0.06]">
+              <TableRow className="border-black/[0.06] hover:bg-transparent">
+                <TableHead scope="col" className="pl-0 text-muted-foreground">
+                  Package
+                </TableHead>
+                <TableHead scope="col" className="text-muted-foreground">
+                  Key Exports
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {[
+                [
+                  "@pipiu/react",
+                  "PipiuProvider, usePipiu, useSound, usePipiuControls, SoundButton, SoundTrigger",
+                ],
+                [
+                  "@pipiu/next",
+                  "PipiuAppProvider, PipiuNextProvider, createNextSoundHandler, React exports",
+                ],
+                [
+                  "@pipiu/vue",
+                  "PipiuPlugin, createPipiuPlugin, useSound, usePipiuControls, usePipiu, SoundButton, vSound",
+                ],
+                [
+                  "@pipiu/nuxt",
+                  "createPipiuNuxtPlugin, pipiuNuxtModule, useSound, usePipiuControls, SoundButton, vSound",
+                ],
+              ].map(([pkg, exportsList]) => (
+                <TableRow key={pkg} className="border-black/[0.06] hover:bg-transparent">
+                  <th
+                    scope="row"
+                    className="py-2.5 pr-3 pl-0 text-left align-middle font-code text-code text-foreground"
+                  >
+                    {pkg}
+                  </th>
+                  <TableCell>{exportsList}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </section>
+      </div>
+    )
+  }
+
+  if (pageId === "license") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Resources</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            License
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Pipiu separates open-source code licensing from exported audio permissions, brand
+            assets, and bundled fonts.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Code &amp; exported sounds</h2>
+          <ul className="grid list-disc gap-2 pl-5 text-secondary-text">
+            <li>
+              <strong className="font-semibold text-foreground">Source code (MIT):</strong> all
+              packages and technical documentation are licensed under the MIT License.
+            </li>
+            <li>
+              <strong className="font-semibold text-foreground">Exported audio:</strong> use,
+              modify, and include synthesized sounds in personal and commercial apps, games, sites,
+              and prototypes.
+            </li>
+            <li>
+              <strong className="font-semibold text-foreground">Brand &amp; mascot:</strong> the
+              Pipiu name, wordmark, favicon, and white headphone bird remain excluded from the MIT
+              grant.
+            </li>
+            <li>
+              <strong className="font-semibold text-foreground">Fonts:</strong> Geist and IBM Plex
+              Mono are self-hosted under the SIL Open Font License 1.1.
+            </li>
+          </ul>
+          <div className="flex flex-wrap gap-4 pt-1">
+            <SoundLink
+              cue="tap"
+              href="/terms/"
+              className="group inline-flex w-fit items-center gap-1.5 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              Read full Terms of Use
+              <ArrowRight
+                className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+                aria-hidden="true"
+              />
+            </SoundLink>
+            <Link
+              href="/privacy/"
+              onClick={(event) => playUi("tap", event)}
+              className="inline-flex w-fit items-center gap-1.5 text-muted-foreground underline decoration-black/15 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+            >
+              Privacy Policy
+            </Link>
+          </div>
+        </section>
+      </div>
+    )
+  }
+
+  return (
+    <div className="grid min-w-0 gap-7">
+      <header>
+        <p className="text-muted-foreground">Resources</p>
+        <h1 tabIndex={-1} className="mt-1 text-foreground">
+          GitHub
+        </h1>
+        <p className="mt-2 text-secondary-text">
+          Explore the Pipiu monorepo, inspect the synthesis recipes, build packages locally, or
+          report an issue on GitHub.
+        </p>
+      </header>
+
+      <section className="grid gap-3">
+        <h2 className="text-foreground">Repository structure</h2>
+        <DocCodeCard
+          title="workspace"
+          text={`packages/core     # Framework-independent engine, 24 sounds, spatializer, browser bundles
+packages/react    # React hooks & components
+packages/next     # SSR-safe Next.js provider & navigation cleanup
+packages/vue      # Vue 3 plugin, composables, SoundButton, v-sound directive
+packages/nuxt     # SSR-safe Nuxt 3/4 plugin, composables & directive
+apps/web          # Studio website, Sound Library, Playground & Docs`}
+        />
+      </section>
+
+      <section className="grid gap-3">
+        <h2 className="text-foreground">Open repository</h2>
+        <a
+          href="https://github.com/codeweb-dev/pipiu"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(event) => playUi("click", event)}
+          className="group inline-flex w-fit items-center gap-1.5 font-medium text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+        >
+          github.com/codeweb-dev/pipiu
+          <ArrowUpRight
+            className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+            aria-hidden="true"
+          />
+        </a>
+      </section>
+    </div>
+  )
+}

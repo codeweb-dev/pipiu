@@ -1,13 +1,37 @@
 {
   "name": "@pipiu/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
-  "license": "MIT",
-  "type": "module",
-  "sideEffects": false,
-  "files": [
-    "dist"
+  "description": "React hooks, provider, and accessible components for the Pipiu UI sound library.",
+  "keywords": [
+    "react",
+    "hooks",
+    "audio",
+    "sound",
+    "ui-sounds",
+    "pipiu"
   ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codeweb-dev/pipiu.git",
+    "directory": "packages/react"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -15,12 +39,12 @@
     }
   },
   "scripts": {
-    "build": "tsup src/index.tsx --platform neutral --format esm --dts --clean",
+    "build": "tsup",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
     "pipiu": "workspace:*",
-    "react": "^19.0.0"
+    "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
     "pipiu": "workspace:*",

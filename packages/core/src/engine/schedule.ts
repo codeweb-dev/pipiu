@@ -197,10 +197,11 @@ export function schedule(
 }
 
 export async function render(recipe: Recipe, sampleRate: number) {
-  const frames = Math.round(seconds(recipe.config.duration) * sampleRate)
+  const delaySec = seconds(recipe.config.delay ?? 0)
+  const frames = Math.round((delaySec + seconds(recipe.config.duration)) * sampleRate)
   const channels = recipe.spatial ? 2 : 1
   const ctx = new OfflineAudioContext(channels, frames, sampleRate)
-  const graph = schedule(ctx, ctx.destination, 0, recipe, () => {})
+  const graph = schedule(ctx, ctx.destination, delaySec, recipe, () => {})
   try {
     return await ctx.startRendering()
   } finally {

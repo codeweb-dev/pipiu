@@ -3,8 +3,32 @@ import { output, type Output } from "./output"
 export type Failure = "unavailable" | "blocked" | "failed" | "disposed"
 export type Initialization = "ready" | Failure
 
+export interface AudioSupport {
+  webAudio: boolean
+  offlineAudio: boolean
+  hrtf: boolean
+  stereoPanner: boolean
+}
+
+function getAudioContextCtor(): typeof AudioContext | undefined {
+  if (typeof globalThis.AudioContext === "function") return globalThis.AudioContext
+  const webkit = (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+  return typeof webkit === "function" ? webkit : undefined
+}
+
 export function available() {
-  return typeof AudioContext === "function"
+  return getAudioContextCtor() !== undefined
+}
+
+export function getAudioSupport(): AudioSupport {
+  const Ctor = getAudioContextCtor()
+  const proto = Ctor?.prototype as Partial<AudioContext> | undefined
+  return {
+    webAudio: Ctor !== undefined,
+    offlineAudio: typeof globalThis.OfflineAudioContext === "function",
+    hrtf: typeof proto?.createPanner === "function",
+    stereoPanner: typeof proto?.createStereoPanner === "function",
+  }
 }
 
 function running(ctx: AudioContext) {
@@ -51,7 +75,9 @@ export function lifecycle(interrupt: () => void) {
     if (globalThis.navigator?.userActivation?.isActive === false) return "blocked"
     try {
       if (!current) {
-        const ctx = new AudioContext({ latencyHint: "interactive" })
+        const Ctor = getAudioContextCtor()
+        if (!Ctor) return "unavailable"
+        const ctx = new Ctor({ latencyHint: "interactive" })
         try {
           current = output(ctx, volume)
         } catch (error) {

@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["dom", "esnext"],
+    "paths": {
+      "vue": ["./types/vue-peer.d.ts"]
+    }
+  },
+  "include": ["src", "types"]
+}

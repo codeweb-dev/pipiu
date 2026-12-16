@@ -70,7 +70,7 @@ export function SiteFooter() {
   return (
     <footer className="home-footer mt-auto w-full">
       <div
-        className={`mx-auto w-full ${isDocs ? "max-w-[900px]" : "max-w-[640px]"} px-5 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-16`}
+        className={`mx-auto w-full ${isDocs ? "max-w-[960px]" : "max-w-[640px]"} px-5 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-16`}
       >
         <div className="border-t border-black/[0.06] pt-12 sm:pt-14">
           <div className="flex flex-wrap items-center justify-between gap-4">

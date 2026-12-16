@@ -1,3 +1,5 @@
+import type { Definition } from "../engine/definition"
+import { resolveDefinition } from "../engine/registry"
 import { render, type Recipe } from "../engine/schedule"
 import type { SoundOptions } from "../engine/settings"
 import { resolveSpatial, spatialDefaults, type SpatialOptions } from "../engine/spatial"
@@ -11,10 +13,13 @@ export function validateSoundOptions(id: SoundId, options: SoundOptions = {}): S
   const { sound, config } = resolve(id, options)
   const result: SoundOptions = {}
   for (const key of Object.keys(config) as (keyof SoundOptions)[]) {
-    if (key === "spatial") continue
+    if (key === "spatial" || key === "delay") continue
     if (config[key] !== sound.defaults[key]) {
       ;(result as Record<string, unknown>)[key] = config[key]
     }
+  }
+  if (config.delay !== undefined && config.delay > 0) {
+    result.delay = config.delay
   }
   if (config.spatial === false) {
     result.spatial = false
@@ -31,6 +36,27 @@ export function validateSoundOptions(id: SoundId, options: SoundOptions = {}): S
     }
   }
   return result
+}
+
+export async function renderSoundDefinition(
+  definition: Definition,
+  options: SoundOptions = {},
+  sampleRate: SampleRate = 44100,
+) {
+  const resolved = resolveDefinition(definition, options)
+  if (sampleRate !== 44100 && sampleRate !== 48000) throw new RangeError("Unsupported sample rate")
+  if (typeof OfflineAudioContext !== "function") throw new Error("Offline audio is unavailable")
+  const spatial = resolveSpatial(resolved.config.spatial, true)
+  const recipe: Recipe = spatial ? { ...resolved, spatial } : resolved
+  return render(recipe, sampleRate)
+}
+
+export async function exportSoundDefinitionWav(
+  definition: Definition,
+  options?: SoundOptions,
+  sampleRate?: SampleRate,
+) {
+  return encodeWav(await renderSoundDefinition(definition, options, sampleRate))
 }
 
 export async function renderSound(
