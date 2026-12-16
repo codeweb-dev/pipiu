@@ -1,15 +1,15 @@
 # Working on Pipiu
 
 - Read `README.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`, and the relevant specification before editing. Inspect the workspace for existing changes and preserve work outside the task.
-- Maintain Pipiu's identity: monochrome, light-mode-only (`color-scheme: only light`), Geist `16px` Medium `500` (`600` for emphasis, `1.5` line height), `IBM Plex Mono` for code, no mascot, all 24 procedural sounds, native default spatial audio, and all 24 animated icons.
+- Maintain Pipiu's identity: monochrome, light-mode-only (`color-scheme: only light`), Geist `16px` Medium `500` (`600` for emphasis, `1.5` line height), `IBM Plex Mono` for code, no mascot, all 24 procedural sounds, native default spatial audio, and the 24 internal animated website icons (positioned strictly as a UI sound library, not an animated icon library).
 - Use original artwork and synthesis. Never copy reference assets, code, layouts, or sounds, and never distribute restricted fonts.
 - Keep `docs/PRD.md`, `docs/ROADMAP.md`, `CHANGELOG.md`, and `docs/DECISIONS.md` in sync with scope and significant decisions.
 - Use the pinned pnpm workspace (`pnpm@12.29.0`) and strict TypeScript. Keep modules small, reuse tokens and components, and avoid speculative dependencies. Keep all packages `"private": true` until owner authorization.
 - Workspace packages:
   - `packages/core` (`pipiu`): framework-independent engine, 24 sounds, spatializer, DOM helpers, WAV export, browser bundles. Keep free of React/UI dependencies.
-  - `packages/icons` (`@pipiu/icons`): 24 bold rounded animated SVG icons, zero-React `./svg` module, and standalone `./styles.css`.
   - `packages/react` (`@pipiu/react`), `packages/next` (`@pipiu/next`), `packages/vue` (`@pipiu/vue`), `packages/nuxt` (`@pipiu/nuxt`).
   - `packages/ui` (`@pipiu/ui`): internal UI primitives and generated CSS tokens.
+  - `apps/web` (`@pipiu/web`): static Next.js website, including internal animated sound icons (`apps/web/components/sound-icons/` and `apps/web/styles/sound-icons.css`) used solely on the website (`docs/pipiu-icons.md` is internal owner-only documentation).
 - Canonical design & brand files:
   - Edit design tokens in `docs/foundations/` and `docs/components/`. Run `python3 docs/components/sync.py --check` to verify proof sync.
   - Edit brand masters in `brand/` and regenerate raster icons/social cards via `python3 apps/web/scripts/generate-brand-assets.py`.

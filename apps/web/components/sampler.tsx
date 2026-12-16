@@ -24,6 +24,7 @@ import { useUiSound } from "../hooks/use-ui-sound"
 import { loadSoundBuffer } from "../lib/offline"
 import { playCode, playgroundHref } from "../lib/sounds"
 import {
+  WEBSITE_DEFAULT_VOLUME,
   formatHorizontal,
   savePreviewPreferences,
   spatialFromEvent,
@@ -156,7 +157,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   }
 
   function turnSoundOn() {
-    const nextVolume = configuration.volume > 0 ? configuration.volume : 0.4
+    const nextVolume = configuration.volume > 0 ? configuration.volume : WEBSITE_DEFAULT_VOLUME
     configure({ muted: false, volume: nextVolume })
     savePreviewPreferences({ muted: false, volume: nextVolume })
     bumpIcons(selected.id)

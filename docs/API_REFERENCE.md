@@ -1,6 +1,6 @@
 # Pipiu API Reference
 
-Complete reference for the actual implemented public APIs across all six workspace packages (`pipiu`, `@pipiu/icons`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`). All packages remain `"private": true` at `0.1.0` prior to public npm publication.
+Complete reference for the actual implemented public APIs across all five workspace sound packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`). All packages remain `"private": true` at `0.1.0` prior to public npm publication.
 
 ---
 
@@ -94,23 +94,7 @@ Each `SoundModule` exposes: `id`, `preset`, `play(options?)`, `render(options?, 
 
 ---
 
-## 2. Animated Icons (`@pipiu/icons`)
-
-Zero runtime dependencies; React (`^18.0.0 || ^19.0.0`) is optional when using `@pipiu/icons/svg`.
-
-- **React (`@pipiu/icons`)**:
-  - `<SoundIcon id playId? duration? animated? title? className? ...svgProps />`
-  - All 24 named components (`ClickIcon`, `TapIcon`, ..., `MessageIcon`)
-- **Zero-React SVG helpers (`@pipiu/icons/svg`)**:
-  - `soundIconIds`, `iconTimings`, `defaultSoundDurations`, `getSoundIconDuration(id, audioDurationMs?)`
-  - `soundIconSvgs`: frozen map of all 24 standalone SVG strings
-  - `renderSoundIconSvg(id, { size?, duration?, animated?, className?, title?, maskIdPrefix? })`
-- **Styles (`@pipiu/icons/styles.css`)**:
-  - CSS `@keyframes` for all 24 icons, `--pi-dur` support, fallback easing custom properties, and `prefers-reduced-motion: reduce`.
-
----
-
-## 3. React (`@pipiu/react`)
+## 2. React (`@pipiu/react`)
 
 - **`<PipiuProvider defaults?>`**: Provides a React-scoped `PipiuStore` backed by `useSyncExternalStore`.
 - **`usePipiu()`**: Returns `{ configuration, preview, configure, play, playCue, setMutedWithCue, stop, pause, resume }` (requires `PipiuProvider`).
@@ -121,7 +105,7 @@ Zero runtime dependencies; React (`^18.0.0 || ^19.0.0`) is optional when using `
 
 ---
 
-## 4. Next.js (`@pipiu/next`)
+## 3. Next.js (`@pipiu/next`)
 
 Re-exports all `@pipiu/react` hooks/components plus SSR-safe providers:
 
@@ -132,7 +116,7 @@ Re-exports all `@pipiu/react` hooks/components plus SSR-safe providers:
 
 ---
 
-## 5. Vue 3 (`@pipiu/vue`)
+## 4. Vue 3 (`@pipiu/vue`)
 
 - **`PipiuPlugin` / `createPipiuPlugin(options?)`**: Installs `PIPIU_KEY` store and registers `SoundButton` / `v-sound`.
 - **`useSound(sound, defaultOptions?)`**, **`usePipiuControls()`**, **`usePipiu()`**: Vue 3 composables returning reactive `ComputedRef` state.
@@ -140,7 +124,7 @@ Re-exports all `@pipiu/react` hooks/components plus SSR-safe providers:
 
 ---
 
-## 6. Nuxt 3 / 4 (`@pipiu/nuxt`)
+## 5. Nuxt 3 / 4 (`@pipiu/nuxt`)
 
 - **`createPipiuNuxtPlugin(options?)`** & **`@pipiu/nuxt/plugin`**: SSR-safe Nuxt plugin that skips Web Audio and `localStorage` on server renders, hydrates preferences on client mount, and stops active sounds on route navigation.
 - **`pipiuNuxtModule`**: Nuxt module entry.

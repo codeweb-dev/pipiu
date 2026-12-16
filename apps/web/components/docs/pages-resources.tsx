@@ -120,9 +120,9 @@ if (result.status === "started") {
         </section>
 
         <section className="grid gap-3">
-          <h2 className="text-foreground">Adapters &amp; icons</h2>
+          <h2 className="text-foreground">Framework adapters</h2>
           <Table>
-            <TableCaption className="sr-only">Framework adapter and icon exports</TableCaption>
+            <TableCaption className="sr-only">Framework adapter exports</TableCaption>
             <TableHeader className="bg-transparent [&_tr]:border-black/[0.06]">
               <TableRow className="border-black/[0.06] hover:bg-transparent">
                 <TableHead scope="col" className="pl-0 text-muted-foreground">
@@ -151,10 +151,6 @@ if (result.status === "started") {
                   "@pipiu/nuxt",
                   "createPipiuNuxtPlugin, pipiuNuxtModule, useSound, usePipiuControls, SoundButton, vSound",
                 ],
-                [
-                  "@pipiu/icons",
-                  "SoundIcon, 24 named icon components, getSoundIconDuration, renderSoundIconSvg, styles.css",
-                ],
               ].map(([pkg, exportsList]) => (
                 <TableRow key={pkg} className="border-black/[0.06] hover:bg-transparent">
                   <th
@@ -182,8 +178,8 @@ if (result.status === "started") {
             TypeScript Types
           </h1>
           <p className="mt-2 text-secondary-text">
-            Core interfaces and union types exported by <code>pipiu</code> and{" "}
-            <code>@pipiu/icons</code> for strict TypeScript applications.
+            Core interfaces and union types exported by <code>pipiu</code> for strict TypeScript
+            applications.
           </p>
         </header>
 
@@ -202,8 +198,7 @@ if (result.status === "started") {
   SoundModule,
   SoundOptions,
   SpatialOptions,
-} from "pipiu"
-import type { SoundIconId, SoundIconProps } from "@pipiu/icons"`}
+} from "pipiu"`}
           />
         </section>
       </div>
@@ -304,20 +299,21 @@ import type { SoundIconId, SoundIconProps } from "@pipiu/icons"`}
             License
           </h1>
           <p className="mt-2 text-secondary-text">
-            Pipiu separates open-source code and icon licensing from exported audio permissions,
-            brand assets, and bundled fonts.
+            Pipiu separates its open-source sound library code from exported audio permissions,
+            brand and website-specific visual assets, and bundled fonts.
           </p>
         </header>
 
         <section className="grid gap-3">
-          <h2 className="text-foreground">Code, icons &amp; exported sounds</h2>
+          <h2 className="text-foreground">Sound library, exported sounds &amp; visual assets</h2>
           <ul className="grid list-disc gap-2 pl-5 text-secondary-text">
             <li>
               <strong className="font-semibold text-foreground">
-                Source code &amp; icons (MIT):
+                Sound library &amp; adapters (MIT):
               </strong>{" "}
-              all packages (including <code>@pipiu/icons</code>) and technical documentation are
-              licensed under the MIT License.
+              the <code>pipiu</code> engine, framework adapters (<code>@pipiu/react</code>,{" "}
+              <code>@pipiu/next</code>, <code>@pipiu/vue</code>, <code>@pipiu/nuxt</code>), and
+              technical documentation are licensed under the MIT License.
             </li>
             <li>
               <strong className="font-semibold text-foreground">Exported audio:</strong> use,
@@ -325,9 +321,13 @@ import type { SoundIconId, SoundIconProps } from "@pipiu/icons"`}
               and prototypes. Standalone audio resale remains pending owner confirmation.
             </li>
             <li>
-              <strong className="font-semibold text-foreground">Brand identity:</strong> the Pipiu
-              name, primary logo, wordmark, sound mark icon, and social cards remain excluded from
-              the MIT grant.
+              <strong className="font-semibold text-foreground">
+                Brand &amp; website visual assets:
+              </strong>{" "}
+              the Pipiu name, primary logo, wordmark, sound mark icon, social cards, and the 24
+              custom animated icons used on the Pipiu website to demonstrate each sound are
+              website-specific assets excluded from the public sound library (formal legal exclusion
+              terms pending owner confirmation).
             </li>
             <li>
               <strong className="font-semibold text-foreground">Fonts:</strong> Geist and IBM Plex
@@ -416,9 +416,6 @@ import type { SoundIconId, SoundIconProps } from "@pipiu/icons"`}
               Interactive Playground with ADSR, waveform, 2D spatial pad, and 16-bit PCM WAV export.
             </li>
             <li>
-              Standalone <code>@pipiu/icons</code> package with 24 animated monochrome SVG icons.
-            </li>
-            <li>
               SSR-safe adapters for React, Next.js, Vue, Nuxt, TypeScript, and browser ESM/IIFE.
             </li>
             <li>
@@ -448,13 +445,12 @@ import type { SoundIconId, SoundIconProps } from "@pipiu/icons"`}
         <DocCodeCard
           title="workspace"
           text={`packages/core     # Framework-independent engine, 24 sounds, spatializer, browser bundles
-packages/icons    # 24 bold rounded animated SVG icons + standalone CSS keyframes
 packages/react    # React hooks & components
 packages/next     # SSR-safe Next.js provider & navigation cleanup
 packages/vue      # Vue 3 plugin, composables, SoundButton, v-sound directive
 packages/nuxt     # SSR-safe Nuxt 3/4 plugin, composables & directive
 brand/            # Canonical no-mascot brand SVGs, favicons, social cards & guidelines
-apps/web          # Studio website, Sound Library, Playground & Docs`}
+apps/web          # Studio website, Sound Library, Playground, Docs & internal sound demos`}
         />
       </section>
 

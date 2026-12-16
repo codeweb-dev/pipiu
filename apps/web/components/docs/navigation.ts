@@ -15,11 +15,6 @@ export type DocPageId =
   | "customization"
   | "global-preferences"
   | "wav-export"
-  | "icons-installation"
-  | "icons-usage"
-  | "icons-animations"
-  | "icons-customization"
-  | "sound-synchronization"
   | "api-reference"
   | "typescript-types"
   | "browser-compatibility"
@@ -73,17 +68,6 @@ export const docGroups: readonly DocGroup[] = [
       { id: "customization", label: "Customization" },
       { id: "global-preferences", label: "Global Preferences" },
       { id: "wav-export", label: "WAV Export" },
-    ],
-  },
-  {
-    id: "animated-icons",
-    label: "Animated Icons",
-    items: [
-      { id: "icons-installation", label: "Installation" },
-      { id: "icons-usage", label: "Usage" },
-      { id: "icons-animations", label: "Animation" },
-      { id: "icons-customization", label: "Customization" },
-      { id: "sound-synchronization", label: "Sound Synchronization" },
     ],
   },
   {

@@ -60,6 +60,12 @@ export function GettingStartedPage({
               audio activates only inside user gestures, respects global mute, and pairs with visual
               feedback.
             </li>
+            <li>
+              <strong className="font-semibold text-foreground">Sounds, not icons:</strong> Pipiu
+              distributes UI sounds and audio adapters only. Pair Pipiu with any icon library (such
+              as Lucide, Heroicons, or custom SVGs) or native controls; the animated icons shown on
+              this website are internal assets used to visually demonstrate each sound.
+            </li>
           </ul>
         </section>
 
@@ -143,11 +149,6 @@ export function GettingStartedPage({
                 id: "nuxt",
                 label: "Nuxt",
                 code: `# SSR-safe Nuxt 3/4 plugin, composables, and directive\npnpm --filter @pipiu/nuxt build\n\n# Workspace dependencies\n"pipiu": "workspace:*"\n"@pipiu/nuxt": "workspace:*"`,
-              },
-              {
-                id: "icons",
-                label: "Icons",
-                code: `# 24 animated SVG icons + standalone CSS keyframes\npnpm --filter @pipiu/icons build\n\n# Workspace dependency\n"@pipiu/icons": "workspace:*"`,
               },
             ]}
           />

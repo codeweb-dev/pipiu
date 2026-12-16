@@ -15,17 +15,10 @@ for (const name of [
     },
   })
 }
-for (const name of [
-  "pipiu",
-  "pipiu/sounds",
-  "pipiu/sounds/bubble",
-  "@pipiu/icons",
-  "@pipiu/icons/svg",
-  "@pipiu/react",
-]) {
+for (const name of ["pipiu", "pipiu/sounds", "pipiu/sounds/bubble", "@pipiu/react"]) {
   await import(name)
 }
-for (const name of ["@pipiu/icons/styles.css", "@pipiu/ui/styles.css"]) {
+for (const name of ["@pipiu/ui/styles.css"]) {
   const resolvedPath = fileURLToPath(import.meta.resolve(name))
   if (statSync(resolvedPath).size <= 0) {
     throw new Error("Resolved CSS export is empty: " + name)

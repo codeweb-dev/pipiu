@@ -2,13 +2,16 @@
 
 Pipiu runs as a static website and private ESM workspaces. The [README](../README.md) lists setup and commands. The [design proofs](pages/review.html) and [approved production catalog](CATALOG.md) govern the two main implementation surfaces.
 
-| Workspace                         | Responsibility                                                                                                          |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `packages/core` · `pipiu`         | Typed catalog, validated settings, browser lifecycle, signal scheduling and transport. Framework-independent.           |
-| `packages/react` · `@pipiu/react` | React 19 provider and hook. The current preview, configuration and playback methods share one owned engine.             |
-| `packages/ui` · `@pipiu/ui`       | Presentation, local icons, actions, code copying, and generated tokens. No engine dependency.                           |
-| `apps/web` · `@pipiu/web`         | Next.js pages, navigation, local preview preferences, catalog controls and waveform rendering.                          |
-| `tools/audio`                     | Standalone signal diagnostics and listening review. Both use the same scheduler and are served separately on port 4174. |
+| Workspace                         | Responsibility                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `packages/core` · `pipiu`         | Typed catalog, validated settings, browser lifecycle, signal scheduling and transport. Framework-independent.            |
+| `packages/react` · `@pipiu/react` | React 18/19 provider, hooks, and accessible sound triggers backed by `useSyncExternalStore`.                             |
+| `packages/next` · `@pipiu/next`   | SSR-safe Next.js App Router and Pages Router providers with route-change audio cleanup.                                  |
+| `packages/vue` · `@pipiu/vue`     | Vue 3 plugin, composables, `SoundButton`, and `v-sound` directive.                                                       |
+| `packages/nuxt` · `@pipiu/nuxt`   | SSR-safe Nuxt 3/4 plugin, module, composables, and directive.                                                            |
+| `packages/ui` · `@pipiu/ui`       | Presentation, local icons, actions, code copying, and generated tokens. No engine dependency.                            |
+| `apps/web` · `@pipiu/web`         | Next.js pages, navigation, local preview preferences, catalog controls, waveform rendering, and internal `sound-icons/`. |
+| `tools/audio`                     | Standalone signal diagnostics and listening review. Both use the same scheduler and are served separately on port 4174.  |
 
 Node 22.22.1 and pnpm 12.29.0 drive the local verification. Exact library versions live in the workspace manifests and lockfile. The root sets strict TypeScript with unchecked indexed access checks. Core and adapter use tsup with a neutral target, ESM and declarations. Both import in Node with traps for browser globals. Next compiles the private UI source directly. The existing icon library is tree-shaken. Motion remains outside the client bundle.
 

@@ -310,7 +310,7 @@ export function createSpatialStage(
   if (spatial.intensity <= 0) {
     const first = points[0]!
     const dryGain = ctx.createGain()
-    dryGain.gain.setValueAtTime(first.distanceGain, at)
+    dryGain.gain.setValueAtTime(1.45 * first.distanceGain, at)
     airFilter.connect(dryGain)
     dryGain.connect(destination)
     return { input: airFilter, nodes: [airFilter, dryGain], mode: "stereo" }
@@ -373,7 +373,7 @@ export function createSpatialStage(
       for (let idx = 0; idx < points.length; idx++) {
         const pt = points[idx]!
         const time = at + pt.t * duration
-        const comp = 1.04 + 0.28 * Math.min(1, pt.ed * 1.4)
+        const comp = 1.95 + 0.5 * Math.min(1, pt.ed * 1.4)
         automateValue(compensation.gain, comp, time, idx === 0)
       }
 
@@ -405,7 +405,7 @@ export function createSpatialStage(
       for (let idx = 0; idx < points.length; idx++) {
         const pt = points[idx]!
         const time = at + pt.t * duration
-        const comp = (1 + 0.16 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
+        const comp = (1.75 + 0.35 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
         automateValue(stereo.pan, pt.pan, time, idx === 0)
         automateValue(compensation.gain, comp, time, idx === 0)
       }
@@ -429,7 +429,7 @@ export function createSpatialStage(
         const pt = points[idx]!
         const time = at + pt.t * duration
         const angle = ((pt.pan + 1) * Math.PI) / 4
-        const level = (1 + 0.16 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
+        const level = (1.75 + 0.35 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
         automateValue(leftGain.gain, Math.cos(angle) * level, time, idx === 0)
         automateValue(rightGain.gain, Math.sin(angle) * level, time, idx === 0)
       }
@@ -447,7 +447,7 @@ export function createSpatialStage(
 
   for (let idx = 0; idx < points.length; idx++) {
     const pt = points[idx]!
-    automateValue(compensation.gain, pt.distanceGain, at + pt.t * duration, idx === 0)
+    automateValue(compensation.gain, 1.45 * pt.distanceGain, at + pt.t * duration, idx === 0)
   }
   elevationHigh.connect(compensation)
   compensation.connect(destination)

@@ -9,7 +9,6 @@ import {
   Code2,
   FolderOpen,
   List,
-  Sparkles,
   Zap,
   cn,
 } from "@pipiu/ui"
@@ -19,14 +18,12 @@ import { docGroups, flatDocItems, resolveDocPageId, type DocPageId } from "./nav
 import { AudioPage, type AudioPageId } from "./pages-audio"
 import { FrameworkPage, type FrameworkPageId } from "./pages-frameworks"
 import { GettingStartedPage } from "./pages-getting-started"
-import { IconsPage, type IconsPageId } from "./pages-icons"
 import { ResourcePage, type ResourcePageId } from "./pages-resources"
 
 const docGroupIcons: Record<string, typeof Zap> = {
   "getting-started": Zap,
   frameworks: Code2,
   audio: AudioLines,
-  "animated-icons": Sparkles,
   reference: List,
   project: FolderOpen,
 }
@@ -234,14 +231,6 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
               activeId === "global-preferences" ||
               activeId === "wav-export") && (
               <AudioPage pageId={activeId as AudioPageId} sounds={sounds} />
-            )}
-
-            {(activeId === "icons-installation" ||
-              activeId === "icons-usage" ||
-              activeId === "icons-animations" ||
-              activeId === "icons-customization" ||
-              activeId === "sound-synchronization") && (
-              <IconsPage pageId={activeId as IconsPageId} sounds={sounds} />
             )}
 
             {(activeId === "api-reference" ||

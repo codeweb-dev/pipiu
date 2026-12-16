@@ -288,7 +288,7 @@ def main() -> None:
         eyebrow="Open-Source UI Sound Library",
         headline="Little sounds. Big feelings.",
         subline="Free and open-source UI sounds.",
-        footer_meta="24 UI sounds · Native spatial audio · Animated icons",
+        footer_meta="24 UI sounds · Native spatial audio · WAV export",
         bars=bubble_bars,
     )
     render_social_card(
@@ -296,7 +296,7 @@ def main() -> None:
         eyebrow="Open-Source UI Sound Library",
         headline="Little sounds. Big feelings.",
         subline="Free and open-source UI sounds.",
-        footer_meta="24 UI sounds · Native spatial audio · Animated icons",
+        footer_meta="24 UI sounds · Native spatial audio · WAV export",
         bars=bubble_bars,
     )
     render_social_card(

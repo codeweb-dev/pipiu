@@ -1,6 +1,8 @@
-# Pipiu Animated Icons (`@pipiu/icons`)
+# Pipiu Animated Sound Icons (Internal Owner Reference)
 
-Complete reference for Pipiu’s 24 bold, rounded, monochrome animated SVG icons implemented in `packages/icons`.
+> **Internal Documentation Only:** These 24 custom animated SVG sound icons are internal Pipiu website visual assets used solely to demonstrate each sound on `apps/web`. They are **not** a publicly distributed package or public icon library, and this file is not linked from public documentation.
+
+Complete reference for Pipiu’s 24 bold, rounded, monochrome animated SVG icons implemented internally in `apps/web/components/sound-icons/` and `apps/web/styles/sound-icons.css`.
 
 ## 1. Design Guidelines
 
@@ -12,15 +14,15 @@ Complete reference for Pipiu’s 24 bold, rounded, monochrome animated SVG icons
 
 ---
 
-## 2. Dependencies & Exports
+## 2. Internal Website Modules
 
-`@pipiu/icons` has **zero runtime dependencies**. React (`^18.0.0 || ^19.0.0`) is an optional peer dependency only required if you import JSX components from `@pipiu/icons`.
+These icons live inside `apps/web` (`@pipiu/web`, `"private": true`) with zero runtime dependencies beyond React (`apps/web`):
 
-| Entry Point               | Purpose                                                                  | Framework Requirement                   |
-| ------------------------- | ------------------------------------------------------------------------ | --------------------------------------- |
-| `@pipiu/icons`            | `<SoundIcon />`, all 24 named icon components, timing & SVG helpers      | React 18 / 19                           |
-| `@pipiu/icons/svg`        | `soundIconSvgs`, `renderSoundIconSvg()`, `getSoundIconDuration()`        | None (vanilla JS, Vue, Nuxt, HTML, SSR) |
-| `@pipiu/icons/styles.css` | All 24 CSS `@keyframes`, fallback easing variables, reduced-motion guard | Standard CSS                            |
+| Internal Path                               | Purpose                                                                          |
+| ------------------------------------------- | -------------------------------------------------------------------------------- |
+| `apps/web/components/sound-icons/index.tsx` | `<SoundIcon />`, all 24 named icon components, and timing helpers                |
+| `apps/web/components/sound-icons/timing.ts` | `soundIconIds`, `iconTimings`, `defaultSoundDurations`, `getSoundIconDuration()` |
+| `apps/web/styles/sound-icons.css`           | All 24 CSS `@keyframes`, fallback easing variables, reduced-motion guard         |
 
 ---
 
@@ -68,14 +70,13 @@ visualDuration = Math.max(
 
 ---
 
-## 4. Usage Examples
+## 4. Internal Website Usage Examples
 
-### React (with Pipiu sound)
+### React (website components)
 
 ```tsx
 import { useState } from "react"
-import { SoundIcon } from "@pipiu/icons"
-import "@pipiu/icons/styles.css"
+import { SoundIcon } from "../components/sound-icons"
 import { useSound } from "@pipiu/react"
 
 export function SoundLikeButton() {
@@ -97,12 +98,11 @@ export function SoundLikeButton() {
 }
 ```
 
-### React (without sound or as static icon)
+### Visual-only / static website usage
 
 ```tsx
 import { useState } from "react"
-import { SoundIcon } from "@pipiu/icons"
-import "@pipiu/icons/styles.css"
+import { SoundIcon } from "../components/sound-icons"
 
 // Animated on state change without audio
 export function VisualOnlyIcon() {
@@ -122,49 +122,23 @@ export function StaticIcon() {
 }
 ```
 
-### Vanilla HTML / CSS / JavaScript (no React required)
-
-```html
-<link rel="stylesheet" href="./styles.css" />
-
-<button id="pop-btn" type="button" aria-label="Trigger pop">
-  <span id="pop-icon"></span>
-  <span>Pop</span>
-</button>
-
-<script type="module">
-  import { renderSoundIconSvg } from "@pipiu/icons/svg"
-
-  const slot = document.getElementById("pop-icon")
-  slot.innerHTML = renderSoundIconSvg("pop", { size: 22 })
-
-  document.getElementById("pop-btn").addEventListener("click", () => {
-    const svg = slot.querySelector("svg")
-    if (!svg) return
-    svg.removeAttribute("data-animate")
-    void svg.getBoundingClientRect() // Restart CSS keyframe cleanly
-    svg.setAttribute("data-animate", "true")
-  })
-</script>
-```
-
 ---
 
-## 5. Customization
+## 5. Internal Customization Notes
 
 - **Color:** Set CSS `color` on the icon or parent element (`fill: currentColor`).
 - **Size:** Pass `width` / `height` or CSS `width` / `height` (e.g. Tailwind `size-5`, `size-6`).
-- **Duration sync:** Pass `duration` in milliseconds to `<SoundIcon duration={...} />` or `renderSoundIconSvg(id, { duration })` so `--pi-dur` tracks custom Playground or runtime durations.
-- **Static rendering:** Pass `animated={false}` (React or `renderSoundIconSvg`) or omit `data-animate="true"`.
+- **Duration sync:** Pass `duration` in milliseconds to `<SoundIcon duration={...} />` so `--pi-dur` tracks custom Playground or runtime durations.
+- **Static rendering:** Pass `animated={false}` or omit `data-animate="true"`.
 - **Accessibility:** Leave `title` omitted when paired with visible button text (`aria-hidden="true"`). Provide `title="..."` when used standalone as a semantic graphic (`role="img"` + `<title>`).
 
 ---
 
-## 6. Transferring to External Websites
+## 6. Owner Reuse Notes
 
-1. **Workspace / package import:** Import `@pipiu/icons` (or `@pipiu/icons/svg`) and `@pipiu/icons/styles.css`.
-2. **Zero-dependency manual copy:** Copy `packages/icons/src/styles.css` into your project CSS and copy any SVG block from Section 7 below (or call `renderSoundIconSvg()` to emit static HTML with unique mask IDs if you embed multiple `toggle-on` or `message` icons on the same page).
-3. Toggle `data-animate="true"` on the `<svg>` element (or re-mount with a new key) whenever you want the animation to play.
+1. **Internal website import:** Import `<SoundIcon />` from `apps/web/components/sound-icons` and include `apps/web/styles/sound-icons.css` (imported automatically via `apps/web/styles/site.css`).
+2. **Manual SVG / CSS reference:** Copy `apps/web/styles/sound-icons.css` and any SVG block from Section 7 below if needed for your own private/internal projects (ensure unique `<mask>` IDs when embedding multiple `toggle-on` or `message` SVGs on the same page).
+3. Toggle `data-animate="true"` on the `<svg>` element (or re-mount with a new `key`) whenever the animation should play.
 
 ---
 
@@ -448,10 +422,10 @@ export function StaticIcon() {
 
 ---
 
-## 8. Complete CSS Animation Definitions (`packages/icons/src/styles.css`)
+## 8. Complete CSS Animation Definitions (`apps/web/styles/sound-icons.css`)
 
 ```css
-/* Standalone animated icon styles with fallback motion tokens for external projects. */
+/* Internal Pipiu website animated sound icon styles. */
 :root {
   --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);

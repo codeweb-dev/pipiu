@@ -5,7 +5,7 @@
 > **Repository:** https://github.com/codeweb-dev/pipiu  
 > **Status:** Open-source monorepo (`0.1.0`, packages marked `"private": true` pending owner npm release authorization)
 
-Pipiu is a framework-independent UI sound library of 24 procedurally synthesized Web Audio cues with native spatial audio, 24 custom animated SVG icons, interactive sound shaping, and offline 16-bit PCM WAV export.
+Pipiu is a framework-independent UI sound library of 24 procedurally synthesized Web Audio cues with native spatial audio, interactive sound shaping, and offline 16-bit PCM WAV export. Pipiu provides UI sounds (not an animated icon library)—developers can pair Pipiu with any icon library or custom UI, while the Pipiu website uses internal animated icons solely to visually demonstrate each sound.
 
 ---
 
@@ -43,7 +43,6 @@ Pipiu is a framework-independent UI sound library of 24 procedurally synthesized
 ## 2. Workspace Packages
 
 - `pipiu` (`packages/core`) — Zero-dependency core audio engine, 24 presets, spatializer, DOM helpers, WAV export, individual `pipiu/sounds/<id>` modules, and standalone browser ESM/IIFE bundles (`packages/core/dist/browser/pipiu.mjs` and `pipiu.global.js`).
-- `@pipiu/icons` (`packages/icons`) — 24 bold, rounded, monochrome animated SVG icons, zero-React `./svg` module, and standalone `./styles.css`.
 - `@pipiu/react` (`packages/react`) — `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger`.
 - `@pipiu/next` (`packages/next`) — SSR-safe `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, and React re-exports.
 - `@pipiu/vue` (`packages/vue`) — Vue 3 `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`.
@@ -176,29 +175,6 @@ export default defineNuxtConfig({
 })
 ```
 
-### Animated Icons (`@pipiu/icons`)
-```tsx
-import { useState } from "react"
-import { SoundIcon } from "@pipiu/icons"
-import "@pipiu/icons/styles.css"
-
-export function IconDemo() {
-  const [playId, setPlayId] = useState(0)
-  return (
-    <button type="button" onClick={() => setPlayId((n) => n + 1)}>
-      <SoundIcon id="bubble" playId={playId} duration={150} width={24} height={24} />
-    </button>
-  )
-}
-```
-
-Without React:
-```ts
-import { renderSoundIconSvg } from "@pipiu/icons/svg"
-import "@pipiu/icons/styles.css"
-const svgMarkup = renderSoundIconSvg("bubble", { size: 24, animated: true })
-```
-
 ---
 
 ## 5. Browser Limitations & Licensing
@@ -206,4 +182,4 @@ const svgMarkup = renderSoundIconSvg("bubble", { size: 24, animated: true })
 - **SSR & Hydration:** Importing any package never touches `window`, `document`, `AudioContext`, or `localStorage`.
 - **Autoplay Restrictions:** Calling `play()` outside a user gesture returns `{ status: "blocked" }` without throwing.
 - **Offline Rendering:** `renderSound()`, `exportWav()`, and `playback.pause()`/`resume()` require `OfflineAudioContext` (check `getAudioSupport()`).
-- **Licensing:** Code and animated icons are MIT-licensed (`LICENSE`). Exported audio may be used and modified in personal and commercial projects; standalone raw audio resale/redistribution and audio attribution terms await owner confirmation (`docs/LICENSING.md`). Brand assets (Pipiu name, logo, wordmark, sound mark icon, social cards) and SIL OFL 1.1 fonts (`Geist`, `IBM Plex Mono`) remain separate from the MIT grant.
+- **Licensing:** Sound library code and technical docs are MIT-licensed (`LICENSE`). Exported audio may be used and modified in personal and commercial projects; standalone raw audio resale/redistribution and audio attribution terms await owner confirmation (`docs/LICENSING.md`). Brand assets (Pipiu name, logo, wordmark, sound mark icon, social cards), the Pipiu website's 24 internal animated sound icons, and SIL OFL 1.1 fonts (`Geist`, `IBM Plex Mono`) remain separate from the public sound library (formal website visual asset exclusion terms pending owner confirmation).

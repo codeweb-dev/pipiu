@@ -16,7 +16,6 @@ const publicDir = resolve(root, "apps/web/public")
 
 const workspaceDependencies: ReadonlyArray<readonly [pkg: string, outputs: readonly string[]]> = [
   ["pipiu", ["packages/core/dist/index.js"]],
-  ["@pipiu/icons", ["packages/icons/dist/index.js", "packages/icons/dist/svg.js"]],
   ["@pipiu/react", ["packages/react/dist/index.js"]],
 ]
 
@@ -84,7 +83,7 @@ copyBrandFiles("", {
 })
 
 for (const requiredAsset of [
-  "packages/icons/src/styles.css",
+  "apps/web/styles/sound-icons.css",
   "packages/ui/src/tokens/generated.css",
 ]) {
   const assetPath = resolve(root, requiredAsset)

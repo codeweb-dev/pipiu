@@ -6,7 +6,9 @@
 
 **Little sounds. Big feelings.**
 
-Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized sounds**, **native Web Audio spatial audio**, **24 bold animated SVG icons**, real-time customization, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
+Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized sounds**, **native Web Audio spatial audio**, real-time customization, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
+
+> Pipiu provides UI sounds, not icons. Pair Pipiu sounds with any icon library, button, or custom interface component. The animated sound icons on the Pipiu website are internal visual assets used solely to demonstrate each sound.
 
 ---
 
@@ -14,7 +16,7 @@ Pipiu is a free, open-source UI sound library featuring **24 procedurally synthe
 
 - **24 procedural UI sounds** across 6 categories (`Interaction`, `Feedback`, `Navigation`, `Controls`, `Delight`, `Communication`)—synthesized mathematically with zero external audio files.
 - **Native spatial audio** enabled by default using Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks.
-- **24 animated SVG icons (`@pipiu/icons`)** with GPU-composited `transform`/`opacity` keyframes synchronized to each cue’s duration (`--pi-dur`) and `prefers-reduced-motion` support.
+- **Pair with any UI or icon library:** Framework-independent hooks, components, directives, and DOM helpers attach sounds to your existing buttons, custom SVGs, or third-party icon libraries.
 - **Framework-independent core** (`pipiu`) with SSR-safe integrations for **React**, **Next.js**, **Vue**, **Nuxt**, **JavaScript**, **TypeScript**, and **no-build HTML** (`pipiu.mjs` & `pipiu.global.js`).
 - **Offline WAV export** (`44.1 kHz` / `48 kHz`, 16-bit PCM, stereo spatial or mono) shared with the live scheduler.
 - **Accessible by design**: lazy audio unlock inside user gestures, global mute/volume controls, keyboard navigation, and zero reliance on sound as the sole feedback channel.
@@ -25,14 +27,13 @@ Pipiu is a free, open-source UI sound library featuring **24 procedurally synthe
 
 > All workspace packages currently remain `"private": true` (`0.1.0`) pending owner release authorization.
 
-| Package        | Path             | Purpose                                                                                                             |
-| -------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `pipiu`        | `packages/core`  | Zero-dependency engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, WAV export, browser bundles       |
-| `@pipiu/icons` | `packages/icons` | 24 bold rounded animated SVG icons, zero-React SVG/timing entry (`@pipiu/icons/svg`), and `@pipiu/icons/styles.css` |
-| `@pipiu/react` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`              |
-| `@pipiu/next`  | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                          |
-| `@pipiu/vue`   | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive                 |
-| `@pipiu/nuxt`  | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`                 |
+| Package        | Path             | Purpose                                                                                                       |
+| -------------- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| `pipiu`        | `packages/core`  | Zero-dependency engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, WAV export, browser bundles |
+| `@pipiu/react` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`        |
+| `@pipiu/next`  | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                    |
+| `@pipiu/vue`   | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive           |
+| `@pipiu/nuxt`  | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`           |
 
 ---
 
@@ -74,27 +75,17 @@ button.addEventListener("click", () => {
 })
 ```
 
-### React & animated icon
+### React
 
 ```tsx
-import { useState } from "react"
-import { SoundIcon } from "@pipiu/icons"
-import "@pipiu/icons/styles.css"
 import { PipiuProvider, useSound } from "@pipiu/react"
 
 function LikeButton() {
-  const [playId, setPlayId] = useState(0)
   const { play } = useSound("heart")
 
   return (
-    <button
-      type="button"
-      onClick={(event) => {
-        setPlayId((n) => n + 1)
-        void play(undefined, event.nativeEvent)
-      }}
-    >
-      <SoundIcon id="heart" playId={playId} width={20} height={20} />
+    <button type="button" onClick={(event) => void play(undefined, event.nativeEvent)}>
+      {/* Render any icon library or custom label here */}
       <span>Like</span>
     </button>
   )
@@ -128,7 +119,7 @@ Run `pnpm --filter pipiu build` to emit standalone browser bundles in `packages/
 | Command                                   | Result                                                                            |
 | ----------------------------------------- | --------------------------------------------------------------------------------- |
 | `pnpm dev`                                | Prepare brand/font/token assets and start the local Next.js server                |
-| `pnpm build:packages`                     | Build all 6 workspace library packages and browser bundles                        |
+| `pnpm build:packages`                     | Build all 5 workspace library packages and browser bundles                        |
 | `pnpm build`                              | Build all packages, statically export `apps/web/out`, and verify Node SSR imports |
 | `pnpm lint`                               | Run ESLint across source, scripts, and tooling (`--max-warnings=0`)               |
 | `pnpm typecheck`                          | Run strict TypeScript type checking across workspaces                             |
@@ -139,23 +130,22 @@ Run `pnpm --filter pipiu build` to emit standalone browser bundles in `packages/
 
 ## Documentation & brand resources
 
-| Resource                                      | Description                                                                                                     |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [API Reference](docs/API_REFERENCE.md)        | Complete exports across `pipiu`, `@pipiu/icons`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` |
-| [Spatial Audio Guide](docs/SPATIAL_AUDIO.md)  | Native HRTF panning, fallbacks, coordinate helpers, and stereo WAV rendering                                    |
-| [Animated Icons Guide](docs/pipiu-icons.md)   | All 24 icons with full SVG source, CSS keyframes, timing, and transfer instructions                             |
-| [Brand Guidelines](brand/BRAND_GUIDELINES.md) | Logo usage, typography, monochrome color palette, spacing, animation, and sound identity                        |
-| [Architecture](docs/ARCHITECTURE.md)          | Package boundaries, browser constraints, and audio lifecycle                                                    |
-| [Contributing](CONTRIBUTING.md)               | Workspace setup, conventions, and pull request workflow                                                         |
-| [Security Policy](SECURITY.md)                | Responsible vulnerability reporting                                                                             |
-| [Deployment Guide](docs/DEPLOYMENT.md)        | Environment variables, security headers, and static deployment                                                  |
-| [Release Checklist](docs/RELEASE.md)          | Pre-publication package checks and release process                                                              |
+| Resource                                      | Description                                                                                     |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [API Reference](docs/API_REFERENCE.md)        | Complete exports across `pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` |
+| [Spatial Audio Guide](docs/SPATIAL_AUDIO.md)  | Native HRTF panning, fallbacks, coordinate helpers, and stereo WAV rendering                    |
+| [Brand Guidelines](brand/BRAND_GUIDELINES.md) | Logo usage, typography, monochrome color palette, spacing, animation, and sound identity        |
+| [Architecture](docs/ARCHITECTURE.md)          | Package boundaries, browser constraints, and audio lifecycle                                    |
+| [Contributing](CONTRIBUTING.md)               | Workspace setup, conventions, and pull request workflow                                         |
+| [Security Policy](SECURITY.md)                | Responsible vulnerability reporting                                                             |
+| [Deployment Guide](docs/DEPLOYMENT.md)        | Environment variables, security headers, and static deployment                                  |
+| [Release Checklist](docs/RELEASE.md)          | Pre-publication package checks and release process                                              |
 
 ---
 
 ## Licensing
 
-- **Source code, animated icons & documentation:** [MIT License](LICENSE) (`Copyright (c) 2026 Pipiu contributors`, pending final holder confirmation prior to public release).
+- **Sound library & documentation:** [MIT License](LICENSE) (`Copyright (c) 2026 Pipiu contributors`, pending final holder confirmation prior to public release).
 - **Exported sounds:** Permitted for personal and commercial projects; see [docs/LICENSING.md](docs/LICENSING.md) for separate audio, brand, and font terms (standalone audio resale and attribution remain pending owner confirmation).
 - **Fonts:** Geist and IBM Plex Mono are self-hosted under the SIL Open Font License 1.1.
-- **Brand identity:** The Pipiu name, primary logo, wordmark, sound mark icon, and social cards are excluded from the MIT grant.
+- **Brand & website visual assets:** The Pipiu name, primary logo, wordmark, sound mark icon, social cards, and the 24 custom animated website sound icons are website-specific assets excluded from public icon distribution (formal exclusion terms pending owner confirmation).

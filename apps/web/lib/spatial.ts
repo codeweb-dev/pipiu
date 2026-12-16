@@ -1,6 +1,8 @@
 import { spatialFromScreen, type SpatialOptions } from "pipiu"
 
 export const previewStorageKey = "pipiu-preview"
+export const WEBSITE_DEFAULT_VOLUME = 1
+const PREFERENCES_VERSION = 2
 
 export interface PreviewPreferences {
   muted?: boolean
@@ -13,7 +15,8 @@ export function readPreviewPreferences(): PreviewPreferences {
     if (!saved || typeof saved !== "object") return {}
     return {
       ...(typeof saved.muted === "boolean" && { muted: saved.muted }),
-      ...(typeof saved.volume === "number" &&
+      ...(saved.v === PREFERENCES_VERSION &&
+        typeof saved.volume === "number" &&
         Number.isFinite(saved.volume) &&
         saved.volume >= 0 &&
         saved.volume <= 1 && { volume: saved.volume }),
@@ -25,7 +28,10 @@ export function readPreviewPreferences(): PreviewPreferences {
 
 export function savePreviewPreferences(preferences: { muted: boolean; volume: number }) {
   try {
-    localStorage.setItem(previewStorageKey, JSON.stringify(preferences))
+    localStorage.setItem(
+      previewStorageKey,
+      JSON.stringify({ v: PREFERENCES_VERSION, ...preferences }),
+    )
   } catch {
     /* Listening preferences still apply for this visit. */
   }

@@ -27,6 +27,7 @@ export function createStore(defaults?: Partial<PreviewSettings>) {
     configuration: Object.freeze(engine.configuration),
     preview: undefined as Preview | undefined,
   }
+  const fallbackVolume = initial.configuration.volume > 0 ? initial.configuration.volume : 0.4
   let snapshot = initial
   let request = 0
   let active: Playback | undefined
@@ -177,7 +178,8 @@ export function createStore(defaults?: Partial<PreviewSettings>) {
     async setMutedWithCue(nextMuted: boolean, options?: SoundOptions): Promise<PlayResult> {
       if (!nextMuted) {
         muteSeq++
-        const nextVolume = snapshot.configuration.volume > 0 ? snapshot.configuration.volume : 0.4
+        const nextVolume =
+          snapshot.configuration.volume > 0 ? snapshot.configuration.volume : fallbackVolume
         engine.configure({ muted: false, volume: nextVolume })
         const configuration = Object.freeze(engine.configuration)
         if (snapshot.preview?.state === "muted") {

@@ -10,15 +10,15 @@ import { buildBreadcrumbJsonLd } from "../../lib/structured-data"
 export const metadata = createPageMetadata({
   title: "Terms of Use",
   description:
-    "Terms governing use of the Pipiu website, MIT-licensed source code, synthesized UI sounds, animated icons, and brand assets.",
+    "Terms governing use of the Pipiu website, MIT-licensed sound library code, synthesized UI sounds, and website brand/visual assets.",
   path: "/terms/",
 })
 
 const summary = [
-  "Pipiu source code, animated icon components, and technical documentation are licensed under the MIT License (Copyright (c) 2026 Pipiu contributors).",
+  "Pipiu is an open-source UI sound library (not an animated icon library). Its sound engine, framework adapters, and technical documentation are licensed under the MIT License (Copyright (c) 2026 Pipiu contributors).",
   "You may use, modify, and include sounds exported from Pipiu in personal and commercial projects such as apps, websites, games, videos, and prototypes.",
   "Terms for standalone sound packs, resale of raw audio files, and audio attribution remain pending owner confirmation before release.",
-  "The Pipiu name, wordmark, sound mark icon, favicon, and social preview graphics are excluded from the MIT grant and may not be reused as another product's identity.",
+  "Website-specific visual assets (including the Pipiu name, wordmark, sound mark icon, favicon, social graphics, and the 24 custom animated icons used on the website to demonstrate each sound) are excluded from public icon distribution; formal exclusion terms remain pending owner confirmation.",
 ] as const
 
 const sections: readonly LegalSection[] = [
@@ -28,11 +28,11 @@ const sections: readonly LegalSection[] = [
     content: (
       <>
         <p>
-          Pipiu is a web application and open-source TypeScript library offering 24 procedurally
-          synthesized UI sounds, native Web Audio spatialization, and 24 animated SVG icons for
-          developers and designers. On the website, you can audition sounds in your browser,
-          customize synthesis parameters in the Playground, copy integration code examples, and
-          export WAV audio files locally.
+          Pipiu is a web application and open-source TypeScript UI sound library offering 24
+          procedurally synthesized sounds and native Web Audio spatialization for developers and
+          designers. On the website, animated sound icons visually demonstrate each cue alongside
+          browser auditions, Playground parameter customization, integration code snippets, and
+          local WAV export.
         </p>
         <p>
           By accessing or using the Pipiu website, software, or exported audio, you agree to these
@@ -43,12 +43,12 @@ const sections: readonly LegalSection[] = [
   },
   {
     id: "code-license",
-    title: "Source code and icon license",
+    title: "Source code license",
     content: (
       <>
         <p>
-          Pipiu&apos;s source code (including the core audio engine, framework adapters, animated
-          icon package, and accompanying technical documentation) is licensed under the{" "}
+          Pipiu&apos;s reusable sound library source code (including the core audio engine,
+          framework adapters, and accompanying technical documentation) is licensed under the{" "}
           <strong className="font-semibold text-foreground">MIT License</strong> (
           <code>Copyright (c) 2026 Pipiu contributors</code>, subject to final release notice
           confirmation). Under the MIT License, you may use, copy, modify, merge, publish,
@@ -107,19 +107,23 @@ const sections: readonly LegalSection[] = [
   },
   {
     id: "intellectual-property",
-    title: "Intellectual property and brand assets",
+    title: "Intellectual property, brand, and website visual assets",
     content: (
       <>
         <p>
-          The MIT License applies only to Pipiu&apos;s source code, animated UI icon code, and
-          technical documentation. It does not grant rights to the Pipiu name as a trademark, the
-          custom wordmark, primary brand logo, sound mark icon, favicon, or social sharing images,
-          nor does it imply endorsement by Pipiu or its creator.
+          Pipiu distributes reusable sound software, not an animated icon library. The MIT License
+          applies to Pipiu&apos;s reusable sound library code and technical documentation; it does
+          not grant trademark rights to the Pipiu name, custom wordmark, primary brand logo, sound
+          mark icon, favicon, or social sharing images, nor does it imply endorsement by Pipiu or
+          its creator.
         </p>
         <p>
-          You must obtain permission from the project owner before redistributing, adapting, or
-          using Pipiu&apos;s brand mark, wordmark, or social assets as another product&apos;s
-          identity.
+          The 24 custom animated SVG sound icons displayed on the Pipiu website are internal
+          website-specific visual assets used solely to demonstrate each sound. They are not
+          published as an open-source icon package, and formal repository exclusion wording for
+          website-specific visual assets remains pending owner confirmation before release. Do not
+          redistribute, adapt, or reuse Pipiu&apos;s brand assets or website-specific animated icons
+          as another product&apos;s icon set or identity without permission from the project owner.
         </p>
       </>
     ),

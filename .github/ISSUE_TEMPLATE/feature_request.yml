@@ -14,7 +14,7 @@ body:
     id: proposal
     attributes:
       label: Proposed solution
-      description: Describe the API, framework integration, icon, or website improvement you have in mind.
+      description: Describe the API, framework integration, audio feature, or website improvement you have in mind.
     validations:
       required: true
   - type: textarea

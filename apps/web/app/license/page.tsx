@@ -19,15 +19,15 @@ import { buildBreadcrumbJsonLd } from "../../lib/structured-data"
 export const metadata = createPageMetadata({
   title: "License",
   description:
-    "Licensing details for Pipiu: MIT-licensed source code and animated icons, exported audio permissions, SIL OFL 1.1 fonts, and brand asset restrictions.",
+    "Licensing details for Pipiu: MIT-licensed sound library code, exported audio permissions, SIL OFL 1.1 fonts, and brand/website visual asset restrictions.",
   path: "/license/",
 })
 
 const summary = [
-  "Source code, framework adapters, animated icon components, and technical documentation are licensed under the MIT License.",
+  "Pipiu is a UI sound library (not an animated icon library): the sound engine, framework adapters, and technical documentation are licensed under the MIT License.",
   "Sounds exported from Pipiu may be used, modified, and distributed as part of personal and commercial projects.",
   "Standalone sound-pack redistribution, raw audio resale, and audio attribution terms remain pending owner confirmation before release.",
-  "Brand assets (Pipiu name, logo, wordmark, sound mark, and social images) are excluded from the MIT License.",
+  "Brand and website-specific visual assets (Pipiu name, logo, wordmark, sound mark, social images, and the 24 custom animated icons used on the website to demonstrate each sound) are excluded from public icon distribution (formal exclusion wording pending owner confirmation).",
 ] as const
 
 const sections: readonly LegalSection[] = [
@@ -64,24 +64,12 @@ const sections: readonly LegalSection[] = [
                 scope="row"
                 className="py-3 pr-3 pl-0 text-left align-top font-semibold text-foreground"
               >
-                Source code &amp; adapters
+                Sound library &amp; adapters
               </th>
               <TableCell className="py-3 align-top">MIT License</TableCell>
               <TableCell className="py-3 pr-0 align-top">
                 Covers <code>pipiu</code>, <code>@pipiu/react</code>, <code>@pipiu/next</code>,{" "}
-                <code>@pipiu/vue</code>, <code>@pipiu/nuxt</code>, and website code
-              </TableCell>
-            </TableRow>
-            <TableRow className="border-black/[0.06] hover:bg-transparent">
-              <th
-                scope="row"
-                className="py-3 pr-3 pl-0 text-left align-top font-semibold text-foreground"
-              >
-                Animated UI icons
-              </th>
-              <TableCell className="py-3 align-top">MIT License</TableCell>
-              <TableCell className="py-3 pr-0 align-top">
-                Covers the 24 SVG icon components, CSS keyframes, and <code>@pipiu/icons</code>
+                <code>@pipiu/vue</code>, <code>@pipiu/nuxt</code>, and technical docs
               </TableCell>
             </TableRow>
             <TableRow className="border-black/[0.06] hover:bg-transparent">
@@ -114,11 +102,14 @@ const sections: readonly LegalSection[] = [
                 scope="row"
                 className="py-3 pr-3 pl-0 text-left align-top font-semibold text-foreground"
               >
-                Brand identity
+                Brand &amp; website visual assets
               </th>
-              <TableCell className="py-3 align-top">All rights reserved</TableCell>
+              <TableCell className="py-3 align-top">
+                All rights reserved (pending confirmation)
+              </TableCell>
               <TableCell className="py-3 pr-0 align-top">
-                Pipiu name, logo, wordmark, sound mark icon, favicon &amp; social cards
+                Pipiu name, logo, wordmark, sound mark icon, favicon, social cards, and the 24
+                custom animated website sound icons
               </TableCell>
             </TableRow>
           </TableBody>
@@ -128,7 +119,7 @@ const sections: readonly LegalSection[] = [
   },
   {
     id: "mit-code",
-    title: "MIT License (source code & icons)",
+    title: "MIT License (sound library & code)",
     content: (
       <>
         <p>
@@ -186,14 +177,19 @@ SOFTWARE.`}
   },
   {
     id: "brand-and-fonts",
-    title: "Brand assets and bundled fonts",
+    title: "Website visual assets, brand identity, and fonts",
     content: (
       <ul className="grid list-disc gap-2 pl-5">
         <li>
-          <strong className="font-semibold text-foreground">Brand identity:</strong> The Pipiu name,
-          custom wordmark, primary logo, standalone sound mark icon, favicons, and Open Graph cards
-          are excluded from the MIT grant and may not be used to represent another product or imply
-          endorsement without permission.
+          <strong className="font-semibold text-foreground">
+            Brand identity &amp; website visual assets:
+          </strong>{" "}
+          The Pipiu name, custom wordmark, primary logo, standalone sound mark icon, favicons, Open
+          Graph cards, and the 24 custom animated SVG icons used exclusively on the Pipiu website to
+          visually demonstrate each sound are not distributed as an open-source icon library and may
+          not be used to represent another product, redistributed as an icon pack, or imply
+          endorsement without permission (formal license exclusion wording pending owner
+          confirmation).
         </li>
         <li>
           <strong className="font-semibold text-foreground">Fonts:</strong> Geist and IBM Plex Mono
@@ -228,7 +224,7 @@ export default function LicensePage() {
         title="License"
         updatedLabel="December 16, 2026"
         updatedDateTime="2026-12-16"
-        intro="How Pipiu licenses its open-source code, animated icons, synthesized audio, self-hosted fonts, and brand identity."
+        intro="How Pipiu licenses its open-source sound library code, synthesized audio, self-hosted fonts, and brand and website visual assets."
         summary={summary}
         sections={sections}
         relatedLink={{ href: "/terms/", label: "Read Terms of Use" }}

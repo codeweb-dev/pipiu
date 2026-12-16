@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "@pipiu/ui/styles.css";
-@import "@pipiu/icons/styles.css";
+@import "./sound-icons.css";
 @source "../../../packages/ui/src";
 
 body {

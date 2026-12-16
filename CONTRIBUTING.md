@@ -19,18 +19,17 @@ pnpm dev
 ## Workspace structure
 
 - `packages/core` (`pipiu`) — Framework-independent audio engine, 24 sound presets, spatializer, DOM helpers, WAV export, and browser bundles. Keep free of React or UI dependencies.
-- `packages/icons` (`@pipiu/icons`) — 24 animated monochrome SVG icons, framework-free SVG string helpers (`./svg`), and CSS keyframes (`./styles.css`).
 - `packages/react` (`@pipiu/react`) — React 18/19 hooks, provider, and components.
 - `packages/next` (`@pipiu/next`) — SSR-safe Next.js providers and route cleanup.
 - `packages/vue` (`@pipiu/vue`) — Vue 3 plugin, composables, directive, and components.
 - `packages/nuxt` (`@pipiu/nuxt`) — SSR-safe Nuxt 3/4 plugin, module, and composables.
 - `packages/ui` (`@pipiu/ui`) — Internal UI primitives and generated design token CSS.
-- `apps/web` (`@pipiu/web`) — Statically exported Next.js website (`output: "export"`).
+- `apps/web` (`@pipiu/web`) — Statically exported Next.js website (`output: "export"`), including internal animated sound icons used to demonstrate each cue.
 - `brand/` — Canonical no-mascot brand SVGs, raster favicons, social cards, and [brand guidelines](brand/BRAND_GUIDELINES.md).
 
 ## Conventions and rules
 
-1. **Preserve the design & audio identity:** Keep the monochrome light-mode-only aesthetic, Geist `16px` Medium `500` typography (`600` emphasis), `IBM Plex Mono` for code, all 24 sounds, native spatial audio, and all 24 animated icons. Do not reintroduce a mascot.
+1. **Preserve the design & audio identity:** Keep the monochrome light-mode-only aesthetic, Geist `16px` Medium `500` typography (`600` emphasis), `IBM Plex Mono` for code, all 24 sounds, native spatial audio, and the website's 24 internal animated sound icons. Do not reintroduce a mascot or expose the website icons as a public icon package.
 2. **Never auto-play or import-init audio:** Audio contexts may only initialize inside explicit user gesture handlers. Keep all package imports SSR-safe.
 3. **Accessibility first:** Every sound-triggered interaction must remain usable via keyboard and screen reader without requiring audio perception. Respect `prefers-reduced-motion` and the global Sound on/off control.
 4. **Canonical design & brand sources:** Edit tokens in `docs/foundations/tokens.json` and `docs/components/component-tokens.json`, and brand masters in `brand/`. Never edit generated files in `apps/web/public/` or `packages/ui/src/tokens/generated.css` by hand.

@@ -1,8 +1,8 @@
 # Pipiu permissions
 
-## Project code and animated icons
+## Reusable sound library and code
 
-The [MIT license](../LICENSE) covers Pipiu source code (including the core audio engine, framework adapters, `@pipiu/icons` animated UI icon components, and website code) and its accompanying technical documentation. Keep the notice with copies or substantial portions. Third-party dependencies retain their own licenses.
+The [MIT license](../LICENSE) covers Pipiu’s reusable sound library source code (the core audio engine `pipiu`, framework adapters `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`) and its accompanying technical documentation. Keep the notice with copies or substantial portions. Third-party dependencies retain their own licenses.
 
 ## Exported sounds
 
@@ -10,9 +10,9 @@ You may use, edit, and include sounds exported from Pipiu in personal and commer
 
 The owner still needs to decide terms for standalone sound packs, resale of raw audio files on their own, and any attribution requirements before release.
 
-## Name, logo, and brand assets
+## Brand identity and website-specific visual assets
 
-The MIT grant excludes the Pipiu name as a mark, custom wordmark lettering, primary brand logo, standalone sound mark icon, favicons, social preview cards, and any legacy planning artwork. No trademark rights or endorsement are granted. Keep any legacy design handoff files intact only for local development/verification, and obtain owner permission before redistributing brand identity assets or using them as another product’s identity. Public distribution and brand terms need owner confirmation before launch.
+Pipiu is a UI sound library, not an animated icon library. The MIT grant excludes the Pipiu name as a mark, custom wordmark lettering, primary brand logo, standalone sound mark icon, favicons, social preview cards, any legacy planning artwork, and the 24 custom animated SVG sound icons (`apps/web/components/sound-icons/` and `apps/web/styles/sound-icons.css`) used exclusively on the Pipiu website to demonstrate each sound. No trademark rights or endorsement are granted. Keep any legacy design handoff files intact only for local development/verification, and obtain owner permission before redistributing brand identity assets or website-specific animated icons or using them as another product’s identity or icon set. Public distribution, website visual asset exclusion wording in root `LICENSE`, and brand terms need owner confirmation before launch.
 
 ## Fonts
 

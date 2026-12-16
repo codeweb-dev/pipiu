@@ -42,10 +42,10 @@ All canonical brand files live in `/brand/` at the repository root and are synce
 ## 3. Icon Usage
 
 - **Brand mark (`pipiu-icon.svg`)**: Reserved exclusively to identify Pipiu as a product (favicons, header mark, social cards, and documentation references). It animates subtly when a preview sound plays on the website.
-- **24 UI sound icons (`@pipiu/icons`)**: Bold, rounded, filled monochrome SVGs on a `32×32` grid using `fill="currentColor"`.
+- **24 website sound icons (`apps/web/components/sound-icons/`)**: Bold, rounded, filled monochrome SVGs on a `32×32` grid using `fill="currentColor"`.
+  - Used exclusively as internal website visual assets to demonstrate each sound on the Pipiu website (not distributed as a public icon library).
   - Keep surfaces steady (do not invert button backgrounds to black during playback).
   - Animate the icon geometry itself using GPU-composited `transform` and `opacity` keyframes.
-  - See [docs/pipiu-icons.md](../docs/pipiu-icons.md) for full SVG source code and animation rules.
 
 ---
 

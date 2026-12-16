@@ -3,7 +3,12 @@
 import { useCallback, type PointerEvent } from "react"
 import { usePipiu } from "@pipiu/react"
 import type { SoundId } from "pipiu"
-import { savePreviewPreferences, spatialFromEvent, type SpatialSource } from "../lib/spatial"
+import {
+  WEBSITE_DEFAULT_VOLUME,
+  savePreviewPreferences,
+  spatialFromEvent,
+  type SpatialSource,
+} from "../lib/spatial"
 
 export type UiSoundKind = Extract<
   SoundId,
@@ -24,20 +29,20 @@ export type UiSoundKind = Extract<
 >
 
 const uiProfiles: Record<UiSoundKind, { volume: number; distance: number; intensity: number }> = {
-  hover: { volume: 0.18, distance: 0.38, intensity: 0.65 },
-  click: { volume: 0.28, distance: 0.28, intensity: 0.7 },
-  tap: { volume: 0.28, distance: 0.3, intensity: 0.7 },
-  open: { volume: 0.28, distance: 0.32, intensity: 0.75 },
-  close: { volume: 0.26, distance: 0.34, intensity: 0.75 },
-  "toggle-on": { volume: 0.3, distance: 0.28, intensity: 0.75 },
-  "toggle-off": { volume: 0.28, distance: 0.3, intensity: 0.75 },
-  select: { volume: 0.26, distance: 0.3, intensity: 0.72 },
-  deselect: { volume: 0.25, distance: 0.32, intensity: 0.72 },
-  pop: { volume: 0.3, distance: 0.28, intensity: 0.75 },
-  back: { volume: 0.3, distance: 0.3, intensity: 0.78 },
-  success: { volume: 0.34, distance: 0.3, intensity: 0.75 },
-  complete: { volume: 0.36, distance: 0.3, intensity: 0.78 },
-  error: { volume: 0.32, distance: 0.3, intensity: 0.75 },
+  hover: { volume: 0.58, distance: 0.22, intensity: 0.65 },
+  click: { volume: 0.68, distance: 0.18, intensity: 0.7 },
+  tap: { volume: 0.68, distance: 0.18, intensity: 0.7 },
+  open: { volume: 0.72, distance: 0.2, intensity: 0.75 },
+  close: { volume: 0.68, distance: 0.2, intensity: 0.75 },
+  "toggle-on": { volume: 0.75, distance: 0.18, intensity: 0.75 },
+  "toggle-off": { volume: 0.72, distance: 0.18, intensity: 0.75 },
+  select: { volume: 0.68, distance: 0.18, intensity: 0.72 },
+  deselect: { volume: 0.65, distance: 0.2, intensity: 0.72 },
+  pop: { volume: 0.72, distance: 0.18, intensity: 0.75 },
+  back: { volume: 0.72, distance: 0.18, intensity: 0.78 },
+  success: { volume: 0.82, distance: 0.18, intensity: 0.75 },
+  complete: { volume: 0.85, distance: 0.18, intensity: 0.78 },
+  error: { volume: 0.78, distance: 0.18, intensity: 0.75 },
 }
 
 const HOVER_COOLDOWN_MS = 130
@@ -102,7 +107,7 @@ export function useUiSound() {
       const nextVolume = nextOn
         ? configuration.volume > 0
           ? configuration.volume
-          : 0.4
+          : WEBSITE_DEFAULT_VOLUME
         : configuration.volume
       savePreviewPreferences({ muted: !nextOn, volume: nextVolume })
       const profile = nextOn ? uiProfiles["toggle-on"] : uiProfiles["toggle-off"]

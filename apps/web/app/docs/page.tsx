@@ -7,7 +7,7 @@ import { buildBreadcrumbJsonLd } from "../../lib/structured-data"
 export const metadata = createPageMetadata({
   title: "Documentation",
   description:
-    "Developer documentation for Pipiu: React, Next.js, Vue, Nuxt, JavaScript, TypeScript, and plain HTML integrations, native spatial audio, WAV export, and animated SVG icons.",
+    "Developer documentation for Pipiu: React, Next.js, Vue, Nuxt, JavaScript, TypeScript, and plain HTML integrations, native spatial audio, and WAV export.",
   path: "/docs/",
   ogImage: "/og-docs.png",
   ogAlt: "Pipiu Documentation — React, Next.js, Vue, Nuxt, JavaScript, TypeScript & HTML.",

@@ -1,5 +1,5 @@
 name: Bug report
-description: Report an audio, icon, framework integration, or website issue in Pipiu
+description: Report an audio, framework integration, documentation, or website issue in Pipiu
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -13,7 +13,6 @@ body:
       label: Affected package or area
       options:
         - pipiu (core engine / sounds / spatial / WAV)
-        - "@pipiu/icons (animated icons)"
         - "@pipiu/react"
         - "@pipiu/next"
         - "@pipiu/vue"

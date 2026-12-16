@@ -55,7 +55,6 @@ export function buildRootJsonLd(): JsonLdObject {
         featureList: [
           "24 procedurally synthesized UI sounds",
           "Native Web Audio HRTF spatial audio with stereo fallback",
-          "24 bold rounded animated SVG icons",
           "Interactive pitch, duration, envelope, and 2D spatial customization",
           "Offline 16-bit PCM WAV export at 44.1 kHz and 48 kHz",
           "Integrations for React, Next.js, Vue, Nuxt, JavaScript, TypeScript, and plain HTML",
