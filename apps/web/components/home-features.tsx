@@ -1,8 +1,10 @@
 "use client"
 
+import Link from "next/link"
 import { useState, type MouseEvent } from "react"
 import { usePipiu } from "@pipiu/react"
-import { Code2, Download, cn } from "@pipiu/ui"
+import { ArrowRight, Code2, Download, cn } from "@pipiu/ui"
+import type { SoundId } from "pipiu"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { spatialFromEvent } from "../lib/spatial"
 
@@ -32,9 +34,74 @@ const mixerPresets = [
 
 const wavPreviewHeights = [8, 16, 22, 18, 12, 9, 5] as const
 
+const supportedFrameworks: readonly {
+  id: string
+  name: string
+  pkg: string
+  snippet: string
+  cue: SoundId
+  pitch: number
+  href: string
+}[] = [
+  {
+    id: "react",
+    name: "React",
+    pkg: "@pipiu/react",
+    snippet: 'usePipiu().play("click")',
+    cue: "click",
+    pitch: 1,
+    href: "/docs/#react",
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    pkg: "@pipiu/next",
+    snippet: "<PipiuProvider>{children}</PipiuProvider>",
+    cue: "tap",
+    pitch: 1.04,
+    href: "/docs/#nextjs",
+  },
+  {
+    id: "vue",
+    name: "Vue",
+    pkg: "@pipiu/vue",
+    snippet: 'usePipiu().play("pop")',
+    cue: "pop",
+    pitch: 1,
+    href: "/docs/#vue",
+  },
+  {
+    id: "nuxt",
+    name: "Nuxt",
+    pkg: "@pipiu/nuxt",
+    snippet: 'usePipiu().play("bubble")',
+    cue: "bubble",
+    pitch: 1.02,
+    href: "/docs/#nuxt",
+  },
+  {
+    id: "javascript",
+    name: "JS / TS",
+    pkg: "pipiu",
+    snippet: 'await pipiu.play("sparkle")',
+    cue: "sparkle",
+    pitch: 1,
+    href: "/docs/#javascript",
+  },
+  {
+    id: "html",
+    name: "HTML / CDN",
+    pkg: "pipiu/browser",
+    snippet: '<button data-pipiu-sound="click">',
+    cue: "select",
+    pitch: 1.06,
+    href: "/docs/#no-build-step",
+  },
+]
+
 export function HomeFeatures() {
   const { playCue, stop } = usePipiu()
-  const { onIconHover } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   const [waveform, setWaveform] = useState<"sine" | "triangle">("sine")
   const [wavePulse, setWavePulse] = useState(0)
@@ -45,6 +112,9 @@ export function HomeFeatures() {
   const [presetIndex, setPresetIndex] = useState<0 | 1 | 2>(1)
   const [outputMode, setOutputMode] = useState<"code" | "wav">("code")
   const [outputPulse, setOutputPulse] = useState(0)
+
+  const [frameworkIndex, setFrameworkIndex] = useState(0)
+  const [frameworkPulse, setFrameworkPulse] = useState(0)
 
   function toggleWaveform(event: MouseEvent<HTMLButtonElement>) {
     const next = waveform === "sine" ? "triangle" : "sine"
@@ -87,8 +157,21 @@ export function HomeFeatures() {
     }).catch(() => {})
   }
 
+  function selectFramework(index: number, event: MouseEvent<HTMLButtonElement>) {
+    const item = supportedFrameworks[index]
+    if (!item) return
+    setFrameworkIndex(index)
+    setFrameworkPulse((count) => count + 1)
+    stop()
+    void playCue(item.cue, {
+      pitch: item.pitch,
+      spatial: spatialFromEvent(event, { distance: 0.28, intensity: 0.85 }),
+    }).catch(() => {})
+  }
+
   const activePoint = spatialPoints[panIndex]
   const activePreset = mixerPresets[presetIndex]
+  const activeFramework = supportedFrameworks[frameworkIndex] ?? supportedFrameworks[0]!
 
   return (
     <section aria-labelledby="home-features-heading" className="mt-20 sm:mt-24">
@@ -366,6 +449,75 @@ export function HomeFeatures() {
               Trigger cues in any web framework or plain HTML, or export 16-bit, 44.1 kHz WAV files
               locally.
             </p>
+          </div>
+        </article>
+
+        <article className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-5 sm:col-span-2 sm:p-6">
+          <div className="flex flex-col gap-3.5">
+            <div
+              className="flex flex-wrap items-center justify-center gap-1.5"
+              role="group"
+              aria-label="Supported frameworks"
+            >
+              {supportedFrameworks.map((item, index) => {
+                const active = frameworkIndex === index
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={active}
+                    onPointerEnter={onIconHover}
+                    onClick={(event) => selectFramework(index, event)}
+                    className={cn(
+                      "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3.5 py-1 transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
+                      active
+                        ? "border-foreground bg-foreground text-background shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
+                        : "border-black/[0.07] bg-background text-secondary-text hover:border-black/[0.15] hover:text-foreground",
+                    )}
+                  >
+                    {item.name}
+                  </button>
+                )
+              })}
+            </div>
+
+            <div
+              key={`${activeFramework.id}-${frameworkPulse}`}
+              className={cn(
+                "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl border border-black/[0.06] bg-background px-4 py-2.5",
+                frameworkPulse > 0 && "feature-output-pop",
+              )}
+            >
+              <span className="font-code text-code text-muted-foreground">
+                {activeFramework.pkg}
+              </span>
+              <code className="overflow-x-auto border-0 bg-transparent p-0 font-code text-code text-foreground">
+                {activeFramework.snippet}
+              </code>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h3 className="font-semibold text-foreground">Works with every framework</h3>
+              <p className="mt-1.5 text-muted-foreground">
+                Zero-dependency core with SSR-safe adapters for React, Next.js, Vue, Nuxt,
+                TypeScript, and plain HTML.
+              </p>
+            </div>
+            <Link
+              href={activeFramework.href}
+              onNavigate={stop}
+              onPointerEnter={onIconHover}
+              onClick={(event) => playUi("tap", event)}
+              className="group inline-flex shrink-0 items-center gap-1.5 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              {activeFramework.name} docs
+              <ArrowRight
+                className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+                aria-hidden="true"
+              />
+            </Link>
           </div>
         </article>
       </div>
