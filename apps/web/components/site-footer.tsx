@@ -38,7 +38,7 @@ const columns: readonly FooterColumn[] = [
       { label: "Sampler", href: "/" },
       { label: "Library", href: "/sounds/" },
       { label: "Playground", href: "/playground/" },
-      { label: "WAV export", href: "/docs/#variants" },
+      { label: "WAV export", href: "/docs/#wav-export" },
     ],
   },
   {
@@ -47,9 +47,9 @@ const columns: readonly FooterColumn[] = [
     icon: Code2,
     links: [
       { label: "Docs", href: "/docs/" },
-      { label: "Installation", href: "/docs/#install" },
-      { label: "Quick start", href: "/docs/#quick" },
-      { label: "Playback", href: "/docs/#options" },
+      { label: "Installation", href: "/docs/#installation" },
+      { label: "Quick start", href: "/docs/#quick-start" },
+      { label: "Playback", href: "/docs/#playback" },
     ],
   },
   {
@@ -68,7 +68,7 @@ const columns: readonly FooterColumn[] = [
     links: [
       { label: "Terms", href: "/terms/" },
       { label: "Privacy", href: "/privacy/" },
-      { label: "License", href: "/terms/#code-license" },
+      { label: "License", href: "/license/" },
     ],
   },
 ]

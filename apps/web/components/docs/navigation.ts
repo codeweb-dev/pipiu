@@ -7,16 +7,26 @@ export type DocPageId =
   | "vue"
   | "nuxt"
   | "javascript"
+  | "typescript"
   | "no-build-step"
   | "sound-library"
+  | "playback"
   | "spatial-audio"
   | "customization"
-  | "playback-controls"
+  | "global-preferences"
+  | "wav-export"
+  | "icons-installation"
   | "icons-usage"
   | "icons-animations"
+  | "icons-customization"
   | "sound-synchronization"
   | "api-reference"
+  | "typescript-types"
+  | "browser-compatibility"
+  | "troubleshooting"
   | "license"
+  | "contributing"
+  | "changelog"
   | "github"
 
 export type DocItem = {
@@ -49,6 +59,7 @@ export const docGroups: readonly DocGroup[] = [
       { id: "vue", label: "Vue" },
       { id: "nuxt", label: "Nuxt" },
       { id: "javascript", label: "JavaScript" },
+      { id: "typescript", label: "TypeScript" },
       { id: "no-build-step", label: "No Build Step" },
     ],
   },
@@ -57,26 +68,41 @@ export const docGroups: readonly DocGroup[] = [
     label: "Audio",
     items: [
       { id: "sound-library", label: "Sound Library" },
+      { id: "playback", label: "Playback" },
       { id: "spatial-audio", label: "Spatial Audio" },
       { id: "customization", label: "Customization" },
-      { id: "playback-controls", label: "Playback Controls" },
+      { id: "global-preferences", label: "Global Preferences" },
+      { id: "wav-export", label: "WAV Export" },
     ],
   },
   {
     id: "animated-icons",
     label: "Animated Icons",
     items: [
+      { id: "icons-installation", label: "Installation" },
       { id: "icons-usage", label: "Usage" },
-      { id: "icons-animations", label: "Animations" },
+      { id: "icons-animations", label: "Animation" },
+      { id: "icons-customization", label: "Customization" },
       { id: "sound-synchronization", label: "Sound Synchronization" },
     ],
   },
   {
-    id: "resources",
-    label: "Resources",
+    id: "reference",
+    label: "Reference",
     items: [
       { id: "api-reference", label: "API Reference" },
+      { id: "typescript-types", label: "TypeScript Types" },
+      { id: "browser-compatibility", label: "Browser Compatibility" },
+      { id: "troubleshooting", label: "Troubleshooting" },
+    ],
+  },
+  {
+    id: "project",
+    label: "Project",
+    items: [
       { id: "license", label: "License" },
+      { id: "contributing", label: "Contributing" },
+      { id: "changelog", label: "Changelog" },
       { id: "github", label: "GitHub" },
     ],
   },
@@ -96,8 +122,9 @@ const legacyHashAliases: Record<string, DocPageId> = {
   install: "installation",
   quick: "quick-start",
   catalogue: "sound-library",
-  options: "playback-controls",
-  variants: "customization",
+  options: "playback",
+  "playback-controls": "playback",
+  variants: "wav-export",
   results: "api-reference",
   access: "introduction",
 }

@@ -1,0 +1,39 @@
+# Pipiu
+
+> Pipiu ("Little sounds. Big feelings.") is a free, open-source UI sound library by Allen Labrague featuring 24 procedurally synthesized UI sounds, native Web Audio spatial audio, 24 bold animated SVG icons, real-time customization, and offline 16-bit PCM WAV export.
+
+## Key Facts
+
+- **24 Procedural Sounds (Zero External Audio Files):**
+  - Interaction: `click`, `tap`, `hover`, `pop`
+  - Feedback: `success`, `error`, `warning`, `complete`
+  - Navigation: `open`, `close`, `back`, `swipe`
+  - Controls: `toggle-on`, `toggle-off`, `select`, `deselect`
+  - Delight: `sparkle`, `bubble`, `heart`, `achievement`
+  - Communication: `notification`, `send`, `receive`, `message`
+- **Native Spatial Audio:** Enabled by default via Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks.
+- **Animated Icons (`@pipiu/icons`):** 24 bold, rounded, monochrome 32x32 SVG icons with GPU-composited animations synchronized to cue durations (`--pi-dur`) and `prefers-reduced-motion`.
+- **Framework Support:** Zero-dependency core (`pipiu`, plus tree-shakeable `pipiu/sounds/<id>` and standalone browser bundles `pipiu.mjs` / `pipiu.global.js`), `@pipiu/icons` (React + zero-React `./svg`), `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`.
+- **Distribution Status:** All workspace packages are currently `"private": true` at `0.1.0` in the GitHub monorepo pending owner npm release authorization.
+
+## Documentation & Links
+
+- Website Routes: `/` (Studio Sampler), `/sounds/` (Sound Library), `/playground/` (Live Editor & WAV Export), `/docs/` (Developer Docs), `/terms/`, `/privacy/`, `/license/`
+- Repository: https://github.com/codeweb-dev/pipiu
+- Creator: Allen Labrague (https://www.madebyallen.fun/, X: https://x.com/a11endev)
+- Full AI Reference: `/llms-full.txt`
+- Markdown Docs in Repository:
+  - `README.md`
+  - `docs/API_REFERENCE.md`
+  - `docs/SPATIAL_AUDIO.md`
+  - `docs/pipiu-icons.md`
+  - `brand/BRAND_GUIDELINES.md`
+  - `docs/LICENSING.md`
+  - `AGENTS.md`
+
+## Licensing & Limitations
+
+- Source code, animated icon components (`@pipiu/icons`), and technical documentation: MIT License (`LICENSE`).
+- Exported audio: Permitted for personal and commercial projects; standalone sound-pack redistribution/resale and audio attribution remain pending owner confirmation prior to public release.
+- Brand assets (Pipiu name, logo, wordmark, sound mark icon, social cards) and SIL OFL 1.1 fonts (`Geist`, `IBM Plex Mono`) have separate terms in `docs/LICENSING.md`.
+- Browser constraints: Web Audio unlocks only inside user gestures (autoplay policies); offline WAV rendering and pause/resume require `OfflineAudioContext`.

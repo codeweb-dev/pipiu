@@ -260,6 +260,8 @@ export function HomeExperience() {
             {notificationOpen && (
               <div
                 key={notificationCount}
+                role="status"
+                aria-live="polite"
                 className="home-banner-in mt-3.5 flex items-center justify-between gap-3 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-2.5"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
@@ -313,7 +315,7 @@ export function HomeExperience() {
                 if (sendPhase !== "idle") setSendPhase("idle")
               }}
               placeholder="Write a quick note…"
-              className="min-h-10 rounded-full border-black/[0.08] bg-background px-4 shadow-none placeholder:text-muted-foreground/80"
+              className="min-h-10 rounded-full border-black/[0.08] bg-background px-4 shadow-none placeholder:text-muted-foreground"
             />
             <Button
               ref={sendBtnRef}

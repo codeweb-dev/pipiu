@@ -1,21 +1,24 @@
-import type { Metadata } from "next"
+import { JsonLd } from "../../components/json-ld"
 import {
   LegalDocument,
   LegalExternalLink,
   type LegalSection,
 } from "../../components/legal-document"
+import { SITE_GITHUB_URL, createPageMetadata } from "../../lib/site"
+import { buildBreadcrumbJsonLd } from "../../lib/structured-data"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Terms of Use",
   description:
-    "Terms governing use of the Pipiu website, MIT-licensed source code, synthesized sounds, and brand assets.",
-}
+    "Terms governing use of the Pipiu website, MIT-licensed source code, synthesized UI sounds, animated icons, and brand assets.",
+  path: "/terms/",
+})
 
 const summary = [
-  "Pipiu source code and technical documentation are licensed under the MIT License (Copyright (c) 2026 Pipiu contributors).",
+  "Pipiu source code, animated icon components, and technical documentation are licensed under the MIT License (Copyright (c) 2026 Pipiu contributors).",
   "You may use, modify, and include sounds exported from Pipiu in personal and commercial projects such as apps, websites, games, videos, and prototypes.",
   "Terms for standalone sound packs, resale of raw audio files, and audio attribution remain pending owner confirmation before release.",
-  "The Pipiu name, wordmark, favicon, profile artwork, and bird mascot are excluded from the MIT grant and may not be reused as another product's identity.",
+  "The Pipiu name, wordmark, sound mark icon, favicon, and social preview graphics are excluded from the MIT grant and may not be reused as another product's identity.",
 ] as const
 
 const sections: readonly LegalSection[] = [
@@ -26,9 +29,10 @@ const sections: readonly LegalSection[] = [
       <>
         <p>
           Pipiu is a web application and open-source TypeScript library offering 24 procedurally
-          synthesized UI sounds for developers and designers. On the website, you can audition
-          sounds in your browser, customize synthesis parameters in the Playground, copy integration
-          code examples, and export WAV audio files locally.
+          synthesized UI sounds, native Web Audio spatialization, and 24 animated SVG icons for
+          developers and designers. On the website, you can audition sounds in your browser,
+          customize synthesis parameters in the Playground, copy integration code examples, and
+          export WAV audio files locally.
         </p>
         <p>
           By accessing or using the Pipiu website, software, or exported audio, you agree to these
@@ -39,11 +43,12 @@ const sections: readonly LegalSection[] = [
   },
   {
     id: "code-license",
-    title: "Source code license",
+    title: "Source code and icon license",
     content: (
       <>
         <p>
-          Pipiu&apos;s source code and accompanying technical documentation are licensed under the{" "}
+          Pipiu&apos;s source code (including the core audio engine, framework adapters, animated
+          icon package, and accompanying technical documentation) is licensed under the{" "}
           <strong className="font-semibold text-foreground">MIT License</strong> (
           <code>Copyright (c) 2026 Pipiu contributors</code>, subject to final release notice
           confirmation). Under the MIT License, you may use, copy, modify, merge, publish,
@@ -67,7 +72,7 @@ const sections: readonly LegalSection[] = [
     content: (
       <>
         <p>
-          Permissions for audio output are kept distinct from the MIT source code grant in{" "}
+          Permissions for exported audio output are kept distinct from the MIT source code grant in{" "}
           <code>docs/LICENSING.md</code>:
         </p>
         <ul className="grid list-disc gap-2 pl-5">
@@ -88,12 +93,13 @@ const sections: readonly LegalSection[] = [
             <strong className="font-semibold text-foreground">
               Redistribution and attribution:
             </strong>{" "}
-            If you distribute Pipiu&apos;s source code or synthesis engine, the MIT License
-            copyright and permission notice still applies to that code. Separate terms for
-            standalone sound packs, resale or redistribution of raw audio files on their own, and
-            any attribution requirements for exported audio are still pending owner confirmation
-            prior to public release. Until those terms are finalized, do not resell or redistribute
-            raw Pipiu audio files as standalone assets or sound libraries without permission.
+            If you distribute Pipiu&apos;s source code, synthesis engine, or sound preset modules,
+            the MIT License copyright and permission notice still applies to that code. Separate
+            terms for standalone sound packs, resale or redistribution of raw audio files on their
+            own, and any attribution requirements for exported audio remain pending owner
+            confirmation prior to public release. Until those terms are finalized, do not resell or
+            redistribute raw Pipiu audio files as standalone assets or sound libraries without
+            permission.
           </li>
         </ul>
       </>
@@ -105,15 +111,15 @@ const sections: readonly LegalSection[] = [
     content: (
       <>
         <p>
-          The MIT License applies only to Pipiu&apos;s source code and technical documentation. It
-          does not grant rights to the Pipiu name as a trademark, the custom wordmark lettering,
-          logo, favicon, profile artwork, bird mascot, mascot poses, or their derivatives, nor does
-          it imply endorsement by Pipiu or its contributors.
+          The MIT License applies only to Pipiu&apos;s source code, animated UI icon code, and
+          technical documentation. It does not grant rights to the Pipiu name as a trademark, the
+          custom wordmark, primary brand logo, sound mark icon, favicon, or social sharing images,
+          nor does it imply endorsement by Pipiu or its creator.
         </p>
         <p>
-          You must keep supplied brand artwork intact when working with the local repository and
-          must obtain permission from the project owner before redistributing, adapting, or using
-          Pipiu&apos;s artwork or mascot as another product&apos;s identity.
+          You must obtain permission from the project owner before redistributing, adapting, or
+          using Pipiu&apos;s brand mark, wordmark, or social assets as another product&apos;s
+          identity.
         </p>
       </>
     ),
@@ -170,10 +176,7 @@ const sections: readonly LegalSection[] = [
       <p>
         For questions about these Terms of Use, licensing, or brand asset permissions, please reach
         out through the{" "}
-        <LegalExternalLink href="https://github.com/codeweb-dev/pipiu">
-          Pipiu GitHub repository
-        </LegalExternalLink>
-        .
+        <LegalExternalLink href={SITE_GITHUB_URL}>Pipiu GitHub repository</LegalExternalLink>.
       </p>
     ),
   },
@@ -181,14 +184,22 @@ const sections: readonly LegalSection[] = [
 
 export default function TermsPage() {
   return (
-    <LegalDocument
-      title="Terms of Use"
-      updatedLabel="December 16, 2026"
-      updatedDateTime="2026-12-16"
-      intro="These Terms of Use explain how you may use the Pipiu website, open-source code, synthesized UI sounds, and brand assets."
-      summary={summary}
-      sections={sections}
-      relatedLink={{ href: "/privacy/", label: "Read Privacy Policy" }}
-    />
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Terms of Use", path: "/terms/" },
+        ])}
+      />
+      <LegalDocument
+        title="Terms of Use"
+        updatedLabel="December 16, 2026"
+        updatedDateTime="2026-12-16"
+        intro="These Terms of Use explain how you may use the Pipiu website, open-source code, synthesized UI sounds, and brand assets."
+        summary={summary}
+        sections={sections}
+        relatedLink={{ href: "/privacy/", label: "Read Privacy Policy" }}
+      />
+    </>
   )
 }

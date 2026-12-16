@@ -1,0 +1,48 @@
+name: Bug report
+description: Report an audio, icon, framework integration, or website issue in Pipiu
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. Please share clear reproduction details so we can diagnose it quickly.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected package or area
+      options:
+        - pipiu (core engine / sounds / spatial / WAV)
+        - "@pipiu/icons (animated icons)"
+        - "@pipiu/react"
+        - "@pipiu/next"
+        - "@pipiu/vue"
+        - "@pipiu/nuxt"
+        - Website (Home / Sounds / Playground / Docs)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected behavior vs. what actually occurred.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser/version, Node.js version, and framework version if applicable.
+      placeholder: "macOS, Safari 18, Node 22, React 19"
+    validations:
+      required: false

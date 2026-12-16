@@ -243,6 +243,7 @@ export function SpatialPreview({
       <div
         ref={stageRef}
         role="application"
+        aria-roledescription="2D spatial audio pad"
         tabIndex={disabled ? -1 : 0}
         aria-label={`Interactive spatial preview for ${sound.name}. Position ${formatHorizontalLabel(spatial.x)}, ${formatVerticalLabel(spatial.y)}. Drag or use arrow keys to position, press Space to play.`}
         onPointerDown={handlePointerDown}
@@ -276,25 +277,25 @@ export function SpatialPreview({
           aria-hidden="true"
         />
         <span
-          className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 text-muted-foreground/75"
+          className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 text-muted-foreground"
           aria-hidden="true"
         >
           Up
         </span>
         <span
-          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 text-muted-foreground/75"
+          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 text-muted-foreground"
           aria-hidden="true"
         >
           Down
         </span>
         <span
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground/75"
+          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
           aria-hidden="true"
         >
           Left
         </span>
         <span
-          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground/75"
+          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground"
           aria-hidden="true"
         >
           Right
@@ -343,6 +344,11 @@ export function SpatialPreview({
           <span className="size-2 rounded-full bg-primary-foreground" />
         </span>
       </div>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        Spatial position: {formatHorizontalLabel(spatial.x)}, {formatVerticalLabel(spatial.y)},
+        distance {formatPercent(spatial.distance)}, intensity {formatPercent(spatial.intensity)}.
+      </p>
 
       <div
         className="flex flex-wrap items-center gap-1.5"

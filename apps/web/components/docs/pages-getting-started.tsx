@@ -144,6 +144,11 @@ export function GettingStartedPage({
                 label: "Nuxt",
                 code: `# SSR-safe Nuxt 3/4 plugin, composables, and directive\npnpm --filter @pipiu/nuxt build\n\n# Workspace dependencies\n"pipiu": "workspace:*"\n"@pipiu/nuxt": "workspace:*"`,
               },
+              {
+                id: "icons",
+                label: "Icons",
+                code: `# 24 animated SVG icons + standalone CSS keyframes\npnpm --filter @pipiu/icons build\n\n# Workspace dependency\n"@pipiu/icons": "workspace:*"`,
+              },
             ]}
           />
         </section>

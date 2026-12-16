@@ -13,7 +13,7 @@ import type { DocPageId } from "./navigation"
 
 export type FrameworkPageId = Extract<
   DocPageId,
-  "react" | "nextjs" | "vue" | "nuxt" | "javascript" | "no-build-step"
+  "react" | "nextjs" | "vue" | "nuxt" | "javascript" | "typescript" | "no-build-step"
 >
 
 export function FrameworkPage({ pageId }: { pageId: FrameworkPageId }) {
@@ -417,7 +417,7 @@ const { muted, toggleMute } = usePipiuControls()
             JavaScript
           </h1>
           <p className="mt-2 text-secondary-text">
-            Use <code>pipiu</code> directly in TypeScript or vanilla JavaScript with zero framework
+            Use <code>pipiu</code> directly in vanilla JavaScript or TypeScript with zero framework
             dependencies. Attach listeners to individual elements or bind entire containers with{" "}
             <code>bindSounds</code>.
           </p>
@@ -436,14 +436,14 @@ const { muted, toggleMute } = usePipiuControls()
         <section className="grid gap-3">
           <h2 className="text-foreground">Direct API &amp; DOM helpers</h2>
           <DocCodeTabs
-            ariaLabel="JavaScript and TypeScript examples"
+            ariaLabel="JavaScript examples"
             tabs={[
               {
                 id: "direct",
                 label: "Direct API",
                 code: `import { pipiu, spatialFromInteraction } from "pipiu"
 
-const button = document.querySelector<HTMLButtonElement>("#save")
+const button = document.querySelector("#save")
 button?.addEventListener("click", async (event) => {
   const result = await pipiu.play("success", {
     pitch: 1.05,
@@ -484,6 +484,78 @@ await click.play({ volume: 0.45 })
 // Or isolate a minimal player with only needed sounds
 const player = createSoundPlayer([click], { volume: 0.5 })
 await player.play("click")`,
+              },
+            ]}
+          />
+        </section>
+      </div>
+    )
+  }
+
+  if (pageId === "typescript") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Frameworks</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            TypeScript
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Pipiu ships strict TypeScript declarations across every package. Sound IDs, options,
+            spatial coordinates, and playback results narrow automatically with zero{" "}
+            <code>any</code> types.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Typed playback &amp; discriminated results</h2>
+          <DocCodeTabs
+            ariaLabel="TypeScript examples"
+            tabs={[
+              {
+                id: "strict",
+                label: "Typed IDs & Options",
+                code: `import {
+  pipiu,
+  spatialFromInteraction,
+  type PlayResult,
+  type SoundId,
+  type SoundOptions,
+} from "pipiu"
+
+const cue: SoundId = "bubble"
+const options: SoundOptions = {
+  pitch: 1.1,
+  duration: 180,
+  delay: 0,
+  spatial: { x: -0.25, y: 0.1, distance: 0.3, intensity: 0.8 },
+}
+
+export async function triggerCue(event: PointerEvent): Promise<PlayResult> {
+  const result = await pipiu.play(cue, {
+    ...options,
+    spatial: spatialFromInteraction(event),
+  })
+
+  if (result.status === "started") {
+    const reason = await result.playback.finished
+    console.info("Completed:", reason)
+  }
+
+  return result
+}`,
+              },
+              {
+                id: "module",
+                label: "Tree-shaken SoundModule",
+                code: `import { createSoundPlayer, type SoundModule } from "pipiu"
+import { click } from "pipiu/sounds/click"
+import { success } from "pipiu/sounds/success"
+
+const modules: readonly SoundModule[] = [click, success]
+const player = createSoundPlayer(modules, { volume: 0.45, spatial: true })
+
+await player.play("success", { pitch: 1.05 })`,
               },
             ]}
           />

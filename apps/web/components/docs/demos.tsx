@@ -7,9 +7,9 @@ import type { Preset, SoundId, SoundOptions } from "pipiu"
 import { useUiSound } from "../../hooks/use-ui-sound"
 import { playCode } from "../../lib/sounds"
 import { formatHorizontal, formatPercent, spatialFromEvent } from "../../lib/spatial"
+import { getSoundIconDuration } from "@pipiu/icons"
 import { SiteCopy } from "../site-copy"
 import { SoundIcon } from "../sound"
-import { getSoundIconDuration } from "../sound-icons/timing"
 
 function DemoShell({
   title,

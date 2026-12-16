@@ -24,7 +24,12 @@ import type { DocPageId } from "./navigation"
 
 export type AudioPageId = Extract<
   DocPageId,
-  "sound-library" | "spatial-audio" | "customization" | "playback-controls"
+  | "sound-library"
+  | "playback"
+  | "spatial-audio"
+  | "customization"
+  | "global-preferences"
+  | "wav-export"
 >
 
 export function AudioPage({ pageId, sounds }: { pageId: AudioPageId; sounds: readonly Preset[] }) {
@@ -182,12 +187,113 @@ await pipiu.play("success", { spatial: false })`}
     )
   }
 
+  if (pageId === "global-preferences") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Audio</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            Global Preferences
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Keep one global mute and volume preference across every component, route, and single
+            sound import. Audio activates strictly inside user gestures and never during SSR.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Shared runtime &amp; localStorage sync</h2>
+          <DocCodeCard
+            title="preferences.ts"
+            text={`import { configurePipiu, pipiu, setMuted, setVolume, subscribePipiu } from "pipiu"
+
+const STORAGE_KEY = "pipiu-preferences"
+
+// Restore preferences safely in the browser after mount
+if (typeof window !== "undefined") {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null")
+    if (saved && typeof saved.muted === "boolean" && typeof saved.volume === "number") {
+      configurePipiu({ muted: saved.muted, volume: saved.volume })
+    }
+  } catch {
+    // Ignore restricted storage environments
+  }
+}
+
+// Subscribe to global updates (both pipiu and pipiu/sounds/* share this state)
+const unsubscribe = subscribePipiu((config) => {
+  try {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ muted: config.muted, volume: config.volume }),
+    )
+  } catch {
+    // Storage unavailable
+  }
+})
+
+setVolume(0.45)
+setMuted(false)
+console.log(pipiu.configuration.muted)
+unsubscribe()`}
+          />
+        </section>
+      </div>
+    )
+  }
+
+  if (pageId === "wav-export") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Audio</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            WAV Export
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Render any sound offline with <code>OfflineAudioContext</code> and encode a standard
+            16-bit PCM WAV buffer at <code>44100</code> or <code>48000</code> Hz. Spatial sounds
+            export as 2-channel stereo; passing <code>spatial: false</code> exports 1-channel mono.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Render &amp; download WAV locally</h2>
+          <DocCodeCard
+            title="wav-download.ts"
+            text={`import { encodeWav, exportWav, renderSound } from "pipiu"
+
+// 1. Direct WAV ArrayBuffer (44.1 kHz, 16-bit stereo spatial PCM)
+const wavBuffer = await exportWav("bubble", {
+  pitch: 1.15,
+  duration: 180,
+  spatial: { x: -0.3, y: 0.2, distance: 0.25, intensity: 0.85 },
+})
+
+// 2. Or inspect the AudioBuffer before encoding
+const audioBuffer = await renderSound("success", { spatial: false }, 48000)
+const monoWav = encodeWav(audioBuffer)
+
+// 3. Trigger a browser download and revoke the object URL afterwards
+const url = URL.createObjectURL(new Blob([wavBuffer], { type: "audio/wav" }))
+const anchor = document.createElement("a")
+anchor.href = url
+anchor.download = "pipiu-bubble.wav"
+anchor.click()
+setTimeout(() => URL.revokeObjectURL(url), 1000)`}
+          />
+        </section>
+      </div>
+    )
+  }
+
   return (
     <div className="grid min-w-0 gap-7">
       <header>
         <p className="text-muted-foreground">Audio</p>
         <h1 tabIndex={-1} className="mt-1 text-foreground">
-          Playback Controls
+          Playback
         </h1>
         <p className="mt-2 text-secondary-text">
           Pipiu defaults to 40% master volume and replaces older cues automatically so rapid clicks

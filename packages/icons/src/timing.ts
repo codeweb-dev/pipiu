@@ -1,11 +1,38 @@
-import { catalog, type SoundId } from "pipiu"
+export const soundIconIds = [
+  "click",
+  "tap",
+  "hover",
+  "pop",
+  "success",
+  "error",
+  "warning",
+  "complete",
+  "open",
+  "close",
+  "back",
+  "swipe",
+  "toggle-on",
+  "toggle-off",
+  "select",
+  "deselect",
+  "sparkle",
+  "bubble",
+  "heart",
+  "achievement",
+  "notification",
+  "send",
+  "receive",
+  "message",
+] as const
 
-type IconTimingConfig = {
-  minVisualMs: number
-  tailMs: number
+export type SoundIconId = (typeof soundIconIds)[number]
+
+export interface IconTimingConfig {
+  readonly minVisualMs: number
+  readonly tailMs: number
 }
 
-const iconTimings: Record<SoundId, IconTimingConfig> = {
+export const iconTimings: Readonly<Record<SoundIconId, IconTimingConfig>> = {
   click: { minVisualMs: 260, tailMs: 140 },
   tap: { minVisualMs: 280, tailMs: 140 },
   hover: { minVisualMs: 250, tailMs: 140 },
@@ -32,12 +59,35 @@ const iconTimings: Record<SoundId, IconTimingConfig> = {
   message: { minVisualMs: 380, tailMs: 160 },
 }
 
-const defaultDurations = Object.fromEntries(
-  catalog.map((sound) => [sound.id, sound.defaults.duration]),
-) as Record<SoundId, number>
+export const defaultSoundDurations: Readonly<Record<SoundIconId, number>> = {
+  click: 65,
+  tap: 85,
+  hover: 50,
+  pop: 110,
+  success: 260,
+  error: 190,
+  warning: 210,
+  complete: 340,
+  open: 155,
+  close: 135,
+  back: 125,
+  swipe: 145,
+  "toggle-on": 105,
+  "toggle-off": 100,
+  select: 90,
+  deselect: 80,
+  sparkle: 310,
+  bubble: 150,
+  heart: 245,
+  achievement: 460,
+  notification: 275,
+  send: 165,
+  receive: 180,
+  message: 220,
+}
 
-export function getSoundIconDuration(id: SoundId, audioDurationMs?: number): number {
+export function getSoundIconDuration(id: SoundIconId, audioDurationMs?: number): number {
   const cfg = iconTimings[id]
-  const baseAudio = audioDurationMs ?? defaultDurations[id]
+  const baseAudio = audioDurationMs ?? defaultSoundDurations[id]
   return Math.max(cfg.minVisualMs, Math.round(baseAudio + cfg.tailMs))
 }

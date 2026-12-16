@@ -257,6 +257,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@pipiu/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@pipiu/react':
         specifier: workspace:*
         version: link:../../packages/react
@@ -287,6 +290,12 @@ importers:
         version: 4.3.5
 
   packages/core: {}
+
+  packages/icons:
+    devDependencies:
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
 
   packages/next:
     dependencies:

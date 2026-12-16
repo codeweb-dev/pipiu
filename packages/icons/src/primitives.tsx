@@ -1,5 +1,3 @@
-import { cn } from "@pipiu/ui"
-
 const f = (n: number) => Number(n.toFixed(2))
 
 export function sparklePath(cx: number, cy: number, r: number): string {
@@ -38,7 +36,7 @@ export function Sparkle({
 }) {
   return (
     <path
-      className={cn("pi-sparkle", className)}
+      className={className ? `pi-sparkle ${className}` : "pi-sparkle"}
       d={sparklePath(cx, cy, r)}
       style={{ transformOrigin: `${cx}px ${cy}px` }}
     />

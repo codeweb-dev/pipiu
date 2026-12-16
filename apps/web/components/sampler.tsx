@@ -189,13 +189,13 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     aria-label="Play a random sound cue"
                     onPointerEnter={onIconHover}
                     onClick={auditionRandom}
-                    className="inline-flex size-[22px] shrink-0 cursor-pointer items-center justify-center rounded-md border border-black/[0.08] bg-[#F5F5F5] text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.16] hover:bg-[#EFEFEF] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
+                    className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md border border-black/[0.08] bg-[#F5F5F5] text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.16] hover:bg-[#EFEFEF] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
                   >
                     <SoundIcon
                       id={selected.id}
                       playId={introCuePulse}
                       duration={selected.defaults.duration}
-                      className="size-3.5"
+                      className="size-4"
                     />
                   </button>
                 </TooltipTrigger>
@@ -214,7 +214,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     aria-label="Hear native spatial audio pan"
                     onPointerEnter={onIconHover}
                     onClick={auditionIntroSpatial}
-                    className="inline-flex h-[22px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/[0.08] bg-[#F5F5F5] px-2 text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.16] hover:bg-[#EFEFEF] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
+                    className="inline-flex h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/[0.08] bg-[#F5F5F5] px-2 text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.16] hover:bg-[#EFEFEF] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
                   >
                     <span
                       key={introSpatialStep}

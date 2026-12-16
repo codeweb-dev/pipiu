@@ -1,0 +1,33 @@
+import type { MetadataRoute } from "next"
+import { absoluteUrl, getSiteUrl } from "../lib/site"
+
+export const dynamic = "force-static"
+
+const publicRoutes = [
+  { path: "/", changeFrequency: "weekly" as const, priority: 1 },
+  { path: "/sounds/", changeFrequency: "weekly" as const, priority: 0.9 },
+  { path: "/playground/", changeFrequency: "weekly" as const, priority: 0.9 },
+  { path: "/docs/", changeFrequency: "weekly" as const, priority: 0.9 },
+  { path: "/terms/", changeFrequency: "monthly" as const, priority: 0.4 },
+  { path: "/privacy/", changeFrequency: "monthly" as const, priority: 0.4 },
+  { path: "/license/", changeFrequency: "monthly" as const, priority: 0.4 },
+] as const
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  if (!getSiteUrl()) return []
+
+  const lastModified = new Date("2026-12-16T00:00:00.000Z")
+
+  return publicRoutes.flatMap((route) => {
+    const url = absoluteUrl(route.path)
+    if (!url) return []
+    return [
+      {
+        url,
+        lastModified,
+        changeFrequency: route.changeFrequency,
+        priority: route.priority,
+      },
+    ]
+  })
+}

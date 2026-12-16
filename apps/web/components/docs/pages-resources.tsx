@@ -17,7 +17,17 @@ import { SoundLink } from "../sound-link"
 import { DocCodeCard } from "./code-card"
 import type { DocPageId } from "./navigation"
 
-export type ResourcePageId = Extract<DocPageId, "api-reference" | "license" | "github">
+export type ResourcePageId = Extract<
+  DocPageId,
+  | "api-reference"
+  | "typescript-types"
+  | "browser-compatibility"
+  | "troubleshooting"
+  | "license"
+  | "contributing"
+  | "changelog"
+  | "github"
+>
 
 export function ResourcePage({ pageId }: { pageId: ResourcePageId }) {
   const { playUi } = useUiSound()
@@ -26,13 +36,13 @@ export function ResourcePage({ pageId }: { pageId: ResourcePageId }) {
     return (
       <div className="grid min-w-0 gap-7">
         <header>
-          <p className="text-muted-foreground">Resources</p>
+          <p className="text-muted-foreground">Reference</p>
           <h1 tabIndex={-1} className="mt-1 text-foreground">
             API Reference
           </h1>
           <p className="mt-2 text-secondary-text">
             Core functions, playback result states, and adapter exports across all supported
-            frameworks.
+            packages.
           </p>
         </header>
 
@@ -110,9 +120,9 @@ if (result.status === "started") {
         </section>
 
         <section className="grid gap-3">
-          <h2 className="text-foreground">Framework adapters</h2>
+          <h2 className="text-foreground">Adapters &amp; icons</h2>
           <Table>
-            <TableCaption className="sr-only">Framework adapter exports</TableCaption>
+            <TableCaption className="sr-only">Framework adapter and icon exports</TableCaption>
             <TableHeader className="bg-transparent [&_tr]:border-black/[0.06]">
               <TableRow className="border-black/[0.06] hover:bg-transparent">
                 <TableHead scope="col" className="pl-0 text-muted-foreground">
@@ -141,6 +151,10 @@ if (result.status === "started") {
                   "@pipiu/nuxt",
                   "createPipiuNuxtPlugin, pipiuNuxtModule, useSound, usePipiuControls, SoundButton, vSound",
                 ],
+                [
+                  "@pipiu/icons",
+                  "SoundIcon, 24 named icon components, getSoundIconDuration, renderSoundIconSvg, styles.css",
+                ],
               ].map(([pkg, exportsList]) => (
                 <TableRow key={pkg} className="border-black/[0.06] hover:bg-transparent">
                   <th
@@ -159,36 +173,161 @@ if (result.status === "started") {
     )
   }
 
-  if (pageId === "license") {
+  if (pageId === "typescript-types") {
     return (
       <div className="grid min-w-0 gap-7">
         <header>
-          <p className="text-muted-foreground">Resources</p>
+          <p className="text-muted-foreground">Reference</p>
           <h1 tabIndex={-1} className="mt-1 text-foreground">
-            License
+            TypeScript Types
           </h1>
           <p className="mt-2 text-secondary-text">
-            Pipiu separates open-source code licensing from exported audio permissions, brand
-            assets, and bundled fonts.
+            Core interfaces and union types exported by <code>pipiu</code> and{" "}
+            <code>@pipiu/icons</code> for strict TypeScript applications.
           </p>
         </header>
 
         <section className="grid gap-3">
-          <h2 className="text-foreground">Code &amp; exported sounds</h2>
+          <h2 className="text-foreground">Key definitions</h2>
+          <DocCodeCard
+            title="types.d.ts"
+            text={`import type {
+  AudioSupport,
+  Configuration,
+  PlayResult,
+  Playback,
+  Preset,
+  SampleRate,
+  SoundId,
+  SoundModule,
+  SoundOptions,
+  SpatialOptions,
+} from "pipiu"
+import type { SoundIconId, SoundIconProps } from "@pipiu/icons"`}
+          />
+        </section>
+      </div>
+    )
+  }
+
+  if (pageId === "browser-compatibility") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Reference</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            Browser Compatibility
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Pipiu relies on standard Web Audio APIs with graceful fallbacks when optional features
+            such as HRTF panning or <code>OfflineAudioContext</code> are unavailable.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Feature matrix</h2>
           <ul className="grid list-disc gap-2 pl-5 text-secondary-text">
             <li>
-              <strong className="font-semibold text-foreground">Source code (MIT):</strong> all
-              packages and technical documentation are licensed under the MIT License.
+              <strong className="font-semibold text-foreground">AudioContext &amp; Safari:</strong>{" "}
+              automatically falls back to <code>webkitAudioContext</code> when present and unlocks
+              inside user gestures.
+            </li>
+            <li>
+              <strong className="font-semibold text-foreground">Spatial audio fallbacks:</strong>{" "}
+              prefers <code>PannerNode</code> (<code>HRTF</code>), falling back cleanly to{" "}
+              <code>StereoPannerNode</code>, then an equal-power <code>ChannelMergerNode</code>{" "}
+              matrix, then mono distance gain.
+            </li>
+            <li>
+              <strong className="font-semibold text-foreground">
+                Offline WAV &amp; Pause/Resume:
+              </strong>{" "}
+              requires <code>OfflineAudioContext</code>. Call <code>getAudioSupport()</code> before
+              showing WAV download controls in restricted environments.
+            </li>
+          </ul>
+        </section>
+      </div>
+    )
+  }
+
+  if (pageId === "troubleshooting") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Reference</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            Troubleshooting
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Common questions when integrating Web Audio UI cues across browsers and SSR frameworks.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Common scenarios</h2>
+          <ul className="grid list-disc gap-3 pl-5 text-secondary-text">
+            <li>
+              <strong className="font-semibold text-foreground">
+                <code>result.status === &quot;blocked&quot;</code>:
+              </strong>{" "}
+              the browser’s autoplay policy requires an active pointer or keyboard gesture. Trigger{" "}
+              <code>play()</code> directly inside <code>click</code> or <code>keydown</code>{" "}
+              handlers rather than timers or mount effects.
+            </li>
+            <li>
+              <strong className="font-semibold text-foreground">
+                SSR mismatch or ReferenceError:
+              </strong>{" "}
+              never read <code>localStorage</code> during initial render. Use{" "}
+              <code>@pipiu/next</code> or <code>@pipiu/nuxt</code>, or restore preferences inside{" "}
+              <code>useEffect</code> / <code>onMounted</code>.
+            </li>
+            <li>
+              <strong className="font-semibold text-foreground">Muted state or zero volume:</strong>{" "}
+              when <code>muted: true</code> or <code>volume: 0</code>, <code>play()</code> skips
+              initializing <code>AudioContext</code> and returns{" "}
+              <code>{'{ status: "muted" }'}</code>.
+            </li>
+          </ul>
+        </section>
+      </div>
+    )
+  }
+
+  if (pageId === "license") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Project</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            License
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Pipiu separates open-source code and icon licensing from exported audio permissions,
+            brand assets, and bundled fonts.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Code, icons &amp; exported sounds</h2>
+          <ul className="grid list-disc gap-2 pl-5 text-secondary-text">
+            <li>
+              <strong className="font-semibold text-foreground">
+                Source code &amp; icons (MIT):
+              </strong>{" "}
+              all packages (including <code>@pipiu/icons</code>) and technical documentation are
+              licensed under the MIT License.
             </li>
             <li>
               <strong className="font-semibold text-foreground">Exported audio:</strong> use,
               modify, and include synthesized sounds in personal and commercial apps, games, sites,
-              and prototypes.
+              and prototypes. Standalone audio resale remains pending owner confirmation.
             </li>
             <li>
-              <strong className="font-semibold text-foreground">Brand &amp; mascot:</strong> the
-              Pipiu name, wordmark, favicon, and white headphone bird remain excluded from the MIT
-              grant.
+              <strong className="font-semibold text-foreground">Brand identity:</strong> the Pipiu
+              name, primary logo, wordmark, sound mark icon, and social cards remain excluded from
+              the MIT grant.
             </li>
             <li>
               <strong className="font-semibold text-foreground">Fonts:</strong> Geist and IBM Plex
@@ -198,15 +337,22 @@ if (result.status === "started") {
           <div className="flex flex-wrap gap-4 pt-1">
             <SoundLink
               cue="tap"
-              href="/terms/"
+              href="/license/"
               className="group inline-flex w-fit items-center gap-1.5 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
             >
-              Read full Terms of Use
+              Read License page
               <ArrowRight
                 className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
                 aria-hidden="true"
               />
             </SoundLink>
+            <Link
+              href="/terms/"
+              onClick={(event) => playUi("tap", event)}
+              className="inline-flex w-fit items-center gap-1.5 text-muted-foreground underline decoration-black/15 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+            >
+              Terms of Use
+            </Link>
             <Link
               href="/privacy/"
               onClick={(event) => playUi("tap", event)}
@@ -220,10 +366,74 @@ if (result.status === "started") {
     )
   }
 
+  if (pageId === "contributing") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Project</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            Contributing
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Contributions that improve accessibility, engine reliability, framework ergonomics, and
+            documentation are welcome. See <code>CONTRIBUTING.md</code> for the full workflow.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Local verification checks</h2>
+          <DocCodeCard
+            title="terminal"
+            text={`pnpm install --frozen-lockfile\npython3 docs/components/sync.py --check\npnpm format:check\npnpm lint\npnpm typecheck\npnpm build`}
+          />
+        </section>
+      </div>
+    )
+  }
+
+  if (pageId === "changelog") {
+    return (
+      <div className="grid min-w-0 gap-7">
+        <header>
+          <p className="text-muted-foreground">Project</p>
+          <h1 tabIndex={-1} className="mt-1 text-foreground">
+            Changelog
+          </h1>
+          <p className="mt-2 text-secondary-text">
+            Pre-launch engineering milestones tracked in <code>CHANGELOG.md</code>. All packages
+            remain private in the workspace until owner release authorization.
+          </p>
+        </header>
+
+        <section className="grid gap-3">
+          <h2 className="text-foreground">Unreleased (0.1.0 preparation)</h2>
+          <ul className="grid list-disc gap-2 pl-5 text-secondary-text">
+            <li>
+              Zero-dependency core Web Audio engine with 24 procedural presets and HRTF spatial
+              audio.
+            </li>
+            <li>
+              Interactive Playground with ADSR, waveform, 2D spatial pad, and 16-bit PCM WAV export.
+            </li>
+            <li>
+              Standalone <code>@pipiu/icons</code> package with 24 animated monochrome SVG icons.
+            </li>
+            <li>
+              SSR-safe adapters for React, Next.js, Vue, Nuxt, TypeScript, and browser ESM/IIFE.
+            </li>
+            <li>
+              Complete SEO, structured data, brand kit, accessibility, security headers, and docs.
+            </li>
+          </ul>
+        </section>
+      </div>
+    )
+  }
+
   return (
     <div className="grid min-w-0 gap-7">
       <header>
-        <p className="text-muted-foreground">Resources</p>
+        <p className="text-muted-foreground">Project</p>
         <h1 tabIndex={-1} className="mt-1 text-foreground">
           GitHub
         </h1>
@@ -238,10 +448,12 @@ if (result.status === "started") {
         <DocCodeCard
           title="workspace"
           text={`packages/core     # Framework-independent engine, 24 sounds, spatializer, browser bundles
+packages/icons    # 24 bold rounded animated SVG icons + standalone CSS keyframes
 packages/react    # React hooks & components
 packages/next     # SSR-safe Next.js provider & navigation cleanup
 packages/vue      # Vue 3 plugin, composables, SoundButton, v-sound directive
 packages/nuxt     # SSR-safe Nuxt 3/4 plugin, composables & directive
+brand/            # Canonical no-mascot brand SVGs, favicons, social cards & guidelines
 apps/web          # Studio website, Sound Library, Playground & Docs`}
         />
       </section>

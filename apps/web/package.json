@@ -9,6 +9,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@pipiu/icons": "workspace:*",
     "@pipiu/react": "workspace:*",
     "@pipiu/ui": "workspace:*",
     "next": "16.5.1",

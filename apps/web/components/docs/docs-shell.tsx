@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Code2,
   FolderOpen,
+  List,
   Sparkles,
   Zap,
   cn,
@@ -26,12 +27,14 @@ const docGroupIcons: Record<string, typeof Zap> = {
   frameworks: Code2,
   audio: AudioLines,
   "animated-icons": Sparkles,
-  resources: FolderOpen,
+  reference: List,
+  project: FolderOpen,
 }
 
 export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
   const [activeId, setActiveId] = useState<DocPageId>("introduction")
   const [mobileOpen, setMobileOpen] = useState(false)
+  const articleRef = useRef<HTMLElement>(null)
   const { playUi, onIconHover } = useUiSound()
 
   useEffect(() => {
@@ -55,6 +58,9 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
     window.history.replaceState(null, "", `#${id}`)
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+    window.requestAnimationFrame(() => {
+      articleRef.current?.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true })
+    })
   }
 
   const currentIndex = Math.max(
@@ -120,6 +126,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
             <button
               type="button"
               aria-expanded={mobileOpen}
+              aria-controls="docs-mobile-nav"
               onClick={(event) => {
                 const next = !mobileOpen
                 setMobileOpen(next)
@@ -148,6 +155,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
 
             {mobileOpen && (
               <nav
+                id="docs-mobile-nav"
                 aria-label="Documentation sections"
                 className="mt-2 grid gap-4 rounded-xl border border-black/[0.08] bg-background p-4"
               >
@@ -194,7 +202,11 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
             )}
           </div>
 
-          <article className="developer docs-content min-w-0 max-w-[640px]">
+          <p className="sr-only" role="status" aria-live="polite">
+            {currentMeta.groupLabel}: {currentMeta.label}
+          </p>
+
+          <article ref={articleRef} className="developer docs-content min-w-0 max-w-[640px]">
             {(activeId === "introduction" ||
               activeId === "installation" ||
               activeId === "quick-start") && (
@@ -210,26 +222,36 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
               activeId === "vue" ||
               activeId === "nuxt" ||
               activeId === "javascript" ||
+              activeId === "typescript" ||
               activeId === "no-build-step") && (
               <FrameworkPage pageId={activeId as FrameworkPageId} />
             )}
 
             {(activeId === "sound-library" ||
+              activeId === "playback" ||
               activeId === "spatial-audio" ||
               activeId === "customization" ||
-              activeId === "playback-controls") && (
+              activeId === "global-preferences" ||
+              activeId === "wav-export") && (
               <AudioPage pageId={activeId as AudioPageId} sounds={sounds} />
             )}
 
-            {(activeId === "icons-usage" ||
+            {(activeId === "icons-installation" ||
+              activeId === "icons-usage" ||
               activeId === "icons-animations" ||
+              activeId === "icons-customization" ||
               activeId === "sound-synchronization") && (
               <IconsPage pageId={activeId as IconsPageId} sounds={sounds} />
             )}
 
-            {(activeId === "api-reference" || activeId === "license" || activeId === "github") && (
-              <ResourcePage pageId={activeId as ResourcePageId} />
-            )}
+            {(activeId === "api-reference" ||
+              activeId === "typescript-types" ||
+              activeId === "browser-compatibility" ||
+              activeId === "troubleshooting" ||
+              activeId === "license" ||
+              activeId === "contributing" ||
+              activeId === "changelog" ||
+              activeId === "github") && <ResourcePage pageId={activeId as ResourcePageId} />}
 
             <nav aria-label="Documentation pagination" className="mt-12 grid gap-3 sm:grid-cols-2">
               {prevItem ? (

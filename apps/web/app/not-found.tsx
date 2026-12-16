@@ -1,4 +1,11 @@
+import type { Metadata } from "next"
 import { ErrorView } from "../components/error-view"
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: "The requested page could not be found on Pipiu.",
+  robots: { index: false, follow: false },
+}
 
 export default function NotFound() {
   return (

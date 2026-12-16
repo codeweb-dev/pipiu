@@ -1,0 +1,209 @@
+# Pipiu — Complete Technical Reference for AI Assistants
+
+> **Product:** Pipiu ("Little sounds. Big feelings.")  
+> **Creator:** Allen Labrague (https://www.madebyallen.fun/, https://x.com/a11endev)  
+> **Repository:** https://github.com/codeweb-dev/pipiu  
+> **Status:** Open-source monorepo (`0.1.0`, packages marked `"private": true` pending owner npm release authorization)
+
+Pipiu is a framework-independent UI sound library of 24 procedurally synthesized Web Audio cues with native spatial audio, 24 custom animated SVG icons, interactive sound shaping, and offline 16-bit PCM WAV export.
+
+---
+
+## 1. All 24 Sounds (`SoundId`)
+
+| ID | Name | Category | Default Duration | Description | Spatial Profile |
+| --- | --- | --- | --- | --- | --- |
+| `click` | Click | Interaction | 65 ms | A soft tick with a low undertone | Tactile impulse |
+| `tap` | Tap | Interaction | 85 ms | A muted knock that drops in pitch | Grounded knock |
+| `hover` | Hover | Interaction | 50 ms | A soft, crisp tactile touch | Soft focus |
+| `pop` | Pop | Interaction | 110 ms | A quick pop that rises in pitch | Elastic bloom |
+| `success` | Success | Feedback | 260 ms | Two warm notes, a third apart | Warm bloom |
+| `error` | Error | Feedback | 190 ms | Two knocks that fall in pitch | Shaking drop |
+| `warning` | Warning | Feedback | 210 ms | Two hollow pulses, evenly spaced | Stereo ping-pong |
+| `complete` | Complete | Feedback | 340 ms | Three notes with a soft finish | Panoramic arc |
+| `open` | Open | Navigation | 155 ms | A smooth glide up in pitch | Unfolding entrance |
+| `close` | Close | Navigation | 135 ms | A short glide down to silence | Receding tuck |
+| `back` | Back | Navigation | 125 ms | A low pluck after a quick lead-in | Leftward pull |
+| `swipe` | Swipe | Navigation | 145 ms | A soft whoosh that ends on a note | Kinetic sweep |
+| `toggle-on` | Toggle On | Controls | 105 ms | A springy rise and a high tick | Rightward latch |
+| `toggle-off` | Toggle Off | Controls | 100 ms | A springy drop and a low tick | Leftward latch |
+| `select` | Select | Controls | 90 ms | A clear bell with a faint overtone | Crisp lift |
+| `deselect` | Deselect | Controls | 80 ms | A low, muted bell | Gentle step back |
+| `sparkle` | Sparkle | Delight | 310 ms | Three delicate chimes in sequence | Dancing shimmer |
+| `bubble` | Bubble | Delight | 150 ms | A droplet that rises and falls | Buoyant spiral |
+| `heart` | Heart | Delight | 245 ms | Two soft, uneven beats | Intimate pulse |
+| `achievement` | Achievement | Delight | 460 ms | A rising chord with a warm finish | Cinematic swell |
+| `notification` | Notification | Communication | 275 ms | A mellow chime with a slight wobble | Floating chime |
+| `send` | Send | Communication | 165 ms | A quick rise with an airy finish | Soaring launch |
+| `receive` | Receive | Communication | 180 ms | A falling drop that lands softly | Incoming landing |
+| `message` | Message | Communication | 220 ms | Two notes a step apart | Conversational step |
+
+---
+
+## 2. Workspace Packages
+
+- `pipiu` (`packages/core`) — Zero-dependency core audio engine, 24 presets, spatializer, DOM helpers, WAV export, individual `pipiu/sounds/<id>` modules, and standalone browser ESM/IIFE bundles (`packages/core/dist/browser/pipiu.mjs` and `pipiu.global.js`).
+- `@pipiu/icons` (`packages/icons`) — 24 bold, rounded, monochrome animated SVG icons, zero-React `./svg` module, and standalone `./styles.css`.
+- `@pipiu/react` (`packages/react`) — `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger`.
+- `@pipiu/next` (`packages/next`) — SSR-safe `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, and React re-exports.
+- `@pipiu/vue` (`packages/vue`) — Vue 3 `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`.
+- `@pipiu/nuxt` (`packages/nuxt`) — SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, `@pipiu/nuxt/plugin`, composables, `SoundButton`, `vSound`.
+
+---
+
+## 3. Core API & Options
+
+```ts
+import { pipiu, spatialFromInteraction, exportWav, setMuted, setVolume } from "pipiu"
+
+// Play with native spatial audio positioned from pointer/element
+const result = await pipiu.play("bubble", {
+  pitch: 1.15,        // 0.5 to 2
+  duration: 180,      // 40 to 1000 ms
+  delay: 0,           // 0 to 5000 ms
+  volume: 0.7,        // 0 to 1
+  waveform: "sine",   // "sine" | "triangle"
+  attack: 8,          // 0 to 1000 ms
+  decay: 36,          // 0 to 1000 ms
+  sustain: 0.28,      // 0 to 1
+  release: 86,        // 0 to 1000 ms
+  spatial: spatialFromInteraction(event), // or boolean or { x, y, distance, intensity }
+})
+
+if (result.status === "started") {
+  const completion = await result.playback.finished
+}
+
+// Offline 16-bit PCM WAV export (44100 or 48000 Hz)
+const wavBuffer = await exportWav("bubble", { pitch: 1.1 }, 44100)
+```
+
+### Default Engine Configuration
+
+```ts
+{
+  volume: 0.4,
+  muted: false,
+  maxPolyphony: 4, // 1 to 8
+  overlap: false,
+  spatial: true,
+}
+```
+
+### Tree-Shakeable Single Sound Import
+
+```ts
+import { bubble } from "pipiu/sounds/bubble"
+
+await bubble.play({ pitch: 1.1 })
+const wav = await bubble.exportWav({ spatial: false }, 44100)
+```
+
+### DOM Helpers (Vanilla JS / No Build Step)
+
+```ts
+import { attachSound, bindSounds } from "pipiu"
+
+const detach = attachSound(button, "click", { options: { pitch: 1.05 } })
+const unbind = bindSounds(document, { events: ["click", "pointerenter"] })
+```
+
+HTML attributes supported by `bindSounds`: `data-pipiu-sound`, `data-pipiu-event`, `data-pipiu-pitch`, `data-pipiu-volume`, `data-pipiu-duration`, `data-pipiu-delay`, `data-pipiu-spatial="false"`.
+
+---
+
+## 4. Framework Examples
+
+### React (`@pipiu/react`)
+```tsx
+import { PipiuProvider, SoundButton, useSound, usePipiuControls } from "@pipiu/react"
+
+function LikeButton() {
+  const { play, isPlaying } = useSound("heart", { pitch: 1.05 })
+  return (
+    <button type="button" onClick={(e) => void play(undefined, e.nativeEvent)}>
+      {isPlaying ? "Liked" : "Like"}
+    </button>
+  )
+}
+
+export function App() {
+  return (
+    <PipiuProvider defaults={{ volume: 0.4, spatial: true }}>
+      <SoundButton sound="click">Tap</SoundButton>
+      <LikeButton />
+    </PipiuProvider>
+  )
+}
+```
+
+### Next.js (`@pipiu/next`)
+```tsx
+// app/layout.tsx
+import { PipiuAppProvider } from "@pipiu/next/navigation"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <PipiuAppProvider storageKey="pipiu-preferences" stopOnRouteChange>
+          {children}
+        </PipiuAppProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+### Vue 3 (`@pipiu/vue`)
+```vue
+<script setup lang="ts">
+import { SoundButton, useSound } from "@pipiu/vue"
+const { play } = useSound("success")
+</script>
+<template>
+  <SoundButton sound="click">Click</SoundButton>
+  <button v-sound="'pop'" type="button">Pop</button>
+  <button type="button" @click="(e) => void play(undefined, e)">Save</button>
+</template>
+```
+
+### Nuxt 3/4 (`@pipiu/nuxt`)
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  plugins: ["@pipiu/nuxt/plugin"],
+})
+```
+
+### Animated Icons (`@pipiu/icons`)
+```tsx
+import { useState } from "react"
+import { SoundIcon } from "@pipiu/icons"
+import "@pipiu/icons/styles.css"
+
+export function IconDemo() {
+  const [playId, setPlayId] = useState(0)
+  return (
+    <button type="button" onClick={() => setPlayId((n) => n + 1)}>
+      <SoundIcon id="bubble" playId={playId} duration={150} width={24} height={24} />
+    </button>
+  )
+}
+```
+
+Without React:
+```ts
+import { renderSoundIconSvg } from "@pipiu/icons/svg"
+import "@pipiu/icons/styles.css"
+const svgMarkup = renderSoundIconSvg("bubble", { size: 24, animated: true })
+```
+
+---
+
+## 5. Browser Limitations & Licensing
+
+- **SSR & Hydration:** Importing any package never touches `window`, `document`, `AudioContext`, or `localStorage`.
+- **Autoplay Restrictions:** Calling `play()` outside a user gesture returns `{ status: "blocked" }` without throwing.
+- **Offline Rendering:** `renderSound()`, `exportWav()`, and `playback.pause()`/`resume()` require `OfflineAudioContext` (check `getAudioSupport()`).
+- **Licensing:** Code and animated icons are MIT-licensed (`LICENSE`). Exported audio may be used and modified in personal and commercial projects; standalone raw audio resale/redistribution and audio attribution terms await owner confirmation (`docs/LICENSING.md`). Brand assets (Pipiu name, logo, wordmark, sound mark icon, social cards) and SIL OFL 1.1 fonts (`Geist`, `IBM Plex Mono`) remain separate from the MIT grant.

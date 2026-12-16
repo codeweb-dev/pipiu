@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "@pipiu/ui/styles.css";
-@import "./sound-icons.css";
+@import "@pipiu/icons/styles.css";
 @source "../../../packages/ui/src";
 
 body {
@@ -9,14 +9,17 @@ body {
 }
 
 .skip {
-  z-index: 30;
-  position: absolute;
-  top: var(--space-8);
-  left: var(--layout-margin);
-  padding: var(--space-12) var(--space-16);
+  z-index: 60;
+  position: fixed;
+  top: var(--space-12);
+  left: var(--space-12);
+  padding: var(--space-8) var(--space-16);
   background: var(--color-surface);
-  border: var(--border-standard) solid var(--color-border);
-  border-radius: var(--radius-md);
+  color: var(--color-text);
+  border: var(--border-standard) solid var(--color-strong-border);
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.08);
+  text-decoration: none;
 }
 
 /* Header & Audio Monitor Cluster */
@@ -302,69 +305,6 @@ footer:not(.home-footer) a {
 .illustration {
   grid-column: 2;
   grid-row: 1;
-}
-.mascot-trigger {
-  display: inline-flex;
-  padding: var(--space-8);
-  border: 0;
-  background: transparent;
-  border-radius: var(--radius-2xl);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--motion-micro) var(--motion-spring-ease);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .mascot-trigger:hover {
-    transform: translateY(-2px) scale(1.03);
-  }
-  .mascot-trigger:active {
-    transform: scale(0.95);
-  }
-}
-.bird {
-  display: block;
-}
-.bird-hero {
-  width: clamp(96px, 12vw, 120px);
-  margin: var(--space-8);
-}
-.bird-compact {
-  width: 64px;
-  flex: none;
-}
-.bird img {
-  display: none;
-  width: 100%;
-  height: auto;
-}
-.bird[data-pose="happy"] .happy-art,
-.bird[data-pose="listening"] .listening-art,
-.bird[data-pose="success"] .success-art {
-  display: block;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .bird[data-pose="listening"] {
-    animation: nod var(--motion-bounce) var(--motion-spring-ease);
-  }
-  .bird[data-pose="success"] {
-    animation: chirp-success var(--motion-success) var(--motion-spring-ease);
-  }
-  @keyframes nod {
-    40% {
-      transform: rotate(-5deg) translateY(-2px) scale(1.05);
-    }
-  }
-  @keyframes chirp-success {
-    0% {
-      transform: scale(0.96);
-    }
-    45% {
-      transform: translateY(-3px) scale(1.06);
-    }
-    100% {
-      transform: translateY(0) scale(1);
-    }
-  }
 }
 
 /* Home: Balanced Workbench & Code Frame */
@@ -880,9 +820,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 @container (width < 40rem) {
-  .page-mascot {
-    display: none;
-  }
   .intro {
     display: block;
     margin-block: var(--space-32);
@@ -893,10 +830,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
   .illustration {
     float: right;
-  }
-  .bird-hero {
-    width: var(--space-80);
-    margin: var(--space-4);
   }
   .intro h1 {
     @apply font-display-compact text-display-compact;

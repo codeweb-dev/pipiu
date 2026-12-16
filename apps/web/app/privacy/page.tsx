@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import {
   Table,
   TableBody,
@@ -8,17 +7,21 @@ import {
   TableHeader,
   TableRow,
 } from "@pipiu/ui"
+import { JsonLd } from "../../components/json-ld"
 import {
   LegalDocument,
   LegalExternalLink,
   type LegalSection,
 } from "../../components/legal-document"
+import { SITE_GITHUB_URL, createPageMetadata } from "../../lib/site"
+import { buildBreadcrumbJsonLd } from "../../lib/structured-data"
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Pipiu handles browser storage, client-side Web Audio synthesis, WAV exports, and privacy.",
-}
+    "How Pipiu handles browser localStorage preferences, client-side Web Audio synthesis, WAV exports, and privacy without cookies or analytics.",
+  path: "/privacy/",
+})
 
 const summary = [
   "Pipiu is a static website with no user accounts, sign-in flows, or data-collection forms.",
@@ -164,8 +167,7 @@ const sections: readonly LegalSection[] = [
       <ul className="grid list-disc gap-2 pl-5">
         <li>
           <strong className="font-semibold text-foreground">GitHub:</strong> Pipiu links to its
-          source repository on{" "}
-          <LegalExternalLink href="https://github.com/codeweb-dev/pipiu">GitHub</LegalExternalLink>.
+          source repository on <LegalExternalLink href={SITE_GITHUB_URL}>GitHub</LegalExternalLink>.
           If you follow an external link, GitHub&apos;s own privacy policy governs your visit.
         </li>
         <li>
@@ -210,10 +212,7 @@ const sections: readonly LegalSection[] = [
         If Pipiu introduces new features, hosting disclosures, or third-party integrations in a
         future release, this Privacy Policy will be updated and the &ldquo;Last updated&rdquo; date
         revised accordingly. For privacy questions or requests, please reach out through the{" "}
-        <LegalExternalLink href="https://github.com/codeweb-dev/pipiu">
-          Pipiu GitHub repository
-        </LegalExternalLink>
-        .
+        <LegalExternalLink href={SITE_GITHUB_URL}>Pipiu GitHub repository</LegalExternalLink>.
       </p>
     ),
   },
@@ -221,14 +220,22 @@ const sections: readonly LegalSection[] = [
 
 export default function PrivacyPage() {
   return (
-    <LegalDocument
-      title="Privacy Policy"
-      updatedLabel="December 16, 2026"
-      updatedDateTime="2026-12-16"
-      intro="Pipiu is a static website built to synthesize UI sounds locally in your browser without user accounts, cookies, or analytics."
-      summary={summary}
-      sections={sections}
-      relatedLink={{ href: "/terms/", label: "Read Terms of Use" }}
-    />
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy/" },
+        ])}
+      />
+      <LegalDocument
+        title="Privacy Policy"
+        updatedLabel="December 16, 2026"
+        updatedDateTime="2026-12-16"
+        intro="Pipiu is a static website built to synthesize UI sounds locally in your browser without user accounts, cookies, or analytics."
+        summary={summary}
+        sections={sections}
+        relatedLink={{ href: "/license/", label: "Read License" }}
+      />
+    </>
   )
 }

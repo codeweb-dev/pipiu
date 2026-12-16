@@ -1,13 +1,24 @@
 # Working on Pipiu
 
-- Read README.md, docs/ROADMAP.md, docs/DECISIONS.md and the relevant specification before editing. Inspect the workspace for existing changes. Preserve work outside the task.
-- Work on the phase the owner requests. Stop at its exit criteria and report evidence, limitations and decisions needed. Wait for the next instruction before advancing.
-- Use the approved docs/pages/review.html as the visual source of truth alongside the owner's branding board and docs/BRANDING.md. Keep the bird white in both themes. Use original artwork and synthesis. Never copy reference assets, code, layouts or sounds. Never distribute restricted fonts.
-- Keep docs/PRD.md and the roadmap in sync with scope. Record significant decisions, rationale and consequences in docs/DECISIONS.md. Seek owner review for major brand or product changes.
-- Use the pinned pnpm workspace and strict TypeScript. Read actual scripts before running checks. Keep modules small, reuse tokens and components, and avoid speculative dependencies. Keep the four routes statically exportable and verify that production previews use the catalog and shared engine.
-- Edit design inputs in docs/foundations and docs/components. Run python3 docs/components/sync.py --check and restart pnpm dev after input changes. Never edit generated CSS, public copies or build output by hand.
-- Run pnpm format:check, pnpm lint, pnpm typecheck and pnpm test. Use pnpm test:e2e for the static build, ESM import verification and Playwright. See README.md for prerequisites.
-- Keep core free of React and UI dependencies. Never initialize audio on import, render, navigation or hydration. Share scheduling between preview and export. Validate inputs, bound voices and release resources.
-- Preserve keyboard access, visible focus, text equivalents, reduced motion and both themes. No essential information may depend on hearing a sound.
-- Test changed behavior and its callers. Include SSR import, envelope bounds, WAV integrity and browser failure paths when relevant. Report unrun checks honestly. Require listening and real-device review before release.
-- Do not expose secrets, assume package ownership, choose a license for the owner, publish or deploy without explicit authorization.
+- Read `README.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`, and the relevant specification before editing. Inspect the workspace for existing changes and preserve work outside the task.
+- Maintain Pipiu's identity: monochrome, light-mode-only (`color-scheme: only light`), Geist `16px` Medium `500` (`600` for emphasis, `1.5` line height), `IBM Plex Mono` for code, no mascot, all 24 procedural sounds, native default spatial audio, and all 24 animated icons.
+- Use original artwork and synthesis. Never copy reference assets, code, layouts, or sounds, and never distribute restricted fonts.
+- Keep `docs/PRD.md`, `docs/ROADMAP.md`, `CHANGELOG.md`, and `docs/DECISIONS.md` in sync with scope and significant decisions.
+- Use the pinned pnpm workspace (`pnpm@12.29.0`) and strict TypeScript. Keep modules small, reuse tokens and components, and avoid speculative dependencies. Keep all packages `"private": true` until owner authorization.
+- Workspace packages:
+  - `packages/core` (`pipiu`): framework-independent engine, 24 sounds, spatializer, DOM helpers, WAV export, browser bundles. Keep free of React/UI dependencies.
+  - `packages/icons` (`@pipiu/icons`): 24 bold rounded animated SVG icons, zero-React `./svg` module, and standalone `./styles.css`.
+  - `packages/react` (`@pipiu/react`), `packages/next` (`@pipiu/next`), `packages/vue` (`@pipiu/vue`), `packages/nuxt` (`@pipiu/nuxt`).
+  - `packages/ui` (`@pipiu/ui`): internal UI primitives and generated CSS tokens.
+- Canonical design & brand files:
+  - Edit design tokens in `docs/foundations/` and `docs/components/`. Run `python3 docs/components/sync.py --check` to verify proof sync.
+  - Edit brand masters in `brand/` and regenerate raster icons/social cards via `python3 apps/web/scripts/generate-brand-assets.py`.
+  - Never edit generated CSS (`packages/ui/src/tokens/generated.css`), `apps/web/public/{brand,branding,fonts,*.png,*.ico,icon.svg}`, or build output by hand (`apps/web/scripts/prepare.ts` syncs them).
+- SEO & domain rules:
+  - Never hardcode or invent a production domain. Read `NEXT_PUBLIC_SITE_URL` via `apps/web/lib/site.ts`. Keep indexing disabled unless `NEXT_PUBLIC_SITE_URL` is configured in production (and not preview/`NEXT_PUBLIC_NOINDEX=true`).
+  - Never fabricate verification codes, CDN URLs, ratings, download counts, or unapproved license permissions.
+- Audio & accessibility rules:
+  - Never initialize `AudioContext` or read `window`/`localStorage` on module import, SSR, render, navigation, or hydration.
+  - Share scheduling between live preview and offline WAV rendering. Validate inputs, bound voices, and release audio nodes.
+  - Preserve keyboard access, visible focus, text equivalents, status announcements, reduced motion, and light-mode AA contrast. No essential information may depend on hearing a sound.
+- Static checks: `python3 docs/components/sync.py --check`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, and `pnpm build` (includes static export and `apps/web/scripts/check-exports.ts`). Do not publish, deploy, push, or choose/modify legal terms without owner approval.

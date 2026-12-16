@@ -1,78 +1,161 @@
+<p align="left">
+  <img src="brand/pipiu-logo.svg" alt="Pipiu" width="190" />
+</p>
+
 # Pipiu
 
 **Little sounds. Big feelings.**
 
-Pipiu is a framework-independent, open-source UI sound library of 24 procedural cues with native Web Audio spatialization. Find a cue by the action it accompanies, audition it in your browser, customize its pitch, timing, or spatial position, then integrate it in React, Next.js, Vue, Nuxt, JavaScript/TypeScript, or plain HTML without a build step, or export a WAV file.
+Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized sounds**, **native Web Audio spatial audio**, **24 bold animated SVG icons**, real-time customization, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
 
-**Phase 9 is approved.** The [redesigned website and screenshots](docs/pages/README.md) are ready for Phase 9.5 review. Phase 10 awaits owner approval.
+---
+
+## Features
+
+- **24 procedural UI sounds** across 6 categories (`Interaction`, `Feedback`, `Navigation`, `Controls`, `Delight`, `Communication`)—synthesized mathematically with zero external audio files.
+- **Native spatial audio** enabled by default using Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks.
+- **24 animated SVG icons (`@pipiu/icons`)** with GPU-composited `transform`/`opacity` keyframes synchronized to each cue’s duration (`--pi-dur`) and `prefers-reduced-motion` support.
+- **Framework-independent core** (`pipiu`) with SSR-safe integrations for **React**, **Next.js**, **Vue**, **Nuxt**, **JavaScript**, **TypeScript**, and **no-build HTML** (`pipiu.mjs` & `pipiu.global.js`).
+- **Offline WAV export** (`44.1 kHz` / `48 kHz`, 16-bit PCM, stereo spatial or mono) shared with the live scheduler.
+- **Accessible by design**: lazy audio unlock inside user gestures, global mute/volume controls, keyboard navigation, and zero reliance on sound as the sole feedback channel.
+
+---
 
 ## Workspace packages
 
-All packages live inside this monorepo (`private: true`, prepared for npm distribution without being published yet):
+> All workspace packages currently remain `"private": true` (`0.1.0`) pending owner release authorization.
 
-| Package        | Path             | Purpose                                                                                                |
-| -------------- | ---------------- | ------------------------------------------------------------------------------------------------------ |
-| `pipiu`        | `packages/core`  | Zero-dependency core engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, browser/WAV     |
-| `@pipiu/react` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger` |
-| `@pipiu/next`  | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup             |
-| `@pipiu/vue`   | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive    |
-| `@pipiu/nuxt`  | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`    |
+| Package        | Path             | Purpose                                                                                                             |
+| -------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `pipiu`        | `packages/core`  | Zero-dependency engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, WAV export, browser bundles       |
+| `@pipiu/icons` | `packages/icons` | 24 bold rounded animated SVG icons, zero-React SVG/timing entry (`@pipiu/icons/svg`), and `@pipiu/icons/styles.css` |
+| `@pipiu/react` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`              |
+| `@pipiu/next`  | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                          |
+| `@pipiu/vue`   | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive                 |
+| `@pipiu/nuxt`  | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`                 |
 
-Tree-shakeable single-sound imports (`import { bubble } from "pipiu/sounds/bubble"`) bundle only the selected cue, and `pnpm --filter pipiu build` also emits standalone browser bundles in `packages/core/dist/browser/pipiu.mjs` (ESM) and `packages/core/dist/browser/pipiu.global.js` (`window.Pipiu`).
+---
 
-## Review the audio
+## Quick start (local workspace)
 
-After the frozen install below, run `pnpm audio` and open [Sound review](http://127.0.0.1:4174/catalog.html). Start with low preview volume. Play a sound, compare A/B, or choose a category and play the results. Mark each verdict, add notes and copy the JSON. See [listening instructions](docs/LISTENING.md) and [the measured catalog](docs/CATALOG.md). The eight internal [diagnostic signals](http://127.0.0.1:4174/) remain available on the same server. Stop it before `pnpm test:e2e`.
-
-In the private workspace, import `catalog` and `pipiu` from `"pipiu"`. Read `catalog` without activating audio. Call `await pipiu.play("bubble", { pitch: 1.2, duration: 150 })` inside a button handler. See [types, settings and playback outcomes](docs/ENGINE.md). No registry install is required.
-
-## Run locally
-
-Use Node.js 22.18+ on the 22 line (tested with 22.22.1) and [pnpm](https://pnpm.io/installation) 12.29.0. The root manifest lists other supported Node ranges. Use Python 3 for the proof check and the static browser test server. From the repository root run
+Prerequisites: **Node.js 22.18+**, **pnpm 12.29.0**, and **Python 3**.
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm build:packages
 pnpm dev
 ```
 
-Open [Home](http://127.0.0.1:3000/), [Sounds](http://127.0.0.1:3000/sounds/), [Playground](http://127.0.0.1:3000/playground/) or [Docs](http://127.0.0.1:3000/docs/). The site always uses a light canvas. Preview volume and mute persist in the current browser. Listening volume starts at 40% and is independent of recipe volume.
+Open `http://127.0.0.1:3000/` for Home, `/sounds/` for the Sound Library, `/playground/` for live customization and WAV export, and `/docs/` for developer documentation.
 
-| Command                                   | Result                                                                                                                    |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                                | Prepare design assets and start the App Router locally                                                                    |
-| `pnpm build:packages`                     | Build all five library packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) and browser bundles |
-| `pnpm build`                              | Bundle all libraries and declarations, export the app to `apps/web/out` and check SSR package imports in Node             |
-| `pnpm lint`                               | ESLint across source, tests and tooling with zero warnings allowed                                                        |
-| `pnpm typecheck`                          | Generate Next route types and check the workspaces, scripts and tests                                                     |
-| `pnpm test`                               | Run Vitest for the engine, Node imports, peer boundaries and token generation                                             |
-| `pnpm test:e2e`                           | Build, serve the export and both audio tools on ports 4173 and 4174, then test Chromium, Firefox and WebKit               |
-| `pnpm waveforms`                          | Regenerate the static waveform cache with Chromium while `pnpm audio` is running                                          |
-| `pnpm format` / `pnpm format:check`       | Apply or check Prettier while preserving the approved design files                                                        |
-| `python3 docs/components/sync.py --check` | Verify both offline proofs against the design sources                                                                     |
+### JavaScript / TypeScript
 
-Install browsers once per Playwright version with `pnpm exec playwright install --only-shell chromium firefox webkit`. On Linux add `--with-deps` for missing system libraries. The [CI workflow](.github/workflows/ci.yml) runs the checks on pushes and pull requests. For a manual static preview after building, run `python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web/out` and open [the export](http://127.0.0.1:4173/). Stop the manual server before the browser suite. To reuse the local audio review server during a test run, use `PIPIU_REUSE_AUDIO=1 pnpm test:e2e` after rebuilding the harness from this checkout.
+```ts
+import { pipiu, spatialFromInteraction } from "pipiu"
 
-The [architecture](docs/ARCHITECTURE.md) describes the static routes, waveform cache and validation. The [engine guide](docs/ENGINE.md#react-adapter) documents the private React adapter. Code is [MIT licensed](LICENSE). See [separate permissions](docs/LICENSING.md) for exported audio, branding, mascot and fonts.
+button.addEventListener("click", async (event) => {
+  const result = await pipiu.play("bubble", {
+    pitch: 1.1,
+    spatial: spatialFromInteraction(event),
+  })
+  if (result.status === "started") {
+    await result.playback.finished
+  }
+})
+```
 
-## Customize a sound
+### Tree-shakeable single sound
 
-On [Home](http://127.0.0.1:3000/), tap any of the 24 sounds. Lower, Original and Higher replay the selection and update the JavaScript and WAV together. Pitch comparisons are temporary. Playground opens the chosen sound with its own saved settings.
+```ts
+import { bubble } from "pipiu/sounds/bubble"
 
-Open [Bubble](http://127.0.0.1:3000/playground/?sound=bubble), lower its pitch and press Play. Play original lets you compare with the preset. Expand Advanced to change the waveform or envelope. Edits stay in this browser by preset. Reset clears the selected preset’s saved overrides.
+button.addEventListener("click", () => {
+  void bubble.play({ pitch: 1.15 })
+})
+```
 
-Copy a JavaScript, TypeScript or React example for use with the unpublished workspace packages. Download WAV saves mono, 16-bit PCM at 44.1 kHz for direct use in projects. The file uses Sound volume even while previews are muted. Library downloads always use the approved preset settings. See the [audio API](docs/ENGINE.md#offline-rendering-and-wav).
+### React & animated icon
 
-## Project guide
+```tsx
+import { useState } from "react"
+import { SoundIcon } from "@pipiu/icons"
+import "@pipiu/icons/styles.css"
+import { PipiuProvider, useSound } from "@pipiu/react"
 
-| Read                                                  | For                                                          |
-| ----------------------------------------------------- | ------------------------------------------------------------ |
-| [Product requirements](docs/PRD.md)                   | User journeys, release scope and acceptance tests            |
-| [Branding](docs/BRANDING.md)                          | Wordmark, bird, tone and reference study                     |
-| [Design system](docs/DESIGN_SYSTEM.md)                | Approved foundations, design tokens and Figma handoff        |
-| [Component specifications](docs/components/README.md) | Seven groups, interaction states and validation results      |
-| [Page review](docs/pages/README.md)                   | Four routes, interaction walkthrough and validation evidence |
-| [Sound guidelines](docs/SOUND_GUIDELINES.md)          | The 24 sound briefs, synthesis and listening tests           |
-| [Architecture](docs/ARCHITECTURE.md)                  | Package boundaries, browser limits and audio lifecycle       |
-| [Roadmap](docs/ROADMAP.md)                            | Ordered phases and exit criteria                             |
-| [Decision log](docs/DECISIONS.md)                     | Rationale, assumptions and questions for the owner           |
-| [Agent guide](AGENTS.md)                              | Working agreements for contributors using AI                 |
+function LikeButton() {
+  const [playId, setPlayId] = useState(0)
+  const { play } = useSound("heart")
+
+  return (
+    <button
+      type="button"
+      onClick={(event) => {
+        setPlayId((n) => n + 1)
+        void play(undefined, event.nativeEvent)
+      }}
+    >
+      <SoundIcon id="heart" playId={playId} width={20} height={20} />
+      <span>Like</span>
+    </button>
+  )
+}
+
+export function App() {
+  return (
+    <PipiuProvider>
+      <LikeButton />
+    </PipiuProvider>
+  )
+}
+```
+
+### No-build HTML
+
+Run `pnpm --filter pipiu build` to emit standalone browser bundles in `packages/core/dist/browser/pipiu.mjs` (ESM) and `packages/core/dist/browser/pipiu.global.js` (`window.Pipiu`).
+
+```html
+<button data-pipiu-sound="pop">Pop</button>
+<script type="module">
+  import { bindSounds } from "./pipiu.mjs"
+  bindSounds(document)
+</script>
+```
+
+---
+
+## Commands
+
+| Command                                   | Result                                                                            |
+| ----------------------------------------- | --------------------------------------------------------------------------------- |
+| `pnpm dev`                                | Prepare brand/font/token assets and start the local Next.js server                |
+| `pnpm build:packages`                     | Build all 6 workspace library packages and browser bundles                        |
+| `pnpm build`                              | Build all packages, statically export `apps/web/out`, and verify Node SSR imports |
+| `pnpm lint`                               | Run ESLint across source, scripts, and tooling (`--max-warnings=0`)               |
+| `pnpm typecheck`                          | Run strict TypeScript type checking across workspaces                             |
+| `pnpm format:check`                       | Check Prettier formatting                                                         |
+| `python3 docs/components/sync.py --check` | Verify design proof sync against canonical tokens                                 |
+
+---
+
+## Documentation & brand resources
+
+| Resource                                      | Description                                                                                                     |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [API Reference](docs/API_REFERENCE.md)        | Complete exports across `pipiu`, `@pipiu/icons`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` |
+| [Spatial Audio Guide](docs/SPATIAL_AUDIO.md)  | Native HRTF panning, fallbacks, coordinate helpers, and stereo WAV rendering                                    |
+| [Animated Icons Guide](docs/pipiu-icons.md)   | All 24 icons with full SVG source, CSS keyframes, timing, and transfer instructions                             |
+| [Brand Guidelines](brand/BRAND_GUIDELINES.md) | Logo usage, typography, monochrome color palette, spacing, animation, and sound identity                        |
+| [Architecture](docs/ARCHITECTURE.md)          | Package boundaries, browser constraints, and audio lifecycle                                                    |
+| [Contributing](CONTRIBUTING.md)               | Workspace setup, conventions, and pull request workflow                                                         |
+| [Security Policy](SECURITY.md)                | Responsible vulnerability reporting                                                                             |
+| [Deployment Guide](docs/DEPLOYMENT.md)        | Environment variables, security headers, and static deployment                                                  |
+| [Release Checklist](docs/RELEASE.md)          | Pre-publication package checks and release process                                                              |
+
+---
+
+## Licensing
+
+- **Source code, animated icons & documentation:** [MIT License](LICENSE) (`Copyright (c) 2026 Pipiu contributors`, pending final holder confirmation prior to public release).
+- **Exported sounds:** Permitted for personal and commercial projects; see [docs/LICENSING.md](docs/LICENSING.md) for separate audio, brand, and font terms (standalone audio resale and attribution remain pending owner confirmation).
+- **Fonts:** Geist and IBM Plex Mono are self-hosted under the SIL Open Font License 1.1.
+- **Brand identity:** The Pipiu name, primary logo, wordmark, sound mark icon, and social cards are excluded from the MIT grant.

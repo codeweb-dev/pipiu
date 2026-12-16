@@ -251,6 +251,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
             className="pointer-events-none absolute left-3.5 flex items-center text-muted-foreground"
           >
             <Search className="size-4" aria-hidden="true" />
+            <span className="sr-only">Search sounds</span>
           </label>
           <Input
             id="query"

@@ -43,7 +43,6 @@ export {
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
 export { Toggle, toggleVariants } from "./components/ui/toggle"
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./components/ui/tooltip"
-export { MotionConfig } from "motion/react"
 export {
   ArrowRight,
   ArrowUpRight,
