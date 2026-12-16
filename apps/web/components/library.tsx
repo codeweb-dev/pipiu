@@ -3,39 +3,32 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { usePipiu } from "@pipiu/react"
 import {
-  ArrowRight,
   Button,
-  CircleCheck,
   Grid2X2,
   IconButton,
   Input,
   List,
-  MessageCircle,
-  MousePointerClick,
   Search,
-  Sparkles,
   Toggle,
-  ToggleRight,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
   X,
   cn,
 } from "@pipiu/ui"
-import type { Preset } from "pipiu"
+import type { Preset, SoundId } from "pipiu"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { searchSounds } from "../lib/sounds"
 import { spatialFromEvent } from "../lib/spatial"
-import { playbackText, SoundCard } from "./sound"
+import { playbackText, SoundCard, SoundIcon } from "./sound"
 
-const categoryIcons: Record<string, typeof Grid2X2> = {
-  "": Grid2X2,
-  Interaction: MousePointerClick,
-  Feedback: CircleCheck,
-  Navigation: ArrowRight,
-  Controls: ToggleRight,
-  Delight: Sparkles,
-  Communication: MessageCircle,
+const categorySoundIcons: Record<string, SoundId> = {
+  Interaction: "click",
+  Feedback: "success",
+  Navigation: "swipe",
+  Controls: "toggle-on",
+  Delight: "sparkle",
+  Communication: "message",
 }
 
 export function Library({ sounds }: { sounds: readonly Preset[] }) {
@@ -210,7 +203,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
           >
             {options.map(({ value, name, count }) => {
               const active = category === value
-              const Icon = categoryIcons[value] ?? Grid2X2
+              const soundIconId = categorySoundIcons[value]
               return (
                 <label
                   key={value}
@@ -243,13 +236,23 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                       )
                     }}
                   />
-                  <Icon
-                    className={cn(
-                      "size-3.5 shrink-0",
-                      active ? "text-primary-foreground" : "text-muted-foreground",
-                    )}
-                    aria-hidden="true"
-                  />
+                  {soundIconId ? (
+                    <SoundIcon
+                      id={soundIconId}
+                      className={cn(
+                        "size-4 shrink-0",
+                        active ? "text-primary-foreground" : "text-muted-foreground",
+                      )}
+                    />
+                  ) : (
+                    <Grid2X2
+                      className={cn(
+                        "size-3.5 shrink-0",
+                        active ? "text-primary-foreground" : "text-muted-foreground",
+                      )}
+                      aria-hidden="true"
+                    />
+                  )}
                   <span>{name}</span>
                   <span
                     className={cn(

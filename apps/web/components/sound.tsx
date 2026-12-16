@@ -1,38 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import type { CSSProperties, MouseEvent } from "react"
+import { useState, type CSSProperties, type MouseEvent } from "react"
 import {
-  ArrowLeft,
-  Bell,
-  Bubbles,
   Button,
-  CheckCheck,
-  CircleCheck,
-  CircleX,
-  Folder,
-  FolderOpen,
-  Hand,
-  Heart,
-  Inbox,
-  MessageCircle,
-  MousePointer2,
-  MousePointerClick,
-  MoveHorizontal,
-  PartyPopper,
   Play,
-  Send,
   SlidersHorizontal,
-  Sparkles,
-  Square,
-  SquareCheck,
-  ToggleLeft,
-  ToggleRight,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-  TriangleAlert,
-  Trophy,
   buttonVariants,
   cn,
 } from "@pipiu/ui"
@@ -42,66 +18,10 @@ import { useUiSound } from "../hooks/use-ui-sound"
 import { playCode, playgroundHref } from "../lib/sounds"
 import waveforms from "../lib/waveforms.json"
 import { SiteCopy } from "./site-copy"
+import { SoundIcon } from "./sound-icons"
 import { WavDownload } from "./wav-download"
 
-const icons = {
-  click: MousePointerClick,
-  tap: Hand,
-  hover: MousePointer2,
-  pop: PartyPopper,
-  success: CircleCheck,
-  error: CircleX,
-  warning: TriangleAlert,
-  complete: CheckCheck,
-  open: FolderOpen,
-  close: Folder,
-  back: ArrowLeft,
-  swipe: MoveHorizontal,
-  "toggle-on": ToggleRight,
-  "toggle-off": ToggleLeft,
-  select: SquareCheck,
-  deselect: Square,
-  sparkle: Sparkles,
-  bubble: Bubbles,
-  heart: Heart,
-  achievement: Trophy,
-  notification: Bell,
-  send: Send,
-  receive: Inbox,
-  message: MessageCircle,
-} satisfies Record<SoundId, typeof Play>
-
-export const tileMotion: Record<SoundId, "tap" | "pop" | "nudge" | "shake"> = {
-  click: "tap",
-  tap: "tap",
-  hover: "tap",
-  pop: "pop",
-  success: "pop",
-  error: "shake",
-  warning: "shake",
-  complete: "pop",
-  open: "nudge",
-  close: "nudge",
-  back: "nudge",
-  swipe: "nudge",
-  "toggle-on": "tap",
-  "toggle-off": "tap",
-  select: "tap",
-  deselect: "tap",
-  sparkle: "pop",
-  bubble: "pop",
-  heart: "pop",
-  achievement: "pop",
-  notification: "shake",
-  send: "nudge",
-  receive: "nudge",
-  message: "shake",
-}
-
-export function SoundIcon({ id }: { id: SoundId }) {
-  const Icon = icons[id]
-  return <Icon aria-hidden="true" />
-}
+export { SoundIcon } from "./sound-icons"
 
 export function Duration({ sound }: { sound: Preset }) {
   return (
@@ -225,11 +145,11 @@ export function SoundCard({
   status: string
   onPlay: (event: MouseEvent<HTMLElement>) => void
 }) {
+  const [playCount, setPlayCount] = useState(0)
   const { playUi, onIconHover } = useUiSound()
   const title = "title-" + sound.id
   const output = "preview-" + sound.id
   const label = playLabel(sound.name, preview)
-  const isPlaying = preview?.state === "playing"
   const isNotice =
     preview?.state === "muted" ||
     preview?.state === "blocked" ||
@@ -237,6 +157,11 @@ export function SoundCard({
     preview?.state === "interrupted" ||
     preview?.state === "failed" ||
     preview?.state === "disposed"
+
+  function handlePlay(event: MouseEvent<HTMLElement>) {
+    setPlayCount((count) => count + 1)
+    onPlay(event)
+  }
 
   return (
     <article
@@ -246,7 +171,7 @@ export function SoundCard({
       aria-labelledby={title}
       onClick={(event) => {
         if ((event.target as HTMLElement).closest("a, button, pre, input")) return
-        onPlay(event)
+        handlePlay(event)
       }}
     >
       <Tooltip>
@@ -254,25 +179,15 @@ export function SoundCard({
           <Button
             variant="secondary"
             size="icon"
-            className={cn(
-              "play sounds-tile relative size-10 shrink-0 rounded-xl border border-black/[0.07] bg-[#FAFAFA] p-0 text-[#262626] shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.13] hover:bg-[#F3F3F3] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.93]",
-              !isPlaying &&
-                "group-hover:border-black/[0.13] group-hover:bg-[#F3F3F3] group-hover:text-foreground",
-              isPlaying &&
-                "border-primary bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:border-primary hover:bg-primary hover:text-primary-foreground",
-            )}
+            className="play sounds-tile relative size-10 shrink-0 rounded-xl border border-black/[0.07] bg-[#FAFAFA] p-0 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.14] hover:bg-[#FAFAFA] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)]"
             aria-label={label}
             aria-describedby={output}
             data-state={preview?.state}
-            data-motion={tileMotion[sound.id]}
             onPointerEnter={onIconHover}
-            onClick={(event) => onPlay(event)}
+            onClick={(event) => handlePlay(event)}
           >
-            <span
-              key={preview?.request ?? 0}
-              className="home-tile-icon inline-flex items-center justify-center"
-            >
-              <SoundIcon id={sound.id} />
+            <span className="home-tile-icon inline-flex items-center justify-center">
+              <SoundIcon id={sound.id} playId={playCount} duration={sound.defaults.duration} />
             </span>
           </Button>
         </TooltipTrigger>

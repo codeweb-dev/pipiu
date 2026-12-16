@@ -16,15 +16,16 @@ import {
   TooltipTrigger,
   cn,
 } from "@pipiu/ui"
-import type { Preset, SpatialOptions } from "pipiu"
+import type { Preset, SoundId, SpatialOptions } from "pipiu"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { playCode, playgroundHref } from "../lib/sounds"
 import { savePreviewPreferences, spatialFromEvent } from "../lib/spatial"
 import { SiteCopy } from "./site-copy"
-import { SoundIcon, playbackText, playLabel, tileMotion } from "./sound"
+import { SoundIcon, playbackText, playLabel } from "./sound"
 
 export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const [selection, select] = useState<Preset>()
+  const [playCounts, setPlayCounts] = useState<Partial<Record<SoundId, number>>>({})
   const [lastCoords, setLastCoords] = useState<SpatialOptions>()
   const [codeOpen, setCodeOpen] = useState(false)
   const codeTriggerRef = useRef<HTMLButtonElement>(null)
@@ -39,9 +40,14 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     selectedPreview?.state === "failed" ||
     selectedPreview?.state === "disposed"
 
+  function bumpIcon(id: SoundId) {
+    setPlayCounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }))
+  }
+
   function listen(sound: Preset, event: MouseEvent<HTMLButtonElement>) {
     setCodeOpen(false)
     select(sound)
+    bumpIcon(sound.id)
     const coords = spatialFromEvent(event)
     setLastCoords(coords)
     void play(sound.id, { spatial: coords }).catch(console.error)
@@ -58,11 +64,12 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
       muted: false,
       volume: nextVolume,
     })
+    bumpIcon(selection.id)
     void play(selection.id, lastCoords ? { spatial: lastCoords } : undefined).catch(console.error)
   }
 
   return (
-    <div className="home-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
+    <>
       <section className="home-grid-section" aria-label="24 UI sound previews">
         <TooltipProvider delayDuration={120} skipDelayDuration={300}>
           <div
@@ -72,7 +79,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           >
             {sounds.map((sound) => {
               const current = preview?.id === sound.id ? preview : undefined
-              const isPlaying = current?.state === "playing"
               const isSelected = selection?.id === sound.id
               return (
                 <Tooltip key={sound.id}>
@@ -81,25 +87,21 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       variant="secondary"
                       size="icon"
                       className={cn(
-                        "home-tile relative aspect-square h-auto w-full rounded-2xl border border-black/[0.07] bg-[#FAFAFA] p-0 text-[#262626] shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.13] hover:bg-[#F3F3F3] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.93]",
-                        isSelected &&
-                          !isPlaying &&
-                          "border-black/[0.22] bg-background text-foreground shadow-[0_1px_4px_rgba(0,0,0,0.05)] hover:bg-background",
-                        isPlaying &&
-                          "border-primary bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:border-primary hover:bg-primary hover:text-primary-foreground",
+                        "home-tile relative aspect-square h-auto w-full rounded-2xl border border-black/[0.07] bg-[#FAFAFA] p-0 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.14] hover:bg-[#FAFAFA] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)]",
+                        isSelected && "border-black/[0.18] shadow-[0_1px_4px_rgba(0,0,0,0.05)]",
                       )}
                       aria-label={playLabel(sound.name, current)}
                       aria-pressed={isSelected}
                       data-state={current?.state}
-                      data-motion={tileMotion[sound.id]}
                       onPointerEnter={onIconHover}
                       onClick={(event) => listen(sound, event)}
                     >
-                      <span
-                        key={current?.request ?? 0}
-                        className="home-tile-icon inline-flex items-center justify-center"
-                      >
-                        <SoundIcon id={sound.id} />
+                      <span className="home-tile-icon inline-flex items-center justify-center">
+                        <SoundIcon
+                          id={sound.id}
+                          playId={playCounts[sound.id] ?? 0}
+                          duration={sound.defaults.duration}
+                        />
                       </span>
                     </Button>
                   </TooltipTrigger>
@@ -220,6 +222,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           </Button>
         </div>
       </section>
-    </div>
+    </>
   )
 }

@@ -24,7 +24,7 @@ import { spatialDefaults, type Preset, type SpatialOptions, type SoundOptions } 
 import { usePlaygroundEdits } from "../hooks/playground-edits"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { playgroundHref } from "../lib/sounds"
-import { PlayButton, SoundIcon, playbackText } from "./sound"
+import { PlayButton, SoundIcon, playbackText, playLabel } from "./sound"
 import { PlaygroundSettings } from "./playground-settings"
 import { PlaygroundWaveform } from "./playground-waveform"
 import { SpatialPreview, type SpatialValues } from "./spatial-preview"
@@ -165,6 +165,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
     spatialValues.distance !== spatialDefaults.distance ||
     spatialValues.intensity !== spatialDefaults.intensity
   const [original, setOriginal] = useState(false)
+  const [iconPlayId, setIconPlayId] = useState(0)
   const current = preview?.id === sound.id ? preview : undefined
   const state = current?.state
   const active =
@@ -180,6 +181,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
 
   function listen(toOriginal = false) {
     setOriginal(toOriginal)
+    setIconPlayId((count) => count + 1)
     void play(sound.id, toOriginal ? {} : options).catch(console.error)
   }
 
@@ -202,6 +204,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
 
   function previewAt(coords: SpatialOptions) {
     setOriginal(false)
+    setIconPlayId((count) => count + 1)
     void play(sound.id, { ...baseEdits, spatial: coords }).catch(console.error)
   }
 
@@ -214,9 +217,18 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="playground-sound-icon inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-black/[0.06] bg-background text-[#262626] shadow-[0_1px_1px_rgba(0,0,0,0.02)]">
-              <SoundIcon id={sound.id} />
-            </span>
+            <button
+              type="button"
+              disabled={!ready}
+              aria-label={playLabel(sound.name, current)}
+              onPointerEnter={onIconHover}
+              onClick={() => listen()}
+              className="playground-sound-icon inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/[0.07] bg-background text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] transition-[border-color,box-shadow] duration-150 hover:border-black/[0.14] hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <span className="home-tile-icon inline-flex items-center justify-center">
+                <SoundIcon id={sound.id} playId={iconPlayId} duration={duration} />
+              </span>
+            </button>
             <div className="min-w-0">
               <div className="flex items-baseline gap-2">
                 <span className="truncate font-semibold text-foreground">{sound.name}</span>

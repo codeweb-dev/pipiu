@@ -124,6 +124,8 @@ Phase 1 records owner requirements and working recommendations separately. For c
 
 **D50 · 2026-12-16 · Unified Geist 16px/24px Medium typography system.** Supersedes the multi-size and negative-tracking portion of D46. Standardize all Geist UI typography across navigation, headings, paragraphs, buttons, labels, tooltips, sound descriptions, footer links, and shadcn/ui primitives on 16px (`1rem`), 24px (`1.5`) line height, `normal` letter spacing, and Medium (`500`) default weight, reserving Semibold (`600`) for headings and emphasis at 16px and establishing hierarchy through weight, monochrome ink contrast, and spacing while keeping IBM Plex Mono exclusively for code.
 
+**D51 · 2026-12-16 · Bold rounded animated sound icons.** Replace the 24 thin outline Lucide sound icons across Home, Sound Library, Playground, and the interactive controls demo with custom bold, rounded, filled monochrome `<SoundIcon>` SVG components (`32×32` viewBox, `fillRule="evenodd"` and scoped `<mask>` negative-space cutouts). Remove tile background inversion and active background flips on click/playback, keeping soft-gray/white tile surfaces steady while driving 24 unique GPU-composited animations (`transform`/`opacity`) synchronized to each sound's actual duration and rhythm via `--pi-dur`, with `prefers-reduced-motion` support and zero audio or layout changes.
+
 ## Owner decisions still needed
 
 | Needed by                           | Question                                                                                                                      | Recommendation                                                                                                                        |

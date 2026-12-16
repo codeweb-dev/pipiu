@@ -1,0 +1,1034 @@
+.pipiu-sound-icon {
+  display: block;
+  flex: none;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.pipiu-sound-icon g,
+.pipiu-sound-icon path,
+.pipiu-sound-icon circle,
+.pipiu-sound-icon rect {
+  transform-box: view-box;
+}
+
+.pipiu-sound-icon .pi-sparkle,
+.pipiu-sound-icon .pi-click-burst,
+.pipiu-sound-icon .pi-send-trail {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pipiu-sound-icon[data-animate="true"] g,
+  .pipiu-sound-icon[data-animate="true"] path,
+  .pipiu-sound-icon[data-animate="true"] circle {
+    animation-duration: var(--pi-dur, 320ms);
+    animation-fill-mode: both;
+    animation-timing-function: var(--motion-ease-out);
+  }
+
+  /* 1. Click — quick compression and spring rebound + radial burst */
+  .pipiu-sound-icon[data-animate="true"][data-icon="click"] .pi-click-body {
+    animation-name: pi-click-body;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="click"] .pi-click-burst {
+    animation-name: pi-click-burst;
+  }
+  @keyframes pi-click-body {
+    0% {
+      transform: scale(1);
+    }
+    22% {
+      transform: translate(1px, 1.8px) scale(0.84, 0.88);
+    }
+    56% {
+      transform: translate(-0.6px, -0.8px) scale(1.09, 0.95);
+    }
+    80% {
+      transform: scale(0.98, 1.02);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes pi-click-burst {
+    0%,
+    10% {
+      opacity: 0;
+      transform: scale(0.45);
+    }
+    30% {
+      opacity: 0.95;
+      transform: scale(1.1);
+    }
+    72% {
+      opacity: 0;
+      transform: scale(1.3);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.3);
+    }
+  }
+
+  /* 2. Tap — gentle downward press and soft upward bounce */
+  .pipiu-sound-icon[data-animate="true"][data-icon="tap"] .pi-tap-hand {
+    animation-name: pi-tap-hand;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="tap"] .pi-tap-ring {
+    animation-name: pi-tap-ring;
+  }
+  @keyframes pi-tap-hand {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    24% {
+      transform: translateY(2.6px) scale(1.07, 0.9);
+    }
+    58% {
+      transform: translateY(-2.2px) scale(0.95, 1.06);
+    }
+    82% {
+      transform: translateY(0.4px) scale(1.01, 0.99);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes pi-tap-ring {
+    0% {
+      opacity: 0.7;
+      transform: scaleX(0.92);
+    }
+    32% {
+      opacity: 1;
+      transform: scaleX(1.22) scaleY(0.85);
+    }
+    70% {
+      opacity: 0.75;
+      transform: scaleX(0.98);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  /* 3. Hover — crisp tactile touch and airy lift */
+  .pipiu-sound-icon[data-animate="true"][data-icon="hover"] .pi-hover-cursor {
+    animation-name: pi-hover-cursor;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="hover"] .pi-hover-pad {
+    animation-name: pi-hover-pad;
+  }
+  @keyframes pi-hover-cursor {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    18% {
+      transform: translateY(1px) scale(0.96, 1.04);
+    }
+    52% {
+      transform: translateY(-2.4px) rotate(-5deg) scale(1.05);
+    }
+    100% {
+      transform: translateY(0) rotate(0) scale(1);
+    }
+  }
+  @keyframes pi-hover-pad {
+    0% {
+      transform: scaleX(1);
+    }
+    24% {
+      transform: scaleX(1.08) scaleY(0.88);
+    }
+    62% {
+      transform: scaleX(0.97) scaleY(1.04);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  /* 4. Pop — anticipation squash, elastic expansion, rubbery rebound + confetti & sparkles */
+  .pipiu-sound-icon[data-animate="true"][data-icon="pop"] .pi-pop-cone {
+    animation-name: pi-pop-cone;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="pop"] .pi-pop-confetti {
+    animation-name: pi-pop-confetti;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="pop"] .pi-pop-s1 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.14);
+    animation-duration: calc(var(--pi-dur) * 0.72);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="pop"] .pi-pop-s2 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.24);
+    animation-duration: calc(var(--pi-dur) * 0.68);
+  }
+  @keyframes pi-pop-cone {
+    0% {
+      transform: scale(1) rotate(0);
+    }
+    16% {
+      transform: scale(0.86, 1.08) rotate(6deg);
+    }
+    42% {
+      transform: scale(1.18, 0.9) rotate(-8deg);
+    }
+    70% {
+      transform: scale(0.95, 1.06) rotate(3deg);
+    }
+    100% {
+      transform: scale(1) rotate(0);
+    }
+  }
+  @keyframes pi-pop-confetti {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    18% {
+      transform: translate(-1.5px, 1.5px) scale(0.8);
+    }
+    46% {
+      transform: translate(2.8px, -2.8px) scale(1.2) rotate(12deg);
+    }
+    78% {
+      transform: translate(-0.4px, 0.4px) scale(0.96);
+    }
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+  }
+
+  /* 5. Success — two-note checkmark bounce with staggered sparkles */
+  .pipiu-sound-icon[data-animate="true"][data-icon="success"] .pi-success-badge {
+    animation-name: pi-success-badge;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="success"] .pi-success-s1 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.3);
+    animation-duration: calc(var(--pi-dur) * 0.62);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="success"] .pi-success-s2 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.44);
+    animation-duration: calc(var(--pi-dur) * 0.54);
+  }
+  @keyframes pi-success-badge {
+    0% {
+      transform: scale(1);
+    }
+    16% {
+      transform: scale(1.1, 0.91) translateY(1px);
+    }
+    33% {
+      transform: scale(0.96, 1.04) translateY(-1px);
+    }
+    54% {
+      transform: scale(1.15, 0.93) translateY(-2.4px) rotate(-5deg);
+    }
+    78% {
+      transform: scale(0.96, 1.03) rotate(2deg);
+    }
+    100% {
+      transform: scale(1) rotate(0);
+    }
+  }
+
+  /* 6. Error — crisp horizontal shake locked to the two falling knocks */
+  .pipiu-sound-icon[data-animate="true"][data-icon="error"] .pi-error-body {
+    animation-name: pi-error-body;
+    animation-timing-function: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+  @keyframes pi-error-body {
+    0% {
+      transform: translateX(0) rotate(0);
+    }
+    14% {
+      transform: translateX(-3.2px) rotate(-5deg) scale(1.04, 0.96);
+    }
+    34% {
+      transform: translateX(2.8px) rotate(4deg);
+    }
+    52% {
+      transform: translateX(-2.4px) rotate(-4deg) translateY(0.8px);
+    }
+    72% {
+      transform: translateX(1.6px) rotate(2.5deg);
+    }
+    88% {
+      transform: translateX(-0.6px) rotate(-1deg);
+    }
+    100% {
+      transform: translateX(0) rotate(0) scale(1);
+    }
+  }
+
+  /* 7. Warning — two gentle even pendulum wobbles */
+  .pipiu-sound-icon[data-animate="true"][data-icon="warning"] .pi-warning-body {
+    animation-name: pi-warning-body;
+  }
+  @keyframes pi-warning-body {
+    0% {
+      transform: rotate(0) scale(1);
+    }
+    18% {
+      transform: rotate(-8deg) scale(1.04, 0.97);
+    }
+    36% {
+      transform: rotate(2deg) scale(0.99, 1.01);
+    }
+    52% {
+      transform: rotate(8deg) scale(1.05, 0.97);
+    }
+    78% {
+      transform: rotate(-3deg);
+    }
+    100% {
+      transform: rotate(0) scale(1);
+    }
+  }
+
+  /* 8. Complete — three-beat cascading checkmarks + sparkles */
+  .pipiu-sound-icon[data-animate="true"][data-icon="complete"] .pi-complete-1 {
+    animation-name: pi-complete-1;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="complete"] .pi-complete-2 {
+    animation-name: pi-complete-2;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="complete"] .pi-complete-s1 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.44);
+    animation-duration: calc(var(--pi-dur) * 0.56);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="complete"] .pi-complete-s2 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.52);
+    animation-duration: calc(var(--pi-dur) * 0.48);
+  }
+  @keyframes pi-complete-1 {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    18% {
+      transform: translateY(-2.4px) scale(1.12, 0.94) rotate(-4deg);
+    }
+    42% {
+      transform: translateY(0.4px) scale(0.97, 1.03);
+    }
+    100% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+  }
+  @keyframes pi-complete-2 {
+    0%,
+    18% {
+      transform: translateY(0) scale(1);
+    }
+    42% {
+      transform: translateY(-3px) scale(1.16, 0.94) rotate(5deg);
+    }
+    68% {
+      transform: translateY(0.6px) scale(0.96, 1.04);
+    }
+    100% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+  }
+
+  /* 9. Open — animated folder flap hinging open with peeking inner sheet */
+  .pipiu-sound-icon[data-animate="true"][data-icon="open"] .pi-open-back {
+    animation-name: pi-open-back;
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="open"] .pi-open-sheet {
+    animation-name: pi-open-sheet;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="open"] .pi-open-flap {
+    animation-name: pi-open-flap;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  @keyframes pi-open-back {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    44% {
+      transform: translateY(-1.4px) scale(1.03, 1.05);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes pi-open-sheet {
+    0% {
+      transform: translateY(0);
+    }
+    46% {
+      transform: translateY(-3.5px) scale(1.04);
+    }
+    76% {
+      transform: translateY(0.5px);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes pi-open-flap {
+    0% {
+      transform: skewX(0) scaleY(1) translateY(0);
+    }
+    46% {
+      transform: skewX(-12deg) scaleY(0.84) translateY(1.5px);
+    }
+    78% {
+      transform: skewX(3deg) scaleY(1.04) translateY(-0.5px);
+    }
+    100% {
+      transform: skewX(0) scaleY(1) translateY(0);
+    }
+  }
+
+  /* 10. Close — folder flap tucks shut with a cozy cushioned squash */
+  .pipiu-sound-icon[data-animate="true"][data-icon="close"] .pi-close-back {
+    animation-name: pi-close-back;
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="close"] .pi-close-flap {
+    animation-name: pi-close-flap;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  @keyframes pi-close-back {
+    0% {
+      transform: translateY(0);
+    }
+    18% {
+      transform: translateY(-1.2px);
+    }
+    52% {
+      transform: translateY(1.2px) scale(1.04, 0.94);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes pi-close-flap {
+    0% {
+      transform: translateY(0) skewX(0) scale(1);
+    }
+    12% {
+      transform: translateY(-2.5px) skewX(-7deg) scaleY(0.92);
+    }
+    48% {
+      transform: translateY(1px) skewX(0) scale(1.06, 0.9);
+    }
+    76% {
+      transform: translateY(-0.4px) scale(0.99, 1.02);
+    }
+    100% {
+      transform: translateY(0) skewX(0) scale(1);
+    }
+  }
+
+  /* 11. Back — quick lead-in nudge then decisive leftward pull */
+  .pipiu-sound-icon[data-animate="true"][data-icon="back"] .pi-back-body {
+    animation-name: pi-back-body;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  @keyframes pi-back-body {
+    0% {
+      transform: translateX(0) scale(1);
+    }
+    16% {
+      transform: translateX(2px) scaleX(0.93);
+    }
+    44% {
+      transform: translateX(-4.5px) scale(1.1, 0.92);
+    }
+    76% {
+      transform: translateX(1px) scale(0.97, 1.03);
+    }
+    100% {
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  /* 12. Swipe — horizontal kinetic sweep with trailing speed bars */
+  .pipiu-sound-icon[data-animate="true"][data-icon="swipe"] .pi-swipe-body {
+    animation-name: pi-swipe-body;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="swipe"] .pi-swipe-trail {
+    animation-name: pi-swipe-trail;
+  }
+  @keyframes pi-swipe-body {
+    0% {
+      transform: translateX(0) skewX(0) scale(1);
+    }
+    14% {
+      transform: translateX(-2.5px) skewX(6deg) scale(0.94, 1.04);
+    }
+    48% {
+      transform: translateX(4.8px) skewX(-8deg) scale(1.08, 0.94);
+    }
+    78% {
+      transform: translateX(-1px) skewX(2deg) scale(0.98, 1.02);
+    }
+    100% {
+      transform: translateX(0) skewX(0) scale(1);
+    }
+  }
+  @keyframes pi-swipe-trail {
+    0%,
+    14% {
+      transform: translateX(-2px) scaleX(0.7);
+      opacity: 0.7;
+    }
+    46% {
+      transform: translateX(3.5px) scaleX(1.2);
+      opacity: 1;
+    }
+    82% {
+      transform: translateX(-0.5px) scaleX(0.96);
+    }
+    100% {
+      transform: translateX(0) scaleX(1);
+      opacity: 1;
+    }
+  }
+
+  /* 13. Toggle On — brisk rightward thumb slide with elastic pill tilt */
+  .pipiu-sound-icon[data-animate="true"][data-icon="toggle-on"] .pi-toggle-on-body {
+    animation-name: pi-toggle-on-body;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="toggle-on"] .pi-toggle-on-thumb {
+    animation-name: pi-toggle-on-thumb;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  @keyframes pi-toggle-on-body {
+    0% {
+      transform: rotate(0) scale(1);
+    }
+    36% {
+      transform: rotate(-3deg) scale(1.06, 0.95);
+    }
+    72% {
+      transform: rotate(1.5deg) scale(0.98, 1.02);
+    }
+    100% {
+      transform: rotate(0) scale(1);
+    }
+  }
+  @keyframes pi-toggle-on-thumb {
+    0% {
+      transform: translateX(-9px) scale(0.9);
+    }
+    44% {
+      transform: translateX(1.6px) scale(1.16, 0.9);
+    }
+    76% {
+      transform: translateX(-0.6px) scale(0.96, 1.04);
+    }
+    100% {
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  /* 14. Toggle Off — brisk leftward thumb slide with soft drop */
+  .pipiu-sound-icon[data-animate="true"][data-icon="toggle-off"] .pi-toggle-off-body {
+    animation-name: pi-toggle-off-body;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="toggle-off"] .pi-toggle-off-thumb {
+    animation-name: pi-toggle-off-thumb;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  @keyframes pi-toggle-off-body {
+    0% {
+      transform: translateY(0) rotate(0) scale(1);
+    }
+    38% {
+      transform: translateY(0.8px) rotate(2.5deg) scale(1.04, 0.95);
+    }
+    74% {
+      transform: translateY(-0.3px) rotate(-1deg) scale(0.99, 1.01);
+    }
+    100% {
+      transform: translateY(0) rotate(0) scale(1);
+    }
+  }
+  @keyframes pi-toggle-off-thumb {
+    0% {
+      transform: translateX(9px) scale(0.9);
+    }
+    44% {
+      transform: translateX(-1.4px) scale(1.14, 0.9);
+    }
+    76% {
+      transform: translateX(0.6px) scale(0.96, 1.04);
+    }
+    100% {
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  /* 15. Select — crisp press, upward lift, and subtle sparkle */
+  .pipiu-sound-icon[data-animate="true"][data-icon="select"] .pi-select-body {
+    animation-name: pi-select-body;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="select"] .pi-select-s1 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.28);
+    animation-duration: calc(var(--pi-dur) * 0.58);
+  }
+  @keyframes pi-select-body {
+    0% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+    18% {
+      transform: translateY(0.8px) scale(0.9, 1.06);
+    }
+    48% {
+      transform: translateY(-2.2px) scale(1.08, 0.96) rotate(-3deg);
+    }
+    78% {
+      transform: translateY(0.3px) scale(0.98, 1.02) rotate(1deg);
+    }
+    100% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+  }
+
+  /* 16. Deselect — gentle receding step-back and calm settle */
+  .pipiu-sound-icon[data-animate="true"][data-icon="deselect"] .pi-deselect-body {
+    animation-name: pi-deselect-body;
+  }
+  @keyframes pi-deselect-body {
+    0% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+    32% {
+      transform: translateY(1.4px) scale(0.88) rotate(3deg);
+    }
+    68% {
+      transform: translateY(-0.4px) scale(1.03) rotate(-1deg);
+    }
+    100% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+  }
+
+  /* 17. Sparkle — three-star staggered chime twinkle */
+  .pipiu-sound-icon[data-animate="true"][data-icon="sparkle"] .pi-sparkle-1 {
+    animation-name: pi-sparkle-twinkle-a;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="sparkle"] .pi-sparkle-2 {
+    animation-name: pi-sparkle-twinkle-b;
+    animation-delay: calc(var(--pi-dur) * 0.16);
+    animation-duration: calc(var(--pi-dur) * 0.78);
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="sparkle"] .pi-sparkle-3 {
+    animation-name: pi-sparkle-twinkle-a;
+    animation-delay: calc(var(--pi-dur) * 0.34);
+    animation-duration: calc(var(--pi-dur) * 0.66);
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  @keyframes pi-sparkle-twinkle-a {
+    0% {
+      transform: scale(1) rotate(0);
+    }
+    32% {
+      transform: scale(1.26) rotate(18deg);
+    }
+    66% {
+      transform: scale(0.92) rotate(-6deg);
+    }
+    100% {
+      transform: scale(1) rotate(0);
+    }
+  }
+  @keyframes pi-sparkle-twinkle-b {
+    0% {
+      transform: scale(1) rotate(0);
+    }
+    34% {
+      transform: scale(1.32) rotate(-22deg);
+    }
+    68% {
+      transform: scale(0.9) rotate(6deg);
+    }
+    100% {
+      transform: scale(1) rotate(0);
+    }
+  }
+
+  /* 18. Bubble — soft wobbly expansion and buoyant floating companions */
+  .pipiu-sound-icon[data-animate="true"][data-icon="bubble"] .pi-bubble-main {
+    animation-name: pi-bubble-main;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="bubble"] .pi-bubble-s1 {
+    animation-name: pi-bubble-float-1;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="bubble"] .pi-bubble-s2 {
+    animation-name: pi-bubble-float-2;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  @keyframes pi-bubble-main {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    18% {
+      transform: translateY(1.2px) scale(1.09, 0.9);
+    }
+    48% {
+      transform: translateY(-3.2px) scale(0.93, 1.12);
+    }
+    74% {
+      transform: translateY(-1.2px) scale(1.07, 0.95);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes pi-bubble-float-1 {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    32% {
+      transform: translate(1px, -3px) scale(1.14, 0.94);
+    }
+    66% {
+      transform: translate(-0.4px, -1.6px) scale(0.96, 1.06);
+    }
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+  }
+  @keyframes pi-bubble-float-2 {
+    0%,
+    14% {
+      transform: translateY(0) scale(1);
+    }
+    52% {
+      transform: translateY(-3.6px) scale(1.18, 0.95);
+    }
+    80% {
+      transform: translateY(-0.6px) scale(0.95, 1.05);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* 19. Heart — two-beat lub-dub heartbeat synced to 0% and 36% */
+  .pipiu-sound-icon[data-animate="true"][data-icon="heart"] .pi-heart-body {
+    animation-name: pi-heart-body;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="heart"] .pi-heart-s1 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.36);
+    animation-duration: calc(var(--pi-dur) * 0.56);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="heart"] .pi-heart-s2 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.44);
+    animation-duration: calc(var(--pi-dur) * 0.52);
+  }
+  @keyframes pi-heart-body {
+    0% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+    14% {
+      transform: translateY(-1px) scale(1.18, 1.12);
+    }
+    30% {
+      transform: translateY(0.2px) scale(0.95, 0.98);
+    }
+    48% {
+      transform: translateY(-2px) scale(1.24, 1.16) rotate(-4deg);
+    }
+    74% {
+      transform: translateY(0.4px) scale(0.96, 1.03) rotate(2deg);
+    }
+    100% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+  }
+
+  /* 20. Achievement — rising trophy bounce with celebratory sparkles */
+  .pipiu-sound-icon[data-animate="true"][data-icon="achievement"] .pi-trophy-body {
+    animation-name: pi-trophy-body;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="achievement"] .pi-trophy-s1 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.36);
+    animation-duration: calc(var(--pi-dur) * 0.56);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="achievement"] .pi-trophy-s2 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.48);
+    animation-duration: calc(var(--pi-dur) * 0.5);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="achievement"] .pi-trophy-s3 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.58);
+    animation-duration: calc(var(--pi-dur) * 0.42);
+  }
+  @keyframes pi-trophy-body {
+    0% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+    10% {
+      transform: translateY(0.6px) scale(1.08, 0.88);
+    }
+    28% {
+      transform: translateY(-1.8px) scale(0.97, 1.06) rotate(-5deg);
+    }
+    54% {
+      transform: translateY(-4px) scale(1.12, 0.95) rotate(5deg);
+    }
+    80% {
+      transform: translateY(0.6px) scale(1.06, 0.94) rotate(-2deg);
+    }
+    100% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+  }
+
+  /* 21. Notification — swinging bell dome, lagging clapper, and chime sparkles */
+  .pipiu-sound-icon[data-animate="true"][data-icon="notification"] .pi-bell-dome {
+    animation-name: pi-bell-dome;
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="notification"] .pi-bell-clapper {
+    animation-name: pi-bell-clapper;
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="notification"] .pi-bell-s1 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.08);
+    animation-duration: calc(var(--pi-dur) * 0.6);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="notification"] .pi-bell-s2 {
+    animation-name: pi-sparkle-pop;
+    animation-delay: calc(var(--pi-dur) * 0.24);
+    animation-duration: calc(var(--pi-dur) * 0.6);
+  }
+  @keyframes pi-bell-dome {
+    0% {
+      transform: rotate(0) scale(1);
+    }
+    16% {
+      transform: rotate(-16deg) scale(1.05, 0.98);
+    }
+    36% {
+      transform: rotate(14deg) scale(1.04);
+    }
+    56% {
+      transform: rotate(-9deg);
+    }
+    76% {
+      transform: rotate(5deg);
+    }
+    90% {
+      transform: rotate(-2deg);
+    }
+    100% {
+      transform: rotate(0) scale(1);
+    }
+  }
+  @keyframes pi-bell-clapper {
+    0% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(2.4px);
+    }
+    40% {
+      transform: translateX(-2.2px);
+    }
+    60% {
+      transform: translateX(1.4px);
+    }
+    80% {
+      transform: translateX(-0.8px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  /* 22. Send — paper plane launch up-right with trailing air pills */
+  .pipiu-sound-icon[data-animate="true"][data-icon="send"] .pi-send-plane {
+    animation-name: pi-send-plane;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="send"] .pi-send-trail {
+    animation-name: pi-send-trail;
+  }
+  @keyframes pi-send-plane {
+    0% {
+      transform: translate(0, 0) scale(1) rotate(0);
+    }
+    16% {
+      transform: translate(-2px, 2px) scale(0.92) rotate(-6deg);
+    }
+    46% {
+      transform: translate(4.5px, -4.5px) scale(1.08, 0.95) rotate(6deg);
+    }
+    78% {
+      transform: translate(-0.8px, 0.8px) scale(0.98) rotate(-2deg);
+    }
+    100% {
+      transform: translate(0, 0) scale(1) rotate(0);
+    }
+  }
+  @keyframes pi-send-trail {
+    0%,
+    14% {
+      opacity: 0;
+      transform: translate(-2px, 2px) scale(0.6);
+    }
+    36% {
+      opacity: 0.95;
+      transform: translate(1px, -1px) scale(1.08);
+    }
+    72% {
+      opacity: 0;
+      transform: translate(3px, -3px) scale(1.18);
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* 23. Receive — falling drop landing softly in the tray */
+  .pipiu-sound-icon[data-animate="true"][data-icon="receive"] .pi-receive-drop {
+    animation-name: pi-receive-drop;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="receive"] .pi-receive-tray {
+    animation-name: pi-receive-tray;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  @keyframes pi-receive-drop {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    12% {
+      transform: translateY(-4px) scale(0.92, 1.1);
+    }
+    46% {
+      transform: translateY(2.2px) scale(1.12, 0.86);
+    }
+    74% {
+      transform: translateY(-0.8px) scale(0.97, 1.04);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes pi-receive-tray {
+    0%,
+    28% {
+      transform: translateY(0) scale(1);
+    }
+    48% {
+      transform: translateY(1.6px) scale(1.08, 0.9);
+    }
+    78% {
+      transform: translateY(-0.4px) scale(0.99, 1.02);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* 24. Message — playful two-step bubble bounce with waving typing dots */
+  .pipiu-sound-icon[data-animate="true"][data-icon="message"] .pi-msg-body {
+    animation-name: pi-msg-body;
+    animation-timing-function: var(--motion-spring-ease);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="message"] .pi-msg-dot-1 {
+    animation-name: pi-msg-dot;
+    animation-delay: calc(var(--pi-dur) * 0.04);
+    animation-duration: calc(var(--pi-dur) * 0.56);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="message"] .pi-msg-dot-2 {
+    animation-name: pi-msg-dot;
+    animation-delay: calc(var(--pi-dur) * 0.16);
+    animation-duration: calc(var(--pi-dur) * 0.56);
+  }
+  .pipiu-sound-icon[data-animate="true"][data-icon="message"] .pi-msg-dot-3 {
+    animation-name: pi-msg-dot;
+    animation-delay: calc(var(--pi-dur) * 0.28);
+    animation-duration: calc(var(--pi-dur) * 0.56);
+  }
+  @keyframes pi-msg-body {
+    0% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+    18% {
+      transform: translateY(0.6px) scale(1.08, 0.9);
+    }
+    40% {
+      transform: translateY(-2.4px) scale(0.96, 1.06) rotate(-5deg);
+    }
+    62% {
+      transform: translateY(-3px) scale(1.07, 0.96) rotate(4deg);
+    }
+    84% {
+      transform: translateY(0.4px) scale(0.98, 1.02) rotate(-1deg);
+    }
+    100% {
+      transform: translateY(0) scale(1) rotate(0);
+    }
+  }
+  @keyframes pi-msg-dot {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+    }
+    40% {
+      transform: translateY(-2.2px) scale(1.22);
+    }
+    70% {
+      transform: translateY(0.4px) scale(0.92);
+    }
+  }
+
+  /* Shared subtle sparkle burst */
+  @keyframes pi-sparkle-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.35) rotate(-18deg);
+    }
+    36% {
+      opacity: 0.95;
+      transform: scale(1.15) rotate(8deg);
+    }
+    70% {
+      opacity: 0.65;
+      transform: scale(0.92) rotate(18deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.45) rotate(28deg);
+    }
+  }
+}
