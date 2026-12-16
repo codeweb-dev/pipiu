@@ -28,6 +28,7 @@ export interface SpatialProfile {
   label: string
   trajectory: readonly SpatialTrajectoryPoint[]
   depthBias: number
+  room?: number
 }
 
 export type SpatialMode = "hrtf" | "stereo"
@@ -61,6 +62,7 @@ export const neutralSpatialProfile: SpatialProfile = Object.freeze({
     Object.freeze({ t: 1, dx: 0, dy: 0, dz: 0 }),
   ]),
   depthBias: 0,
+  room: 0.5,
 })
 
 function clamp(value: number, min: number, max: number) {
@@ -177,8 +179,8 @@ function computePoint(
   const baseD = clamp(spatial.distance + profile.depthBias * i, 0, 1)
   const ed = clamp(baseD + point.dz * i, 0, 1)
   const r = 0.85 + ed * 3.4 * (0.35 + 0.65 * i)
-  const az = ex * (Math.PI * 0.46)
-  const el = ey * (Math.PI * 0.36)
+  const az = ex * (Math.PI * 0.38)
+  const el = ey * (Math.PI * 0.32)
   const px = r * Math.cos(el) * Math.sin(az)
   const py = r * Math.sin(el)
   const pz = -r * Math.cos(el) * Math.cos(az)
@@ -217,10 +219,12 @@ function attachEarlyReflections(
   duration: number,
   first: ReturnType<typeof computePoint>,
   intensity: number,
+  room: number,
   nodes: AudioNode[],
 ) {
   if (
     intensity <= 0.01 ||
+    room <= 0.01 ||
     typeof ctx.createDelay !== "function" ||
     typeof ctx.createChannelMerger !== "function"
   )
@@ -229,17 +233,17 @@ function attachEarlyReflections(
   try {
     const refHp = ctx.createBiquadFilter()
     refHp.type = "highpass"
-    refHp.frequency.value = 380
+    refHp.frequency.value = 320
     refHp.Q.value = 0
 
     const refLp = ctx.createBiquadFilter()
     refLp.type = "lowpass"
-    refLp.frequency.value = 3200
+    refLp.frequency.value = 2800
     refLp.Q.value = 0
 
     const maxSafeDelay = Math.min(0.016, Math.max(0.004, duration * 0.22))
-    const delayLTime = clamp(0.0062 + 0.0024 * (1 - first.ex), 0.003, maxSafeDelay)
-    const delayRTime = clamp(0.0102 + 0.0024 * (1 + first.ex), 0.004, maxSafeDelay)
+    const delayLTime = clamp(0.0054 + 0.0022 * (1 - first.ex), 0.003, maxSafeDelay)
+    const delayRTime = clamp(0.0089 + 0.0024 * (1 + first.ex), 0.004, maxSafeDelay)
 
     const delayL = ctx.createDelay(0.04)
     const delayR = ctx.createDelay(0.04)
@@ -248,7 +252,7 @@ function attachEarlyReflections(
 
     const tapL = ctx.createGain()
     const tapR = ctx.createGain()
-    const baseRef = clamp((0.045 + first.ed * 0.28) * intensity, 0, 0.34)
+    const baseRef = clamp((0.028 + first.ed * 0.16) * intensity * room, 0, 0.2)
     const levelL = baseRef * (0.72 + first.ex * 0.22)
     const levelR = baseRef * (0.72 - first.ex * 0.22)
 
@@ -297,7 +301,7 @@ export function createSpatialStage(
   }))
 
   const maxCut = Math.min(16500, ctx.sampleRate * 0.45)
-  const minCut = Math.min(1350, maxCut)
+  const minCut = Math.min(1800, maxCut)
   const airFilter = ctx.createBiquadFilter()
   airFilter.type = "lowpass"
   airFilter.Q.value = 0
@@ -310,7 +314,7 @@ export function createSpatialStage(
   if (spatial.intensity <= 0) {
     const first = points[0]!
     const dryGain = ctx.createGain()
-    dryGain.gain.setValueAtTime(1.45 * first.distanceGain, at)
+    dryGain.gain.setValueAtTime(1.25 * first.distanceGain, at)
     airFilter.connect(dryGain)
     dryGain.connect(destination)
     return { input: airFilter, nodes: [airFilter, dryGain], mode: "stereo" }
@@ -318,17 +322,17 @@ export function createSpatialStage(
 
   const elevationLow = ctx.createBiquadFilter()
   elevationLow.type = "lowshelf"
-  elevationLow.frequency.value = 340
+  elevationLow.frequency.value = 320
 
   const elevationHigh = ctx.createBiquadFilter()
   elevationHigh.type = "highshelf"
-  elevationHigh.frequency.value = 1100
+  elevationHigh.frequency.value = 1400
 
   for (let idx = 0; idx < points.length; idx++) {
     const pt = points[idx]!
     const time = at + pt.t * duration
-    const highDb = pt.ey >= 0 ? pt.ey * 3.8 : pt.ey * 4.2
-    const lowDb = pt.ey >= 0 ? -pt.ey * 2.4 : -pt.ey * 2.6
+    const highDb = pt.ey >= 0 ? pt.ey * 2.8 : pt.ey * 3.0
+    const lowDb = pt.ey >= 0 ? -pt.ey * 1.8 : -pt.ey * 2.0
     automateValue(elevationHigh.gain, highDb, time, idx === 0)
     automateValue(elevationLow.gain, lowDb, time, idx === 0)
   }
@@ -346,6 +350,7 @@ export function createSpatialStage(
     duration,
     first,
     spatial.intensity,
+    clamp(profile.room ?? 0.65, 0, 1),
     stageNodes,
   )
 
@@ -373,7 +378,7 @@ export function createSpatialStage(
       for (let idx = 0; idx < points.length; idx++) {
         const pt = points[idx]!
         const time = at + pt.t * duration
-        const comp = 1.95 + 0.5 * Math.min(1, pt.ed * 1.4)
+        const comp = 1.65 + 0.38 * Math.min(1, pt.ed * 1.4)
         automateValue(compensation.gain, comp, time, idx === 0)
       }
 
@@ -405,7 +410,7 @@ export function createSpatialStage(
       for (let idx = 0; idx < points.length; idx++) {
         const pt = points[idx]!
         const time = at + pt.t * duration
-        const comp = (1.75 + 0.35 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
+        const comp = (1.45 + 0.28 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
         automateValue(stereo.pan, pt.pan, time, idx === 0)
         automateValue(compensation.gain, comp, time, idx === 0)
       }
@@ -429,7 +434,7 @@ export function createSpatialStage(
         const pt = points[idx]!
         const time = at + pt.t * duration
         const angle = ((pt.pan + 1) * Math.PI) / 4
-        const level = (1.75 + 0.35 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
+        const level = (1.45 + 0.28 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
         automateValue(leftGain.gain, Math.cos(angle) * level, time, idx === 0)
         automateValue(rightGain.gain, Math.sin(angle) * level, time, idx === 0)
       }
@@ -447,7 +452,7 @@ export function createSpatialStage(
 
   for (let idx = 0; idx < points.length; idx++) {
     const pt = points[idx]!
-    automateValue(compensation.gain, 1.45 * pt.distanceGain, at + pt.t * duration, idx === 0)
+    automateValue(compensation.gain, 1.25 * pt.distanceGain, at + pt.t * duration, idx === 0)
   }
   elevationHigh.connect(compensation)
   compensation.connect(destination)

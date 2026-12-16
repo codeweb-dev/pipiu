@@ -13,30 +13,30 @@ Pipiu is a framework-independent UI sound library of 24 procedurally synthesized
 
 | ID | Name | Category | Default Duration | Description | Spatial Profile |
 | --- | --- | --- | --- | --- | --- |
-| `click` | Click | Interaction | 65 ms | A soft tick with a low undertone | Tactile impulse |
-| `tap` | Tap | Interaction | 85 ms | A muted knock that drops in pitch | Grounded knock |
-| `hover` | Hover | Interaction | 50 ms | A soft, crisp tactile touch | Soft focus |
-| `pop` | Pop | Interaction | 110 ms | A quick pop that rises in pitch | Elastic bloom |
-| `success` | Success | Feedback | 260 ms | Two warm notes, a third apart | Warm bloom |
-| `error` | Error | Feedback | 190 ms | Two knocks that fall in pitch | Shaking drop |
-| `warning` | Warning | Feedback | 210 ms | Two hollow pulses, evenly spaced | Stereo ping-pong |
-| `complete` | Complete | Feedback | 340 ms | Three notes with a soft finish | Panoramic arc |
-| `open` | Open | Navigation | 155 ms | A smooth glide up in pitch | Unfolding entrance |
-| `close` | Close | Navigation | 135 ms | A short glide down to silence | Receding tuck |
-| `back` | Back | Navigation | 125 ms | A low pluck after a quick lead-in | Leftward pull |
-| `swipe` | Swipe | Navigation | 145 ms | A soft whoosh that ends on a note | Kinetic sweep |
-| `toggle-on` | Toggle On | Controls | 105 ms | A springy rise and a high tick | Rightward latch |
-| `toggle-off` | Toggle Off | Controls | 100 ms | A springy drop and a low tick | Leftward latch |
-| `select` | Select | Controls | 90 ms | A clear bell with a faint overtone | Crisp lift |
-| `deselect` | Deselect | Controls | 80 ms | A low, muted bell | Gentle step back |
-| `sparkle` | Sparkle | Delight | 310 ms | Three delicate chimes in sequence | Dancing shimmer |
-| `bubble` | Bubble | Delight | 150 ms | A droplet that rises and falls | Buoyant spiral |
-| `heart` | Heart | Delight | 245 ms | Two soft, uneven beats | Intimate pulse |
-| `achievement` | Achievement | Delight | 460 ms | A rising chord with a warm finish | Cinematic swell |
-| `notification` | Notification | Communication | 275 ms | A mellow chime with a slight wobble | Floating chime |
-| `send` | Send | Communication | 165 ms | A quick rise with an airy finish | Soaring launch |
-| `receive` | Receive | Communication | 180 ms | A falling drop that lands softly | Incoming landing |
-| `message` | Message | Communication | 220 ms | Two notes a step apart | Conversational step |
+| `click` | Click | Interaction | 55 ms | A soft, crisp mechanical switch click | Close switch |
+| `tap` | Tap | Interaction | 75 ms | A soft, cushioned silicone tap | Soft touch |
+| `hover` | Hover | Interaction | 42 ms | A delicate, barely audible tactile tick | Intimate tick |
+| `pop` | Pop | Interaction | 105 ms | A rounded, buoyant bubble pop | Buoyant pop |
+| `success` | Success | Feedback | 270 ms | A warm, harmonious two-note confirmation | Warm bloom |
+| `error` | Error | Feedback | 195 ms | A soft, muted double wood knock | Muted knock |
+| `warning` | Warning | Feedback | 220 ms | A gentle, hollow two-beat pulse | Rhythmic sway |
+| `complete` | Complete | Feedback | 350 ms | A three-note sequence with a clean finish | Resolving arc |
+| `open` | Open | Navigation | 165 ms | A smooth, airy unfolding rise | Airy unfold |
+| `close` | Close | Navigation | 140 ms | A soft, cushioned closing glide | Cushioned tuck |
+| `back` | Back | Navigation | 130 ms | A subtle reverse pull and soft settle | Reverse glide |
+| `swipe` | Swipe | Navigation | 155 ms | A silky, directional air sweep | Silky sweep |
+| `toggle-on` | Toggle On | Controls | 95 ms | A crisp, springy mechanical snap on | Rightward snap |
+| `toggle-off` | Toggle Off | Controls | 90 ms | A soft, cushioned mechanical release off | Leftward release |
+| `select` | Select | Controls | 82 ms | A delicate, crystalline selection tick | Precision tick |
+| `deselect` | Deselect | Controls | 75 ms | A gentle, soft release tick | Gentle release |
+| `sparkle` | Sparkle | Delight | 320 ms | Soft, shimmering glass particles in sequence | Glass shimmer |
+| `bubble` | Bubble | Delight | 145 ms | A natural, rounded water droplet | Droplet ripple |
+| `heart` | Heart | Delight | 260 ms | A warm, gentle double heartbeat | Intimate pulse |
+| `achievement` | Achievement | Delight | 470 ms | A rich, uplifting harmonic progression | Uplifting bloom |
+| `notification` | Notification | Communication | 285 ms | A delicate, resonant glass chime | Floating chime |
+| `send` | Send | Communication | 165 ms | A smooth, lightweight rising glide | Lightweight launch |
+| `receive` | Receive | Communication | 185 ms | A soft, cushioned incoming landing | Cushioned arrival |
+| `message` | Message | Communication | 225 ms | A playful, warm double bubble pop | Playful bounce |
 
 ---
 

@@ -29,20 +29,20 @@ export type UiSoundKind = Extract<
 >
 
 const uiProfiles: Record<UiSoundKind, { volume: number; distance: number; intensity: number }> = {
-  hover: { volume: 0.58, distance: 0.22, intensity: 0.65 },
-  click: { volume: 0.68, distance: 0.18, intensity: 0.7 },
-  tap: { volume: 0.68, distance: 0.18, intensity: 0.7 },
-  open: { volume: 0.72, distance: 0.2, intensity: 0.75 },
-  close: { volume: 0.68, distance: 0.2, intensity: 0.75 },
-  "toggle-on": { volume: 0.75, distance: 0.18, intensity: 0.75 },
-  "toggle-off": { volume: 0.72, distance: 0.18, intensity: 0.75 },
-  select: { volume: 0.68, distance: 0.18, intensity: 0.72 },
-  deselect: { volume: 0.65, distance: 0.2, intensity: 0.72 },
-  pop: { volume: 0.72, distance: 0.18, intensity: 0.75 },
-  back: { volume: 0.72, distance: 0.18, intensity: 0.78 },
-  success: { volume: 0.82, distance: 0.18, intensity: 0.75 },
-  complete: { volume: 0.85, distance: 0.18, intensity: 0.78 },
-  error: { volume: 0.78, distance: 0.18, intensity: 0.75 },
+  hover: { volume: 0.34, distance: 0.22, intensity: 0.65 },
+  click: { volume: 0.46, distance: 0.18, intensity: 0.7 },
+  tap: { volume: 0.48, distance: 0.18, intensity: 0.7 },
+  open: { volume: 0.56, distance: 0.2, intensity: 0.75 },
+  close: { volume: 0.52, distance: 0.2, intensity: 0.75 },
+  "toggle-on": { volume: 0.52, distance: 0.18, intensity: 0.75 },
+  "toggle-off": { volume: 0.48, distance: 0.18, intensity: 0.75 },
+  select: { volume: 0.46, distance: 0.18, intensity: 0.72 },
+  deselect: { volume: 0.42, distance: 0.2, intensity: 0.72 },
+  pop: { volume: 0.56, distance: 0.18, intensity: 0.75 },
+  back: { volume: 0.54, distance: 0.18, intensity: 0.78 },
+  success: { volume: 0.72, distance: 0.18, intensity: 0.75 },
+  complete: { volume: 0.76, distance: 0.18, intensity: 0.78 },
+  error: { volume: 0.62, distance: 0.18, intensity: 0.75 },
 }
 
 const HOVER_COOLDOWN_MS = 130

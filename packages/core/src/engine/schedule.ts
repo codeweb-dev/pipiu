@@ -1,4 +1,4 @@
-import type { Curve, Definition } from "./definition"
+import type { Curve, Definition, FilterValue, NoiseColor } from "./definition"
 import type { Envelope, Settings } from "./settings"
 import { createSpatialStage, neutralSpatialProfile, type ResolvedSpatial } from "./spatial"
 
@@ -39,6 +39,30 @@ function automateFrequency(
   }
 }
 
+function automateFilter(
+  param: AudioParam,
+  value: FilterValue,
+  start: number,
+  length: number,
+  scale: number,
+) {
+  if (typeof value === "number") {
+    const target = Math.max(1, value * scale)
+    if (typeof param.setValueAtTime === "function") param.setValueAtTime(target, start)
+    else param.value = target
+  } else {
+    automateFrequency(param, value, start, length, scale)
+  }
+}
+
+function maxFilterHz(value: FilterValue | undefined): number {
+  if (value === undefined) return 0
+  if (typeof value === "number") return value
+  let max = 0
+  for (const [, hz] of value) if (hz > max) max = hz
+  return max
+}
+
 function automateAmplitude(
   param: AudioParam,
   points: Curve,
@@ -58,7 +82,7 @@ function automateAmplitude(
       param.linearRampToValueAtTime(v1 * scale, start + t1 * length)
       continue
     }
-    const steps = v1 < v0 ? 4 : 2
+    const steps = dt > 0.15 ? 8 : v1 < v0 ? 6 : 3
     for (let s = 1; s <= steps; s++) {
       const u = s / steps
       const t = t0 + dt * u
@@ -71,13 +95,47 @@ function automateAmplitude(
   }
 }
 
-function noise(ctx: BaseAudioContext, length: number) {
-  const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate)
+function noise(ctx: BaseAudioContext, length: number, color: NoiseColor = "white", seed = 12345) {
+  const frameCount = Math.max(1, Math.ceil(ctx.sampleRate * length))
+  const buffer = ctx.createBuffer(1, frameCount, ctx.sampleRate)
   const data = buffer.getChannelData(0)
-  let seed = 12345
-  for (let i = 0; i < data.length; i++) {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
-    data[i] = seed / 2147483648 - 1
+  let s = seed >>> 0
+  let b0 = 0,
+    b1 = 0,
+    b2 = 0,
+    b3 = 0,
+    b4 = 0,
+    b5 = 0,
+    b6 = 0
+  let brown = 0
+  let sum = 0
+  for (let i = 0; i < frameCount; i++) {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0
+    const white = s / 2147483648 - 1
+    let sample = white
+    if (color === "pink") {
+      b0 = 0.99886 * b0 + white * 0.0555179
+      b1 = 0.99332 * b1 + white * 0.0750759
+      b2 = 0.969 * b2 + white * 0.153852
+      b3 = 0.8665 * b3 + white * 0.3104856
+      b4 = 0.55 * b4 + white * 0.5329522
+      b5 = -0.7616 * b5 - white * 0.016898
+      sample = Math.tanh((b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.135)
+      b6 = white * 0.115926
+    } else if (color === "brown") {
+      brown = (brown + 0.045 * white) / 1.045
+      sample = Math.tanh(brown * 3.2)
+    }
+    data[i] = sample
+    sum += sample
+  }
+  const mean = sum / frameCount
+  for (let i = 0; i < frameCount; i++) data[i] = data[i]! - mean
+  const fadeFrames = Math.min(Math.floor(ctx.sampleRate * 0.001), Math.floor(frameCount / 4))
+  for (let i = 0; i < fadeFrames; i++) {
+    const gain = i / fadeFrames
+    data[i] = data[i]! * gain
+    data[frameCount - 1 - i] = data[frameCount - 1 - i]! * gain
   }
   return buffer
 }
@@ -103,8 +161,9 @@ export function schedule(
     const filterPitch = layer.source === "noise" ? config.pitch : 1
     if (
       layer.frequency?.some(([, hz]) => hz * config.pitch >= nyquist) ||
-      (layer.lowpass ?? 0) * filterPitch >= nyquist ||
-      (layer.highpass ?? 0) * filterPitch >= nyquist
+      maxFilterHz(layer.lowpass) * filterPitch >= nyquist ||
+      maxFilterHz(layer.highpass) * filterPitch >= nyquist ||
+      maxFilterHz(layer.bandpass) * filterPitch >= nyquist
     )
       throw new RangeError("Frequency exceeds the output sample rate limit")
   }
@@ -142,13 +201,15 @@ export function schedule(
         nodes.push(...stage.nodes)
         target = stage.input
       }
-      for (const layer of sound.layers) {
+      for (let layerIndex = 0; layerIndex < sound.layers.length; layerIndex++) {
+        const layer = sound.layers[layerIndex]!
         const start = at + layer.start * duration
         const length = layer.length * duration
         let source: AudioBufferSourceNode | OscillatorNode
         if (layer.source === "noise") {
           source = ctx.createBufferSource()
-          source.buffer = noise(ctx, length)
+          const seed = layer.seed ?? (layerIndex === 0 ? 12345 : 12345 + layerIndex * 7919)
+          source.buffer = noise(ctx, length, layer.noiseColor ?? "white", seed)
         } else {
           source = ctx.createOscillator()
           source.type = config.waveform ?? layer.source
@@ -156,14 +217,20 @@ export function schedule(
         }
         nodes.push(source)
         let tail: AudioNode = source
-        for (const type of ["highpass", "lowpass"] as const) {
+        for (const type of ["highpass", "bandpass", "lowpass"] as const) {
           const hz = layer[type]
           if (hz === undefined) continue
           const filter = ctx.createBiquadFilter()
           nodes.push(filter)
           filter.type = type
-          filter.frequency.value = layer.source === "noise" ? hz * config.pitch : hz
-          filter.Q.value = 0
+          filter.Q.value = type === "bandpass" ? (layer.q ?? 1.5) : 0
+          automateFilter(
+            filter.frequency,
+            hz,
+            start,
+            length,
+            layer.source === "noise" ? config.pitch : 1,
+          )
           tail.connect(filter)
           tail = filter
         }

@@ -315,13 +315,13 @@
   }
   .pipiu-sound-icon[data-animate="true"][data-icon="complete"] .pi-complete-s1 {
     animation-name: pi-sparkle-pop;
-    animation-delay: calc(var(--pi-dur) * 0.44);
-    animation-duration: calc(var(--pi-dur) * 0.56);
+    animation-delay: calc(var(--pi-dur) * 0.4);
+    animation-duration: calc(var(--pi-dur) * 0.6);
   }
   .pipiu-sound-icon[data-animate="true"][data-icon="complete"] .pi-complete-s2 {
     animation-name: pi-sparkle-pop;
-    animation-delay: calc(var(--pi-dur) * 0.52);
-    animation-duration: calc(var(--pi-dur) * 0.48);
+    animation-delay: calc(var(--pi-dur) * 0.48);
+    animation-duration: calc(var(--pi-dur) * 0.52);
   }
   @keyframes pi-complete-1 {
     0% {
@@ -621,14 +621,14 @@
   }
   .pipiu-sound-icon[data-animate="true"][data-icon="sparkle"] .pi-sparkle-2 {
     animation-name: pi-sparkle-twinkle-b;
-    animation-delay: calc(var(--pi-dur) * 0.16);
-    animation-duration: calc(var(--pi-dur) * 0.78);
+    animation-delay: calc(var(--pi-dur) * 0.14);
+    animation-duration: calc(var(--pi-dur) * 0.8);
     animation-timing-function: var(--motion-spring-ease);
   }
   .pipiu-sound-icon[data-animate="true"][data-icon="sparkle"] .pi-sparkle-3 {
     animation-name: pi-sparkle-twinkle-a;
-    animation-delay: calc(var(--pi-dur) * 0.34);
-    animation-duration: calc(var(--pi-dur) * 0.66);
+    animation-delay: calc(var(--pi-dur) * 0.3);
+    animation-duration: calc(var(--pi-dur) * 0.7);
     animation-timing-function: var(--motion-spring-ease);
   }
   @keyframes pi-sparkle-twinkle-a {
@@ -727,12 +727,12 @@
   }
   .pipiu-sound-icon[data-animate="true"][data-icon="heart"] .pi-heart-s1 {
     animation-name: pi-sparkle-pop;
-    animation-delay: calc(var(--pi-dur) * 0.36);
+    animation-delay: calc(var(--pi-dur) * 0.34);
     animation-duration: calc(var(--pi-dur) * 0.56);
   }
   .pipiu-sound-icon[data-animate="true"][data-icon="heart"] .pi-heart-s2 {
     animation-name: pi-sparkle-pop;
-    animation-delay: calc(var(--pi-dur) * 0.44);
+    animation-delay: calc(var(--pi-dur) * 0.42);
     animation-duration: calc(var(--pi-dur) * 0.52);
   }
   @keyframes pi-heart-body {
@@ -763,18 +763,18 @@
   }
   .pipiu-sound-icon[data-animate="true"][data-icon="achievement"] .pi-trophy-s1 {
     animation-name: pi-sparkle-pop;
-    animation-delay: calc(var(--pi-dur) * 0.36);
-    animation-duration: calc(var(--pi-dur) * 0.56);
+    animation-delay: calc(var(--pi-dur) * 0.32);
+    animation-duration: calc(var(--pi-dur) * 0.6);
   }
   .pipiu-sound-icon[data-animate="true"][data-icon="achievement"] .pi-trophy-s2 {
     animation-name: pi-sparkle-pop;
-    animation-delay: calc(var(--pi-dur) * 0.48);
-    animation-duration: calc(var(--pi-dur) * 0.5);
+    animation-delay: calc(var(--pi-dur) * 0.44);
+    animation-duration: calc(var(--pi-dur) * 0.54);
   }
   .pipiu-sound-icon[data-animate="true"][data-icon="achievement"] .pi-trophy-s3 {
     animation-name: pi-sparkle-pop;
-    animation-delay: calc(var(--pi-dur) * 0.58);
-    animation-duration: calc(var(--pi-dur) * 0.42);
+    animation-delay: calc(var(--pi-dur) * 0.54);
+    animation-duration: calc(var(--pi-dur) * 0.46);
   }
   @keyframes pi-trophy-body {
     0% {
@@ -974,7 +974,7 @@
     40% {
       transform: translateY(-2.4px) scale(0.96, 1.06) rotate(-5deg);
     }
-    62% {
+    58% {
       transform: translateY(-3px) scale(1.07, 0.96) rotate(4deg);
     }
     84% {

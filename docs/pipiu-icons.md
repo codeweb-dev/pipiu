@@ -43,30 +43,30 @@ visualDuration = Math.max(
 
 | ID             | Name         | Category      | Audio Default | `minVisualMs` | `tailMs` | Default `--pi-dur` |
 | -------------- | ------------ | ------------- | ------------- | ------------- | -------- | ------------------ |
-| `click`        | Click        | Interaction   | 65 ms         | 260 ms        | +140 ms  | 260 ms             |
-| `tap`          | Tap          | Interaction   | 85 ms         | 280 ms        | +140 ms  | 280 ms             |
-| `hover`        | Hover        | Interaction   | 50 ms         | 250 ms        | +140 ms  | 250 ms             |
-| `pop`          | Pop          | Interaction   | 110 ms        | 340 ms        | +160 ms  | 340 ms             |
-| `success`      | Success      | Feedback      | 260 ms        | 420 ms        | +160 ms  | 420 ms             |
-| `error`        | Error        | Feedback      | 190 ms        | 340 ms        | +150 ms  | 340 ms             |
-| `warning`      | Warning      | Feedback      | 210 ms        | 380 ms        | +170 ms  | 380 ms             |
-| `complete`     | Complete     | Feedback      | 340 ms        | 480 ms        | +140 ms  | 480 ms             |
-| `open`         | Open         | Navigation    | 155 ms        | 360 ms        | +175 ms  | 360 ms             |
-| `close`        | Close        | Navigation    | 135 ms        | 320 ms        | +165 ms  | 320 ms             |
-| `back`         | Back         | Navigation    | 125 ms        | 310 ms        | +165 ms  | 310 ms             |
-| `swipe`        | Swipe        | Navigation    | 145 ms        | 340 ms        | +170 ms  | 340 ms             |
-| `toggle-on`    | Toggle On    | Controls      | 105 ms        | 300 ms        | +155 ms  | 300 ms             |
-| `toggle-off`   | Toggle Off   | Controls      | 100 ms        | 290 ms        | +155 ms  | 290 ms             |
-| `select`       | Select       | Controls      | 90 ms         | 300 ms        | +160 ms  | 300 ms             |
-| `deselect`     | Deselect     | Controls      | 80 ms         | 270 ms        | +150 ms  | 270 ms             |
-| `sparkle`      | Sparkle      | Delight       | 310 ms        | 460 ms        | +150 ms  | 460 ms             |
-| `bubble`       | Bubble       | Delight       | 150 ms        | 380 ms        | +185 ms  | 380 ms             |
-| `heart`        | Heart        | Delight       | 245 ms        | 400 ms        | +155 ms  | 400 ms             |
-| `achievement`  | Achievement  | Delight       | 460 ms        | 580 ms        | +120 ms  | 580 ms             |
-| `notification` | Notification | Communication | 275 ms        | 460 ms        | +185 ms  | 460 ms             |
+| `click`        | Click        | Interaction   | 55 ms         | 240 ms        | +135 ms  | 240 ms             |
+| `tap`          | Tap          | Interaction   | 75 ms         | 260 ms        | +135 ms  | 260 ms             |
+| `hover`        | Hover        | Interaction   | 42 ms         | 230 ms        | +130 ms  | 230 ms             |
+| `pop`          | Pop          | Interaction   | 105 ms        | 330 ms        | +160 ms  | 330 ms             |
+| `success`      | Success      | Feedback      | 270 ms        | 430 ms        | +160 ms  | 430 ms             |
+| `error`        | Error        | Feedback      | 195 ms        | 345 ms        | +150 ms  | 345 ms             |
+| `warning`      | Warning      | Feedback      | 220 ms        | 390 ms        | +170 ms  | 390 ms             |
+| `complete`     | Complete     | Feedback      | 350 ms        | 490 ms        | +140 ms  | 490 ms             |
+| `open`         | Open         | Navigation    | 165 ms        | 370 ms        | +175 ms  | 370 ms             |
+| `close`        | Close        | Navigation    | 140 ms        | 325 ms        | +165 ms  | 325 ms             |
+| `back`         | Back         | Navigation    | 130 ms        | 315 ms        | +165 ms  | 315 ms             |
+| `swipe`        | Swipe        | Navigation    | 155 ms        | 350 ms        | +170 ms  | 350 ms             |
+| `toggle-on`    | Toggle On    | Controls      | 95 ms         | 285 ms        | +150 ms  | 285 ms             |
+| `toggle-off`   | Toggle Off   | Controls      | 90 ms         | 280 ms        | +150 ms  | 280 ms             |
+| `select`       | Select       | Controls      | 82 ms         | 285 ms        | +155 ms  | 285 ms             |
+| `deselect`     | Deselect     | Controls      | 75 ms         | 260 ms        | +145 ms  | 260 ms             |
+| `sparkle`      | Sparkle      | Delight       | 320 ms        | 470 ms        | +150 ms  | 470 ms             |
+| `bubble`       | Bubble       | Delight       | 145 ms        | 370 ms        | +185 ms  | 370 ms             |
+| `heart`        | Heart        | Delight       | 260 ms        | 415 ms        | +155 ms  | 415 ms             |
+| `achievement`  | Achievement  | Delight       | 470 ms        | 590 ms        | +120 ms  | 590 ms             |
+| `notification` | Notification | Communication | 285 ms        | 470 ms        | +185 ms  | 470 ms             |
 | `send`         | Send         | Communication | 165 ms        | 380 ms        | +185 ms  | 380 ms             |
-| `receive`      | Receive      | Communication | 180 ms        | 380 ms        | +180 ms  | 380 ms             |
-| `message`      | Message      | Communication | 220 ms        | 380 ms        | +160 ms  | 380 ms             |
+| `receive`      | Receive      | Communication | 185 ms        | 385 ms        | +180 ms  | 385 ms             |
+| `message`      | Message      | Communication | 225 ms        | 385 ms        | +160 ms  | 385 ms             |
 
 ---
 

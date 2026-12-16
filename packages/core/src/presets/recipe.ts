@@ -1,4 +1,4 @@
-import type { Curve, Definition, Layer } from "../engine/definition"
+import type { Curve, Definition, FilterValue, Layer, NoiseColor } from "../engine/definition"
 import { bounds } from "../engine/settings"
 import type { SpatialProfile } from "../engine/spatial"
 
@@ -57,4 +57,30 @@ export function air(
   lowpass: number,
 ): Layer {
   return { start, length, level, source: "noise", highpass, lowpass }
+}
+
+export function texture(
+  start: number,
+  length: number,
+  level: number,
+  filter: ({ bandpass: FilterValue } | { lowpass: FilterValue }) & {
+    highpass?: FilterValue
+    bandpass?: FilterValue
+    lowpass?: FilterValue
+    q?: number
+  },
+  noiseColor: NoiseColor = "pink",
+  seed?: number,
+  amplitude?: Curve,
+): Layer {
+  return {
+    start,
+    length,
+    level,
+    source: "noise",
+    noiseColor,
+    ...filter,
+    ...(seed !== undefined ? { seed } : {}),
+    ...(amplitude ? { amplitude } : {}),
+  }
 }

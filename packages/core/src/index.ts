@@ -4,7 +4,7 @@ import type { Configuration } from "./engine/settings"
 import { catalog, resolve, type SoundId } from "./presets/registry"
 
 export { catalog, type SoundId, type Preset } from "./presets/registry"
-export type { Curve, Definition, Layer } from "./engine/definition"
+export type { Curve, Definition, FilterValue, Layer, NoiseColor } from "./engine/definition"
 export type { Configuration, Envelope, Settings, SoundOptions } from "./engine/settings"
 export type { Recipe } from "./engine/schedule"
 export {

@@ -19,5 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pac
 
 ### Changed
 
+- Upgraded all 24 procedural sound presets with ASMR-inspired tactile sound design, balanced perceived loudness tiers, updated durations/descriptions, synchronized waveform cache (`apps/web/lib/waveforms.json`), icon animation timings, and website UI cue levels, while archiving the previous 24 presets internally in `packages/core/src/presets/legacy/`.
+- Enhanced the core synthesizer (`pipiu`) with `white`/`pink`/`brown` noise synthesis, `bandpass` filtering (`q`), time-varying filter sweeps, smoother multi-step envelope interpolation, and per-preset spatial `room` intimacy with restrained stereo reflections.
 - Standardized UI typography on self-hosted `Geist` (`16px`, Medium `500`, Semibold `600`, `1.5` line height) and `IBM Plex Mono` for code, in a monochrome light-mode-only palette without a mascot.
 - Removed unused `MotionConfig` (`motion/react`) wrapper and legacy mascot/contents components from the web application bundle.

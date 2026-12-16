@@ -8,11 +8,11 @@ Spatial audio is part of Pipiu’s default sound experience (`configuration.spat
 
 Every sound passes through `createSpatialStage()` (`packages/core/src/engine/spatial.ts`), which combines:
 
-1. **Per-sound trajectory (`SpatialProfile`)**: Each of the 24 presets carries a custom 3D motion path and depth bias (for example, `Swipe` sweeps `-0.64 -> +0.62`, `Open` unfolds from bottom-left to near-front, `Error` shakes left-right while dropping).
+1. **Per-sound trajectory (`SpatialProfile`)**: Each of the 24 presets carries a custom 3D motion path, depth bias, and room intimacy factor (`room`: `0..1`, e.g., close tactile clicks/heart around `0.20–0.28` vs airy chimes/sparkles around `0.78–0.88`).
 2. **Coordinate blending**: Incoming screen or explicit coordinates `{ x, y, distance, intensity }` blend smoothly with the preset’s trajectory and scale with `intensity` (`0..1`).
-3. **Air absorption filter**: Distance-coupled low-pass filter (`16.5 kHz` near down to `1.35 kHz` far) models natural high-frequency rolloff.
-4. **Elevation shelving**: Subtle low-shelf (`340 Hz`) and high-shelf (`1100 Hz`) curves provide vertical height cues along the `y` axis (`-1..1`).
-5. **Stereo early reflections**: Duration-neutral, click-free early left/right reflection taps (`380 Hz–3.2 kHz`) add subtle spatial room presence without lengthening cues.
+3. **Air absorption filter**: Distance-coupled low-pass filter (`16.5 kHz` near down to `1.8 kHz` far) models natural high-frequency rolloff while preserving warmth.
+4. **Elevation shelving**: Subtle low-shelf (`320 Hz`) and high-shelf (`1400 Hz`) curves provide vertical height cues along the `y` axis (`-1..1`).
+5. **Stereo early reflections**: Duration-neutral, click-free early left/right reflection taps (`320 Hz–2.8 kHz`) scaled by `room` add subtle spatial presence without lengthening cues or sounding reverberant.
 6. **Hardware panning with automatic fallbacks**:
    - **Primary**: `PannerNode` with `panningModel = "HRTF"`, `distanceModel = "inverse"`, and `configureListener(ctx)`.
    - **Fallback 1**: `StereoPannerNode` if `createPanner` is unavailable or fails.
