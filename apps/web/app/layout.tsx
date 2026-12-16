@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Providers } from "../components/providers"
 import { Header } from "../components/header"
+import { ScrollBlur } from "../components/scroll-blur"
 import { SiteFooter } from "../components/site-footer"
 import "../styles/site.css"
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <SiteFooter />
         </Providers>
+        <ScrollBlur />
       </body>
     </html>
   )
