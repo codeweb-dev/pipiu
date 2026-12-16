@@ -3,16 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { usePipiu } from "@pipiu/react"
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Button,
-  Code2,
-  Lock,
-  MessageCircle,
-  Volume2,
-  cn,
-} from "@pipiu/ui"
+import { ArrowRight, ArrowUpRight, Button, cn } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { PipiuLogo } from "./pipiu-logo"
 
@@ -25,7 +16,6 @@ type FooterLink = {
 type FooterColumn = {
   id: string
   title: string
-  icon: typeof Volume2
   links: readonly FooterLink[]
 }
 
@@ -33,7 +23,6 @@ const columns: readonly FooterColumn[] = [
   {
     id: "footer-sounds",
     title: "Sounds",
-    icon: Volume2,
     links: [
       { label: "Sampler", href: "/" },
       { label: "Library", href: "/sounds/" },
@@ -44,24 +33,24 @@ const columns: readonly FooterColumn[] = [
   {
     id: "footer-developers",
     title: "Developers",
-    icon: Code2,
     links: [
       { label: "Docs", href: "/docs/" },
       { label: "Installation", href: "/docs/#install" },
       { label: "Quick start", href: "/docs/#quick" },
-      { label: "Playback settings", href: "/docs/#options" },
+      { label: "Playback", href: "/docs/#options" },
     ],
   },
   {
     id: "footer-connect",
     title: "Connect",
-    icon: MessageCircle,
-    links: [{ label: "GitHub", href: "https://github.com/codeweb-dev/pipiu", external: true }],
+    links: [
+      { label: "GitHub", href: "https://github.com/codeweb-dev/pipiu", external: true },
+      { label: "X", href: "https://x.com/a11endev", external: true },
+    ],
   },
   {
     id: "footer-legal",
     title: "Legal",
-    icon: Lock,
     links: [
       { label: "Terms", href: "/terms/" },
       { label: "Privacy", href: "/privacy/" },
@@ -84,24 +73,23 @@ export function SiteFooter() {
         className={`mx-auto w-full ${isDocs ? "max-w-[900px]" : "max-w-[640px]"} px-5 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-16`}
       >
         <div className="border-t border-black/[0.06] pt-12 sm:pt-14">
-          <Link
-            href="/"
-            aria-label="Pipiu home"
-            onNavigate={stop}
-            onPointerEnter={onIconHover}
-            onClick={(event) => {
-              if (path !== "/") playUi("tap", event)
-            }}
-            className="group inline-flex min-h-[36px] items-center rounded-full text-foreground no-underline transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
-          >
-            <PipiuLogo playing={preview?.state === "playing"} />
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <Link
+                href="/"
+                aria-label="Pipiu home"
+                onNavigate={stop}
+                onPointerEnter={onIconHover}
+                onClick={(event) => {
+                  if (path !== "/") playUi("tap", event)
+                }}
+                className="group inline-flex min-h-[36px] items-center rounded-full text-foreground no-underline transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+              >
+                <PipiuLogo playing={preview?.state === "playing"} />
+              </Link>
+              <p className="mt-1.5 text-muted-foreground">Little sounds. Big feelings.</p>
+            </div>
 
-          <div className="mt-3 max-w-[340px] text-muted-foreground">
-            24 playful UI sounds that bring your interfaces to life.
-          </div>
-
-          <div className="mt-5">
             <Button
               asChild
               variant="secondary"
@@ -126,74 +114,79 @@ export function SiteFooter() {
 
           <nav
             aria-label="Footer"
-            className="mt-12 grid grid-cols-2 gap-x-8 gap-y-9 sm:mt-14 sm:grid-cols-4 sm:gap-x-6"
+            className="mt-10 grid grid-cols-2 items-start gap-x-8 gap-y-8 border-t border-black/[0.06] pt-10 sm:grid-cols-4 sm:gap-x-6"
           >
-            {columns.map((column) => {
-              const Icon = column.icon
-              return (
-                <div key={column.id} className="min-w-0">
-                  <div
-                    id={column.id}
-                    className="flex items-center gap-2 font-semibold text-foreground"
-                  >
-                    <Icon className="size-3.5 shrink-0 text-foreground/85" aria-hidden="true" />
-                    <span>{column.title}</span>
-                  </div>
-                  <ul aria-labelledby={column.id} className="mt-3.5 flex flex-col gap-2">
-                    {column.links.map((item) => {
-                      if (item.external) {
-                        return (
-                          <li key={item.href}>
-                            <a
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(event) => playUi("click", event)}
-                              className="group inline-flex w-fit items-center gap-1 py-0.5 text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
-                            >
-                              {item.label}
-                              <ArrowUpRight
-                                className="size-3 opacity-60 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-                                aria-hidden="true"
-                              />
-                            </a>
-                          </li>
-                        )
-                      }
-
-                      const isCurrent =
-                        !item.href.includes("#") && cleanPath === item.href.replace(/\/$/, "")
-
+            {columns.map((column) => (
+              <div key={column.id} className="min-w-0">
+                <div id={column.id} className="font-semibold text-foreground">
+                  {column.title}
+                </div>
+                <ul aria-labelledby={column.id} className="mt-3 flex flex-col gap-2">
+                  {column.links.map((item) => {
+                    if (item.external) {
                       return (
                         <li key={item.href}>
-                          <Link
+                          <a
                             href={item.href}
-                            aria-current={isCurrent ? "page" : undefined}
-                            onNavigate={stop}
-                            onClick={(event) => {
-                              if (!isCurrent) playUi("tap", event)
-                            }}
-                            className={cn(
-                              "inline-flex w-fit items-center py-0.5 no-underline transition-[color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
-                              isCurrent
-                                ? "text-foreground"
-                                : "text-muted-foreground hover:text-foreground",
-                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onPointerEnter={onIconHover}
+                            onClick={(event) => playUi("click", event)}
+                            className="group inline-flex w-fit items-center gap-1 py-0.5 text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                           >
                             {item.label}
-                          </Link>
+                            <ArrowUpRight
+                              className="size-3 opacity-60 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+                              aria-hidden="true"
+                            />
+                          </a>
                         </li>
                       )
-                    })}
-                  </ul>
-                </div>
-              )
-            })}
+                    }
+
+                    const isCurrent =
+                      !item.href.includes("#") && cleanPath === item.href.replace(/\/$/, "")
+
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          aria-current={isCurrent ? "page" : undefined}
+                          onNavigate={stop}
+                          onPointerEnter={onIconHover}
+                          onClick={(event) => {
+                            if (!isCurrent) playUi("tap", event)
+                          }}
+                          className={cn(
+                            "inline-flex w-fit items-center py-0.5 no-underline transition-[color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
+                            isCurrent
+                              ? "text-foreground"
+                              : "text-muted-foreground hover:text-foreground",
+                          )}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ))}
           </nav>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted-foreground sm:mt-14">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-black/[0.06] pt-6 text-muted-foreground">
             <span>
-              © 2026 Pipiu by <span className="text-secondary-text">Allen Labrague</span>
+              © 2026 Pipiu by{" "}
+              <a
+                href="https://www.madebyallen.fun/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onPointerEnter={onIconHover}
+                onClick={(event) => playUi("click", event)}
+                className="text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+              >
+                Allen Labrague
+              </a>
             </span>
             <span>Made to be heard.</span>
           </div>

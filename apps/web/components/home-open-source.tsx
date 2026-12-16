@@ -125,8 +125,6 @@ export function HomeOpenSource() {
               License &amp; permissions
             </SoundLink>
           </div>
-
-          <span className="font-code text-code text-muted-foreground">codeweb-dev/pipiu</span>
         </div>
       </div>
     </section>
