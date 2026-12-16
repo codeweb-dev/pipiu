@@ -41,10 +41,10 @@ export function CompleteIcon() {
   return (
     <>
       <g className="pi-complete-1" style={{ transformOrigin: "12px 17px" }}>
-        <path d="M 5.4 15.2 C 6.2 14.4 7.5 14.4 8.3 15.2 L 11.6 18.5 L 18.5 10.5 C 19.2 9.6 20.5 9.5 21.4 10.3 C 22.2 11 22.3 12.3 21.6 13.2 L 13.3 22.8 C 12.5 23.7 11.2 23.7 10.3 22.9 L 5.4 18 C 4.6 17.2 4.6 16 5.4 15.2 Z" />
+        <path d="M 4.49 18.41 A 2 2 0 0 1 7.31 15.59 L 10.08 18.36 L 17.1 9 A 2 2 0 0 1 20.3 11.4 L 11.9 22.6 A 2 2 0 0 1 8.89 22.81 Z" />
       </g>
-      <g className="pi-complete-2" style={{ transformOrigin: "21px 17px" }}>
-        <path d="M 15.2 21.6 C 14.4 20.9 14.3 19.6 15.1 18.8 L 15.7 18.1 L 17.2 19.6 L 23.6 11.2 C 24.3 10.3 25.6 10.1 26.5 10.8 C 27.4 11.5 27.6 12.8 26.9 13.7 L 19 24 C 18.2 25 16.8 25.1 15.9 24.2 Z" />
+      <g className="pi-complete-2" style={{ transformOrigin: "21.9px 15.8px" }}>
+        <path d="M 16.1 20.2 L 24.5 9 A 2 2 0 0 1 27.7 11.4 L 19.3 22.6 A 2 2 0 0 1 16.1 20.2 Z" />
       </g>
       <Sparkle cx={25.8} cy={6.2} r={3.2} className="pi-complete-s1" />
       <Sparkle cx={7.2} cy={8.6} r={2.4} className="pi-complete-s2" />

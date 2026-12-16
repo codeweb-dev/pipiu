@@ -4,6 +4,7 @@ export { cn } from "./lib/utils"
 export { Button, buttonVariants, IconButton, CodeBlock, actionClass } from "./components/actions"
 export { CodeCopy, CodeFrame } from "./components/copy"
 export { Badge, badgeVariants } from "./components/ui/badge"
+export { Checkbox } from "./components/ui/checkbox"
 export {
   Card,
   CardAction,
@@ -29,6 +30,7 @@ export {
 } from "./components/ui/select"
 export { Separator } from "./components/ui/separator"
 export { Slider } from "./components/ui/slider"
+export { Switch } from "./components/ui/switch"
 export {
   Table,
   TableBody,
@@ -45,6 +47,7 @@ export { MotionConfig } from "motion/react"
 export {
   ArrowRight,
   ArrowUpRight,
+  AudioLines,
   Bell,
   MousePointerClick,
   Hand,
@@ -89,4 +92,5 @@ export {
   Volume2,
   VolumeX,
   X,
+  Zap,
 } from "lucide-react"

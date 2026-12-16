@@ -10,7 +10,7 @@ These are starting targets for listening tests. Names are the title-cased IDs wi
 | --- | --- | ---: | --- | --- |
 | Interaction | click | 65 | A soft tick with a low undertone | button, dry |
 | Interaction | tap | 85 | A muted knock that drops in pitch | touch, soft |
-| Interaction | hover | 55 | A brief, airy whisper | focus, light |
+| Interaction | hover | 50 | A soft, crisp tactile touch | focus, light |
 | Interaction | pop | 110 | A quick pop that rises in pitch | reveal, bounce |
 | Feedback | success | 260 | Two warm notes, a third apart | confirm, bright |
 | Feedback | error | 190 | Two knocks that fall in pitch | invalid, gentle |

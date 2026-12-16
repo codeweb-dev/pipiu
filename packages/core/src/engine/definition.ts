@@ -25,6 +25,7 @@ export interface Definition {
   parameters: typeof bounds & { waveform?: true }
   layers: readonly Layer[]
   spatial?: SpatialProfile
+  maxVoices?: number
 }
 
 function checkCurve(points: Curve, gain: boolean) {
@@ -79,4 +80,8 @@ export function validate(sound: Definition) {
   }
   if (end !== 1) throw new RangeError("The last note must reach the requested duration")
   range("combined level", sum, 0.001, 0.55)
+  if (sound.maxVoices !== undefined) {
+    range("maxVoices", sound.maxVoices, 1, 8)
+    if (!Number.isInteger(sound.maxVoices)) throw new RangeError("maxVoices must be an integer")
+  }
 }

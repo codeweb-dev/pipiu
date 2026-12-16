@@ -24,7 +24,7 @@ export type UiSoundKind = Extract<
 >
 
 const uiProfiles: Record<UiSoundKind, { volume: number; distance: number; intensity: number }> = {
-  hover: { volume: 0.16, distance: 0.42, intensity: 0.65 },
+  hover: { volume: 0.18, distance: 0.38, intensity: 0.65 },
   click: { volume: 0.28, distance: 0.28, intensity: 0.7 },
   tap: { volume: 0.28, distance: 0.3, intensity: 0.7 },
   open: { volume: 0.28, distance: 0.32, intensity: 0.75 },
@@ -40,11 +40,13 @@ const uiProfiles: Record<UiSoundKind, { volume: number; distance: number; intens
   error: { volume: 0.32, distance: 0.3, intensity: 0.75 },
 }
 
-const HOVER_COOLDOWN_MS = 110
+const HOVER_COOLDOWN_MS = 130
+const SAME_TARGET_HOVER_COOLDOWN_MS = 260
 const POST_ACTION_HOVER_QUIET_MS = 180
 const SAME_CUE_COOLDOWN_MS = 45
 
 let lastHoverAt = 0
+const lastHoverByTarget = new WeakMap<EventTarget, number>()
 let lastActionAt = 0
 let lastCueKind: UiSoundKind | undefined
 let lastCueAt = 0
@@ -73,10 +75,14 @@ export function useUiSound() {
   const onIconHover = useCallback(
     (event: PointerEvent<HTMLElement>) => {
       if (event.pointerType && event.pointerType !== "mouse") return
+      const target = event.currentTarget
       const now = Date.now()
       if (now - lastHoverAt < HOVER_COOLDOWN_MS) return
       if (now - lastActionAt < POST_ACTION_HOVER_QUIET_MS) return
+      const targetLastAt = lastHoverByTarget.get(target)
+      if (targetLastAt !== undefined && now - targetLastAt < SAME_TARGET_HOVER_COOLDOWN_MS) return
       lastHoverAt = now
+      lastHoverByTarget.set(target, now)
 
       const profile = uiProfiles.hover
       const spatial = spatialFromEvent(event, {

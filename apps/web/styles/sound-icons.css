@@ -86,10 +86,10 @@
       transform: translateY(0) scale(1);
     }
     24% {
-      transform: translateY(2.6px) scale(1.07, 0.9);
+      transform: translateY(2.2px) scale(1.05, 0.92);
     }
     58% {
-      transform: translateY(-2.2px) scale(0.95, 1.06);
+      transform: translateY(-1.8px) scale(0.96, 1.05);
     }
     82% {
       transform: translateY(0.4px) scale(1.01, 0.99);
@@ -100,57 +100,57 @@
   }
   @keyframes pi-tap-ring {
     0% {
-      opacity: 0.7;
-      transform: scaleX(0.92);
+      opacity: 0.9;
+      transform: scale(1);
     }
-    32% {
+    28% {
       opacity: 1;
-      transform: scaleX(1.22) scaleY(0.85);
+      transform: scale(1.22);
     }
-    70% {
-      opacity: 0.75;
-      transform: scaleX(0.98);
+    64% {
+      opacity: 0.85;
+      transform: scale(0.95);
     }
     100% {
       opacity: 1;
-      transform: scaleX(1);
+      transform: scale(1);
     }
   }
 
-  /* 3. Hover — crisp tactile touch and airy lift */
-  .pipiu-sound-icon[data-animate="true"][data-icon="hover"] .pi-hover-cursor {
-    animation-name: pi-hover-cursor;
+  /* 3. Hover — tilted pointing hand nudge with radial touch rays */
+  .pipiu-sound-icon[data-animate="true"][data-icon="hover"] .pi-hover-hand {
+    animation-name: pi-hover-hand;
     animation-timing-function: var(--motion-spring-ease);
   }
-  .pipiu-sound-icon[data-animate="true"][data-icon="hover"] .pi-hover-pad {
-    animation-name: pi-hover-pad;
+  .pipiu-sound-icon[data-animate="true"][data-icon="hover"] .pi-hover-rays {
+    animation-name: pi-hover-rays;
   }
-  @keyframes pi-hover-cursor {
+  @keyframes pi-hover-hand {
     0% {
       transform: translateY(0) scale(1);
     }
-    18% {
-      transform: translateY(1px) scale(0.96, 1.04);
+    22% {
+      transform: translateY(-1.6px) scale(0.95, 1.05);
     }
-    52% {
-      transform: translateY(-2.4px) rotate(-5deg) scale(1.05);
+    56% {
+      transform: translateY(1px) scale(1.04, 0.96);
     }
     100% {
-      transform: translateY(0) rotate(0) scale(1);
+      transform: translateY(0) scale(1);
     }
   }
-  @keyframes pi-hover-pad {
+  @keyframes pi-hover-rays {
     0% {
-      transform: scaleX(1);
+      transform: scale(1);
     }
-    24% {
-      transform: scaleX(1.08) scaleY(0.88);
+    28% {
+      transform: scale(1.18);
     }
-    62% {
-      transform: scaleX(0.97) scaleY(1.04);
+    66% {
+      transform: scale(0.96);
     }
     100% {
-      transform: scaleX(1);
+      transform: scale(1);
     }
   }
 
@@ -462,13 +462,10 @@
     }
   }
 
-  /* 12. Swipe — horizontal kinetic sweep with trailing speed bars */
+  /* 12. Swipe — horizontal kinetic sweep */
   .pipiu-sound-icon[data-animate="true"][data-icon="swipe"] .pi-swipe-body {
     animation-name: pi-swipe-body;
     animation-timing-function: var(--motion-spring-ease);
-  }
-  .pipiu-sound-icon[data-animate="true"][data-icon="swipe"] .pi-swipe-trail {
-    animation-name: pi-swipe-trail;
   }
   @keyframes pi-swipe-body {
     0% {
@@ -485,24 +482,6 @@
     }
     100% {
       transform: translateX(0) skewX(0) scale(1);
-    }
-  }
-  @keyframes pi-swipe-trail {
-    0%,
-    14% {
-      transform: translateX(-2px) scaleX(0.7);
-      opacity: 0.7;
-    }
-    46% {
-      transform: translateX(3.5px) scaleX(1.2);
-      opacity: 1;
-    }
-    82% {
-      transform: translateX(-0.5px) scaleX(0.96);
-    }
-    100% {
-      transform: translateX(0) scaleX(1);
-      opacity: 1;
     }
   }
 

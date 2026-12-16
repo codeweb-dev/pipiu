@@ -12,12 +12,12 @@ Every preset supports volume 0–1, pitch 0.5–2, duration 40–1000 ms, sine o
 
 ### [Interaction](../packages/core/src/presets/interaction.ts)
 
-| Name and ID     | Description                       |  ms | Gain | ADSR                | Design                                                                                                  |
-| --------------- | --------------------------------- | --: | ---: | ------------------- | ------------------------------------------------------------------------------------------------------- |
-| Click · `click` | A soft tick with a low undertone  |  65 | 0.39 | 3 / 17 / 0.24 / 45  | Lighten the low body so the filtered triangle and 14 ms fleck of air can define the tick.               |
-| Tap · `tap`     | A muted knock that drops in pitch |  85 | 0.45 | 4 / 23 / 0.28 / 58  | Drop from 380 to 190 Hz under a brief wooden overtone and low breath.                                   |
-| Hover · `hover` | A brief, airy whisper             |  55 | 0.37 | 10 / 13 / 0.34 / 32 | Fade a 655–832 Hz pip into a narrow breath. Keep it the quietest cue.                                   |
-| Pop · `pop`     | A quick pop that rises in pitch   | 110 | 0.54 | 8 / 30 / 0.38 / 72  | Dip to 217 Hz before jumping to 538. A short low pulse and delayed triangle give the scoop some weight. |
+| Name and ID     | Description                       |  ms | Gain | ADSR               | Design                                                                                                                         |
+| --------------- | --------------------------------- | --: | ---: | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Click · `click` | A soft tick with a low undertone  |  65 | 0.39 | 3 / 17 / 0.24 / 45 | Lighten the low body so the filtered triangle and 14 ms fleck of air can define the tick.                                      |
+| Tap · `tap`     | A muted knock that drops in pitch |  85 | 0.45 | 4 / 23 / 0.28 / 58 | Drop from 380 to 190 Hz under a brief wooden overtone and low breath.                                                          |
+| Hover · `hover` | A soft, crisp tactile touch       |  50 | 0.38 | 3 / 13 / 0.22 / 34 | Settle a light 840–565 Hz sine touch with a 2.2 kHz filtered triangle edge, delicate octave sheen and micro-contact transient. |
+| Pop · `pop`     | A quick pop that rises in pitch   | 110 | 0.54 | 8 / 30 / 0.38 / 72 | Dip to 217 Hz before jumping to 538. A short low pulse and delayed triangle give the scoop some weight.                        |
 
 ### [Feedback](../packages/core/src/presets/feedback.ts)
 

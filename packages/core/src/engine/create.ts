@@ -8,7 +8,7 @@ export function createEngine<Id extends string>(
   resolve: (id: Id, options: SoundOptions) => Recipe,
 ) {
   let config = defaults
-  const voices = new Set<ReturnType<typeof startPlayback>>()
+  const voices = new Map<ReturnType<typeof startPlayback>, Id>()
   let generation = 0
   const audio = lifecycle(() => stopAll("interrupted"))
   const initialize = () => audio.initialize(config.volume)
@@ -16,13 +16,27 @@ export function createEngine<Id extends string>(
 
   function stopAll(reason: Completion) {
     generation++
-    for (const voice of voices) voice.finish(reason)
+    for (const voice of voices.keys()) voice.finish(reason)
   }
 
   function trim(limit: number) {
-    for (const voice of voices) {
+    for (const voice of voices.keys()) {
       if (voices.size <= limit) break
       voice.finish("replaced")
+    }
+  }
+
+  function trimSame(id: Id, limit: number) {
+    let count = 0
+    for (const voiceId of voices.values()) {
+      if (voiceId === id) count++
+    }
+    for (const [voice, voiceId] of voices) {
+      if (count <= limit) break
+      if (voiceId === id) {
+        voice.finish("replaced")
+        count--
+      }
     }
   }
 
@@ -40,6 +54,9 @@ export function createEngine<Id extends string>(
       if (status !== "ready") return { status }
       const device = audio.current
       if (device?.ctx.state !== "running") return { status: "blocked" }
+      if (resolved.sound.maxVoices !== undefined) {
+        trimSame(id, resolved.sound.maxVoices - 1)
+      }
       trim(config.overlap ? config.maxPolyphony - 1 : 0)
       try {
         const voice = startPlayback(
@@ -51,7 +68,7 @@ export function createEngine<Id extends string>(
           },
           () => voices.delete(voice),
         )
-        voices.add(voice)
+        voices.set(voice, id)
         return { status: "started", playback: voice.playback }
       } catch {
         return { status: "failed" }

@@ -731,7 +731,8 @@ input[type="search"]::-webkit-search-cancel-button {
   border-radius: 0;
   background: transparent;
 }
-.docs-page :is(.framework-copy, .docs-copy) button {
+.docs-page :is(.framework-copy, .docs-copy) button,
+.home-dev-copy button {
   border-color: transparent;
   background: transparent;
   color: var(--color-muted-text);
@@ -742,7 +743,8 @@ input[type="search"]::-webkit-search-cancel-button {
   border-radius: var(--radius-full);
 }
 @media (hover: hover) {
-  .docs-page :is(.framework-copy, .docs-copy) button:hover {
+  .docs-page :is(.framework-copy, .docs-copy) button:hover,
+  .home-dev-copy button:hover {
     background: #f3f3f3;
     color: var(--color-text);
   }
@@ -1037,6 +1039,19 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) ma
     }
     to {
       transform: scaleY(1.18);
+    }
+  }
+  .home-banner-in {
+    animation: home-banner-in 180ms var(--motion-ease-out);
+  }
+  @keyframes home-banner-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 }

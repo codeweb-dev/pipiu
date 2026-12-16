@@ -40,14 +40,8 @@ export function BackIcon() {
 
 export function SwipeIcon() {
   return (
-    <>
-      <g className="pi-swipe-trail" style={{ transformOrigin: "8px 16px" }}>
-        <rect x="3.5" y="12.6" width="5.2" height="3" rx="1.5" />
-        <rect x="4.8" y="17.2" width="4.4" height="3" rx="1.5" />
-      </g>
-      <g className="pi-swipe-body" style={{ transformOrigin: "16px 16px" }}>
-        <path d="M 27.2 14.2 L 20.2 8.2 C 18.7 6.9 16.4 8 16.4 10 L 16.4 12.6 L 11.4 12.6 C 9.7 12.6 8.4 13.9 8.4 15.6 L 8.4 16.4 C 8.4 18.1 9.7 19.4 11.4 19.4 L 16.4 19.4 L 16.4 22 C 16.4 24 18.7 25.1 20.2 23.8 L 27.2 17.8 C 28.3 16.9 28.3 15.1 27.2 14.2 Z" />
-      </g>
-    </>
+    <g className="pi-swipe-body" style={{ transformOrigin: "16px 16px" }}>
+      <path d="M 27.1 14.1 L 19.4 7.3 C 17.9 6 15.6 7.1 15.6 9.1 L 15.6 12.5 L 7.2 12.5 C 5.4 12.5 4 13.9 4 15.7 L 4 16.3 C 4 18.1 5.4 19.5 7.2 19.5 L 15.6 19.5 L 15.6 22.9 C 15.6 24.9 17.9 26 19.4 24.7 L 27.1 17.9 C 28.2 16.9 28.2 15.1 27.1 14.1 Z" />
+    </g>
   )
 }

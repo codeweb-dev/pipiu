@@ -17,27 +17,45 @@ export function ClickIcon() {
 
 export function TapIcon() {
   return (
-    <>
-      <g className="pi-tap-ring" style={{ transformOrigin: "15.5px 25.5px" }}>
-        <rect x="8.5" y="23.8" width="14" height="3.2" rx="1.6" />
+    <g transform="translate(0.7 0.2)">
+      <g className="pi-tap-ring" style={{ transformOrigin: "13px 10.4px" }}>
+        <path d="M 8.09 13.84 A 6 6 0 1 1 17.91 13.84 A 1 1 0 0 1 16.28 12.7 A 4 4 0 1 0 9.72 12.7 A 1 1 0 0 1 8.09 13.84 Z" />
       </g>
-      <g className="pi-tap-hand" style={{ transformOrigin: "16px 14px" }}>
-        <path d="M 13.6 5.4 C 13.6 3.9 14.8 2.8 16.2 2.8 C 17.6 2.8 18.8 3.9 18.8 5.4 L 18.8 11.2 C 19.4 10.6 20.2 10.2 21.1 10.2 C 22.7 10.2 24 11.5 24 13.1 L 24 16.4 C 24 20.2 21.2 22.4 17.4 22.4 L 14.4 22.4 C 11.8 22.4 10 20.7 8.5 18.2 L 7.4 16.4 C 6.7 15.2 7.1 13.6 8.3 12.9 C 9.4 12.2 10.9 12.5 11.7 13.5 L 13.6 15.6 Z" />
+      <g className="pi-tap-hand" style={{ transformOrigin: "16px 20px" }}>
+        <path d="M 10.9 19 L 10.9 10.4 A 2.1 2.1 0 0 1 15.1 10.4 L 15.1 15.6 C 15.6 14.5 17.8 14.5 18.3 15.8 C 18.9 14.9 21 15.1 21.4 16.5 C 22.1 15.8 24.4 16.5 24.4 18.4 L 24.4 21.4 C 24.4 24.9 21.6 27.4 17.6 27.4 L 15 27.4 C 12.2 27.4 10.2 26 8.7 23.9 L 6.6 21 C 5.7 19.7 6.2 18 7.6 17.4 C 8.8 16.9 10.1 17.5 10.9 19 Z" />
       </g>
-    </>
+    </g>
   )
 }
 
 export function HoverIcon() {
   return (
-    <>
-      <g className="pi-hover-pad" style={{ transformOrigin: "16px 25.5px" }}>
-        <rect x="5" y="23" width="22" height="5" rx="2.5" />
+    <g transform="translate(0.7 0.4) rotate(-28 16 16)">
+      <g className="pi-hover-rays" style={{ transformOrigin: "13px 10.6px" }}>
+        <rect x="5.8" y="9.75" width="3.2" height="1.7" rx="0.85" />
+        <rect
+          x="7.44"
+          y="5.79"
+          width="3.2"
+          height="1.7"
+          rx="0.85"
+          transform="rotate(45 9.04 6.64)"
+        />
+        <rect x="11.4" y="4.15" width="3.2" height="1.7" rx="0.85" transform="rotate(90 13 5)" />
+        <rect
+          x="15.36"
+          y="5.79"
+          width="3.2"
+          height="1.7"
+          rx="0.85"
+          transform="rotate(135 16.96 6.64)"
+        />
+        <rect x="17" y="9.75" width="3.2" height="1.7" rx="0.85" />
       </g>
-      <g className="pi-hover-cursor" style={{ transformOrigin: "15px 12px" }}>
-        <path d="M 10.4 4.8 C 10.4 3.5 11.9 2.9 12.9 3.7 L 23.9 12.1 C 25.1 13 24.7 15 23.2 15.3 L 18 16.4 L 20.2 20.1 C 20.8 21.1 20.4 22.3 19.4 22.8 C 18.4 23.4 17.2 23 16.6 22 L 14.4 18.2 L 12.3 20.6 C 11.3 21.7 9.6 21 9.6 19.5 Z" />
+      <g className="pi-hover-hand" style={{ transformOrigin: "16px 20px" }}>
+        <path d="M 10.9 18.2 L 10.9 10.6 A 2.1 2.1 0 0 1 15.1 10.6 L 15.1 14.4 C 15.6 13.1 17.8 13.1 18.3 14.6 C 18.9 13.6 21 13.8 21.4 15.4 C 22.1 14.6 24.4 15.4 24.4 17.5 L 24.4 21 C 24.4 24.6 21.6 27.2 17.6 27.2 L 15 27.2 C 12.2 27.2 10.2 25.8 8.7 23.6 L 6.6 20.6 C 5.7 19.3 6.2 17.5 7.6 16.9 C 8.8 16.4 10.1 16.9 10.9 18.2 Z" />
       </g>
-    </>
+    </g>
   )
 }
 
