@@ -8,11 +8,23 @@ import { useUiSound } from "../hooks/use-ui-sound"
 import { formatHorizontal, spatialFromEvent, type SpatialSource } from "../lib/spatial"
 import { SoundIcon } from "./sound-icons"
 
+type SettingItem = {
+  id: string
+  label: string
+  enabled: boolean
+}
+
 type ChecklistItem = {
   id: string
   label: string
   checked: boolean
 }
+
+const initialSettings: readonly SettingItem[] = [
+  { id: "focus-mode", label: "Focus mode", enabled: false },
+  { id: "auto-save", label: "Auto-save", enabled: true },
+  { id: "weekly-digest", label: "Weekly digest", enabled: false },
+]
 
 const initialChecklist: readonly ChecklistItem[] = [
   { id: "release-notes", label: "Ship release notes", checked: true },
@@ -21,8 +33,7 @@ const initialChecklist: readonly ChecklistItem[] = [
 ]
 
 export function HomeExperience() {
-  const [focusMode, setFocusMode] = useState(false)
-  const [autoSave, setAutoSave] = useState(true)
+  const [settings, setSettings] = useState<readonly SettingItem[]>(initialSettings)
   const [checklist, setChecklist] = useState<readonly ChecklistItem[]>(initialChecklist)
   const [liked, setLiked] = useState(false)
   const [likePulse, setLikePulse] = useState(0)
@@ -35,8 +46,7 @@ export function HomeExperience() {
   const [sendPulse, setSendPulse] = useState(0)
   const [lastSound, setLastSound] = useState<{ id: SoundId; x: number; seq: number }>()
 
-  const switchFocusRef = useRef<HTMLButtonElement>(null)
-  const switchSaveRef = useRef<HTMLButtonElement>(null)
+  const switchRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const checkboxRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const sendBtnRef = useRef<HTMLButtonElement>(null)
   const sendPhaseTimerRef = useRef<number | undefined>(undefined)
@@ -60,11 +70,23 @@ export function HomeExperience() {
     void playCue(id, { spatial }).catch(() => {})
   }
 
-  function handleChecklistChange(id: string, nextChecked: boolean) {
-    setChecklist((items) =>
-      items.map((item) => (item.id === id ? { ...item, checked: nextChecked } : item)),
+  function handleSettingChange(id: string, nextEnabled: boolean) {
+    setSettings((items) =>
+      items.map((item) => (item.id === id ? { ...item, enabled: nextEnabled } : item)),
     )
-    triggerCue(nextChecked ? "select" : "deselect", checkboxRefs.current[id])
+    triggerCue(nextEnabled ? "toggle-on" : "toggle-off", switchRefs.current[id])
+  }
+
+  function handleChecklistChange(id: string, nextChecked: boolean) {
+    const nextChecklist = checklist.map((item) =>
+      item.id === id ? { ...item, checked: nextChecked } : item,
+    )
+    setChecklist(nextChecklist)
+    const allCompleted = nextChecked && nextChecklist.every((item) => item.checked)
+    triggerCue(
+      allCompleted ? "complete" : nextChecked ? "select" : "deselect",
+      checkboxRefs.current[id],
+    )
   }
 
   function handleSend(event: FormEvent<HTMLFormElement>) {
@@ -87,6 +109,8 @@ export function HomeExperience() {
     }, 1500)
   }
 
+  const enabledCount = settings.filter((item) => item.enabled).length
+  const completedCount = checklist.filter((item) => item.checked).length
   const isSent = sentNote !== undefined
   const panPercent = lastSound ? 50 + Math.max(-1, Math.min(1, lastSound.x)) * 44 : 50
 
@@ -103,47 +127,52 @@ export function HomeExperience() {
         where you act.
       </p>
 
-      <div className="mt-7 divide-y divide-black/[0.06] overflow-hidden rounded-2xl border border-black/[0.07] bg-[#FAFAFA]">
-        <div className="grid grid-cols-1 gap-3 px-4 py-3.5 sm:grid-cols-2 sm:gap-6 sm:px-5">
-          <div className="flex min-h-[34px] items-center justify-between gap-3">
-            <label htmlFor="demo-focus-mode" className="cursor-pointer text-foreground select-none">
-              Focus mode
-            </label>
-            <Switch
-              ref={switchFocusRef}
-              id="demo-focus-mode"
-              checked={focusMode}
-              onPointerEnter={onIconHover}
-              onCheckedChange={(checked) => {
-                setFocusMode(checked)
-                triggerCue(checked ? "toggle-on" : "toggle-off", switchFocusRef.current)
-              }}
-            />
+      <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <div className="rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-semibold text-foreground">Settings</h3>
+            <span className="text-muted-foreground tabular-nums">{enabledCount} / 3 on</span>
           </div>
 
-          <div className="flex min-h-[34px] items-center justify-between gap-3">
-            <label htmlFor="demo-auto-save" className="cursor-pointer text-foreground select-none">
-              Auto-save
-            </label>
-            <Switch
-              ref={switchSaveRef}
-              id="demo-auto-save"
-              checked={autoSave}
-              onPointerEnter={onIconHover}
-              onCheckedChange={(checked) => {
-                setAutoSave(checked)
-                triggerCue(checked ? "toggle-on" : "toggle-off", switchSaveRef.current)
-              }}
-            />
-          </div>
+          <ul className="mt-3 divide-y divide-black/[0.06] rounded-xl border border-black/[0.06] bg-background">
+            {settings.map((item) => {
+              const inputId = `demo-switch-${item.id}`
+              return (
+                <li
+                  key={item.id}
+                  className="flex min-h-11 items-center justify-between gap-3 px-3.5 py-2"
+                >
+                  <label htmlFor={inputId} className="cursor-pointer text-foreground select-none">
+                    {item.label}
+                  </label>
+                  <Switch
+                    ref={(node) => {
+                      switchRefs.current[item.id] = node
+                    }}
+                    id={inputId}
+                    checked={item.enabled}
+                    onPointerEnter={onIconHover}
+                    onCheckedChange={(checked) => handleSettingChange(item.id, checked)}
+                  />
+                </li>
+              )
+            })}
+          </ul>
         </div>
 
-        <div className="px-4 py-3.5 sm:px-5">
-          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4">
+        <div className="rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-semibold text-foreground">Checklist</h3>
+            <span className="text-muted-foreground tabular-nums">
+              {completedCount} / {checklist.length}
+            </span>
+          </div>
+
+          <ul className="mt-3 divide-y divide-black/[0.06] rounded-xl border border-black/[0.06] bg-background">
             {checklist.map((item) => {
               const inputId = `demo-check-${item.id}`
               return (
-                <li key={item.id} className="flex min-w-0 items-center gap-2.5">
+                <li key={item.id} className="flex min-h-11 items-center gap-3 px-3.5 py-2">
                   <Checkbox
                     ref={(node) => {
                       checkboxRefs.current[item.id] = node
@@ -156,7 +185,7 @@ export function HomeExperience() {
                   <label
                     htmlFor={inputId}
                     className={cn(
-                      "cursor-pointer truncate transition-colors duration-150 select-none motion-reduce:transition-none",
+                      "cursor-pointer transition-colors duration-150 select-none motion-reduce:transition-none",
                       item.checked
                         ? "text-muted-foreground line-through decoration-black/25"
                         : "text-foreground",
@@ -170,96 +199,111 @@ export function HomeExperience() {
           </ul>
         </div>
 
-        <div className="px-4 py-3.5 sm:px-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              aria-pressed={liked}
-              onPointerEnter={onIconHover}
-              onClick={(event) => {
-                const nextLiked = !liked
-                setLiked(nextLiked)
-                setLikePulse((count) => count + 1)
-                triggerCue(nextLiked ? "heart" : "deselect", event)
-              }}
-              className={cn(
-                "min-h-10 rounded-full border-black/[0.09] bg-background px-4 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.16] hover:bg-[#F3F3F3]",
-                liked &&
-                  "border-black/[0.22] bg-[#F5F5F5] text-foreground hover:border-black/[0.26] hover:bg-[#EFEFEF]",
-              )}
-            >
-              <span className="inline-flex items-center justify-center">
-                <SoundIcon id="heart" playId={likePulse} className="size-[18px]" />
-              </span>
-              <span>{liked ? "Liked" : "Like"}</span>
-              <span
-                className={cn("tabular-nums", liked ? "text-foreground" : "text-muted-foreground")}
-              >
-                {liked ? 25 : 24}
-              </span>
-            </Button>
+        <div className="rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-4 sm:col-span-2 sm:p-5">
+          <div className="rounded-xl border border-black/[0.06] bg-background p-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-semibold text-foreground">Studio update</span>
+              <span className="text-muted-foreground">Just now</span>
+            </div>
+            <p className="mt-1 text-secondary-text">
+              Spatial cues follow where you click, toggle, or reply.
+            </p>
 
-            <Button
-              type="button"
-              variant="outline"
-              onPointerEnter={onIconHover}
-              onClick={(event) => {
-                setBellPulse((count) => count + 1)
-                setNotificationCount((count) => count + 1)
-                setNotificationOpen(true)
-                triggerCue("notification", event)
-              }}
-              className="min-h-10 rounded-full border-black/[0.09] bg-background px-4 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.16] hover:bg-[#F3F3F3]"
-            >
-              <span className="inline-flex items-center justify-center">
-                <SoundIcon id="notification" playId={bellPulse} className="size-[18px]" />
-              </span>
-              <span>Send notification</span>
-            </Button>
-          </div>
-
-          {notificationOpen && (
-            <div
-              key={notificationCount}
-              className="home-banner-in mt-3 flex items-center justify-between gap-3 rounded-xl border border-black/[0.07] bg-background px-3.5 py-2.5"
-            >
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#F3F3F3] text-foreground">
-                  <SoundIcon id="notification" playId={notificationCount} className="size-[18px]" />
-                </span>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 font-semibold text-foreground">
-                    <span>{notificationCount > 1 ? "Notification" : "New notification"}</span>
-                    {notificationCount > 1 && (
-                      <span className="rounded-full bg-[#F3F3F3] px-2 text-muted-foreground tabular-nums">
-                        {notificationCount}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 truncate text-muted-foreground">
-                    Spatial cue triggered just now
-                  </p>
-                </div>
-              </div>
-              <button
+            <div className="mt-3.5 flex flex-wrap items-center gap-2">
+              <Button
                 type="button"
-                aria-label="Dismiss notification"
+                variant="outline"
+                aria-pressed={liked}
                 onPointerEnter={onIconHover}
                 onClick={(event) => {
-                  setNotificationOpen(false)
-                  triggerCue("close", event)
+                  const nextLiked = !liked
+                  setLiked(nextLiked)
+                  setLikePulse((count) => count + 1)
+                  triggerCue(nextLiked ? "heart" : "deselect", event)
                 }}
-                className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
+                className={cn(
+                  "min-h-10 rounded-full border-black/[0.09] bg-background px-4 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.16] hover:bg-[#F3F3F3]",
+                  liked &&
+                    "border-black/[0.22] bg-[#F5F5F5] text-foreground hover:border-black/[0.26] hover:bg-[#EFEFEF]",
+                )}
               >
-                <X className="size-3.5" aria-hidden="true" />
-              </button>
-            </div>
-          )}
-        </div>
+                <span className="inline-flex items-center justify-center">
+                  <SoundIcon id="heart" playId={likePulse} className="size-[18px]" />
+                </span>
+                <span>{liked ? "Liked" : "Like"}</span>
+                <span
+                  className={cn(
+                    "tabular-nums",
+                    liked ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {liked ? 25 : 24}
+                </span>
+              </Button>
 
-        <div className="px-4 py-3.5 sm:px-5">
-          <form onSubmit={handleSend} className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onPointerEnter={onIconHover}
+                onClick={(event) => {
+                  setBellPulse((count) => count + 1)
+                  setNotificationCount((count) => count + 1)
+                  setNotificationOpen(true)
+                  triggerCue("notification", event)
+                }}
+                className="min-h-10 rounded-full border-black/[0.09] bg-background px-4 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.16] hover:bg-[#F3F3F3]"
+              >
+                <span className="inline-flex items-center justify-center">
+                  <SoundIcon id="notification" playId={bellPulse} className="size-[18px]" />
+                </span>
+                <span>Notify</span>
+              </Button>
+            </div>
+
+            {notificationOpen && (
+              <div
+                key={notificationCount}
+                className="home-banner-in mt-3.5 flex items-center justify-between gap-3 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-2.5"
+              >
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-background text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.03)]">
+                    <SoundIcon
+                      id="notification"
+                      playId={notificationCount}
+                      className="size-[18px]"
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <span>{notificationCount > 1 ? "Notification" : "New notification"}</span>
+                      {notificationCount > 1 && (
+                        <span className="rounded-full bg-[#EFEFEF] px-2 text-muted-foreground tabular-nums">
+                          {notificationCount}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 truncate text-muted-foreground">
+                      Spatial cue triggered just now
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Dismiss notification"
+                  onPointerEnter={onIconHover}
+                  onClick={(event) => {
+                    setNotificationOpen(false)
+                    triggerCue("close", event)
+                  }}
+                  className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
+                >
+                  <X className="size-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
+
+          <form onSubmit={handleSend} className="mt-3 flex items-center gap-2">
             <label htmlFor="home-demo-message" className="sr-only">
               Quick message
             </label>
@@ -272,14 +316,14 @@ export function HomeExperience() {
                 if (sendPhase !== "idle") setSendPhase("idle")
               }}
               placeholder="Write a quick note…"
-              className="rounded-full border-black/[0.08] bg-background px-4 shadow-none placeholder:text-muted-foreground/80"
+              className="min-h-10 rounded-full border-black/[0.08] bg-background px-4 shadow-none placeholder:text-muted-foreground/80"
             />
             <Button
               ref={sendBtnRef}
               type="submit"
               variant="default"
               onPointerEnter={onIconHover}
-              className="shrink-0 rounded-full px-4"
+              className="min-h-10 shrink-0 rounded-full px-4"
             >
               {sendPhase === "sent" && isSent ? (
                 <>
