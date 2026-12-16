@@ -1076,4 +1076,52 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) ma
       transform: translateY(0);
     }
   }
+  .feature-wave-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: feature-wave-pulse 360ms var(--motion-spring-ease);
+  }
+  @keyframes feature-wave-pulse {
+    0% {
+      transform: scaleY(1);
+    }
+    32% {
+      transform: scaleY(1.2);
+    }
+    68% {
+      transform: scaleY(0.92);
+    }
+    100% {
+      transform: scaleY(1);
+    }
+  }
+  .feature-spatial-ring {
+    animation: feature-spatial-ring 560ms var(--motion-ease-out) forwards;
+  }
+  .feature-spatial-ring-delay {
+    animation-delay: 110ms;
+  }
+  @keyframes feature-spatial-ring {
+    from {
+      opacity: 0.48;
+      transform: scale(0.75);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.1);
+    }
+  }
+  .feature-output-pop {
+    animation: feature-output-pop 220ms var(--motion-spring-ease);
+  }
+  @keyframes feature-output-pop {
+    from {
+      opacity: 0.5;
+      transform: translateY(3px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
 }
