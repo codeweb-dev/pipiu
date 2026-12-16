@@ -46,16 +46,32 @@ export function Frameworks({
 
   function handleLanguageChange(value: string) {
     setLanguage(value as (typeof languages)[number])
-    const activeTab = listRef.current?.querySelector<HTMLElement>(`[data-state="active"]`)
-    if (activeTab && variant === "card") {
+    const index = languages.indexOf(value as (typeof languages)[number])
+    const nextTab =
+      index >= 0 ? (listRef.current?.children.item(index) as HTMLElement | null) : null
+    const rail = railRef.current
+    if (nextTab && rail && variant === "card") {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      activeTab.scrollIntoView({
-        inline: "nearest",
-        block: "nearest",
-        behavior: reduced ? "auto" : "smooth",
-      })
+      const padding = 8
+      const railRect = rail.getBoundingClientRect()
+      const tabRect = nextTab.getBoundingClientRect()
+      const tabLeft = tabRect.left - railRect.left + rail.scrollLeft
+      const tabRight = tabLeft + tabRect.width
+      let nextLeft: number | null = null
+      if (tabLeft < rail.scrollLeft + padding) {
+        nextLeft = tabLeft - padding
+      } else if (tabRight > rail.scrollLeft + rail.clientWidth - padding) {
+        nextLeft = tabRight - rail.clientWidth + padding
+      }
+      if (nextLeft !== null) {
+        const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth)
+        rail.scrollTo({
+          left: Math.min(Math.max(0, nextLeft), maxLeft),
+          behavior: reduced ? "auto" : "smooth",
+        })
+      }
     }
-    playUi("select", activeTab ?? listRef.current)
+    playUi("select", nextTab ?? listRef.current)
   }
 
   if (variant === "minimal") {
@@ -100,7 +116,7 @@ export function Frameworks({
         className="rounded-2xl border-black/[0.07] bg-[#FAFAFA] shadow-none"
         header={
           <div className="flex items-center justify-between gap-2">
-            <div className="relative min-w-0 max-w-[260px] flex-1 overflow-hidden rounded-full bg-[#F3F3F3] sm:max-w-[340px]">
+            <div className="relative min-w-0 max-w-[260px] flex-1 overflow-clip rounded-full bg-[#F3F3F3] sm:max-w-[340px]">
               <div
                 ref={railRef}
                 onScroll={syncFade}

@@ -220,7 +220,7 @@ export function SoundCard({
           <Button
             variant="secondary"
             size="icon"
-            className="play sounds-tile relative size-10 shrink-0 rounded-xl border border-black/[0.07] bg-[#FAFAFA] p-0 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.14] hover:bg-[#FAFAFA] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)]"
+            className="play sounds-tile relative size-11 shrink-0 rounded-xl border border-black/[0.08] bg-[#FAFAFA] p-0 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] transition-[border-color,box-shadow,transform] duration-150 hover:border-black/[0.16] hover:bg-[#FAFAFA] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
             aria-label={label}
             aria-describedby={output}
             data-state={preview?.state}
@@ -238,9 +238,17 @@ export function SoundCard({
       </Tooltip>
 
       <div className="sounds-identity min-w-0">
-        <h3 id={title} className="truncate font-semibold text-foreground">
-          {sound.name}
-        </h3>
+        <div className="flex min-w-0 items-center gap-2">
+          <h3 id={title} className="truncate font-semibold text-foreground">
+            {sound.name}
+          </h3>
+          {preview?.state === "playing" && (
+            <span
+              aria-hidden="true"
+              className="playground-live-dot size-1.5 shrink-0 rounded-full bg-foreground"
+            />
+          )}
+        </div>
         <p className="mt-0.5 truncate text-muted-foreground">{sound.description}</p>
       </div>
 
@@ -265,7 +273,7 @@ export function SoundCard({
               <Link
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "icon-sm" }),
-                  "group/edit edit rounded-full text-muted-foreground hover:text-foreground",
+                  "group/edit edit rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100",
                 )}
                 href={playgroundHref(sound.id)}
                 aria-label={`Customize ${sound.name}`}

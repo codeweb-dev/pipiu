@@ -471,16 +471,23 @@ input[type="search"]::-webkit-search-cancel-button {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
+  overflow: hidden;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
 }
 .sounds-collection.list .sounds-item {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 4px 12px;
-  padding: 12px 6px;
-  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+  padding: 12px 14px;
+  border-bottom: 1px solid rgb(0 0 0 / 0.06);
   background: var(--color-surface);
   transition: background-color 150ms var(--motion-ease-out);
+}
+.sounds-collection.list .sounds-item:last-child {
+  border-bottom: 0;
 }
 @media (hover: hover) {
   .sounds-collection.list .sounds-item:hover {
@@ -527,16 +534,16 @@ input[type="search"]::-webkit-search-cancel-button {
   min-width: 0;
   padding: 16px;
   border-radius: var(--radius-2xl);
-  border: 1px solid rgb(0 0 0 / 0.07);
+  border: 1px solid rgb(0 0 0 / 0.08);
   background: #fafafa;
   transition:
     background-color 150ms var(--motion-ease-out),
     border-color 150ms var(--motion-ease-out),
-    box-shadow 150ms var(--motion-ease-out);
+    box-shadow 180ms var(--motion-ease-out);
 }
 @media (hover: hover) {
   .sounds-collection:not(.list) .sounds-item:hover {
-    border-color: rgb(0 0 0 / 0.12);
+    border-color: rgb(0 0 0 / 0.14);
     background: #f6f6f6;
   }
 }
@@ -544,11 +551,16 @@ input[type="search"]::-webkit-search-cancel-button {
   background: var(--color-surface);
 }
 .sounds-collection:not(.list) .sounds-item[data-state="playing"] {
-  border-color: rgb(0 0 0 / 0.16);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.04);
+  border-color: rgb(0 0 0 / 0.2);
+  background: var(--color-surface);
+  box-shadow: 0 3px 14px rgb(0 0 0 / 0.05);
 }
 .sounds-collection:not(.list) .sounds-preview {
   grid-column: 1 / -1;
+  padding: 8px 12px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgb(0 0 0 / 0.06);
+  background: var(--color-surface);
 }
 .sounds-collection:not(.list) .sounds-preview .wave {
   flex: 1;
@@ -578,6 +590,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 @media (prefers-reduced-motion: no-preference) {
   .play[data-playing="true"]::after,
+  .sounds-tile[data-state="playing"]::after,
   .editor[data-state="playing"] .play::after,
   .spatial-puck[data-playing="true"]::after {
     content: "";
@@ -587,6 +600,9 @@ input[type="search"]::-webkit-search-cancel-button {
     border: 1.5px solid var(--color-text);
     pointer-events: none;
     animation: play-ring 900ms var(--motion-ease-out) infinite;
+  }
+  .sounds-tile[data-state="playing"]::after {
+    border-radius: var(--radius-xl);
   }
   @keyframes play-ring {
     from {
