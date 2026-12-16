@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { usePipiu } from "@pipiu/react"
 import { cn } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
+import { dispatchDocsNavigate } from "./docs/navigation"
 import { PreviewPreferencesSync, SoundToggle } from "./monitor"
 import { PipiuLogo } from "./pipiu-logo"
 
@@ -54,6 +55,22 @@ export function Header() {
                 aria-current={isCurrent ? "page" : undefined}
                 onNavigate={stop}
                 onClick={(event) => {
+                  if (
+                    isDocs &&
+                    href === "/docs/" &&
+                    !event.defaultPrevented &&
+                    event.button === 0 &&
+                    !event.metaKey &&
+                    !event.ctrlKey &&
+                    !event.shiftKey &&
+                    !event.altKey
+                  ) {
+                    event.preventDefault()
+                    stop()
+                    playUi("tap", event)
+                    dispatchDocsNavigate({ pageId: "introduction", clearHash: true })
+                    return
+                  }
                   if (!isCurrent) playUi("tap", event)
                 }}
                 className={

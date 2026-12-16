@@ -121,3 +121,15 @@ export function resolveDocPageId(rawHash: string): DocPageId {
   if (normalized in legacyHashAliases) return legacyHashAliases[normalized]!
   return "introduction"
 }
+
+export const DOCS_NAVIGATE_EVENT = "pipiu:docs-navigate"
+
+export type DocsNavigateDetail = {
+  pageId: DocPageId
+  clearHash?: boolean
+}
+
+export function dispatchDocsNavigate(detail: DocsNavigateDetail): void {
+  if (typeof window === "undefined") return
+  window.dispatchEvent(new CustomEvent<DocsNavigateDetail>(DOCS_NAVIGATE_EVENT, { detail }))
+}

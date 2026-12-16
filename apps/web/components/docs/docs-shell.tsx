@@ -14,7 +14,14 @@ import {
 } from "@pipiu/ui"
 import type { Preset } from "pipiu"
 import { useUiSound } from "../../hooks/use-ui-sound"
-import { docGroups, flatDocItems, resolveDocPageId, type DocPageId } from "./navigation"
+import {
+  DOCS_NAVIGATE_EVENT,
+  docGroups,
+  flatDocItems,
+  resolveDocPageId,
+  type DocPageId,
+  type DocsNavigateDetail,
+} from "./navigation"
 import { AudioPage, type AudioPageId } from "./pages-audio"
 import { FrameworkPage, type FrameworkPageId } from "./pages-frameworks"
 import { GettingStartedPage } from "./pages-getting-started"
@@ -28,6 +35,14 @@ const docGroupIcons: Record<string, typeof Zap> = {
   project: FolderOpen,
 }
 
+function scrollWindowToTop(mode: "auto" | "smooth") {
+  const behavior =
+    mode === "smooth" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "smooth"
+      : "auto"
+  window.scrollTo({ top: 0, left: 0, behavior })
+}
+
 export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
   const [activeId, setActiveId] = useState<DocPageId>("introduction")
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -35,16 +50,60 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
   const { playUi } = useUiSound()
 
   useEffect(() => {
-    function syncFromHash() {
-      if (!window.location.hash) return
-      setActiveId(resolveDocPageId(window.location.hash))
+    let rafId: number | null = null
+
+    function scheduleTopScroll(mode: "auto" | "smooth") {
+      scrollWindowToTop(mode)
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null
+        scrollWindowToTop(mode)
+      })
     }
-    syncFromHash()
-    window.addEventListener("hashchange", syncFromHash)
-    window.addEventListener("popstate", syncFromHash)
+
+    function syncFromLocation(scrollMode: "none" | "auto" | "smooth") {
+      const rawHash = window.location.hash
+      const nextId: DocPageId = rawHash ? resolveDocPageId(rawHash) : "introduction"
+      setActiveId(nextId)
+      setMobileOpen(false)
+      if (scrollMode !== "none") {
+        scheduleTopScroll(scrollMode)
+      }
+    }
+
+    function handleHashChange() {
+      syncFromLocation("smooth")
+    }
+
+    function handlePopState() {
+      syncFromLocation("auto")
+    }
+
+    function handleDocsNavigate(event: Event) {
+      const detail = (event as CustomEvent<DocsNavigateDetail>).detail
+      if (!detail) return
+      setActiveId(detail.pageId)
+      setMobileOpen(false)
+      const nextUrl = detail.clearHash ? window.location.pathname : `#${detail.pageId}`
+      window.history.replaceState(null, "", nextUrl)
+      scheduleTopScroll("smooth")
+      window.requestAnimationFrame(() => {
+        articleRef.current?.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true })
+      })
+    }
+
+    if (window.location.hash) {
+      syncFromLocation("auto")
+    }
+
+    window.addEventListener("hashchange", handleHashChange)
+    window.addEventListener("popstate", handlePopState)
+    window.addEventListener(DOCS_NAVIGATE_EVENT, handleDocsNavigate)
     return () => {
-      window.removeEventListener("hashchange", syncFromHash)
-      window.removeEventListener("popstate", syncFromHash)
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+      window.removeEventListener("hashchange", handleHashChange)
+      window.removeEventListener("popstate", handlePopState)
+      window.removeEventListener(DOCS_NAVIGATE_EVENT, handleDocsNavigate)
     }
   }, [])
 
@@ -53,8 +112,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
     setMobileOpen(false)
     playUi("tap", event)
     window.history.replaceState(null, "", `#${id}`)
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+    scrollWindowToTop("smooth")
     window.requestAnimationFrame(() => {
       articleRef.current?.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true })
     })

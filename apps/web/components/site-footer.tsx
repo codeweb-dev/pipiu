@@ -14,6 +14,7 @@ import {
   cn,
 } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
+import { dispatchDocsNavigate, resolveDocPageId } from "./docs/navigation"
 import { PipiuLogo } from "./pipiu-logo"
 
 type FooterLink = {
@@ -75,6 +76,22 @@ const columns: readonly FooterColumn[] = [
   },
 ]
 
+function isPlainLeftClick(event: React.MouseEvent<HTMLAnchorElement>) {
+  return (
+    !event.defaultPrevented &&
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  )
+}
+
+function scrollWindowToTop() {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  window.scrollTo({ top: 0, left: 0, behavior: reduced ? "auto" : "smooth" })
+}
+
 export function SiteFooter() {
   const path = usePathname()
   const { preview, stop } = usePipiu()
@@ -82,6 +99,41 @@ export function SiteFooter() {
 
   const cleanPath = path.replace(/\/$/, "")
   const isDocs = cleanPath === "/docs"
+
+  function handleInternalLinkClick(
+    href: string,
+    event: React.MouseEvent<HTMLAnchorElement>,
+    cue: "tap" | "click" = "tap",
+  ) {
+    const [rawPath = "", rawHash = ""] = href.split("#")
+    const targetPath = rawPath.replace(/\/$/, "")
+
+    if (isDocs && targetPath === "/docs") {
+      if (isPlainLeftClick(event)) {
+        event.preventDefault()
+        stop()
+        playUi(cue, event)
+        const pageId = rawHash ? resolveDocPageId(rawHash) : "introduction"
+        dispatchDocsNavigate({ pageId, clearHash: !rawHash })
+      }
+      return
+    }
+
+    if (!rawHash && targetPath === cleanPath) {
+      if (isPlainLeftClick(event)) {
+        event.preventDefault()
+        stop()
+        playUi(cue, event)
+        if (window.location.hash) {
+          window.history.replaceState(null, "", href)
+        }
+        scrollWindowToTop()
+      }
+      return
+    }
+
+    playUi(cue, event)
+  }
 
   return (
     <footer className="home-footer mt-auto w-full">
@@ -95,9 +147,7 @@ export function SiteFooter() {
                 href="/"
                 aria-label="Pipiu home"
                 onNavigate={stop}
-                onClick={(event) => {
-                  if (path !== "/") playUi("tap", event)
-                }}
+                onClick={(event) => handleInternalLinkClick("/", event, "tap")}
                 className="group inline-flex min-h-[36px] items-center rounded-full text-foreground no-underline transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
               >
                 <PipiuLogo playing={preview?.state === "playing"} />
@@ -113,9 +163,7 @@ export function SiteFooter() {
               <Link
                 href="/sounds/"
                 onNavigate={stop}
-                onClick={(event) => {
-                  if (cleanPath !== "/sounds") playUi("click", event)
-                }}
+                onClick={(event) => handleInternalLinkClick("/sounds/", event, "click")}
               >
                 Explore sounds
                 <ArrowRight
@@ -176,9 +224,7 @@ export function SiteFooter() {
                             href={item.href}
                             aria-current={isCurrent ? "page" : undefined}
                             onNavigate={stop}
-                            onClick={(event) => {
-                              if (!isCurrent) playUi("tap", event)
-                            }}
+                            onClick={(event) => handleInternalLinkClick(item.href, event, "tap")}
                             className={cn(
                               "inline-flex w-fit items-center py-0.5 no-underline transition-[color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                               isCurrent
