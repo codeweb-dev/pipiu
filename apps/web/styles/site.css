@@ -44,7 +44,6 @@ body {
   color: var(--color-muted-text);
 }
 #main-nav a,
-#topics a,
 footer:not(.home-footer) a {
   @apply font-button text-button;
   display: inline-flex;
@@ -109,8 +108,7 @@ footer:not(.home-footer) a {
   color: var(--color-secondary-text);
   font-variant-numeric: tabular-nums;
 }
-.mobile-menu-trigger,
-.contents-trigger {
+.mobile-menu-trigger {
   display: none;
 }
 
@@ -710,58 +708,42 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 /* Documentation */
-.guide {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, var(--layout-reading));
-  gap: var(--space-32);
-  align-items: start;
-}
-#topics {
-  display: grid;
-  justify-items: start;
-  border-left: var(--border-standard) solid var(--color-border);
-  padding-left: var(--space-12);
-}
-#topics h2 {
-  @apply font-h4 text-h4;
-  width: 100%;
-  margin-bottom: var(--space-4);
-}
-#topics h2:not(:first-child) {
-  margin-top: var(--space-16);
-  padding-top: var(--space-12);
-}
-#topics a {
-  @apply font-label text-label;
-  min-height: 36px;
-  color: var(--color-muted-text);
-}
-@media (hover: hover) {
-  #topics a:hover {
-    color: var(--color-text);
+@media (min-width: 48rem) {
+  .docs-layout {
+    display: grid;
+    grid-template-columns: 184px minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 7vw, 5rem);
+    align-items: start;
   }
 }
-.developer {
-  display: grid;
-  min-width: 0;
-  gap: var(--space-32);
+.docs-page :not(pre) > code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-weight: 500;
+  color: var(--color-text);
 }
-.developer section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-12);
-  min-width: 0;
+.docs-page [data-slot="table-container"] {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
-.developer section + section {
-  padding-top: var(--space-24);
-  border-top: var(--border-standard) solid var(--color-border);
+.docs-page :is(.framework-copy, .docs-copy) button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-muted-text);
+  box-shadow: none;
+  height: auto;
+  min-height: 28px;
+  padding-inline: 8px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
 }
-.developer p {
-  max-width: 65ch;
-}
-.contents-shell {
-  position: sticky;
-  top: var(--space-24);
+@media (hover: hover) {
+  .docs-page :is(.framework-copy, .docs-copy) button:hover {
+    background: #f3f3f3;
+    color: var(--color-text);
+  }
 }
 
 /* Responsive Breakpoints */
@@ -770,8 +752,7 @@ input[type="search"]::-webkit-search-cancel-button {
     grid-template-columns: minmax(96px, 1fr) auto auto;
     column-gap: var(--space-8);
   }
-  .mobile-menu-trigger,
-  .contents-trigger {
+  .mobile-menu-trigger {
     display: inline-flex;
   }
   .mobile-menu-trigger {
@@ -784,8 +765,7 @@ input[type="search"]::-webkit-search-cancel-button {
     margin: 0;
     grid-row: 2;
   }
-  .site-header[data-menu-open="true"] #main-nav,
-  .contents-shell[data-open="true"] #topics {
+  .site-header[data-menu-open="true"] #main-nav {
     display: grid;
     justify-content: stretch;
     justify-items: stretch;
@@ -813,16 +793,6 @@ input[type="search"]::-webkit-search-cancel-button {
   .monitor {
     width: auto;
     max-width: 6.5rem;
-  }
-  #topics {
-    display: none;
-    border-left: 0;
-  }
-  .guide {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .contents-shell {
-    position: static;
   }
   main {
     padding-top: var(--space-20);
@@ -980,13 +950,13 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-/* Home, Sounds & Playground: Minimal Compact Redesign */
-body:has(.home-page, .sounds-page, .playground-page) {
+/* Home, Sounds, Playground & Docs: Minimal Compact Redesign */
+body:has(.home-page, .sounds-page, .playground-page, .docs-page) {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
-body:has(.home-page, .sounds-page, .playground-page) main.frame {
+body:has(.home-page, .sounds-page, .playground-page, .docs-page) main.frame {
   width: 100%;
   max-width: none;
   margin-inline: 0;

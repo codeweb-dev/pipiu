@@ -7,15 +7,16 @@ import { ArrowUpRight } from "@pipiu/ui"
 export function SiteFooter() {
   const path = usePathname()
 
-  const isMinimal =
-    path === "/" ||
-    path.replace(/\/$/, "") === "/sounds" ||
-    path.replace(/\/$/, "") === "/playground"
+  const cleanPath = path.replace(/\/$/, "")
+  const isDocs = cleanPath === "/docs"
+  const isMinimal = path === "/" || cleanPath === "/sounds" || cleanPath === "/playground" || isDocs
 
   if (isMinimal) {
     return (
       <footer className="home-footer mt-auto w-full">
-        <div className="mx-auto flex w-full max-w-[640px] items-center justify-between gap-4 px-5 pt-14 pb-10 sm:px-6 sm:pt-16 sm:pb-12">
+        <div
+          className={`mx-auto flex w-full ${isDocs ? "max-w-[900px]" : "max-w-[640px]"} items-center justify-between gap-4 px-5 pt-14 pb-10 sm:px-6 sm:pt-16 sm:pb-12`}
+        >
           <div className="flex w-full items-center justify-between gap-4 border-t border-border/80 pt-6 font-sans text-[15px] leading-none tracking-[-0.01em] text-muted-foreground">
             <span>Pipiu</span>
             <a

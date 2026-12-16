@@ -26,14 +26,15 @@ export function Header() {
     stop()
   }
 
-  const isMinimal =
-    path === "/" ||
-    path.replace(/\/$/, "") === "/sounds" ||
-    path.replace(/\/$/, "") === "/playground"
+  const cleanPath = path.replace(/\/$/, "")
+  const isDocs = cleanPath === "/docs"
+  const isMinimal = path === "/" || cleanPath === "/sounds" || cleanPath === "/playground" || isDocs
 
   if (isMinimal) {
     return (
-      <header className="home-header mx-auto flex w-full max-w-[640px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-10">
+      <header
+        className={`home-header mx-auto flex w-full ${isDocs ? "max-w-[900px]" : "max-w-[640px]"} flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-10`}
+      >
         <Link
           href="/"
           aria-label="Pipiu home"
