@@ -25,21 +25,6 @@ let revision = 0,
   run = 0
 const options = () => edits.get(current.id) ?? {}
 
-function theme(dark: boolean) {
-  document.documentElement.classList.add("switching")
-  document.documentElement.dataset.theme = dark ? "dark" : "light"
-  byId("theme").setAttribute("aria-pressed", String(dark))
-  document.querySelector<HTMLImageElement>(".brand")!.src =
-    "dist/brand/" + (dark ? "inverted" : "wordmark") + ".svg"
-  document.querySelector<HTMLImageElement>(".bird")!.src =
-    "dist/brand/happy" + (dark ? "-dark" : "") + ".svg"
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => document.documentElement.classList.remove("switching")),
-  )
-}
-theme(matchMedia("(prefers-color-scheme: dark)").matches)
-byId("theme").onclick = () => theme(document.documentElement.dataset.theme !== "dark")
-
 function stop() {
   run++
   pipiu.stopAll()

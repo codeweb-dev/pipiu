@@ -1,12 +1,12 @@
 # Workspace architecture
 
-Pipiu runs as a static website and private ESM workspaces. The [README](../README.md) lists setup and commands. The [approved designs](pages/review.html) and [approved production catalog](CATALOG.md) govern the two main implementation surfaces.
+Pipiu runs as a static website and private ESM workspaces. The [README](../README.md) lists setup and commands. The [design proofs](pages/review.html) and [approved production catalog](CATALOG.md) govern the two main implementation surfaces.
 
 | Workspace                         | Responsibility                                                                                                          |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `packages/core` · `pipiu`         | Typed catalog, validated settings, browser lifecycle, signal scheduling and transport. Framework-independent.           |
 | `packages/react` · `@pipiu/react` | React 19 provider and hook. The current preview, configuration and playback methods share one owned engine.             |
-| `packages/ui` · `@pipiu/ui`       | Presentation, local icons, actions, code copying, theme initialization and generated tokens. No engine dependency.      |
+| `packages/ui` · `@pipiu/ui`       | Presentation, local icons, actions, code copying, and generated tokens. No engine dependency.                           |
 | `apps/web` · `@pipiu/web`         | Next.js pages, navigation, local preview preferences, catalog controls and waveform rendering.                          |
 | `tools/audio`                     | Standalone signal diagnostics and listening review. Both use the same scheduler and are served separately on port 4174. |
 
@@ -14,9 +14,9 @@ Node 22.22.1 and pnpm 12.29.0 drive the local verification. Exact library versio
 
 ## Design inputs and asset preparation
 
-[prepare.ts](../apps/web/scripts/prepare.ts) runs before development and the production build. It generates the ignored token CSS from the [foundation JSON](foundations/tokens.json) and [component aliases](components/component-tokens.json). It copies the nine [original SVGs](foundations/brand), two WOFF2 fonts and OFL notices byte-for-byte. Nunito and IBM Plex Mono are served locally with optional font display. The app preloads both fonts and switches original assets with the theme. The [offline proof sync tool](components/sync.py) stays independent.
+[prepare.ts](../apps/web/scripts/prepare.ts) runs before development and the production build. It generates the ignored token CSS from the [foundation JSON](foundations/tokens.json) and [component aliases](components/component-tokens.json). It copies seven [original SVGs](foundations/brand), two WOFF2 fonts and OFL notices byte-for-byte. Variable Google Sans Flex and IBM Plex Mono are served locally with swap font display. The app preloads both fonts. The [offline proof sync tool](components/sync.py) stays independent.
 
-The server renders the theme initializer in the document head. It applies a validated browser-local choice before paint. CSS follows the system theme when no valid choice exists. The interactive switch reconciles its pressed state after hydration. The root allows the intentional pre-hydration theme attribute change.
+The document uses a fixed white canvas and light native controls. Storage is limited to preview settings and edits. No appearance script runs before hydration.
 
 ## Static routes
 
@@ -24,12 +24,12 @@ All four routes use trailing slashes for directory indexes. The shared server la
 
 | Route                       | Local implementation                                                                                                                                                                                                                                                        |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                         | Approved hero and six featured cards. Client selection drives playback, waveform state, the code example and Playground link.                                                                                                                                               |
+| `/`                         | All 24 presets precede the introduction. Tile selection sets the Playground ID. Temporary pitch changes update audition, WAV and JavaScript without writing to browser storage.                                                                                             |
 | `/sounds/`                  | 24 core presets, case-insensitive local search, category intersection, grid/list layout, waveform peaks, copying, default WAV downloads and sound-specific links.                                                                                                           |
 | `/playground/?sound=bubble` | Validated query ID after hydration. The static shell shows Bubble by default. Unknown IDs show a fallback explanation. The editor supports saved overrides, original and customized playback, waveform, code and WAV. The return link focuses the sound’s Customize action. |
 | `/docs/`                    | Anchored contents, private workspace setup, keyboard framework tabs and examples using the real API. Release instructions are scheduled for Phase 10.                                                                                                                       |
 
-[Shared components](../packages/ui/src/components) render actions, icon buttons, code blocks, copy states and the theme control. The application composes compact cards, list rows, waveform and duration, preview controls, search, category filters, layout segments, Play/Replay and the status and empty states. Native disclosure, select, range and radio elements establish keyboard behavior. The website uses inline copy and error feedback.
+[Shared components](../packages/ui/src/components) render actions, icon buttons, code blocks, and copy states. The application composes compact cards, list rows, waveform and duration, preview controls, search, category filters, layout segments, Play/Replay and the status and empty states. Native disclosure, select, range and radio elements establish keyboard behavior. The website uses inline copy and error feedback.
 
 ## Audio and preview preferences
 
@@ -41,7 +41,7 @@ Waveforms use [quantized offline peak data](ENGINE.md#static-waveform-generation
 
 ## Phase 8 validation
 
-Use `pnpm test:e2e` to build, check package imports and serve the static export through Python. The test suite covers the original diagnostics and production catalog review in all three installed desktop browser engines. It also checks the page routes, responsive layouts, real audio, navigation, clipboard denial and theme and listening preferences. The [roadmap](ROADMAP.md) records the approval gate.
+Use `pnpm test:e2e` to build, check package imports and serve the static export through Python. The test suite covers the original diagnostics and production catalog review in all three installed desktop browser engines. It also checks the page routes, responsive layouts, real audio, navigation, clipboard denial and listening preferences. The [roadmap](ROADMAP.md) records the approval gate.
 
 - The static build and Node ESM import checks, ESLint, strict TypeScript, Prettier, design proof synchronization and 39 unit checks passed.
 - Playwright passed 62 checks in desktop Chromium 160.0.8195.19, Firefox 162.0 and WebKit 27.2. A waveform cache check and a clipboard round trip ran in Chromium. Their four Firefox and WebKit permutations were skipped. Offline signal and clipboard recovery tests ran in all three.

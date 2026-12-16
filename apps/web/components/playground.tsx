@@ -78,7 +78,7 @@ export function PlaygroundView({
       )}
       <Editor key={sound.id} sound={sound} ready={Boolean(choose)} />
       <Link className={actionClass("ghost", "return")} href={`/sounds/#${sound.id}`}>
-        Back to sounds <ArrowRight aria-hidden="true" />
+        <ArrowRight aria-hidden="true" /> Back to sounds
       </Link>
     </>
   )
@@ -114,65 +114,69 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
 
   return (
     <div className="split">
-      <PlaygroundSettings sound={sound} options={options} change={ready ? change : undefined} />
-      <section className="panel editor" aria-labelledby="preview">
+      <div>
+        <section className="panel editor" aria-labelledby="preview">
+          <div className="between">
+            <h2 id="preview">Preview</h2>
+            <span className="duration meta">
+              {showOriginal && "Original · "}
+              {duration} ms
+            </span>
+          </div>
+          <p>{sound.description}</p>
+          <div className="transport">
+            <PlayButton
+              sound={sound}
+              preview={current}
+              describedBy="editor-status"
+              onPlay={() => listen()}
+              disabled={!ready}
+            />
+            <PlaygroundWaveform
+              id={sound.id}
+              options={options}
+              preview={current}
+              duration={duration}
+              original={showOriginal}
+            />
+            <IconButton
+              aria-label="Replay from start"
+              title="Replay from start"
+              onClick={() => listen(showOriginal)}
+              disabled={!ready}
+            >
+              <RotateCcw aria-hidden="true" />
+            </IconButton>
+          </div>
+          <div className="row">
+            <Button
+              variant="secondary"
+              disabled={state !== "paused" && !(state === "playing" && current?.canPause)}
+              onClick={() => (state === "paused" ? void resume() : pause())}
+            >
+              {state === "paused" || state === "resuming" ? "Resume" : "Pause"}
+            </Button>
+            <Button variant="secondary" disabled={!active} onClick={stop}>
+              Stop
+            </Button>
+            <Button variant="ghost" disabled={!ready} onClick={() => listen(true)}>
+              Play original
+            </Button>
+          </div>
+          <div className="status editor-status" id="editor-status" role="status">
+            {playbackText(current, configuration.volume) || "Ready"}
+          </div>
+        </section>
+        <PlaygroundSettings sound={sound} options={options} change={ready ? change : undefined} />
+      </div>
+      <section className="takeaway">
         <div className="between">
-          <h2 id="preview">Preview</h2>
-          <span className="duration meta">
-            {showOriginal && "Original · "}
-            {duration} ms
-          </span>
-        </div>
-        <div className="transport">
-          <PlayButton
-            sound={sound}
-            preview={current}
-            describedBy="editor-status"
-            onPlay={() => listen()}
-            disabled={!ready}
-          />
-          <PlaygroundWaveform
-            id={sound.id}
-            options={options}
-            preview={current}
-            duration={duration}
-            original={showOriginal}
-          />
-          <IconButton
-            aria-label="Replay from start"
-            title="Replay from start"
-            onClick={() => listen(showOriginal)}
-            disabled={!ready}
-          >
-            <RotateCcw aria-hidden="true" />
-          </IconButton>
-        </div>
-        <div className="row">
-          <Button
-            variant="secondary"
-            disabled={state !== "paused" && !(state === "playing" && current?.canPause)}
-            onClick={() => (state === "paused" ? void resume() : pause())}
-          >
-            {state === "paused" || state === "resuming" ? "Resume" : "Pause"}
-          </Button>
-          <Button variant="secondary" disabled={!active} onClick={stop}>
-            Stop
-          </Button>
-          <Button variant="ghost" disabled={!ready} onClick={() => listen(true)}>
-            Play original
-          </Button>
-        </div>
-        <div className="status editor-status" id="editor-status" role="status">
-          {playbackText(current, configuration.volume) || "Ready"}
-        </div>
-        <div className="between">
-          <strong>Integration code</strong>
-          <small>Unpublished workspace packages</small>
+          <h2>Use {sound.name}</h2>
+          <div className="row">
+            <WavDownload sound={sound} options={options} disabled={!ready} />
+          </div>
         </div>
         <Frameworks sound={sound.id} options={options} />
-        <div className="row">
-          <WavDownload sound={sound} options={options} disabled={!ready} />
-        </div>
       </section>
     </div>
   )

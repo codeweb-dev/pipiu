@@ -5,13 +5,32 @@ import {
   Button,
   CodeCopy,
   actionClass,
-  Bell,
-  ChevronRight,
-  MousePointer2,
   Play,
   SlidersHorizontal,
-  Sparkles,
+  MousePointerClick,
+  Hand,
+  MousePointer2,
+  PartyPopper,
   CircleCheck,
+  CircleX,
+  TriangleAlert,
+  CheckCheck,
+  FolderOpen,
+  Folder,
+  ArrowLeft,
+  MoveHorizontal,
+  ToggleRight,
+  ToggleLeft,
+  SquareCheck,
+  Square,
+  Sparkles,
+  Bubbles,
+  Heart,
+  Trophy,
+  Bell,
+  Send,
+  Inbox,
+  MessageCircle,
 } from "@pipiu/ui"
 import type { Preview } from "@pipiu/react"
 import type { Preset, SoundId } from "pipiu"
@@ -21,16 +40,34 @@ import waveforms from "../lib/waveforms.json"
 import { WavDownload } from "./wav-download"
 
 const icons = {
-  Interaction: MousePointer2,
-  Feedback: CircleCheck,
-  Navigation: ChevronRight,
-  Controls: SlidersHorizontal,
-  Delight: Sparkles,
-  Communication: Bell,
-} satisfies Record<Preset["category"], typeof Play>
+  click: MousePointerClick,
+  tap: Hand,
+  hover: MousePointer2,
+  pop: PartyPopper,
+  success: CircleCheck,
+  error: CircleX,
+  warning: TriangleAlert,
+  complete: CheckCheck,
+  open: FolderOpen,
+  close: Folder,
+  back: ArrowLeft,
+  swipe: MoveHorizontal,
+  "toggle-on": ToggleRight,
+  "toggle-off": ToggleLeft,
+  select: SquareCheck,
+  deselect: Square,
+  sparkle: Sparkles,
+  bubble: Bubbles,
+  heart: Heart,
+  achievement: Trophy,
+  notification: Bell,
+  send: Send,
+  receive: Inbox,
+  message: MessageCircle,
+} satisfies Record<SoundId, typeof Play>
 
-export function CategoryIcon({ category }: { category: Preset["category"] }) {
-  const Icon = icons[category]
+export function SoundIcon({ id }: { id: SoundId }) {
+  const Icon = icons[id]
   return <Icon aria-hidden="true" />
 }
 
@@ -157,36 +194,35 @@ export function SoundCard({
     <article className="card" id={sound.id} data-state={preview?.state} aria-labelledby={title}>
       <div className="identity">
         <span className="tile">
-          <CategoryIcon category={sound.category} />
+          <SoundIcon id={sound.id} />
         </span>
         <div className="info">
           <div className="between">
             <h3 id={title}>{sound.name}</h3>
-            <Duration sound={sound} />
+            <small>{sound.category}</small>
           </div>
-          <small>{sound.category}</small>
           <p>{sound.description}</p>
+          <span className="tags">{sound.tags.join(" · ")}</span>
         </div>
       </div>
-      <div>
+      <div className="listen">
         <div className="transport">
           <PlayButton sound={sound} preview={preview} describedBy={output} onPlay={onPlay} />
           <Waveform id={sound.id} preview={preview} duration={sound.defaults.duration} />
+          <Duration sound={sound} />
         </div>
-        <div className="between">
-          <span className="tags">{sound.tags.join(" · ")}</span>
-          <span className="status" id={output} role="status">
-            {status}
-          </span>
-        </div>
+        <span className="status" id={output} role="status">
+          {status}
+        </span>
       </div>
       <div className="actions">
         <Link
           className={actionClass("ghost", "edit")}
           href={playgroundHref(sound.id)}
           aria-label={`Customize ${sound.name}`}
+          title={`Customize ${sound.name}`}
         >
-          <SlidersHorizontal aria-hidden="true" /> Customize
+          <SlidersHorizontal aria-hidden="true" /> <span>Customize</span>
         </Link>
         <CodeCopy iconOnly label={`Copy ${sound.name} code`} text={playCode(sound.id)} />
         <WavDownload sound={sound} iconOnly />

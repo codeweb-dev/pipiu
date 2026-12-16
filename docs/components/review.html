@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,11 +12,11 @@
 <a class="skip" href="#audio">Skip to sound cards</a>
 <header>
  <div class="row"><a href="#top" aria-label="Pipiu home"><img class="brand" src="../foundations/brand/wordmark.svg" alt=""></a><span class="meta extra">/ &nbsp; Design system</span></div>
- <div class="row"><a class="meta extra" href="../foundations/review.html">Foundations <span data-icon="arrow"></span></a><button class="theme secondary" aria-pressed="false"><span data-icon="moon"></span>Dark mode</button></div>
+ <div class="row"><a class="meta extra" href="../foundations/review.html">Foundations <span data-icon="arrow"></span></a></div>
 </header>
 <main>
  <div class="between hero">
-  <div><h1>Components</h1><p>Try the controls in either theme. Playback and WAV export are simulated.</p></div>
+  <div><h1>Components</h1><p>Playback and WAV export are simulated.</p></div>
   <div id="heroBird" style="flex:none"></div>
  </div>
  <nav class="index" aria-label="Component groups">
@@ -61,7 +61,7 @@
     <div class="between"><h3>Preview</h3><div class="row"><span id="time" class="meta"></span><button class="icon mute" data-icon="volume" aria-label="Mute previews" aria-pressed="false"></button></div></div>
     <div class="transport"><button class="play primary" data-icon="play"></button><div class="wave" aria-hidden="true"></div><button class="icon" id="replay" data-icon="reset" aria-label="Replay from start"></button></div>
     <div class="notice"><span class="status"></span></div>
-    <div class="between"><strong>Integration code</strong><small>Proposed API</small></div>
+    <div class="between"><strong>Use in your app</strong></div>
     <pre id="snippet" tabindex="0" aria-label="Current settings code"></pre>
     <div class="row"><button class="primary copy"><span data-icon="copy"></span>Copy code</button><button class="outline download"><span data-icon="download"></span>Download WAV</button></div>
     <div class="result" role="status"></div><div class="result export" role="status"></div>
@@ -103,7 +103,7 @@
     <label class="field">Unavailable<input disabled value="Offline"></label>
    </div>
    <div class="panel">
-    <label class="check"><input type="checkbox" class="switch" role="switch" id="dark">Dark mode</label>
+    <label class="check"><input type="checkbox" class="switch" role="switch">Enable previews</label>
     <label class="check"><input type="checkbox" id="showTags" checked>Show seed tags</label>
     <fieldset><legend>Card density</legend><div class="row" id="density">
      <label class="check"><input type="radio" name="density" value="grid" checked>Regular</label><label class="check"><input type="radio" name="density" value="compact">Compact</label><label class="check"><input type="radio" name="density" value="list">List</label>
@@ -118,7 +118,7 @@
   <header class="panel between" style="display:flex">
    <a href="#top" aria-label="Pipiu home"><img class="brand" src="../foundations/brand/wordmark.svg" alt=""></a>
    <nav class="row extra" aria-label="Desktop example"><a aria-current="page" href="#audio">Sounds</a><a href="#player">Playground</a><a href="#developer">Docs</a></nav>
-   <div class="group"><button class="icon mute" data-icon="volume" aria-label="Mute previews" aria-pressed="false"></button><button class="icon theme" data-icon="moon" aria-label="Dark mode" aria-pressed="false"></button></div>
+   <div class="group"><button class="icon mute" data-icon="volume" aria-label="Mute previews" aria-pressed="false"></button></div>
   </header>
   <div class="split">
    <div class="panel">
@@ -128,7 +128,7 @@
    <nav class="panel" aria-label="Documentation sidebar"><h3>Documentation</h3><a href="#install" aria-current="page">Installation</a><a href="#framework">Quick start</a><a href="#api">API reference</a></nav>
   </div>
   <footer class="between"><strong>Little sounds. Big feelings.</strong><nav class="row" aria-label="Footer"><a href="#developer">Docs</a><a href="#top">Back to top ↑</a></nav></footer>
-  <small>Navigation samples link to related specimens here. Public repository links await verification.</small>
+  <small>Navigation samples link to related specimens here.</small>
  </section>
  <section id="feedback">
   <h2>Feedback</h2>
@@ -164,7 +164,7 @@
   <p>Illustrative package names and API. Call <code>pipiu.play()</code> from a user action.</p>
   <div class="panel" id="install">
    <div class="between"><h3>Installation</h3><button class="secondary copy"><span data-icon="copy"></span>Copy command</button></div>
-   <pre tabindex="0" aria-label="Installation command">pnpm add pipiu</pre><div class="result" role="status"></div>
+   <pre tabindex="0" aria-label="Installation command">pnpm install --frozen-lockfile</pre><div class="result" role="status"></div>
   </div>
   <div class="panel" id="framework">
    <div class="between"><div class="tabs" role="tablist" aria-label="Integration"><button role="tab">JavaScript</button><button role="tab">TypeScript</button><button role="tab">React</button></div>
@@ -172,7 +172,7 @@
    <div class="result" role="status"></div>
   </div>
   <div id="api">
-   <table><caption>API reference · Proposed sound options</caption>
+   <table><caption>Sound options</caption>
     <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Range</th></tr></thead>
     <tbody><tr><th scope="row">volume</th><td>number</td><td>0–1 gain</td></tr><tr><th scope="row">pitch</th><td>number</td><td>0.5–2×</td></tr><tr><th scope="row">duration</th><td>number</td><td>40–1000 ms</td></tr></tbody>
    </table>
@@ -205,7 +205,6 @@ function reaction(i){
 }
 reaction(0)
 all('#poseButtons button').forEach((b,i)=>b.onclick=()=>reaction(i))
-$('#dark').onchange=e=>theme(e.target.checked)
 function currentGroup(){
  const link=all('.index a').find(a=>a.hash===location.hash)||$('.index a')
  all('.index a').forEach(a=>a===link?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))

@@ -1,5 +1,5 @@
 const pads=$('#pads'), preset=$('#preset')
-const featured=['bubble','click','success','open','toggle-on','send']
+const demo=$('#demo')
 let selected, origin
 
 // One gesture always restarts a short cue. Only the editor holds a paused position.
@@ -35,34 +35,34 @@ function state(node,status){
  }
 }
 
-function selectPad(node){
+function selectPad(node,pitch=1){
  const s=byId(node.dataset.id)
  selected=node
  for(const pad of pads.children)pad.setAttribute('aria-pressed',pad===node)
  $('#selection').textContent=s.name+' · '+s.ms+' ms'
  $('#tune').href='#playground/'+s.id
- $('#tune').innerHTML=icon('sliders')+'Customize '+s.name
- $('#example pre').textContent='import { pipiu } from "pipiu"\n\nbutton.addEventListener("click", async () => {\n  '+snippet(s)+'\n})'
+ demo.dataset.id=s.id
+ demo.dataset.pitch=pitch
+ $('#demo h2').textContent='Change the pitch of '+s.name
+ $('#demo small').textContent=s.desc
+ $('#demo .export').replaceChildren()
+ for(const button of all('#demo button[value]'))button.setAttribute('aria-pressed',Number(button.value)===pitch)
+ $('#example pre').textContent='import { pipiu } from "pipiu"\n\nasync function play() {\n  '+snippet(s,pitch===1?{}:{pitch})+'\n}\n\ndocument.querySelector("#sound-button")\n  ?.addEventListener("click", play)'
  $('#example .result').replaceChildren()
 }
-for(const id of featured){
- const s=byId(id)
+for(const s of catalog){
  const pad=document.createElement('button')
- pad.dataset.id=id
- pad.innerHTML='<span class="between"><span class="padIcon">'+icon(s.group)+'</span>'+icon('play')+'</span><span class="wave" aria-hidden="true"></span><span>'+s.name+'</span>'
+ pad.dataset.id=s.id
+ pad.innerHTML=icon(s.group)+'<span>'+s.name+'</span>'
  pads.append(pad)
- peaks(pad,s)
  pad.onclick=()=>{selectPad(pad);play(pad,true)}
 }
-selectPad(pads.firstElementChild)
-for(const signal of all('.signal')){
- for(const height of [4,6,10,18,28,14,10,16,36,58,32,20,46,78,98,68,48,62,34,18,28,16,8,4]){
-  const bar=document.createElement('i')
-  bar.style.height=height+'%'
-  signal.append(bar)
- }
+for(const button of all('#demo button[value]')){
+ button.onclick=()=>{selectPad(selected,Number(button.value));play(selected,true)}
 }
-
+selectPad($('#pads [data-id=bubble]'))
+selected.setAttribute('aria-pressed','false')
+$('#selection').textContent='Click any sound to hear it.'
 filter()
 for(const s of catalog)preset.add(new Option(s.name,s.id))
 function openEditor(s){

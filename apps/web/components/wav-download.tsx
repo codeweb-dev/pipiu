@@ -56,7 +56,7 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
       }
       setResult({ message: "WAV ready.", url: work.url })
     } catch {
-      if (!signal.aborted) setResult({ message: "WAV export failed. Try Download WAV again." })
+      if (!signal.aborted) setResult({ message: "Couldn’t create the WAV. Try again." })
     } finally {
       work.pending = false
     }
@@ -66,7 +66,7 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
     <>
       <Button
         className={iconOnly ? "icon" : undefined}
-        variant="outline"
+        variant={iconOnly ? "ghost" : "primary"}
         aria-label={iconOnly ? `Download ${sound.name} WAV` : undefined}
         title={iconOnly ? "Download WAV" : undefined}
         aria-busy={busy}

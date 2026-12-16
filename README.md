@@ -2,9 +2,9 @@
 
 **Little sounds. Big feelings.**
 
-Pipiu is a planned open-source library of 24 original UI sounds for developers and designers. Find a cue by the action it accompanies, hear it, adjust it, then copy the code or take a WAV into a prototype.
+Pipiu is a library of 24 original UI sounds for developers and designers. Find a cue by the action it accompanies, hear it, adjust it, then copy the code or take a WAV into a prototype.
 
-**Phase 9 · Sound Playground and WAV export.** The owner approved the production website in Phase 8. The [24 original sounds](docs/CATALOG.md) now support browser-local customization, playback, integration examples and WAV downloads. The website follows the [approved page designs](docs/pages/review.html).
+**Phase 9 is approved.** The [redesigned website and screenshots](docs/pages/README.md) are ready for Phase 9.5 review. Phase 10 awaits owner approval.
 
 ## Review the audio
 
@@ -21,7 +21,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [Home](http://127.0.0.1:3000/), [Sounds](http://127.0.0.1:3000/sounds/), [Playground](http://127.0.0.1:3000/playground/) or [Docs](http://127.0.0.1:3000/docs/). The theme follows your system until you select a mode. Theme, preview volume and mute persist in the current browser. Listening volume starts at 40% and is independent of recipe volume.
+Open [Home](http://127.0.0.1:3000/), [Sounds](http://127.0.0.1:3000/sounds/), [Playground](http://127.0.0.1:3000/playground/) or [Docs](http://127.0.0.1:3000/docs/). The site always uses a light canvas. Preview volume and mute persist in the current browser. Listening volume starts at 40% and is independent of recipe volume.
 
 | Command                                   | Result                                                                                                         |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -39,7 +39,9 @@ Install browsers once per Playwright version with `pnpm exec playwright install 
 
 The [architecture](docs/ARCHITECTURE.md) describes the static routes, waveform cache and validation. The [engine guide](docs/ENGINE.md#react-adapter) documents the private React adapter. Code is [MIT licensed](LICENSE). See [separate permissions](docs/LICENSING.md) for exported audio, branding, mascot and fonts.
 
-## Phase 9 workflow
+## Customize a sound
+
+On [Home](http://127.0.0.1:3000/), tap any of the 24 sounds. Lower, Original and Higher replay the selection and update the JavaScript and WAV together. Pitch comparisons are temporary. Playground opens the chosen sound with its own saved settings.
 
 Open [Bubble](http://127.0.0.1:3000/playground/?sound=bubble), lower its pitch and press Play. Play original lets you compare with the preset. Expand Advanced to change the waveform or envelope. Edits stay in this browser by preset. Reset clears the selected preset’s saved overrides.
 

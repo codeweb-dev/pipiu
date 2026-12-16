@@ -8,17 +8,16 @@ export function tokenCss() {
   const vars = new Map<string, string | number>()
   const layouts: string[] = []
   const reduced: string[] = []
-  const { neutral, theme, motion } = base
+  const { neutral, color, motion } = base
   for (const [name, color] of Object.entries(neutral)) vars.set("neutral-" + name, color)
-  for (const [role, light] of Object.entries(theme.light)) {
-    const dark = theme.dark[role as keyof typeof theme.dark]
-    if (!(light in neutral && dark in neutral)) throw new Error("Invalid color for " + role)
-    vars.set("color-" + kebab(role), `light-dark(var(--neutral-${light}), var(--neutral-${dark}))`)
+  for (const [role, key] of Object.entries(color)) {
+    if (!(key in neutral)) throw new Error("Invalid color for " + role)
+    vars.set("color-" + kebab(role), `var(--neutral-${key})`)
   }
 
   for (const [key, t] of Object.entries(base.type)) {
     const name = kebab(key)
-    const fallback = key === "code" ? "ui-monospace,monospace" : "ui-rounded,system-ui,sans-serif"
+    const fallback = key === "code" ? "ui-monospace,monospace" : "system-ui,sans-serif"
     vars.set("font-" + name, `"${t.family}",${fallback}`)
     vars.set("text-" + name, t.size / 16 + "rem")
     vars.set("text-" + name + "--font-weight", t.weight)
@@ -31,12 +30,6 @@ export function tokenCss() {
       vars.set(group + "-" + kebab(key), px(value))
   }
   vars.set("target", px(base.target))
-  for (const [name, s] of Object.entries(base.elevation)) {
-    vars.set(
-      "shadow-" + name,
-      `${[s.x, s.y, s.blur, s.spread].map(px).join(" ")} color-mix(in srgb, ${s.color} ${s.opacity * 100}%, transparent)`,
-    )
-  }
   for (const [name, grid] of Object.entries(base.layout)) {
     vars.set("breakpoint-" + name, px(grid.min))
     const props = Object.entries(grid).map(
@@ -58,7 +51,7 @@ export function tokenCss() {
   }
   for (const [group, aliases] of Object.entries(components)) {
     for (const [key, path] of Object.entries(aliases)) {
-      const ref = kebab(path.replace(/^theme\./, "color.").replace(".", "-"))
+      const ref = kebab(path.replace(".", "-"))
       if (!vars.has(ref)) throw new Error("Invalid component token " + path)
       vars.set(group + "-" + kebab(key), `var(--${ref})`)
     }

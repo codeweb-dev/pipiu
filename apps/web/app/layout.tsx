@@ -2,25 +2,24 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { PipiuProvider } from "@pipiu/react"
-import { ThemeInit } from "@pipiu/ui"
 import { Header } from "../components/header"
 import "../styles/site.css"
 
 export const metadata: Metadata = {
   title: { default: "Pipiu · Little sounds. Big feelings.", template: "Pipiu · %s" },
-  description: "Explore and play 24 original procedural UI sounds for your app.",
+  description:
+    "Play 24 little sounds for buttons, messages and more. Adjust the pitch and timing, then copy the code or save a WAV.",
   icons: { icon: "/branding/favicon.svg" },
   robots: { index: false, follow: false },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <ThemeInit />
         <link
           rel="preload"
-          href="/fonts/Nunito.woff2"
+          href="/fonts/GoogleSansFlex.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
@@ -44,10 +43,22 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
         </PipiuProvider>
         <footer>
-          <div className="frame between">
-            <Link href="/docs/">Docs</Link>
-            <a href="#top">Back to top ↑</a>
-          </div>
+          <nav className="frame" aria-label="Footer">
+            <div>
+              <strong>Pipiu</strong>
+              <a href="#top">Back to top ↑</a>
+            </div>
+            <div>
+              <strong>Explore</strong>
+              <Link href="/sounds/">Sound library</Link>
+              <Link href="/playground/">Playground</Link>
+            </div>
+            <div>
+              <strong>Resources</strong>
+              <Link href="/docs/">Documentation</Link>
+              <a href="https://github.com/codeweb-dev/pipiu">GitHub ↗</a>
+            </div>
+          </nav>
         </footer>
       </body>
     </html>

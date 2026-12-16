@@ -9,7 +9,7 @@ The supplied concept places a chunky black wordmark opposite an airborne white b
 - **Silhouette.** Slightly asymmetric round body, swept feather tuft, short raised wings, tiny oval feet and an oversized headphone arc. Keep the ear cup and music note readable at small sizes.
 - **Face.** Curved eyes, oval gray cheeks and a small open singing mouth. Use charcoal contours with rounded joins, white fills and a restrained gray underside. Ground an airborne pose with one light ellipse when needed.
 - **Expressions.** Happy welcomes, listening tilts toward the active cue with eyes closed, success lifts the wings after an action completes. Start with these three. Later explore sleeping, surprised, confused, celebrating and loading. Make poses distinguishable in still frames. Never depend on a pose to report an error.
-- **Themes.** Reverse wordmark ink on dark surfaces. Keep the bird white with dark facial features and sufficient edge separation around the headphones. No color accents, gradients, glossy effects or deep shadows.
+- **Appearance.** Keep the original black wordmark and white bird on white. Use charcoal contours, gray details and no added effects.
 - **Composition.** Use occasional notes and short sound rays near the hero. Leave the library quiet. The board’s labeled panels organize the reference sheet and do not prescribe the page layout.
 
 ## Approved local logo masters
@@ -21,7 +21,7 @@ Open the [proof sheet](foundations/review.html) locally. The original vector stu
 | [Primary monochrome](foundations/brand/wordmark.svg) | 96px | Black on white or a light neutral. Use this as the one-ink signature. |
 | [Inverted](foundations/brand/inverted.svg) | 96px | White on charcoal or black. Keep counters open. |
 | [Wordmark with mascot](foundations/brand/lockup.svg) | 180px | Light background. Keep the 388 × 164 lettering centered vertically beside the 240 × 220 bird with 32 units between artboards. |
-| [Standalone mascot](foundations/brand/happy.svg) | 64px | Use [the dark variant](foundations/brand/happy-dark.svg) on dark surfaces. |
+| [Standalone mascot](foundations/brand/happy.svg) | 64px | Use the white bird on the light canvas. |
 | [Profile](foundations/brand/profile.svg) | 48px | 512 square with a white field. Preserve the inset for circular crops. |
 | [Favicon](foundations/brand/favicon.svg) | 16px | Dedicated small silhouette on a white tile. Export at 16 and 32. |
 
@@ -38,7 +38,7 @@ See [mascot construction](foundations/MASCOT.md) and the [design system](DESIGN_
 | Observed pattern | Pipiu application |
 | --- | --- |
 | [Cuelume](https://cuelume-site.pages.dev/) gives synthesized cues individual envelope graphics. Its [docs](https://cuelume-site.pages.dev/docs/) connect API actions to use cases. | Make each preview recognizable and put a runnable example within reach of the chosen sound. |
-| [Jiggicons](https://jiggicons.com/) offers a sampler and a [library](https://jiggicons.com/library) with search, category counts and shared controls. | Let people try a small selection immediately and refine a larger list without losing context. |
+| [Jiggicons](https://jiggicons.com/) offers a sampler and a [library](https://jiggicons.com/library) with search, category counts and shared controls. | Keep navigation compact and labels close to the previews. Lead with 24 labeled pads in a narrow grid. Pair the selected sound with a hands-on pitch comparison. |
 | [Duolingo Design](https://design.duolingo.com/) links to a [widget study](https://blog.duolingo.com/widget-feature/) showing how poses change with user activity. | Match the bird’s expression to the current interaction and keep its silhouette consistent. |
 
 These are observations from public pages. No audio comparison or source-code review was performed. Develop Pipiu’s own composition, characters, motion and timbres.

@@ -246,7 +246,7 @@ test("review notes, filter, settings, comparison, sequences and immediate stop",
   await expect(page.locator("#notes")).toHaveValue("First note on laptop")
   await page.selectOption("#verdict", "Approved")
   await expect(page.getByLabel("Too sharp")).not.toBeChecked()
-  await page.click("#theme")
+  await page.emulateMedia({ colorScheme: "dark" })
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 860 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)

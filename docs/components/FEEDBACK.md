@@ -2,7 +2,7 @@
 
 [Specimens](review.html#feedback) · [Shared contract](README.md) · [Audio failure paths](AUDIO.md)
 
-Use visible words and a matching 20px outline symbol with an 8px gap. Use info, success, warning or error ink on a base surface. No state relies on hearing, motion or hue. Keep confirmation polite and never move focus to a status. Reserve alerts for urgent blockers. Persist errors with the affected control and associate them by ID. Use instant status changes. Floating surfaces use elevated fill, an interactive edge and floating shadow.
+Use visible words and a matching 18px outline symbol with an 8px gap. Use info, success, warning or error ink on a base surface. No state relies on hearing, motion or hue. Keep confirmation polite and never move focus to a status. Reserve alerts for urgent blockers. Persist errors with the affected control and associate them by ID. Use instant status changes. Floating surfaces use elevated fill, and an interactive edge.
 
 | Component | Purpose, anatomy, states and input | Use | Avoid |
 | --- | --- | --- | --- |

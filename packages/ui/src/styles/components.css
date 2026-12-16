@@ -24,7 +24,7 @@ summary {
   min-width: var(--target);
   min-height: var(--target);
   max-width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: var(--action-radius);
   cursor: pointer;
 }
 
@@ -33,7 +33,8 @@ summary {
   justify-content: start;
 }
 button.action {
-  padding: var(--space-12) var(--space-16);
+  padding: var(--space-8) var(--space-16);
+  -webkit-tap-highlight-color: transparent;
 }
 .action svg,
 .search svg,
@@ -55,6 +56,8 @@ button.action.play {
   border-radius: var(--radius-full);
 }
 .action.play svg {
+  margin-inline-start: var(--space-2);
+  fill: currentColor;
   width: var(--icon-playback);
   height: var(--icon-playback);
 }
@@ -62,11 +65,10 @@ button.action.play {
   background: var(--color-hover);
   color: var(--color-on-secondary);
 }
-.action.outline,
-.choice {
+.action.outline {
   background: var(--color-secondary-action);
   color: var(--color-on-secondary);
-  box-shadow: inset 0 0 0 var(--border-interactive) var(--color-interactive-border);
+  box-shadow: inset 0 0 0 var(--border-interactive) var(--color-border);
 }
 .action.primary {
   background: var(--color-primary-action);
@@ -107,7 +109,7 @@ button.action > * {
     background: var(--color-primary-hover);
   }
   .action.secondary:hover:not(:disabled) {
-    box-shadow: inset 0 0 0 var(--border-interactive) var(--color-interactive-border);
+    background: var(--color-pressed);
   }
 }
 .action:active:not(:disabled) {
@@ -141,8 +143,7 @@ details[open] > summary::before {
   align-content: start;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-16);
-  background: var(--color-surface);
-  border: var(--border-standard) solid var(--color-border);
+  background: var(--card-fill);
   padding: var(--layout-gutter);
   border-radius: var(--card-radius);
 }
@@ -161,11 +162,12 @@ details[open] > summary::before {
 pre,
 code {
   @apply font-code text-code;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   background: var(--color-hover);
   color: var(--color-on-secondary);
 }
 pre {
+  border-radius: var(--card-radius);
   padding: var(--space-16);
   overflow: auto;
   max-width: 100%;
@@ -180,8 +182,7 @@ pre code {
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4) var(--space-24);
-  border-bottom: var(--border-standard) solid var(--color-border);
+  gap: var(--space-4) var(--space-16);
 }
 .tabs .action {
   padding-inline: 0;
@@ -193,17 +194,16 @@ pre code {
   box-shadow: inset 0 calc(-1 * var(--border-strong)) var(--color-text);
 }
 .segment {
-  gap: var(--space-4);
-  padding: var(--space-4);
-  background: var(--color-hover);
-  border-radius: var(--radius-md);
+  gap: 0;
+  border-radius: var(--action-radius);
 }
 .segment .action {
-  border-radius: var(--radius-sm);
+  border-radius: var(--action-radius);
+  color: var(--color-muted-text);
 }
 .segment [aria-pressed="true"] {
-  background: var(--color-surface);
-  box-shadow: inset 0 0 0 var(--border-interactive) var(--color-interactive-border);
+  background: var(--color-hover);
+  color: var(--color-text);
 }
 
 label,
@@ -215,9 +215,8 @@ select,
   min-width: 0;
   max-width: 100%;
   min-height: var(--target);
-  border: var(--border-interactive) solid var(--color-interactive-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border-radius: var(--action-radius);
+  background: var(--color-hover);
 }
 select {
   padding: var(--space-8) var(--space-12);
@@ -259,22 +258,18 @@ select {
   gap: var(--space-8);
   min-height: var(--target);
   padding: var(--space-8) var(--space-12);
-  border-radius: var(--radius-md);
+  color: var(--color-muted-text);
+  border-radius: var(--action-radius);
   cursor: pointer;
 }
-.choice::before {
-  content: "✓";
-  visibility: hidden;
-}
-.choice:has(:checked)::before {
-  visibility: visible;
-}
-.choice:hover,
-.choice:has(:checked) {
-  background: var(--color-hover);
+@media (hover: hover) {
+  .choice:hover {
+    background: var(--color-hover);
+  }
 }
 .choice:has(:checked) {
-  box-shadow: inset 0 0 0 var(--border-strong) var(--color-strong-border);
+  color: var(--color-on-primary);
+  background: var(--color-primary-action);
 }
 
 input[type="range"] {
@@ -308,16 +303,14 @@ input[type="range"]::-webkit-slider-thumb {
   height: var(--range-thumb);
   margin-top: calc((var(--range-track) - var(--range-thumb)) / 2);
   border-radius: var(--radius-full);
-  background: var(--color-surface);
-  border: var(--border-strong) solid var(--range-level);
+  background: var(--range-level);
 }
 input[type="range"]::-moz-range-thumb {
   box-sizing: border-box;
   width: var(--range-thumb);
   height: var(--range-thumb);
   border-radius: var(--radius-full);
-  background: var(--color-surface);
-  border: var(--border-strong) solid var(--range-level);
+  background: var(--range-level);
 }
 @media (forced-colors: active) {
   input[type="range"] {

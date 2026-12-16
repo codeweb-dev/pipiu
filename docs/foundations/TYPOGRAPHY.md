@@ -1,23 +1,21 @@
 # Typography
 
-Use Nunito for its open counters and rounded terminals. SF Pro Rounded is the design reference only. Never bundle Apple fonts. Use [Nunito](https://github.com/google/fonts/blob/main/ofl/nunito/OFL.txt) and [IBM Plex Mono](https://github.com/google/fonts/blob/main/ofl/ibmplexmono/OFL.txt) under SIL OFL 1.1. Preserve the copyright and license files with each family when distributing. The Phase 2 sheet uses system fallbacks. The [component sheet](../components/review.html) includes Latin webfonts with the [Nunito](../components/fonts/Nunito-OFL.txt) and [IBM Plex Mono](../components/fonts/IBMPlexMono-OFL.txt) notices.
+Use [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) for all interface text. Self-host the unmodified [Latin variable WOFF2](https://fonts.gstatic.com/s/googlesansflex/v28/t5svIQcYNIWbFgDgAAzZ34auoVyXkJCOvoOmPWNbN5hF8Ju1x5Vwd0N3l9sIcwowNJwGpVd4AZzz0v6lJ4qFXNZhGjLvDSkV4W6GGn9Q3I8i.woff2) from Google Fonts. Use regular (400), medium (500) and semibold (600). Keep the original vector wordmark. Only code uses IBM Plex Mono. Ship both [font notices](../LICENSING.md#fonts).
 
-| Token | Family | Size px | Weight | Line px | Tracking px |
-| --- | --- | ---: | ---: | ---: | ---: |
-| display | Nunito | 56 | 900 | 60 | -1.2 |
-| displayCompact | Nunito | 36 | 900 | 40 | -0.6 |
-| h1 | Nunito | 36 | 800 | 44 | -0.6 |
-| h2 | Nunito | 28 | 800 | 36 | -0.4 |
-| h3 | Nunito | 24 | 800 | 32 | -0.2 |
-| h4 | Nunito | 20 | 700 | 28 | 0 |
-| bodyLarge | Nunito | 18 | 400 | 28 | 0 |
-| bodyMedium | Nunito | 16 | 400 | 24 | 0 |
-| bodySmall | Nunito | 14 | 400 | 20 | 0 |
-| button | Nunito | 16 | 800 | 24 | 0 |
-| label | Nunito | 16 | 700 | 22 | 0 |
-| caption | Nunito | 12 | 600 | 16 | 0.2 |
-| code | IBM Plex Mono | 14 | 400 | 20 | 0 |
+| Role | Size px | Weight | Line px |
+| --- | ---: | ---: | ---: |
+| display | 20 | 600 | 28 |
+| displayCompact | 18 | 600 | 26 |
+| h1 | 22 | 600 | 30 |
+| h2 | 19 | 600 | 26 |
+| h3 | 17 | 600 | 24 |
+| h4 | 16 | 600 | 22 |
+| bodyLarge | 17 | 400 | 26 |
+| bodyMedium | 16 | 400 | 24 |
+| bodySmall | 14 | 400 | 20 |
+| button | 14 | 500 | 20 |
+| label | 14 | 500 | 20 |
+| caption | 13 | 400 | 18 |
+| code | 13 | 400 | 20 |
 
-Use displayCompact below 640px and display elsewhere for the tagline. Use h1–h4 for visible hierarchy while keeping document headings in logical order. BodyMedium is the reading default. Use bodyLarge for introductions, bodySmall for supporting copy and caption for short metadata. Keep buttons in sentence case and show units in labels.
-
-For web, divide size and tracking by 16 for rem and line height by size for unitless leading. Respect the user's root size. Fall back to ui-rounded, system-ui, sans-serif or ui-monospace, monospace for code. Keep code selectable with indentation intact. Wrap long names and allow local code scrolling. Check “Notification”, “Toggle Off”, 0/O, 1/l and punctuation in both font stacks at 200% zoom. The [proof](review.html) uses local fonts and can show fallbacks.
+Keep natural spacing. Convert sizes to rem against 16px and use unitless leading. Keep the tagline at paragraph scale. Let it break after “sounds.” when space is tight. Keep code selectable and scroll long lines inside the snippet. Check the [specimens](review.html) at twice the default text size.

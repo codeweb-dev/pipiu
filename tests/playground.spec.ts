@@ -11,6 +11,26 @@ async function wav(page: Page, name: string, id: string) {
   return readFile(await download.path())
 }
 
+test("sampler pitch updates playback, the example and the WAV without changing saved edits", async ({
+  page,
+}) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: "Play Heart" }).click()
+  const original = await wav(page, "Download WAV", "heart")
+  await page.getByRole("button", { name: "Lower" }).click()
+  await expect(page.locator(".selection [role=status]")).toHaveText("Finished")
+  await expect(page.locator(".integration pre")).toContainText(
+    'await pipiu.play("heart", { pitch: 0.75 })',
+  )
+  await expect(page.getByRole("link", { name: "Save WAV" })).toHaveCount(0)
+  const lower = await wav(page, "Download WAV", "heart")
+  expect(lower.length).toBe(original.length)
+  expect(lower.equals(original)).toBe(false)
+  await page.locator(".intro").getByRole("link", { name: "Playground" }).click()
+  await expect(page.getByRole("combobox", { name: "Sound" })).toHaveValue("heart")
+  await expect(page.getByRole("slider", { name: "Pitch" })).toHaveValue("1")
+})
+
 test("all default WAVs decode and edited export remains deterministic and independent of gain", async ({
   page,
 }) => {
@@ -226,7 +246,7 @@ test("invalid persisted settings, denied clipboard and failed offline rendering 
   })
   await page.getByRole("slider", { name: "Duration" }).press("End")
   await page.getByRole("button", { name: "Download WAV", exact: true }).click()
-  await expect(page.getByText("WAV export failed. Try Download WAV again.")).toBeVisible()
+  await expect(page.getByText("Couldn’t create the WAV. Try again.")).toBeVisible()
   await page.evaluate(() => window.dispatchEvent(new Event("restore-render")))
   const data = await wav(page, "Download WAV", "success")
   expect(data.readUInt32LE(40)).toBe(44100 * 2)

@@ -4,7 +4,7 @@ const icons = {
  right:'M4 12h16m-7-7 7 7-7 7',
  play:'M7 5Q7 3 9 4L21 11Q22 12 21 13L9 20Q7 21 7 19Z', pause:'M7 5v14m10-14v14',
  volume:'M3 9h4l6-5v16l-6-5H3zM16 9q3 3 0 6m3-9q6 6 0 12', muted:'M3 9h4l6-5v16l-6-5H3zM17 10l5 5m0-5-5 5',
- moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',arrow:'M6 18 18 6M7 6h11v11',
+ arrow:'M6 18 18 6M7 6h11v11',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6', close:'M6 6l12 12M6 18 18 6',
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  compact:'M3 4h18M3 9h18M3 14h18M3 19h18',list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
@@ -30,29 +30,16 @@ const byId = id => catalog.find(s=>s.id===id)
 const cards=$('#cards'), editor=$('#editor'), query=$('#query'), category=$('#category')
 const modes=['grid','compact','list']
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
-let active=null, frame, muted=false, activated=false, sound=byId('bubble'), overrides={}
-const isDark=()=>document.documentElement.dataset.theme==='dark'
+let active=null, frame, muted=false, sound=byId('bubble'), overrides={}
 function bird(pose){
  const art=pose==='happy'?new Image():artwork[pose].content.firstElementChild.cloneNode(true)
  art.classList.add('bird')
  art.setAttribute('aria-hidden','true')
- if(pose==='happy'){art.alt='';art.src='../foundations/brand/happy'+(isDark()?'-dark':'')+'.svg'}
+ if(pose==='happy'){art.alt='';art.src='../foundations/brand/happy.svg'}
  else all('[id]',art).forEach(el=>el.id+='-'+(++part))
  return art
 }
 let part=0
-function theme(dark){
- document.body.classList.add('switching')
- document.documentElement.dataset.theme=dark?'dark':'light'
- if($('#dark'))$('#dark').checked=dark
- all('.theme').forEach(b=>b.setAttribute('aria-pressed',dark))
- all('img.brand').forEach(el=>el.src='../foundations/brand/'+(dark?'inverted':'wordmark')+'.svg')
- all('img.bird').forEach(el=>el.replaceWith(bird('happy')))
- document.body.getBoundingClientRect() // Finish the theme swap before restoring hover transitions.
- document.body.classList.remove('switching')
-}
-theme(matchMedia('(prefers-color-scheme: dark)').matches)
-all('.theme').forEach(b=>b.onclick=()=>theme(!isDark()))
 function range(parent,key,label,min,max,step,value,unit){
  const box=document.createElement('div')
  box.className='range'
@@ -67,7 +54,6 @@ function range(parent,key,label,min,max,step,value,unit){
   overrides[key]=input.valueAsNumber
   renderEdit()
  }
- if(key!=='monitorGain')input.onchange=audition
  updateRange(input)
 }
 function updateRange(input){
@@ -89,10 +75,6 @@ $('#shape').onchange=e=>{
  else delete overrides.waveform
  if(active===editor)stop()
  renderEdit()
- audition()
-}
-function audition(){
- if(activated&&!silent())play(editor,true)
 }
 function snippet(s,options={}){
  const extra=Object.entries(options).map(([k,v])=>k+': '+JSON.stringify(v))
@@ -187,6 +169,7 @@ $('#resetFilters').onclick=()=>{category.value=query.value='';expanded=true;quer
 function silent(){return muted||$('#monitorGain').valueAsNumber===0}
 function progress(node,fraction){
  const wave=$('.wave',node)
+ if(!wave)return
  wave.style.setProperty('--progress',fraction*100+'%')
  all('i',wave).forEach((bar,i)=>bar.classList.toggle('past',i<42*fraction))
 }
@@ -197,7 +180,7 @@ function stop(status='ready'){
 }
 function play(node,restart=false){
  if(silent())return state(node,'ready')
- if($('#blocked').checked){stop();activated=false;return state(node,'blocked')}
+ if($('#blocked').checked){stop();return state(node,'blocked')}
  if(active===node&&!restart&&node.dataset.state==='playing'){
   cancelAnimationFrame(frame)
   state(node,'paused')
@@ -206,7 +189,6 @@ function play(node,restart=false){
  const resume=active===node&&!restart&&node.dataset.state==='paused'
  if(!resume)stop()
  active=node
- activated=true
  const ms=node===editor?overrides.duration??sound.ms:byId(node.dataset.id).ms
  if(!resume)node.lengthMs=(node.closest('[data-restart]')||$('#actual').checked)?ms:3000
  const start=performance.now()-node.elapsed
@@ -230,7 +212,7 @@ function syncMute(){
 }
 all('.mute').forEach(b=>b.onclick=()=>{muted=!muted;syncMute()})
 $('#replay').onclick=()=>play(editor,true)
-$('#blocked').onchange=()=>{stop();activated=false;syncMute()}
+$('#blocked').onchange=()=>{stop();syncMute()}
 function message(result,key,text){
  result.innerHTML='<div class="notice">'+icon(key)+'<span></span></div>'
  $('span',result).textContent=text
@@ -263,7 +245,7 @@ async function copy(node,button){
 }
 function download(node,button){
  const result=$('.export',node)
- const snapshot=$('#snippet').textContent
+ const snapshot=node===editor?$('#snippet').textContent:node.dataset.pitch
  const failed=$('#fail').checked
  const selected=byId(node.dataset.id)
  const ms=node===editor?overrides.duration??selected.ms:selected.ms
@@ -273,7 +255,7 @@ function download(node,button){
  setTimeout(()=>{
   button.removeAttribute('aria-busy')
   button.removeAttribute('aria-disabled')
-  if(node===editor&&snapshot!==$('#snippet').textContent)return result.replaceChildren()
+  if(snapshot!==(node===editor?$('#snippet').textContent:node.dataset.pitch)||selected.id!==node.dataset.id)return result.replaceChildren()
   if(failed)message(result,'error','Export failed. Turn off “Fail WAV export” and retry Download WAV.')
   else message(result,'check',selected.name+' WAV ready · '+ms+' ms (simulated)')
  },900)
@@ -319,11 +301,15 @@ button.addEventListener("click", async () => {
 
 const cue: SoundId = "success"
 button.addEventListener("click", () => pipiu.play(cue))`,
- `import { useSound } from "@pipiu/react"
+ `import { PipiuProvider, usePipiu } from "@pipiu/react"
 
 function SendButton() {
-  const play = useSound("send")
-  return <button onClick={() => play()}>Send</button>
+  const { play } = usePipiu()
+  return <button onClick={() => void play("send")}>Send</button>
+}
+
+export function App() {
+  return <PipiuProvider><SendButton /></PipiuProvider>
 }`
 ]
 const tabs=all('[role=tab]')
@@ -333,7 +319,6 @@ function tabSelect(index){
   tab.setAttribute('aria-selected',i===index)
   $('#code'+i).hidden=i!==index
  })
- $('#install pre').textContent='pnpm add pipiu'+(index===2?' @pipiu/react':'')
  all('#developer .result').forEach(el=>el.replaceChildren())
 }
 tabs.forEach((tab,i)=>{

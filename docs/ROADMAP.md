@@ -69,12 +69,21 @@ Implemented [24 original procedural presets](CATALOG.md), four per category. The
 
 **Approved by the owner on 2026-12-14.** Approval covers the production website, responsive layouts, sound library, React adapter, real audio integration and waveforms, branding implementation and reported validation.
 
-## [x] 9. Sound Playground and WAV export — owner review pending
+## [x] 9. Sound Playground and WAV export — approved and complete
 
 - The existing static Playground route supports all 24 presets, basic and advanced editing, original and customized audition, per-preset reset and storage, rendered waveforms, three code examples and WAV downloads. Library download actions use preset defaults. See [the audio API](ENGINE.md#offline-rendering-and-wav).
 - **Local exit evidence** — Formatting, lint, strict type checking, design sync, static export and ESM imports passed. The 42 unit checks include generated JavaScript, TypeScript and React examples checked against the built declarations. The 77 browser checks passed in Chromium, Firefox and WebKit, with four Chromium-only permutations skipped in the other engines.
 - Every default WAV decoded at both 44.1 and 48 kHz in each browser. The suite also checked edited export and PCM bounds, mute and listening-volume independence, pause and resume, corrupted settings, clipboard denial, failed render recovery, stale request cancellation and object URL cleanup.
-- Physical-device listening, downloads and assistive technology review remain release gates. Submit this phase for owner review before advancing.
+- Physical-device listening, downloads and assistive technology review remain release gates.
+
+**Approved by the owner on 2026-12-14.** Approval covers Playground, customization, transport, code examples and WAV export.
+
+## [x] 9.5. Website redesign — owner review pending
+
+- Lead Home with all 24 sounds, then a brief introduction and working pitch, code and WAV examples. Use a compact list in Sounds, preview above settings in Playground and a sidebar beside Docs. Use Google Sans Flex at 400, 500 and 600, a light canvas and original brand art. Preserve the 24 recipes, audio behavior, examples and exports.
+- Review the [updated proofs and screenshots](pages/README.md). Check clarity, control density, phone layouts and the revised sound descriptions.
+- Design sync, formatting, lint, strict types, 42 unit tests, the static build and ESM imports passed. Playwright passed 80 checks in Chromium, Firefox and WebKit, with four Chromium-specific permutations skipped elsewhere. The sampler test compares original and adjusted WAVs and verifies that the example follows the pitch while Playground retains its own settings. Layout checks cover 320, 390, 768, 1024 and 1440px at 100% and 200% root text size under both system appearance settings.
+- **Exit** — wait for owner approval of the redesigned website before starting Phase 10. Physical-device listening, browser zoom and assistive technology review remain release gates.
 
 ## [ ] 10. Developer documentation
 
@@ -83,7 +92,7 @@ Implemented [24 original procedural presets](CATALOG.md), four per category. The
 
 ## [ ] 11. Testing and accessibility review
 
-- Run unit, package and browser suites. Test all P1–P9 journeys, keyboard, screen reader, zoom, reduced motion, contrast and both themes. Review physical-device audio, download behavior and sustained playback resource use.
+- Run unit, package and browser suites. Test all P1–P9 journeys, keyboard, screen reader, zoom, reduced motion, contrast and a fixed light appearance. Review physical-device audio, download behavior and sustained playback resource use.
 - **Exit** — record browser/device versions, listening results and known limits. Resolve release-blocking defects, rerun affected tests and publish the tested compatibility matrix in docs.
 
 ## [ ] 12. Package publication and deployment

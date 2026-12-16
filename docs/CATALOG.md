@@ -12,57 +12,57 @@ Every preset supports volume 0–1, pitch 0.5–2, duration 40–1000 ms, sine o
 
 ### [Interaction](../packages/core/src/presets/interaction.ts)
 
-| Name and ID     | Description                        |  ms | Gain | ADSR                | Design                                                                                                  |
-| --------------- | ---------------------------------- | --: | ---: | ------------------- | ------------------------------------------------------------------------------------------------------- |
-| Click · `click` | Soft triangle tick over a low sine |  65 | 0.39 | 3 / 17 / 0.24 / 45  | Lighten the low body so the filtered triangle and 14 ms fleck of air can define the tick.               |
-| Tap · `tap`     | Muted falling knock                |  85 | 0.45 | 4 / 23 / 0.28 / 58  | Drop from 380 to 190 Hz under a brief wooden overtone and low breath.                                   |
-| Hover · `hover` | Airy filtered whisper              |  55 | 0.37 | 10 / 13 / 0.34 / 32 | Fade a 655–832 Hz pip into a narrow breath. Keep it the quietest cue.                                   |
-| Pop · `pop`     | Rounded upward pitch scoop         | 110 | 0.54 | 8 / 30 / 0.38 / 72  | Dip to 217 Hz before jumping to 538. A short low pulse and delayed triangle give the scoop some weight. |
+| Name and ID     | Description                       |  ms | Gain | ADSR                | Design                                                                                                  |
+| --------------- | --------------------------------- | --: | ---: | ------------------- | ------------------------------------------------------------------------------------------------------- |
+| Click · `click` | A soft tick with a low undertone  |  65 | 0.39 | 3 / 17 / 0.24 / 45  | Lighten the low body so the filtered triangle and 14 ms fleck of air can define the tick.               |
+| Tap · `tap`     | A muted knock that drops in pitch |  85 | 0.45 | 4 / 23 / 0.28 / 58  | Drop from 380 to 190 Hz under a brief wooden overtone and low breath.                                   |
+| Hover · `hover` | A brief, airy whisper             |  55 | 0.37 | 10 / 13 / 0.34 / 32 | Fade a 655–832 Hz pip into a narrow breath. Keep it the quietest cue.                                   |
+| Pop · `pop`     | A quick pop that rises in pitch   | 110 | 0.54 | 8 / 30 / 0.38 / 72  | Dip to 217 Hz before jumping to 538. A short low pulse and delayed triangle give the scoop some weight. |
 
 ### [Feedback](../packages/core/src/presets/feedback.ts)
 
-| Name and ID           | Description                     |  ms | Gain | ADSR                 | Design                                                                                       |
-| --------------------- | ------------------------------- | --: | ---: | -------------------- | -------------------------------------------------------------------------------------------- |
-| Success · `success`   | Two warm notes rising a third   | 260 | 0.79 | 10 / 42 / 0.55 / 124 | Slide into 494 then 622 Hz. Overlap the major third and tuck a 311 Hz tone under the answer. |
-| Error · `error`       | Low paired knocks settling down | 190 | 0.66 | 9 / 38 / 0.37 / 88   | Two rounded drops with lower emphasis on the second and a damped triangle for definition.    |
-| Warning · `warning`   | Two evenly spaced hollow pulses | 210 | 0.57 | 13 / 20 / 0.44 / 60  | Repeat a single hollow bend 105 ms apart. Soften the third partial to avoid a hard edge.     |
-| Complete · `complete` | Three notes resolving softly    | 340 | 0.88 | 14 / 49 / 0.59 / 154 | Overlap 370, 466 and 554 Hz. Let a low octave support the final fifth.                       |
+| Name and ID           | Description                      |  ms | Gain | ADSR                 | Design                                                                                       |
+| --------------------- | -------------------------------- | --: | ---: | -------------------- | -------------------------------------------------------------------------------------------- |
+| Success · `success`   | Two warm notes, a third apart    | 260 | 0.79 | 10 / 42 / 0.55 / 124 | Slide into 494 then 622 Hz. Overlap the major third and tuck a 311 Hz tone under the answer. |
+| Error · `error`       | Two knocks that fall in pitch    | 190 | 0.66 | 9 / 38 / 0.37 / 88   | Two rounded drops with lower emphasis on the second and a damped triangle for definition.    |
+| Warning · `warning`   | Two hollow pulses, evenly spaced | 210 | 0.57 | 13 / 20 / 0.44 / 60  | Repeat a single hollow bend 105 ms apart. Soften the third partial to avoid a hard edge.     |
+| Complete · `complete` | Three notes with a soft finish   | 340 | 0.88 | 14 / 49 / 0.59 / 154 | Overlap 370, 466 and 554 Hz. Let a low octave support the final fifth.                       |
 
 ### [Navigation](../packages/core/src/presets/navigation.ts)
 
-| Name and ID     | Description                               |  ms | Gain | ADSR                | Design                                                                                    |
-| --------------- | ----------------------------------------- | --: | ---: | ------------------- | ----------------------------------------------------------------------------------------- |
-| Open · `open`   | Widening upward sine glide                | 155 | 0.58 | 32 / 35 / 0.65 / 88 | Spread two rising contours into a 2.15 kHz low-passed breath. Pull back the leading sine. |
-| Close · `close` | Short downward glide into silence         | 135 | 0.57 | 14 / 34 / 0.4 / 87  | Bring the 468 Hz glide down to 183, letting filtered noise fade first.                    |
-| Back · `back`   | Low answering pluck with a short pickup   | 125 | 0.57 | 5 / 24 / 0.4 / 72   | Lead with a quick pickup, then bend the doubled pluck down and settle at 311 Hz.          |
-| Swipe · `swipe` | Filtered noise arc with a soft tonal tail | 145 | 0.67 | 38 / 20 / 0.64 / 87 | Cross two bands of air. Delay the soft 390 Hz landing until the arc is underway.          |
+| Name and ID     | Description                       |  ms | Gain | ADSR                | Design                                                                                    |
+| --------------- | --------------------------------- | --: | ---: | ------------------- | ----------------------------------------------------------------------------------------- |
+| Open · `open`   | A smooth glide up in pitch        | 155 | 0.58 | 32 / 35 / 0.65 / 88 | Spread two rising contours into a 2.15 kHz low-passed breath. Pull back the leading sine. |
+| Close · `close` | A short glide down to silence     | 135 | 0.57 | 14 / 34 / 0.4 / 87  | Bring the 468 Hz glide down to 183, letting filtered noise fade first.                    |
+| Back · `back`   | A low pluck after a quick lead-in | 125 | 0.57 | 5 / 24 / 0.4 / 72   | Lead with a quick pickup, then bend the doubled pluck down and settle at 311 Hz.          |
+| Swipe · `swipe` | A soft whoosh that ends on a note | 145 | 0.67 | 38 / 20 / 0.64 / 87 | Cross two bands of air. Delay the soft 390 Hz landing until the arc is underway.          |
 
 ### [Controls](../packages/core/src/presets/controls.ts)
 
-| Name and ID               | Description                       |  ms | Gain | ADSR               | Design                                                                                |
-| ------------------------- | --------------------------------- | --: | ---: | ------------------ | ------------------------------------------------------------------------------------- |
-| Toggle On · `toggle-on`   | Rising spring and tiny high tick  | 105 | 0.46 | 6 / 24 / 0.39 / 75 | Spring beyond 622 Hz and settle back. Place a filtered tick near the top.             |
-| Toggle Off · `toggle-off` | Falling spring and low tick       | 100 | 0.45 | 6 / 22 / 0.35 / 72 | Mirror the spring toward 345 Hz, with a lower tick at almost the same level.          |
-| Select · `select`         | Centered bell with faint overtone |  90 | 0.39 | 5 / 26 / 0.34 / 59 | Round into 740 Hz. Keep the slightly stretched octave short and faint for repeat use. |
-| Deselect · `deselect`     | Damped lower bell                 |  80 | 0.41 | 4 / 17 / 0.27 / 59 | Shorten the decay and damp the lower bell with a trace of air.                        |
+| Name and ID               | Description                        |  ms | Gain | ADSR               | Design                                                                                |
+| ------------------------- | ---------------------------------- | --: | ---: | ------------------ | ------------------------------------------------------------------------------------- |
+| Toggle On · `toggle-on`   | A springy rise and a high tick     | 105 | 0.46 | 6 / 24 / 0.39 / 75 | Spring beyond 622 Hz and settle back. Place a filtered tick near the top.             |
+| Toggle Off · `toggle-off` | A springy drop and a low tick      | 100 | 0.45 | 6 / 22 / 0.35 / 72 | Mirror the spring toward 345 Hz, with a lower tick at almost the same level.          |
+| Select · `select`         | A clear bell with a faint overtone |  90 | 0.39 | 5 / 26 / 0.34 / 59 | Round into 740 Hz. Keep the slightly stretched octave short and faint for repeat use. |
+| Deselect · `deselect`     | A low, muted bell                  |  80 | 0.41 | 4 / 17 / 0.27 / 59 | Shorten the decay and damp the lower bell with a trace of air.                        |
 
 ### [Delight](../packages/core/src/presets/delight.ts)
 
-| Name and ID                 | Description                                |  ms | Gain | ADSR                | Design                                                                                                         |
-| --------------------------- | ------------------------------------------ | --: | ---: | ------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Sparkle · `sparkle`         | Three staggered delicate partials          | 310 | 0.77 | 9 / 44 / 0.44 / 147 | Stagger 622, 932 and 831 Hz. Two brief upper glints and a late 415 Hz landing soften the turn.                 |
-| Bubble · `bubble`           | Sine droplet bending up then back          | 150 | 0.59 | 17 / 38 / 0.59 / 95 | Dip to 278 Hz, swell to 815 and curl down to 614. Ease the upper glint and let the body ring alone at the end. |
-| Heart · `heart`             | Two soft bass pulses of unequal strength   | 245 | 0.79 | 14 / 31 / 0.41 / 88 | Follow the stronger bass pulse with a lighter, longer one. Brief octaves help small speakers.                  |
-| Achievement · `achievement` | Ascending broken chord with a warm landing | 460 | 0.97 | 10 / 56 / 0.6 / 169 | Climb through 311, 466, 554 and 740 Hz with widening onset gaps and a low final octave.                        |
+| Name and ID                 | Description                       |  ms | Gain | ADSR                | Design                                                                                                         |
+| --------------------------- | --------------------------------- | --: | ---: | ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Sparkle · `sparkle`         | Three delicate chimes in sequence | 310 | 0.77 | 9 / 44 / 0.44 / 147 | Stagger 622, 932 and 831 Hz. Two brief upper glints and a late 415 Hz landing soften the turn.                 |
+| Bubble · `bubble`           | A droplet that rises and falls    | 150 | 0.59 | 17 / 38 / 0.59 / 95 | Dip to 278 Hz, swell to 815 and curl down to 614. Ease the upper glint and let the body ring alone at the end. |
+| Heart · `heart`             | Two soft, uneven beats            | 245 | 0.79 | 14 / 31 / 0.41 / 88 | Follow the stronger bass pulse with a lighter, longer one. Brief octaves help small speakers.                  |
+| Achievement · `achievement` | A rising chord with a warm finish | 460 | 0.97 | 10 / 56 / 0.6 / 169 | Climb through 311, 466, 554 and 740 Hz with widening onset gaps and a low final octave.                        |
 
 ### [Communication](../packages/core/src/presets/communication.ts)
 
-| Name and ID                   | Description                                |  ms | Gain | ADSR                 | Design                                                                                     |
-| ----------------------------- | ------------------------------------------ | --: | ---: | -------------------- | ------------------------------------------------------------------------------------------ |
-| Notification · `notification` | Single mellow chime with subtle modulation | 275 | 0.59 | 13 / 65 / 0.34 / 197 | Vary the chime by a few Hz around 554 after the attack. Let the upper partials fade early. |
-| Send · `send`                 | Quick lift into a breathy release          | 165 | 0.59 | 12 / 37 / 0.46 / 116 | Rake upward toward 931 Hz and leave a short tail of filtered air.                          |
-| Receive · `receive`           | Falling droplet with a cushioned stop      | 180 |  0.6 | 8 / 31 / 0.51 / 115  | Cushion the 776 Hz drop with a delayed low pulse, a soft triangle and a breath.            |
-| Message · `message`           | Two conversational notes a step apart      | 220 | 0.61 | 9 / 30 / 0.46 / 90   | Use a lower 415–466 Hz whole step and a small gap to separate this pair from Success.      |
+| Name and ID                   | Description                         |  ms | Gain | ADSR                 | Design                                                                                     |
+| ----------------------------- | ----------------------------------- | --: | ---: | -------------------- | ------------------------------------------------------------------------------------------ |
+| Notification · `notification` | A mellow chime with a slight wobble | 275 | 0.59 | 13 / 65 / 0.34 / 197 | Vary the chime by a few Hz around 554 after the attack. Let the upper partials fade early. |
+| Send · `send`                 | A quick rise with an airy finish    | 165 | 0.59 | 12 / 37 / 0.46 / 116 | Rake upward toward 931 Hz and leave a short tail of filtered air.                          |
+| Receive · `receive`           | A falling drop that lands softly    | 180 |  0.6 | 8 / 31 / 0.51 / 115  | Cushion the 776 Hz drop with a delayed low pulse, a soft triangle and a breath.            |
+| Message · `message`           | Two notes a step apart              | 220 | 0.61 | 9 / 30 / 0.46 / 90   | Use a lower 415–466 Hz whole step and a small gap to separate this pair from Success.      |
 
 ## Measured signals · 2026-12-14
 

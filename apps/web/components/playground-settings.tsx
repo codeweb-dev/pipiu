@@ -74,10 +74,6 @@ export function PlaygroundSettings({
           <RotateCcw aria-hidden="true" /> Reset
         </Button>
       </div>
-      <div>
-        <small>{sound.category}</small>
-        <p>{sound.description}</p>
-      </div>
       <div className="editor-fields">{basic.map(control)}</div>
       <details>
         <summary>Advanced</summary>
@@ -105,20 +101,18 @@ export function PlaygroundSettings({
                     </option>
                   ))}
               </select>
-              <small id="waveform-help">
-                Changes the tone’s shape. Sine sounds softer. Triangle adds overtones.
-              </small>
+              <small id="waveform-help">Sine sounds softer. Triangle sounds brighter.</small>
             </div>
           )}
           {advanced.map(control)}
           <small>
-            Attack is the fade in. Decay settles to the sustain level. Release fades out. The timed
-            stages scale to fit each note.
+            Attack fades in. Decay lowers the volume to the sustain level. Release fades out. Each
+            note fits these stages into its duration.
           </small>
         </div>
       </details>
       <small>
-        Sound volume changes the code and WAV. Preview volume and mute affect listening here.
+        Sound volume changes your WAV and code. Use the speaker at the top to adjust previews.
       </small>
     </section>
   )

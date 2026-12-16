@@ -21,7 +21,9 @@ export function PreviewControls() {
     previous.current = path
     stop()
     if (!window.location.hash)
-      document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true })
+      document
+        .querySelector<HTMLElement>(path === "/" ? "main" : "main h1")
+        ?.focus({ preventScroll: true })
   }, [path, stop])
 
   useEffect(() => {
@@ -61,13 +63,13 @@ export function PreviewControls() {
         {muted || volume === 0 ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
       </IconButton>
       <div className="monitor">
-        <div className="between">
-          <label htmlFor={id}>Preview volume</label>
-          <span aria-hidden="true">{percent}%</span>
-        </div>
+        <label className="sr-only" htmlFor={id}>
+          Preview volume
+        </label>
         <input
           type="range"
           id={id}
+          title={"Preview volume " + percent + "%"}
           min={0}
           max={100}
           value={percent}
@@ -75,6 +77,7 @@ export function PreviewControls() {
           aria-valuetext={muted ? `${percent}% (muted)` : `${percent}%`}
           onChange={(event) => update(muted, event.currentTarget.valueAsNumber / 100)}
         />
+        <span aria-hidden="true">{percent}%</span>
       </div>
     </>
   )

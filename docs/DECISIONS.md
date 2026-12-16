@@ -13,24 +13,24 @@ Phase 1 records owner requirements and working recommendations separately. For c
 
 ## Working recommendations
 
-| ID  | Choice                                                                   | Trade-off                                                                                                   |
-| --- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| R01 | Static Next.js site, local search, four routes                           | A small catalog needs no service. Omit Collections until there is a defined use case.                       |
-| R02 | Separate monitor settings from sound settings                            | A quiet listening environment should not change the exported file. Label both controls explicitly.          |
-| R03 | One site preview at a time, bounded overlap for consumers                | Prevent accidental layering while comparing sounds. Rapid replacement needs fades.                          |
-| R04 | Precompute default peaks in a browser build step                         | Accurate waveforms without activating visitor audio. Adds a browser requirement to the site build pipeline. |
-| R05 | Use Nunito for public web typography and original lettering for the mark | Stable cross-platform proportions. Check license notices and small-size legibility in Phase 2.              |
-| R06 | Tune by ear with quantitative guardrails                                 | Durations, editor bounds and WAV format are proposals. Revisit them after the first listening pass.         |
+| ID  | Choice                                                                 | Trade-off                                                                                                   |
+| --- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| R01 | Static Next.js site, local search, four routes                         | A small catalog needs no service. Omit Collections until there is a defined use case.                       |
+| R02 | Separate monitor settings from sound settings                          | A quiet listening environment should not change the exported file. Label both controls explicitly.          |
+| R03 | One site preview at a time, bounded overlap for consumers              | Prevent accidental layering while comparing sounds. Rapid replacement needs fades.                          |
+| R04 | Precompute default peaks in a browser build step                       | Accurate waveforms without activating visitor audio. Adds a browser requirement to the site build pipeline. |
+| R05 | Use the original UI type direction and original lettering for the mark | Stable cross-platform proportions. Check license notices and small-size legibility in Phase 2.              |
+| R06 | Tune by ear with quantitative guardrails                               | Durations, editor bounds and WAV format are proposals. Revisit them after the first listening pass.         |
 
 ## Phase 2 decisions
 
-| ID  | Decision                                                                                                                        | Reason and consequence                                                                                                                             |
-| --- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D05 | Owner approved Pipiu, “Little sounds. Big feelings.”, custom lettering, Nunito and SF Pro Rounded as direction. Supersedes R05. | Preserve the board's character across platforms. Use original vector paths and IBM Plex Mono for code. Retain the OFL notices when bundling fonts. |
-| D06 | Ship the separate React adapter in v1.                                                                                          | Support React users from launch while keeping core framework independent. Include a packed React consumer in acceptance tests.                     |
-| D07 | Owner selected MIT as the code license direction.                                                                               | Confirm copyright and separate sound and brand terms before distribution. No license grant added here.                                             |
-| D08 | Use Figma and a framework-independent JSON source.                                                                              | Starter MCP quota interrupted file setup. Local SVGs, proofs and transfer instructions carry the review until canvas access returns.               |
-| D09 | Light first, monochrome feedback, strong edge on pressed secondary controls.                                                    | The normal dark edge fails against pressed fill. Strong ink preserves contrast. Pair statuses with shapes and text.                                |
+| ID  | Decision                                                                                                                      | Reason and consequence                                                                                                                             |
+| --- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D05 | Owner approved Pipiu, “Little sounds. Big feelings.”, custom lettering and the original rounded UI direction. Supersedes R05. | Preserve the board's character across platforms. Use original vector paths and IBM Plex Mono for code. Retain the OFL notices when bundling fonts. |
+| D06 | Ship the separate React adapter in v1.                                                                                        | Support React users from launch while keeping core framework independent. Include a packed React consumer in acceptance tests.                     |
+| D07 | Owner selected MIT as the code license direction.                                                                             | Confirm copyright and separate sound and brand terms before distribution. No license grant added here.                                             |
+| D08 | Use Figma and a framework-independent JSON source.                                                                            | Starter MCP quota interrupted file setup. Local SVGs, proofs and transfer instructions carry the review until canvas access returns.               |
+| D09 | Light first, monochrome feedback, strong edge on pressed secondary controls.                                                  | The normal dark edge fails against pressed fill. Strong ink preserves contrast. Pair statuses with shapes and text.                                |
 
 ## Phase 3 decisions
 
@@ -99,6 +99,18 @@ Phase 1 records owner requirements and working recommendations separately. For c
 **D38 · Recipe overrides.** Store validated differences from preset defaults per sound under a versioned browser key. Reset removes only that sound’s overrides. Invalid entries fall back to the catalog. The site keeps theme and listening settings in their existing storage keys.
 
 **D39 · Offline output.** Use the same scheduler for preview, waveform and export. The site generates mono 16-bit PCM at 44.1 kHz. The core also renders at 48 kHz. WAV encoding preserves recipe gain and bypasses the live master gain and voice fader. Default peaks come from the static cache. Edited peaks come from debounced renders, and an eight-buffer cache lets export reuse that audio. Keep the prepared download link available for browsers that require another gesture.
+
+## Phase 9.5 decisions
+
+**D40 · 2026-12-14.** The owner approved Phase 9 and requested a visual and copy review before Phase 10. Preserve the four routes, approved art, recipe data, scheduler, private React integration and WAV format. Rewrite the short descriptions in the shared catalog so search and the offline proof show the same words.
+
+**D41 · Typography and appearance.** Supersedes the UI type and appearance portions of D05, D09, D22 and D38. Use one self-hosted Google Sans Flex variable file at weights 400–700 and IBM Plex Mono for code. A fixed light canvas keeps the monochrome palette consistent. Ignore legacy appearance preferences. Retain independent preview settings and saved edits.
+
+**D42 · Sampler.** Refines D15 and D17. The [reference study](BRANDING.md#reference-study) informed the narrow content width, compact navigation and closely spaced pads. Put Browse sounds beside the sampler and link the selected preset directly to Playground. Keep 44px targets, visible focus and reduced motion. The [review](pages/README.md) awaits owner approval.
+
+**D43 · Sampler first.** Supersedes the six-pad layout in D17 and D42. The owner requested all 24 sounds above a paragraph-sized introduction. Use a 648px center column, short labels and the same action icons in Home and Sounds. Wider examples show pitch, WAV and JavaScript side by side. The comparison starts at Bubble and offers 0.75×, 1× and 1.25× pitch. Tapping a tile restores its original pitch. The Playground link carries the sound ID alone to protect saved edits.
+
+**D44 · Compact layouts.** Refines D15 and D41. Use Google Sans Flex at 400, 500 and 600 for the interface, with mono reserved for code. Keep 44px targets even when reducing whitespace. Default to rows for comparing sounds and retain the grid. Put the preview before settings for phone users. Collapse the Docs sidebar to a disclosure at narrow widths. See [desktop and mobile captures](pages/README.md#production-review). The redesign needs owner approval before Phase 10.
 
 ## Owner decisions still needed
 

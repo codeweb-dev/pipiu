@@ -18,6 +18,6 @@ Use the owner's monochrome board as the visual reference. These [editable SVG st
 | [Listening](brand/listening.svg) | Active audition | Rotate −10° around (120,110), close eyes into low curves, settle wings and feet, add a floating note |
 | [Success](brand/success.svg) | Completed action | Squeezed chevrons, lifted wings, open beak and a single four-point spark |
 
-Map body, cheeks and belly, feet and tongue, contours and band edge to mascotBody, mascotCheek, mascotDetail, mascotOutline and mascotEdge respectively. For dark surfaces follow [Happy on dark](brand/happy-dark.svg). Stroke the band with mascotEdge and use the same white for detached notes or spark on dark. Keep facial features charcoal. Omit scenery and shadows at small sizes.
+Map body, cheeks and belly, feet and tongue, contours and band edge to mascotBody, mascotCheek, mascotDetail, mascotOutline and mascotEdge respectively. Keep facial features charcoal. Omit scenery and shadows at small sizes.
 
 Maintain the artboard across poses to avoid layout shifts. Show a text result independently. Use empty alt for decoration and “Pipiu listening in headphones” if the illustration is itself the subject. See [logo sizes](../BRANDING.md) and [motion limits](MOTION.md).

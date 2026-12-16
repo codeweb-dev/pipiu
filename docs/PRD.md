@@ -2,13 +2,13 @@
 
 ## Outcome
 
-Let a developer add subtle feedback to an action and a designer export that same sound without opening an audio editor. A first-time visitor should be able to hear a featured sound in one deliberate action, without setup or sign-in.
+Let a developer add subtle feedback to an action and a designer export that same sound without opening an audio editor. A first-time visitor should be able to hear any sound in one deliberate action, without setup or sign-in.
 
 ## MVP journeys and acceptance criteria
 
 | ID | User journey | Pass condition |
 | --- | --- | --- |
-| P1 | Understand and try | The home page pairs the tagline and headphone bird with a plain description, featured previews, a short integration example and working links to Sounds, Playground, Docs and the verified GitHub repository. No sound on arrival. |
+| P1 | Understand and try | The home page pairs the tagline and headphone bird with a plain description, all 24 labeled previews above the introduction, a pitch comparison with matching JavaScript and WAV output and working links to Sounds, Playground, Docs and the verified GitHub repository. No sound on arrival. |
 | P2 | Find a cue | Sounds lists exactly the [24 approved names](SOUND_GUIDELINES.md) in six groups of four. Search matches names, IDs, descriptions and tags without case sensitivity. One category filter intersects the query. Clearing both restores all 24. Zero results offers a reset. |
 | P3 | Compare | Every item exposes its name, description, category, duration in ms, tags, distinct waveform, play, customize, copy and WAV actions. One click starts a short preview immediately. Another click restarts it from zero. A new cue replaces the old one. Playback shows a visible active state that clears on completion, interruption or failure. |
 | P4 | Customize | Customize opens the selected preset in Playground. Volume, pitch and duration are immediately available. Advanced exposes waveform and ADSR. Edits update the waveform silently and stop the previous preview. Play original compares against the preset. Pause holds position, Resume continues and Replay starts from zero. Each preset retains its validated browser-local overrides. Reset clears those overrides and preserves monitor settings. |
@@ -16,9 +16,9 @@ Let a developer add subtle feedback to an action and a designer export that same
 | P6 | Control listening | Shared volume and mute survive navigation and reload in the current browser. Muting fades active playback and suppresses new previews. Unmuting never replays missed cues. Monitor settings never change copied code or WAV data. |
 | P7 | Integrate | A fresh consumer can install the packed core, play a cue from a button and configure volume, mute and polyphony. Typed IDs reject typos. The initial release includes a separate React adapter with a working button example. Importing on the server creates no audio resources. |
 | P8 | Learn | Docs cover installation, quick start, catalog, configuration and units, JavaScript, TypeScript, React, accessibility, supported browsers, creating a custom variant, export and API return/error behavior. Examples are checked against release artifacts. |
-| P9 | Use inclusively | All journeys work by keyboard and touch in light and dark themes. At 320 CSS px and 200% zoom controls stay reachable. Reduced motion keeps status legible. With sound unavailable, search, docs and copying still work. |
+| P9 | Use inclusively | All journeys work by keyboard and touch on a fixed light canvas regardless of system appearance. At 320 CSS px and 200% zoom controls stay reachable. Reduced motion keeps status legible. With sound unavailable, search, docs and copying still work. |
 
-The [component review](components/README.md) and [four-page prototype](pages/README.md) illustrate these journeys with simulated previews and WAV outcomes. The owner approved the [24 production presets](CATALOG.md) in Phase 7 and the production site in Phase 8. Phase 9 adds editing, transport, current-configuration code and WAV downloads for P3–P5. P8 and publication examples remain Phase 10 scope. Physical-device and assistive technology testing remain release gates. Local verdicts, notes, sequences and comparisons are review tools outside MVP scope.
+The [component review](components/README.md) and [four-page prototype](pages/README.md) illustrate these journeys with simulated previews and WAV outcomes. The owner approved the [24 production presets](CATALOG.md) in Phase 7 and the production site in Phase 8. The owner approved Phase 9 editing, transport, code and WAV downloads. Phase 9.5 centers Home on a 648px sampler, with wider interactive examples. Use a list by default in Sounds, preview first in Playground and a reading column with topic navigation in Docs. Keep pitch comparisons separate from saved edits. Use Google Sans Flex for UI, monospace only for code, and preserve the wordmark and white bird. Require owner approval of desktop and mobile layouts before Phase 10. P8 and publication examples remain Phase 10 scope. Physical-device and assistive technology testing remain release gates. Local verdicts, notes, sequences and comparisons are review tools outside MVP scope.
 
 ## Boundaries
 

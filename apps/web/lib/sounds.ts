@@ -1,12 +1,18 @@
 import type { Preset, SoundId, SoundOptions } from "pipiu"
 
 export const playgroundHref = (id: SoundId) => `/playground/?sound=${id}`
-export const playCode = (id: SoundId) => `await pipiu.play("${id}")`
-export const buttonCode = (id: SoundId) => `import { pipiu } from "pipiu"
+export const playCode = (id: SoundId, pitch = 1) =>
+  `await pipiu.play("${id}"${pitch === 1 ? "" : `, { pitch: ${pitch} }`})`
+const onClick = `document.querySelector("#sound-button")
+  ?.addEventListener("click", play)`
 
-button.addEventListener("click", async () => {
-  ${playCode(id)}
-})`
+export const buttonCode = (id: SoundId, pitch = 1) => `import { pipiu } from "pipiu"
+
+async function play() {
+  ${playCode(id, pitch)}
+}
+
+${onClick}`
 
 export function integrationExamples(id: SoundId, options: SoundOptions) {
   const optionsCode = JSON.stringify(options, null, 2)
@@ -15,16 +21,18 @@ export function integrationExamples(id: SoundId, options: SoundOptions) {
   const inline = (indent: string) =>
     edited ? ", " + optionsCode.replaceAll("\n", "\n" + indent) : ""
   const handler = (call: string) => `
-const button = document.querySelector("#sound-button")
-button?.addEventListener("click", async () => {
-  const result = await pipiu.play(${call})
+async function play() {
+  const result =
+    await pipiu.play(${call})
   if (result.status === "started") {
     await result.playback.finished
   }
-})`
+}
+
+${onClick}`
   return {
     JavaScript: `import { pipiu } from "pipiu"
-${handler(preset + inline("  "))}`,
+${handler(preset + inline("    "))}`,
     TypeScript: `import { pipiu, type SoundId${edited ? ", type SoundOptions" : ""} } from "pipiu"
 
 const sound: SoundId = ${preset}

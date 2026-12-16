@@ -4,7 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useRef } from "react"
-import { ThemeToggle, ArrowUpRight } from "@pipiu/ui"
+import { ArrowUpRight } from "@pipiu/ui"
 import { usePipiu } from "@pipiu/react"
 import { PreviewControls } from "./monitor"
 
@@ -42,17 +42,7 @@ export function Header() {
         onNavigate={navigate}
       >
         <Image
-          className="light-art"
           src="/branding/wordmark.svg"
-          width={96}
-          height={41}
-          alt=""
-          loading="eager"
-          unoptimized
-        />
-        <Image
-          className="dark-art"
-          src="/branding/inverted.svg"
           width={96}
           height={41}
           alt=""
@@ -79,7 +69,6 @@ export function Header() {
         </a>
       </nav>
       <PreviewControls />
-      <ThemeToggle />
     </header>
   )
 }

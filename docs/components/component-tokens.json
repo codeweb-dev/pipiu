@@ -1,19 +1,23 @@
 {
+  "action": {
+    "radius": "radius.full"
+  },
   "card": {
+    "fill": "color.hover",
     "radius": "radius.xl",
-    "activeEdge": "theme.strongBorder",
-    "symbolSize": "space.40"
+    "activeEdge": "color.strongBorder",
+    "symbolSize": "space.32"
   },
   "player": {
     "buttonSize": "target",
     "peakHeight": "space.48",
     "compactHeight": "space.24",
-    "playhead": "theme.waveformActive"
+    "playhead": "color.waveformActive"
   },
   "range": {
     "track": "space.4",
-    "thumb": "space.20",
-    "remaining": "theme.interactiveBorder",
-    "level": "theme.text"
+    "thumb": "space.16",
+    "remaining": "color.rail",
+    "level": "color.text"
   }
 }

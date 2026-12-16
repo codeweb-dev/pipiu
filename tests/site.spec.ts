@@ -27,7 +27,9 @@ test("static deep links work with local fonts and no audio", async ({ page }) =>
     expect((await page.goto(route))?.status()).toBe(200)
     await expect(page.getByRole("heading", { level: 1 })).toContainText(heading)
     await expect(page.locator('[aria-current="page"]')).toHaveCount(1)
-    await expect(page.locator("body")).toHaveCSS("font-family", /Nunito/)
+    await expect(page.locator("body")).toHaveCSS("font-family", /Google Sans Flex/)
+    await expect(page.locator("h1")).toHaveCSS("font-weight", "600")
+    await expect(page.locator("header button").first()).toHaveCSS("font-family", /Google Sans Flex/)
     const code = page.locator("main code").first()
     if (await code.count()) await expect(code).toHaveCSS("font-family", /IBM Plex Mono/)
     expect(
@@ -38,26 +40,32 @@ test("static deep links work with local fonts and no audio", async ({ page }) =>
       }),
     ).toBe(2)
   }
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.goto("/404.html")
+  await expect(page.locator("main h1")).toHaveText("Page not found")
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)")
   expect(errors).toEqual([])
 })
 
-test("theme follows system until overridden and survives navigation", async ({
+test("light appearance and focus survive a dark system preference", async ({
   page,
   browserName,
 }) => {
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" })
+  await page.addInitScript(() => localStorage.setItem("pipiu-theme", "dark"))
   await page.goto("/")
-  const toggle = page.getByRole("button", { name: "Dark mode" })
-  await expect(toggle).toHaveAttribute("aria-pressed", "true")
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(0, 0, 0)")
-  await expect(page.locator('img[src="/branding/inverted.svg"]')).toBeVisible()
-  await expect(page.locator('img[src="/mascot/happy-dark.svg"]')).toBeVisible()
-  // Both SVG variants should be ready before a theme switch.
+  await expect(page.getByRole("button", { name: "Dark mode" })).toHaveCount(0)
+  const toggle = page.getByRole("button", { name: "Mute previews" })
   for (const image of await page.locator("img").all()) {
     await expect(image).toHaveJSProperty("complete", true)
     expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
   }
   await expect(toggle).toHaveCSS("transition-duration", "0s")
+  const bubble = page.getByRole("button", { name: "Play Bubble" })
+  await bubble.hover()
+  await expect(bubble).toHaveCSS("transform", "none")
+  await expect(bubble).toHaveCSS("font-weight", "500")
+  await expect(page.locator(".integration h2").first()).toHaveCSS("font-weight", "600")
   const macWebKit = process.platform === "darwin" && browserName === "webkit"
   await page.keyboard.press(macWebKit ? "Alt+Tab" : "Tab")
   await expect(page.getByText("Skip to content")).toBeFocused()
@@ -70,9 +78,7 @@ test("theme follows system until overridden and survives navigation", async ({
   await expect(page.locator('img[src="/mascot/happy.svg"]')).toBeVisible()
   await page.getByRole("link", { name: "Sounds", exact: true }).click()
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sound library")
-  await expect(toggle).toHaveAttribute("aria-pressed", "false")
-  await toggle.click()
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(0, 0, 0)")
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)")
 })
 
 test("layout tracks the approved grid", async ({ page }) => {
@@ -88,6 +94,10 @@ test("layout tracks the approved grid", async ({ page }) => {
       "width",
       Math.min(grid.max, width - 2 * grid.margin) + "px",
     )
+    await expect(page.locator(".pads")).toHaveCSS(
+      "width",
+      Math.min(grid.reading, grid.max, width - 2 * grid.margin) + "px",
+    )
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   }
 })
@@ -99,8 +109,8 @@ test("all approved SVGs decode unchanged and fonts retain their notices", async 
   await page.goto("/")
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/branding/favicon.svg")
   for (const [folder, files] of Object.entries({
-    branding: ["wordmark", "inverted", "profile", "lockup", "favicon"],
-    mascot: ["happy", "happy-dark", "listening", "success"],
+    branding: ["wordmark", "profile", "lockup", "favicon"],
+    mascot: ["happy", "listening", "success"],
   })) {
     for (const name of files) {
       const path = `/${folder}/${name}.svg`
@@ -113,7 +123,7 @@ test("all approved SVGs decode unchanged and fonts retain their notices", async 
       }, path)
     }
   }
-  for (const font of ["Nunito", "IBMPlexMono"]) {
+  for (const font of ["GoogleSansFlex", "IBMPlexMono"]) {
     for (const suffix of [".woff2", "-OFL.txt"]) {
       const file = font + suffix
       expect(await (await request.get("/fonts/" + file)).body()).toEqual(

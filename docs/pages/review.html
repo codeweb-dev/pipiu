@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,27 +20,33 @@
  </nav>
  <button class="icon mute" aria-label="Mute previews" title="Mute previews" aria-pressed="false" data-icon="volume"></button>
  <div id="monitor"></div>
- <button class="icon theme" aria-label="Dark mode" title="Dark mode" aria-pressed="false" data-icon="moon"></button>
 </header>
 <main id="main" tabindex="-1">
  <div id="playStatus" role="status" class="sr"></div>
  <div id="home" hidden>
+  <div id="pads" data-restart aria-label="Sound sampler" aria-describedby="selection" role="group"></div>
+  <div class="selection"><span id="selection">Click any sound to hear it.</span> <span id="samplerState"></span></div>
   <div class="intro">
+   <div class="illustration" aria-hidden="true"><div id="mascot"></div></div>
    <div>
-    <h1 tabindex="-1">Little sounds.<br>Big feelings.</h1>
-    <p>24 customizable UI sounds for your app. Copy the code or export a WAV.</p>
-    <div class="row"><a class="primary cta" href="#sounds">Browse sounds <span data-icon="right"></span></a><a class="cta secondary" href="#playground">Open playground</a></div>
+    <h1 tabindex="-1">Little sounds. <span>Big feelings.</span></h1>
+    <p>Pipiu is a collection of 24 sounds for your app. Give a switch a soft click or a message a little chime.</p>
+    <p>Tune it, then copy the code or download a WAV.</p>
+    <div class="row"><a class="primary cta" href="#sounds">Browse sounds <span data-icon="right"></span></a><a class="secondary cta" id="tune" href="#playground/bubble"><span data-icon="sliders"></span>Playground</a></div>
    </div>
-   <div class="illustration" aria-hidden="true"><div class="signal"></div><div id="mascot"></div><div class="signal"></div></div>
   </div>
-  <div class="between"><h2>Sound sampler</h2><small>Silent prototype</small></div>
-  <div id="pads" data-restart aria-label="Featured sounds" role="group"></div>
-  <div class="between selection"><div class="row"><span id="selection"></span><small id="samplerState"></small></div><a id="tune" href="#playground/bubble"><span data-icon="sliders"></span>Customize Bubble</a></div>
   <section class="integration">
-   <div><h2>Add it to a button</h2><p>Choose a sound above to update the example. Play it when someone clicks the button.</p><a href="#docs">Read the docs <span data-icon="right"></span></a></div>
+   <div class="panel" id="demo">
+    <h2></h2>
+    <div class="row"><button value="0.75">Lower</button><button value="1">Original</button><button value="1.25">Higher</button></div>
+    <small></small>
+    <button class="primary download"><span data-icon="download"></span>Download WAV</button>
+    <div class="result export" role="status"></div>
+   </div>
    <div class="panel" id="example">
-    <div class="between"><strong>JavaScript · Proposed API</strong><button class="secondary copy"><span data-icon="copy"></span>Copy code</button></div>
+    <div class="between"><h2>Play it on click</h2><button class="icon copy" aria-label="Copy code" data-icon="copy"></button></div>
     <pre tabindex="0" aria-label="Button example"></pre><div class="result" role="status"></div>
+    <a href="#docs/quick">Read the docs <span data-icon="right"></span></a>
    </div>
   </section>
  </div>
@@ -48,13 +54,13 @@
  <div id="sounds" hidden>
   <div class="between page-title">
    <h1 tabindex="-1">Sound library</h1>
-   <div class="search row"><label for="query"><span data-icon="search"></span> Search</label><input type="search" id="query" aria-label="Search sounds" placeholder="Name, description or tag"><button class="icon" aria-label="Clear search" data-icon="close" id="clear" hidden></button></div>
+   <div class="search row"><label for="query"><span data-icon="search"></span></label><input type="search" id="query" aria-label="Search sounds" placeholder="Search sounds"><button class="icon" aria-label="Clear search" data-icon="close" id="clear" hidden></button></div>
   </div>
   <fieldset id="filters"><legend class="sr">Category</legend><div class="row" id="chips"></div></fieldset>
   <label id="compactFilter" class="field">Category<select id="category"></select></label>
   <div class="between results"><strong role="status" id="count"></strong><small>Silent previews</small></div>
   <h2 class="sr">Sounds</h2>
-  <div class="grid compact" id="cards" data-restart></div>
+  <div class="grid list" id="cards" data-restart></div>
   <div id="empty" class="panel" hidden><h2>No matching sounds</h2><p>Try a shorter search or clear the category.</p><div><button class="outline" id="resetFilters">Clear filters</button></div></div>
  </div>
 
@@ -81,7 +87,7 @@
     <div class="between"><h2>Preview</h2><span id="time" class="meta"></span></div>
     <div class="transport"><button class="play primary" data-icon="play"></button><div class="wave" aria-hidden="true"></div><button class="icon" id="replay" data-icon="reset" title="Replay from start" aria-label="Replay from start"></button></div>
     <div class="between"><span class="status" role="status" id="editor-status"></span><label class="check"><input type="checkbox" id="actual">Use target timing</label></div>
-    <div class="between"><strong>Integration code</strong><small>Proposed API</small></div>
+    <div class="between"><strong>Use in your app</strong></div>
     <pre id="snippet" tabindex="0" aria-label="Current settings code"></pre>
     <div class="row"><button class="primary copy"><span data-icon="copy"></span>Copy code</button><button class="outline download"><span data-icon="download"></span>Download WAV</button></div>
     <div class="result" role="status"></div><div class="result export" role="status"></div>
@@ -92,20 +98,20 @@
  </div>
 
  <div id="docs" hidden>
-  <div class="page-title"><h1 tabindex="-1">Documentation</h1><p>Preview the proposed API. Package names and examples may change before release.</p></div>
   <div class="guide">
    <details id="contents"><summary aria-controls="topics">On this page</summary></details>
    <nav aria-label="Documentation" id="topics">
     <h2>Getting started</h2>
-    <a href="#docs/install">Installation</a><a href="#docs/quick">Quick start</a><a href="#docs/catalogue">Sound catalog</a>
+    <a href="#docs/install">Installation</a><a href="#docs/quick">Quick start</a><a href="#docs/catalogue">Choose a sound</a>
     <h2>Reference</h2>
-    <a href="#docs/options">Configuration</a><a href="#docs/variants">Custom sounds and WAV</a><a href="#docs/results">Playback results</a><a href="#docs/access">Accessibility and browsers</a>
+    <a href="#docs/options">Playback settings</a><a href="#docs/variants">Edit and export</a><a href="#docs/results">Playback results</a><a href="#docs/access">Accessibility</a>
    </nav>
    <div id="developer">
+    <div><h1 tabindex="-1">Documentation</h1><p>Start with a button that plays Bubble. Then swap in any of the 24 sounds.</p></div>
     <div class="panel" id="install">
      <div class="between"><h2 tabindex="-1">Installation</h2><button class="secondary copy"><span data-icon="copy"></span>Copy command</button></div>
-     <pre tabindex="0" aria-label="Installation command">pnpm add pipiu</pre><div class="result" role="status"></div>
-     <small>Example only. Selecting React below includes the adapter. The packages are still in development.</small>
+     <pre tabindex="0" aria-label="Installation command">pnpm install --frozen-lockfile</pre><div class="result" role="status"></div>
+     <small>Run this once in the Pipiu folder after you clone the project.</small>
     </div>
     <div id="quick">
      <h2 tabindex="-1">Quick start</h2>
@@ -117,13 +123,13 @@
      </div>
     </div>
     <div id="catalogue">
-     <h2 tabindex="-1">Sound catalog</h2>
+     <h2 tabindex="-1">Choose a sound</h2>
      <p>Use a lowercase ID such as <code>click</code>, <code>toggle-on</code> or <code>bubble</code>. Each sound card lets you copy the call with the correct ID.</p>
      <a href="#sounds">Explore all 24 sounds <span data-icon="right"></span></a>
     </div>
     <div id="options">
-     <h2 tabindex="-1">Configuration</h2>
-     <p>Set global preferences with <code>pipiu.configure()</code>. The proposed defaults are 0.4 volume, mute off and four simultaneous voices. The site limits previews to one at a time.</p>
+     <h2 tabindex="-1">Playback settings</h2>
+     <p>Set global preferences with <code>pipiu.configure()</code>. Playback starts unmuted at 40% volume. The site limits previews to one at a time.</p>
      <table><caption>Options for a single play call</caption><thead><tr><th scope="col">Option</th><th scope="col">Value</th></tr></thead>
       <tbody>
        <tr><th scope="row">volume</th><td>0–1 gain</td></tr><tr><th scope="row">pitch</th><td>0.5–2× the original pitch</td></tr>
@@ -132,15 +138,15 @@
       </tbody>
      </table>
     </div>
-    <div id="variants"><h2 tabindex="-1">Custom sounds and WAV</h2><p>Open Bubble in Playground. Lower Pitch to 0.8× and set Duration to 200 ms. Copy the updated call or try Download WAV. Both use the same sound settings, independent of preview volume.</p><a href="#playground/bubble">Customize Bubble <span data-icon="right"></span></a></div>
+    <div id="variants"><h2 tabindex="-1">Edit and export</h2><p>Open Bubble in Playground. Lower Pitch to 0.8× and set Duration to 200 ms. Copy the updated call or try Download WAV. Both use the same sound settings, independent of preview volume.</p><a href="#playground/bubble">Customize Bubble <span data-icon="right"></span></a></div>
     <div id="results"><h2 tabindex="-1">Playback results</h2><p>The play promise reports <code>started</code> when scheduled. If you receive <code>muted</code>, leave audio off. For <code>blocked</code>, offer a new Play button. For <code>unavailable</code>, keep visual feedback. Invalid IDs or options should raise an error before playback.</p></div>
-    <div id="access"><h2 tabindex="-1">Accessibility and browsers</h2><p>Pair sounds with visible feedback, such as “Message sent”. Offer mute, keep buttons keyboard accessible and respect reduced motion. Create audio only after a deliberate action. Browser support and mobile downloads still need testing.</p></div>
+    <div id="access"><h2 tabindex="-1">Accessibility</h2><p>Pair sounds with visible feedback, such as “Message sent”. Offer mute, keep buttons keyboard accessible and respect reduced motion. Create audio only after a deliberate action.</p></div>
    </div>
   </div>
  </div>
 </main>
 <footer>
- <div class="between"><details id="tests"><summary>Prototype settings</summary>
+ <div class="between"><a href="#sounds">Sound library</a><a href="#playground">Playground</a><a href="#docs">Documentation</a><details id="tests"><summary>Prototype settings</summary>
   <small>Silent previews and simulated WAV export. Copy uses your clipboard.</small>
   <div class="row">
    <label class="check"><input id="blocked" type="checkbox">Block playback</label>

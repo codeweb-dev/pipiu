@@ -10,13 +10,13 @@ import { playbackText, SoundCard } from "./sound"
 export function Library({ sounds }: { sounds: readonly Preset[] }) {
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState("")
-  const [list, setList] = useState(false)
+  const [list, setList] = useState(true)
   const search = useRef<HTMLInputElement>(null)
   const { play, preview, configuration, stop } = usePipiu()
   const categories = ["", ...new Set(sounds.map((sound) => sound.category))]
   const options = categories.map((value) => ({
     value,
-    label: `${value ? value : "All categories"} (${sounds.filter((sound) => !value || sound.category === value).length})`,
+    label: `${value ? value : "All"} (${sounds.filter((sound) => !value || sound.category === value).length})`,
   }))
   const matches = searchSounds(sounds, query, category)
 
@@ -40,18 +40,18 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
 
   return (
     <>
-      <div className="between page-title">
+      <div className="between page-title library-title">
         <h1 tabIndex={-1}>Sound library</h1>
         <div className="search row">
           <label htmlFor="query">
-            <Search aria-hidden="true" /> <span>Search</span>
+            <Search aria-hidden="true" />
           </label>
           <input
             id="query"
             ref={search}
             type="search"
             aria-label="Search sounds"
-            placeholder="Name, description or tag"
+            placeholder="Search sounds"
             value={query}
             onChange={(event) => updateFilters(event.currentTarget.value, category)}
           />
@@ -60,6 +60,24 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
               <X aria-hidden="true" />
             </IconButton>
           )}
+        </div>
+        <div className="segment" role="group" aria-label="Sound layout">
+          <IconButton
+            aria-label="Grid layout"
+            title="Grid layout"
+            aria-pressed={!list}
+            onClick={() => setList(false)}
+          >
+            <Grid2X2 aria-hidden="true" />
+          </IconButton>
+          <IconButton
+            aria-label="List layout"
+            title="List layout"
+            aria-pressed={list}
+            onClick={() => setList(true)}
+          >
+            <List aria-hidden="true" />
+          </IconButton>
         </div>
       </div>
       <fieldset className="filters">
@@ -93,31 +111,10 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
           ))}
         </select>
       </label>
-      <div className="between results">
-        <div className="row">
-          <strong role="status">
-            {matches.length} {matches.length === 1 ? "sound" : "sounds"}
-          </strong>
-        </div>
-        <div className="segment" role="group" aria-label="Sound layout">
-          <IconButton
-            aria-label="Grid layout"
-            title="Grid layout"
-            aria-pressed={!list}
-            onClick={() => setList(false)}
-          >
-            <Grid2X2 aria-hidden="true" />
-          </IconButton>
-          <IconButton
-            aria-label="List layout"
-            title="List layout"
-            aria-pressed={list}
-            onClick={() => setList(true)}
-          >
-            <List aria-hidden="true" />
-          </IconButton>
-        </div>
-      </div>
+      <strong className="sr-only" role="status">
+        {matches.length} {matches.length === 1 ? "sound" : "sounds"}
+      </strong>
+      <h2 className="sr-only">Sounds</h2>
       <div className={`sound-grid ${list ? "list" : ""}`}>
         {matches.map((sound) => {
           const current = preview?.id === sound.id ? preview : undefined
@@ -137,7 +134,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
       {matches.length === 0 && (
         <div className="panel">
           <h2>No matching sounds</h2>
-          <p>Try a shorter search or clear the category.</p>
+          <p>Try a shorter name or clear your filters.</p>
           <div>
             <Button variant="outline" onClick={() => clear("")}>
               Clear filters

@@ -9,10 +9,9 @@ base = here.parent / "foundations"
 tokens = json.loads((base / "tokens.json").read_text())
 aliases = json.loads((here / "component-tokens.json").read_text())
 css = []
-for mode, roles in tokens["theme"].items():
-    assert roles.keys() == tokens["theme"]["light"].keys()
-    values = "".join(f"--{k}:{tokens['neutral'][v]};" for k, v in roles.items())
-    css.append(f'[data-theme="{mode}"]{{color-scheme:{mode};{values}}}')
+roles = tokens["color"]
+values = "".join(f"--{k}:{tokens['neutral'][v]};" for k, v in roles.items())
+css.append(f':root{{color-scheme:only light;{values}}}')
 
 props = {"target": tokens["target"]}
 for section in ("radius", "border", "icon"):
@@ -21,23 +20,20 @@ props.update({f"s{v}": v for v in tokens["space"]})
 root = [f"--{k}:{v}px;" for k, v in props.items()]
 for group, items in aliases.items():
     for name, path in items.items():
-        key = path.replace("space.", "s").replace("theme.", "").replace(".", "-")
+        key = path.replace("space.", "s").replace("color.", "").replace(".", "-")
         assert key in props or key in roles, path
         root.append(f"--{group}-{name}:var(--{key});")
 for key, t in tokens["type"].items():
-    family = "ui-monospace,monospace" if key == "code" else "ui-rounded,system-ui,sans-serif"
+    family = "ui-monospace,monospace" if key == "code" else "system-ui,sans-serif"
     root.append(f"""--{key}:{t['weight']} {t['size']/16}rem/{t['lineHeight']/t['size']:.5g} "{t['family']}",{family};""")
     if t["letterSpacing"]:
         root.append(f"--{key}-tracking:{t['letterSpacing']/16}rem;")
 motion = tokens["motion"]
 root.extend(f"--time-{k}:{motion[k]}ms;" for k in ("press", "hover", "micro"))
 root.append(f"--scale:{motion['pressScale']};--ease:cubic-bezier({','.join(map(str,motion['easeOut']))});")
-shadow = tokens["elevation"]["floating"]
-root.append("--floating:" + " ".join(f"{shadow[k]}px" for k in ("x","y","blur","spread"))
-            + f" color-mix(in srgb,{shadow['color']} {shadow['opacity']*100}%,transparent);")
 css.append(":root{" + "".join(root) + "}")
-for grid, inset, gap in zip(tokens["layout"].values(), (16,20,24,24), (48,64,80,96)):
-    css.append(f"""@media(min-width:{grid['min']}px){{:root{{--margin:var(--s{grid['margin']});--cap:{grid['max']}px;--gutter:var(--s{grid['gutter']});--cols:{grid['columns']//4};--pad:var(--s{inset});--section:var(--s{gap});}}}}""")
+for grid, gap in zip(tokens["layout"].values(), (32,40,48,48)):
+    css.append(f"""@media(min-width:{grid['min']}px){{:root{{--margin:var(--s{grid['margin']});--cap:{grid['max']}px;--reading:{grid['reading']}px;--gutter:var(--s{grid['gutter']});--cols:{grid['columns']//4};--pad:var(--s16);--section:var(--s{gap});}}}}""")
 catalog = [line.strip("| ").split(" | ") for line in (here.parent / "SOUND_GUIDELINES.md").read_text().splitlines()
            if re.match(r"^\| \w+ \| [a-z-]+ \| \d+ \|", line)]
 assert len(catalog) == len({row[1] for row in catalog}) == 24

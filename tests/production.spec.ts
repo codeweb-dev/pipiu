@@ -7,7 +7,8 @@ test("sampler uses real sound, shares gain and stops on navigation", async ({ pa
   await probe(page)
   await page.goto("/")
   const pads = page.getByRole("group", { name: "Sound sampler" })
-  await expect(pads.getByRole("button")).toHaveCount(6)
+  await expect(pads.getByRole("button")).toHaveText(catalog.map((sound) => sound.name))
+  await expect(page.locator("#hint")).toContainText("Click any sound")
   expect(await page.evaluate(() => window.contexts.length)).toBe(0)
   await pads.getByRole("button", { name: "Play Success" }).press("Enter")
   await expect(page.locator(".integration pre")).toContainText('await pipiu.play("success")')
@@ -85,10 +86,11 @@ test("catalog data, search, category, layouts, empty reset and preset links", as
   await page.getByRole("button", { name: "Clear filters" }).click()
   await expect(search).toBeFocused()
   await expect(cards).toHaveCount(24)
-  await page.getByRole("button", { name: "List layout" }).click()
   await expect(page.locator(".sound-grid")).toHaveClass(/list/)
   await page.getByRole("button", { name: "Grid layout" }).press("Space")
   await expect(page.locator(".sound-grid")).not.toHaveClass(/list/)
+  await page.getByRole("button", { name: "List layout" }).click()
+  await expect(page.locator(".sound-grid")).toHaveClass(/list/)
   await search.fill("communication")
   await expect(cards).toHaveCount(4)
   await page.getByRole("link", { name: "Customize Send" }).click()
@@ -201,28 +203,19 @@ test("clipboard feedback, manual recovery, keyboard tabs and mobile menu", async
   await expect(page.getByText("Copied to clipboard.")).toBeHidden()
 })
 
-test("theme and preview preferences survive reload and invalid values recover", async ({
-  page,
-}) => {
+test("invalid preview preferences recover", async ({ page }) => {
   await page.addInitScript(() => {
-    if (localStorage.getItem("pipiu-theme") === null) localStorage.setItem("pipiu-theme", "garbage")
     localStorage.setItem("pipiu-preview", JSON.stringify({ volume: 8, muted: "false" }))
   })
   await page.goto("/")
-  const theme = page.getByRole("button", { name: "Dark mode" })
-  await expect(theme).toHaveAttribute("aria-pressed", "false")
   await expect(page.getByRole("slider")).toHaveValue("40")
   await expect(page.getByRole("button", { name: "Mute previews" })).toHaveAttribute(
     "aria-pressed",
     "false",
   )
-  await theme.click()
-  await page.reload()
-  await expect(theme).toHaveAttribute("aria-pressed", "true")
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
 })
 
-test("all routes fit the requested widths and enlarged root text in both themes", async ({
+test("all routes fit the requested widths and enlarged root text with either system appearance", async ({
   page,
 }) => {
   test.setTimeout(60_000)
@@ -231,7 +224,9 @@ test("all routes fit the requested widths and enlarged root text in both themes"
     for (const route of ["/", "/sounds/", "/playground/", "/docs/"]) {
       await page.goto(route, { waitUntil: "domcontentloaded", timeout: 15_000 })
       await page.locator("main h1").waitFor()
-      await expect(page.locator("body")).toHaveCSS("font-family", /Nunito/)
+      await expect(page.locator("body")).toHaveCSS("font-family", /Google Sans Flex/)
+      await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)")
+      await expect(page.locator("main")).not.toContainText(/phase \d|unpublished|proposed api/i)
       for (const size of [100, 200]) {
         await page.locator("html").evaluate((root, size) => {
           root.style.fontSize = size + "%"

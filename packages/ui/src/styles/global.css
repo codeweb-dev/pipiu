@@ -2,26 +2,20 @@
 @import "./components.css";
 
 @font-face {
-  font-family: Nunito;
-  src: url("/fonts/Nunito.woff2") format("woff2");
-  font-weight: 400 900;
-  font-display: optional;
+  font-family: "Google Sans Flex";
+  src: url("/fonts/GoogleSansFlex.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
 }
 @font-face {
   font-family: "IBM Plex Mono";
   src: url("/fonts/IBMPlexMono.woff2") format("woff2");
-  font-display: optional;
+  font-display: swap;
 }
 
 @layer base {
   :root {
-    color-scheme: light dark;
-  }
-  :root[data-theme="light"] {
-    color-scheme: light;
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
+    color-scheme: only light;
   }
   body {
     @apply font-body-medium text-body-medium bg-background text-text;
@@ -42,11 +36,4 @@
 .frame {
   width: min(var(--layout-max), 100% - 2 * var(--layout-margin));
   margin-inline: auto;
-}
-
-.theme-toggle[aria-pressed="true"] {
-  background: var(--color-hover);
-}
-.theme-toggle[aria-pressed="true"] svg {
-  fill: currentColor;
 }

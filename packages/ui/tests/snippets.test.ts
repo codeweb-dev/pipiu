@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url"
 import ts from "typescript"
 import { expect, test } from "vitest"
-import { integrationExamples } from "../../../apps/web/lib/sounds"
+import { buttonCode, integrationExamples } from "../../../apps/web/lib/sounds"
 
 test("generated default and edited snippets compile against the built workspace declarations", () => {
   const options: ts.CompilerOptions = {
@@ -21,6 +21,7 @@ test("generated default and edited snippets compile against the built workspace 
     {},
     { volume: 0.8, waveform: "triangle" as const, duration: 150 },
   ].entries()) {
+    files.set(web + "home" + index + ".js", buttonCode("bubble", index ? 0.75 : 1))
     const code = integrationExamples("bubble", edits)
     files.set(web + "fixture" + index + ".js", code.JavaScript)
     files.set(web + "typed" + index + ".ts", code.TypeScript)
