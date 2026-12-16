@@ -3,7 +3,16 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { usePipiu } from "@pipiu/react"
-import { ArrowRight, ArrowUpRight, Button, cn } from "@pipiu/ui"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  AudioLines,
+  Button,
+  Code2,
+  Lock,
+  MessageCircle,
+  cn,
+} from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { PipiuLogo } from "./pipiu-logo"
 
@@ -16,6 +25,7 @@ type FooterLink = {
 type FooterColumn = {
   id: string
   title: string
+  icon: typeof AudioLines
   links: readonly FooterLink[]
 }
 
@@ -23,6 +33,7 @@ const columns: readonly FooterColumn[] = [
   {
     id: "footer-sounds",
     title: "Sounds",
+    icon: AudioLines,
     links: [
       { label: "Sampler", href: "/" },
       { label: "Library", href: "/sounds/" },
@@ -33,6 +44,7 @@ const columns: readonly FooterColumn[] = [
   {
     id: "footer-developers",
     title: "Developers",
+    icon: Code2,
     links: [
       { label: "Docs", href: "/docs/" },
       { label: "Installation", href: "/docs/#install" },
@@ -43,6 +55,7 @@ const columns: readonly FooterColumn[] = [
   {
     id: "footer-connect",
     title: "Connect",
+    icon: MessageCircle,
     links: [
       { label: "GitHub", href: "https://github.com/codeweb-dev/pipiu", external: true },
       { label: "X", href: "https://x.com/a11endev", external: true },
@@ -51,6 +64,7 @@ const columns: readonly FooterColumn[] = [
   {
     id: "footer-legal",
     title: "Legal",
+    icon: Lock,
     links: [
       { label: "Terms", href: "/terms/" },
       { label: "Privacy", href: "/privacy/" },
@@ -116,62 +130,69 @@ export function SiteFooter() {
             aria-label="Footer"
             className="mt-10 grid grid-cols-2 items-start gap-x-8 gap-y-8 sm:grid-cols-4 sm:gap-x-6"
           >
-            {columns.map((column) => (
-              <div key={column.id} className="min-w-0">
-                <div id={column.id} className="font-semibold text-foreground">
-                  {column.title}
-                </div>
-                <ul aria-labelledby={column.id} className="mt-3 flex flex-col gap-2">
-                  {column.links.map((item) => {
-                    if (item.external) {
+            {columns.map((column) => {
+              const Icon = column.icon
+              return (
+                <div key={column.id} className="min-w-0">
+                  <div
+                    id={column.id}
+                    className="inline-flex items-center gap-2 font-semibold text-foreground"
+                  >
+                    <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <span>{column.title}</span>
+                  </div>
+                  <ul aria-labelledby={column.id} className="mt-3 flex flex-col gap-2">
+                    {column.links.map((item) => {
+                      if (item.external) {
+                        return (
+                          <li key={item.href}>
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onPointerEnter={onIconHover}
+                              onClick={(event) => playUi("click", event)}
+                              className="group inline-flex w-fit items-center gap-1 py-0.5 text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+                            >
+                              {item.label}
+                              <ArrowUpRight
+                                className="size-3 opacity-60 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          </li>
+                        )
+                      }
+
+                      const isCurrent =
+                        !item.href.includes("#") && cleanPath === item.href.replace(/\/$/, "")
+
                       return (
                         <li key={item.href}>
-                          <a
+                          <Link
                             href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            aria-current={isCurrent ? "page" : undefined}
+                            onNavigate={stop}
                             onPointerEnter={onIconHover}
-                            onClick={(event) => playUi("click", event)}
-                            className="group inline-flex w-fit items-center gap-1 py-0.5 text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+                            onClick={(event) => {
+                              if (!isCurrent) playUi("tap", event)
+                            }}
+                            className={cn(
+                              "inline-flex w-fit items-center py-0.5 no-underline transition-[color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
+                              isCurrent
+                                ? "text-foreground"
+                                : "text-muted-foreground hover:text-foreground",
+                            )}
                           >
                             {item.label}
-                            <ArrowUpRight
-                              className="size-3 opacity-60 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-                              aria-hidden="true"
-                            />
-                          </a>
+                          </Link>
                         </li>
                       )
-                    }
-
-                    const isCurrent =
-                      !item.href.includes("#") && cleanPath === item.href.replace(/\/$/, "")
-
-                    return (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          aria-current={isCurrent ? "page" : undefined}
-                          onNavigate={stop}
-                          onPointerEnter={onIconHover}
-                          onClick={(event) => {
-                            if (!isCurrent) playUi("tap", event)
-                          }}
-                          className={cn(
-                            "inline-flex w-fit items-center py-0.5 no-underline transition-[color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
-                            isCurrent
-                              ? "text-foreground"
-                              : "text-muted-foreground hover:text-foreground",
-                          )}
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            ))}
+                    })}
+                  </ul>
+                </div>
+              )
+            })}
           </nav>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted-foreground">

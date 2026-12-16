@@ -1,7 +1,17 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ArrowLeft, ArrowRight, ChevronDown, cn } from "@pipiu/ui"
+import {
+  ArrowLeft,
+  ArrowRight,
+  AudioLines,
+  ChevronDown,
+  Code2,
+  FolderOpen,
+  Sparkles,
+  Zap,
+  cn,
+} from "@pipiu/ui"
 import type { Preset } from "pipiu"
 import { useUiSound } from "../../hooks/use-ui-sound"
 import { docGroups, flatDocItems, resolveDocPageId, type DocPageId } from "./navigation"
@@ -10,6 +20,14 @@ import { FrameworkPage, type FrameworkPageId } from "./pages-frameworks"
 import { GettingStartedPage } from "./pages-getting-started"
 import { IconsPage, type IconsPageId } from "./pages-icons"
 import { ResourcePage, type ResourcePageId } from "./pages-resources"
+
+const docGroupIcons: Record<string, typeof Zap> = {
+  "getting-started": Zap,
+  frameworks: Code2,
+  audio: AudioLines,
+  "animated-icons": Sparkles,
+  resources: FolderOpen,
+}
 
 export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
   const [activeId, setActiveId] = useState<DocPageId>("introduction")
@@ -44,6 +62,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
     flatDocItems.findIndex((item) => item.id === activeId),
   )
   const currentMeta = flatDocItems[currentIndex] ?? flatDocItems[0]!
+  const ActiveGroupIcon = docGroupIcons[currentMeta.groupId] ?? FolderOpen
   const prevItem = currentIndex > 0 ? flatDocItems[currentIndex - 1] : undefined
   const nextItem =
     currentIndex < flatDocItems.length - 1 ? flatDocItems[currentIndex + 1] : undefined
@@ -53,37 +72,46 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
       <div className="docs-layout">
         <aside className="docs-sidebar sticky top-8 hidden md:block">
           <nav aria-label="Documentation" className="grid gap-5 pr-4">
-            {docGroups.map((group) => (
-              <div key={group.id} className="grid gap-1.5">
-                <div className="px-2.5 font-semibold text-foreground">{group.label}</div>
-                <ul className="grid gap-0.5">
-                  {group.items.map((item) => {
-                    const isCurrent = item.id === activeId
-                    return (
-                      <li key={item.id}>
-                        <a
-                          href={`#${item.id}`}
-                          aria-current={isCurrent ? "page" : undefined}
-                          onPointerEnter={onIconHover}
-                          onClick={(event) => {
-                            event.preventDefault()
-                            selectPage(item.id, event)
-                          }}
-                          className={cn(
-                            "flex min-h-9 items-center rounded-lg px-2.5 py-1.5 no-underline transition-[background-color,color] duration-150",
-                            isCurrent
-                              ? "bg-[#F3F3F3] font-semibold text-foreground"
-                              : "text-muted-foreground hover:bg-[#FAFAFA] hover:text-foreground",
-                          )}
-                        >
-                          {item.label}
-                        </a>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            ))}
+            {docGroups.map((group) => {
+              const GroupIcon = docGroupIcons[group.id] ?? FolderOpen
+              return (
+                <div key={group.id} className="grid gap-1.5">
+                  <div className="flex items-center gap-2 px-2.5 font-semibold text-foreground">
+                    <GroupIcon
+                      className="size-4 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <span>{group.label}</span>
+                  </div>
+                  <ul className="grid gap-0.5">
+                    {group.items.map((item) => {
+                      const isCurrent = item.id === activeId
+                      return (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            aria-current={isCurrent ? "page" : undefined}
+                            onPointerEnter={onIconHover}
+                            onClick={(event) => {
+                              event.preventDefault()
+                              selectPage(item.id, event)
+                            }}
+                            className={cn(
+                              "flex min-h-9 items-center rounded-lg px-2.5 py-1.5 no-underline transition-[background-color,color] duration-150",
+                              isCurrent
+                                ? "bg-[#F3F3F3] font-semibold text-foreground"
+                                : "text-muted-foreground hover:bg-[#FAFAFA] hover:text-foreground",
+                            )}
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              )
+            })}
           </nav>
         </aside>
 
@@ -99,9 +127,15 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
               }}
               className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-[#FAFAFA] px-4 py-2.5 text-left text-foreground"
             >
-              <span className="truncate">
-                <span className="text-muted-foreground">{currentMeta.groupLabel} / </span>
-                <span className="font-semibold text-foreground">{currentMeta.label}</span>
+              <span className="flex min-w-0 items-center gap-2 truncate">
+                <ActiveGroupIcon
+                  className="size-4 shrink-0 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <span className="truncate">
+                  <span className="text-muted-foreground">{currentMeta.groupLabel} / </span>
+                  <span className="font-semibold text-foreground">{currentMeta.label}</span>
+                </span>
               </span>
               <ChevronDown
                 className={cn(
@@ -117,36 +151,45 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                 aria-label="Documentation sections"
                 className="mt-2 grid gap-4 rounded-xl border border-black/[0.08] bg-background p-4"
               >
-                {docGroups.map((group) => (
-                  <div key={group.id} className="grid gap-1">
-                    <div className="px-2 font-semibold text-foreground">{group.label}</div>
-                    <ul className="grid gap-0.5">
-                      {group.items.map((item) => {
-                        const isCurrent = item.id === activeId
-                        return (
-                          <li key={item.id}>
-                            <a
-                              href={`#${item.id}`}
-                              aria-current={isCurrent ? "page" : undefined}
-                              onClick={(event) => {
-                                event.preventDefault()
-                                selectPage(item.id, event)
-                              }}
-                              className={cn(
-                                "flex min-h-9 items-center rounded-lg px-2 py-1.5 no-underline",
-                                isCurrent
-                                  ? "bg-[#F3F3F3] font-semibold text-foreground"
-                                  : "text-muted-foreground hover:text-foreground",
-                              )}
-                            >
-                              {item.label}
-                            </a>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </div>
-                ))}
+                {docGroups.map((group) => {
+                  const GroupIcon = docGroupIcons[group.id] ?? FolderOpen
+                  return (
+                    <div key={group.id} className="grid gap-1">
+                      <div className="flex items-center gap-2 px-2 font-semibold text-foreground">
+                        <GroupIcon
+                          className="size-4 shrink-0 text-muted-foreground"
+                          aria-hidden="true"
+                        />
+                        <span>{group.label}</span>
+                      </div>
+                      <ul className="grid gap-0.5">
+                        {group.items.map((item) => {
+                          const isCurrent = item.id === activeId
+                          return (
+                            <li key={item.id}>
+                              <a
+                                href={`#${item.id}`}
+                                aria-current={isCurrent ? "page" : undefined}
+                                onClick={(event) => {
+                                  event.preventDefault()
+                                  selectPage(item.id, event)
+                                }}
+                                className={cn(
+                                  "flex min-h-9 items-center rounded-lg px-2 py-1.5 no-underline",
+                                  isCurrent
+                                    ? "bg-[#F3F3F3] font-semibold text-foreground"
+                                    : "text-muted-foreground hover:text-foreground",
+                                )}
+                              >
+                                {item.label}
+                              </a>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  )
+                })}
               </nav>
             )}
           </div>
