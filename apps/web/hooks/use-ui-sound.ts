@@ -29,7 +29,7 @@ export type UiSoundKind = Extract<
 >
 
 const uiProfiles: Record<UiSoundKind, { volume: number; distance: number; intensity: number }> = {
-  hover: { volume: 0.34, distance: 0.22, intensity: 0.65 },
+  hover: { volume: 0.3, distance: 0.24, intensity: 0.62 },
   click: { volume: 0.46, distance: 0.18, intensity: 0.7 },
   tap: { volume: 0.48, distance: 0.18, intensity: 0.7 },
   open: { volume: 0.56, distance: 0.2, intensity: 0.75 },
@@ -45,9 +45,9 @@ const uiProfiles: Record<UiSoundKind, { volume: number; distance: number; intens
   error: { volume: 0.62, distance: 0.18, intensity: 0.75 },
 }
 
-const HOVER_COOLDOWN_MS = 130
-const SAME_TARGET_HOVER_COOLDOWN_MS = 260
-const POST_ACTION_HOVER_QUIET_MS = 180
+const HOVER_COOLDOWN_MS = 150
+const SAME_TARGET_HOVER_COOLDOWN_MS = 320
+const POST_ACTION_HOVER_QUIET_MS = 220
 const SAME_CUE_COOLDOWN_MS = 45
 
 let lastHoverAt = 0

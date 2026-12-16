@@ -90,7 +90,7 @@ export function SpatialPreview({
     top: 50,
   })
   const [resetSpin, setResetSpin] = useState(0)
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
   const dragRef = useRef<{
     pointerId: number
     startX: number
@@ -367,7 +367,6 @@ export function SpatialPreview({
               type="button"
               disabled={disabled}
               aria-pressed={active}
-              onPointerEnter={onIconHover}
               onClick={() => {
                 onChange(preset.coords)
                 emitPreview(preset.coords)

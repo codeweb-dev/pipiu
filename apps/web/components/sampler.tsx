@@ -328,7 +328,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                 type="button"
                 aria-label={`Play ${selected.name} waveform`}
                 data-state={selectedPreview?.state}
-                onPointerEnter={onIconHover}
                 onClick={(event) => audition(selected, { source: event })}
                 className="studio-wave flex min-h-10 min-w-0 flex-1 cursor-pointer items-center rounded-lg px-1.5 text-left transition-colors hover:bg-black/[0.02]"
               >
@@ -348,7 +347,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       variant="ghost"
                       className="size-9 rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
                       aria-label="Previous sound"
-                      onPointerEnter={onIconHover}
                       onClick={(event) => stepSound(-1, event)}
                     >
                       <ArrowLeft className="size-4" aria-hidden="true" />
@@ -363,7 +361,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       variant="ghost"
                       className="size-9 rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
                       aria-label="Next sound"
-                      onPointerEnter={onIconHover}
                       onClick={(event) => stepSound(1, event)}
                     >
                       <ArrowRight className="size-4" aria-hidden="true" />
@@ -387,7 +384,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       key={option.value}
                       type="button"
                       aria-pressed={active}
-                      onPointerEnter={onIconHover}
                       onClick={(event) =>
                         audition(selected, { pitch: option.value, source: event })
                       }
@@ -416,7 +412,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     ref={codeTriggerRef}
                     type="button"
                     aria-label={`Code snippet for ${selected.name}`}
-                    onPointerEnter={onIconHover}
                     className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-1 text-muted-foreground transition-[color,background-color,border-color,transform] duration-150 hover:border-black/[0.13] hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                   >
                     <Code2 className="size-3.5" aria-hidden="true" />

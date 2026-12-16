@@ -30,7 +30,7 @@ export function ErrorView({
 }) {
   const [playCount, setPlayCount] = useState(0)
   const { play, preview, configuration, stop } = usePipiu()
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
 
   const current = preview?.id === errorSound.id ? preview : undefined
   const isPlaying = current?.state === "playing"
@@ -55,7 +55,6 @@ export function ErrorView({
                 preview={current}
                 playId={playCount}
                 onPlay={audition}
-                onPointerEnter={onIconHover}
               />
               <div className="min-w-0">
                 <div className="font-semibold text-foreground">{errorSound.name}</div>
@@ -75,12 +74,7 @@ export function ErrorView({
           </div>
 
           <div className="mt-5 flex items-center gap-3 rounded-full border border-black/[0.07] bg-[#FAFAFA] p-1.5 pr-4">
-            <PlayButton
-              sound={errorSound}
-              preview={current}
-              onPlay={audition}
-              onPointerEnter={onIconHover}
-            />
+            <PlayButton sound={errorSound} preview={current} onPlay={audition} />
             <div className="min-w-0 flex-1">
               <Waveform
                 id={errorSound.id}
@@ -100,7 +94,6 @@ export function ErrorView({
               <>
                 <Button
                   className="group min-h-10 rounded-full px-5 transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
-                  onPointerEnter={onIconHover}
                   onClick={(event) => {
                     playUi("click", event)
                     onReset()
@@ -114,12 +107,7 @@ export function ErrorView({
                   variant="secondary"
                   className="group min-h-10 rounded-full border border-black/[0.06] bg-[#F3F3F3] px-5 text-foreground shadow-none transition-[background-color,border-color,transform] duration-150 hover:border-black/[0.1] hover:bg-[#EAEAEA] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
                 >
-                  <Link
-                    href="/"
-                    onNavigate={stop}
-                    onPointerEnter={onIconHover}
-                    onClick={(event) => playUi("tap", event)}
-                  >
+                  <Link href="/" onNavigate={stop} onClick={(event) => playUi("tap", event)}>
                     <ArrowLeft
                       className="size-4 text-muted-foreground transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none motion-reduce:group-hover:translate-none"
                       aria-hidden="true"
@@ -134,12 +122,7 @@ export function ErrorView({
                   asChild
                   className="group min-h-10 rounded-full px-5 transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
                 >
-                  <Link
-                    href="/"
-                    onNavigate={stop}
-                    onPointerEnter={onIconHover}
-                    onClick={(event) => playUi("tap", event)}
-                  >
+                  <Link href="/" onNavigate={stop} onClick={(event) => playUi("tap", event)}>
                     <ArrowLeft
                       className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
                       aria-hidden="true"
@@ -155,7 +138,6 @@ export function ErrorView({
                   <Link
                     href="/sounds/"
                     onNavigate={stop}
-                    onPointerEnter={onIconHover}
                     onClick={(event) => playUi("click", event)}
                   >
                     Browse sounds
@@ -179,7 +161,6 @@ export function ErrorView({
                   key={href}
                   href={href}
                   onNavigate={stop}
-                  onPointerEnter={onIconHover}
                   onClick={(event) => playUi("tap", event)}
                   className="inline-flex min-h-8 items-center rounded-full border border-black/[0.07] bg-background px-3 py-1 text-secondary-text no-underline transition-[border-color,color,transform] duration-150 hover:border-black/[0.15] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                 >

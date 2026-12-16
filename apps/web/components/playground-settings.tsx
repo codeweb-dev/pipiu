@@ -83,7 +83,7 @@ export function PlaygroundSettings({
 }) {
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [resetSpin, setResetSpin] = useState(0)
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
   const advancedTriggerRef = useRef<HTMLButtonElement>(null)
 
   const modifiedCount = Object.keys(options).length
@@ -234,7 +234,6 @@ export function PlaygroundSettings({
                       type="button"
                       disabled={!change}
                       aria-pressed={active}
-                      onPointerEnter={onIconHover}
                       onClick={(event) => {
                         const waveform = shapes.find((shape) => shape === item.id)
                         const { waveform: previous, ...rest } = options

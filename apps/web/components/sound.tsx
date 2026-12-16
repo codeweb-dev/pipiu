@@ -277,7 +277,6 @@ export function SoundCard({
                 )}
                 href={playgroundHref(sound.id)}
                 aria-label={`Customize ${sound.name}`}
-                onPointerEnter={onIconHover}
                 onClick={(event) => playUi("tap", event)}
               >
                 <SlidersHorizontal

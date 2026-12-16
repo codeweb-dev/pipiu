@@ -76,7 +76,7 @@ const columns: readonly FooterColumn[] = [
 export function SiteFooter() {
   const path = usePathname()
   const { preview, stop } = usePipiu()
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
 
   const cleanPath = path.replace(/\/$/, "")
   const isDocs = cleanPath === "/docs"
@@ -93,7 +93,6 @@ export function SiteFooter() {
                 href="/"
                 aria-label="Pipiu home"
                 onNavigate={stop}
-                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   if (path !== "/") playUi("tap", event)
                 }}
@@ -112,7 +111,6 @@ export function SiteFooter() {
               <Link
                 href="/sounds/"
                 onNavigate={stop}
-                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   if (cleanPath !== "/sounds") playUi("click", event)
                 }}
@@ -150,7 +148,6 @@ export function SiteFooter() {
                               href={item.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              onPointerEnter={onIconHover}
                               onClick={(event) => playUi("click", event)}
                               className="group inline-flex w-fit items-center gap-1 py-0.5 text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                             >
@@ -173,7 +170,6 @@ export function SiteFooter() {
                             href={item.href}
                             aria-current={isCurrent ? "page" : undefined}
                             onNavigate={stop}
-                            onPointerEnter={onIconHover}
                             onClick={(event) => {
                               if (!isCurrent) playUi("tap", event)
                             }}
@@ -202,7 +198,6 @@ export function SiteFooter() {
                 href="https://www.madebyallen.fun/"
                 target="_blank"
                 rel="noopener noreferrer"
-                onPointerEnter={onIconHover}
                 onClick={(event) => playUi("click", event)}
                 className="text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
               >

@@ -17,7 +17,7 @@ const routes = [
 export function Header() {
   const path = usePathname()
   const { stop, preview } = usePipiu()
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
 
   const cleanPath = path.replace(/\/$/, "")
   const isDocs = cleanPath === "/docs"
@@ -32,7 +32,6 @@ export function Header() {
         aria-label="Pipiu home"
         aria-current={path === "/" ? "page" : undefined}
         onNavigate={stop}
-        onPointerEnter={onIconHover}
         onClick={(event) => {
           if (path !== "/") playUi("tap", event)
         }}

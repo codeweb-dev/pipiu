@@ -69,7 +69,7 @@ export function PlaygroundView({
   choose?: (id: Preset["id"]) => void
 }) {
   const { stop } = usePipiu()
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
   const soundTriggerRef = useRef<HTMLButtonElement>(null)
   const soundJustSelectedRef = useRef(false)
 
@@ -108,7 +108,6 @@ export function PlaygroundView({
                 variant="outline"
                 disabled={!choose}
                 aria-label="Previous sound"
-                onPointerEnter={onIconHover}
                 onClick={(event) => stepSound(-1, event)}
                 className="size-9 rounded-full border-black/[0.08] bg-[#FAFAFA] text-muted-foreground shadow-none transition-[border-color,color,transform] duration-150 hover:border-black/[0.16] hover:bg-background hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
               >
@@ -164,7 +163,6 @@ export function PlaygroundView({
                 variant="outline"
                 disabled={!choose}
                 aria-label="Next sound"
-                onPointerEnter={onIconHover}
                 onClick={(event) => stepSound(1, event)}
                 className="size-9 rounded-full border-black/[0.08] bg-[#FAFAFA] text-muted-foreground shadow-none transition-[border-color,color,transform] duration-150 hover:border-black/[0.16] hover:bg-background hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
               >
@@ -335,7 +333,6 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
               type="button"
               disabled={!ready}
               aria-label={`Play ${sound.name} waveform`}
-              onPointerEnter={onIconHover}
               onClick={() => listen()}
               className="flex min-h-10 min-w-0 flex-1 cursor-pointer items-center rounded-lg px-1.5 text-left transition-colors hover:bg-black/[0.02] disabled:cursor-not-allowed"
             >
@@ -354,7 +351,6 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
                   variant="ghost"
                   className="group size-9 shrink-0 rounded-full text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
                   aria-label="Replay from start"
-                  onPointerEnter={onIconHover}
                   onClick={() => {
                     setReplaySpin((count) => count + 1)
                     listen(showOriginal)

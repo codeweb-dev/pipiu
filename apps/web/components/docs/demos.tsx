@@ -90,7 +90,6 @@ export function QuickStartDemo() {
   const [pitch, setPitch] = useState<(typeof pitches)[number]>(1)
   const [playId, setPlayId] = useState(0)
   const { play } = usePipiu()
-  const { onIconHover } = useUiSound()
 
   const snippet = `import { pipiu } from "pipiu"\n\n${playCode(soundId, pitch)}`
 
@@ -119,7 +118,6 @@ export function QuickStartDemo() {
               key={id}
               type="button"
               aria-pressed={active}
-              onPointerEnter={onIconHover}
               onClick={(event) => audition(id, pitch, event)}
               className={cn(
                 "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 transition-[border-color,background-color,transform] duration-150 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -191,7 +189,7 @@ export function QuickStartDemo() {
 
 export function ReactInteractiveDemo() {
   const { play, configuration } = usePipiu()
-  const { toggleSound, onIconHover } = useUiSound()
+  const { toggleSound } = useUiSound()
   const [liked, setLiked] = useState(false)
   const [heartPulse, setHeartPulse] = useState(0)
   const [sendPulse, setSendPulse] = useState(0)
@@ -202,7 +200,6 @@ export function ReactInteractiveDemo() {
       <div className="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          onPointerEnter={onIconHover}
           onClick={(event) => {
             const next = !liked
             setLiked(next)
@@ -219,7 +216,6 @@ export function ReactInteractiveDemo() {
 
         <button
           type="button"
-          onPointerEnter={onIconHover}
           onClick={(event) => {
             setSendPulse((c) => c + 1)
             const coords = spatialFromEvent(event)
@@ -269,7 +265,7 @@ export function NextjsInteractiveDemo() {
   const [route, setRoute] = useState<(typeof routes)[number]["path"]>("/overview")
   const [pulse, setPulse] = useState(0)
   const { play, stop, preview } = usePipiu()
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
   const isLongPlaying = preview?.id === "achievement" && preview.state === "playing"
 
   return (
@@ -303,7 +299,6 @@ export function NextjsInteractiveDemo() {
 
         <button
           type="button"
-          onPointerEnter={onIconHover}
           onClick={(event) => {
             setPulse((c) => c + 1)
             void play("achievement", { spatial: spatialFromEvent(event) }).catch(() => {})
@@ -326,7 +321,6 @@ export function NextjsInteractiveDemo() {
 
 export function VueInteractiveDemo() {
   const { play, configuration } = usePipiu()
-  const { onIconHover } = useUiSound()
   const [pulse, setPulse] = useState<{ id: SoundId; count: number }>({ id: "click", count: 0 })
   const [lastCue, setLastCue] = useState("idle")
 
@@ -341,7 +335,6 @@ export function VueInteractiveDemo() {
       <div className="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          onPointerEnter={onIconHover}
           onClick={(event) => trigger("click", "v-sound=\"'click'\"", event)}
           className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
@@ -355,7 +348,6 @@ export function VueInteractiveDemo() {
 
         <button
           type="button"
-          onPointerEnter={onIconHover}
           onClick={(event) => trigger("pop", "SoundButton('pop')", event)}
           className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
@@ -365,7 +357,6 @@ export function VueInteractiveDemo() {
 
         <button
           type="button"
-          onPointerEnter={onIconHover}
           onClick={(event) => trigger("success", "useSound('success')", event)}
           className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
@@ -390,7 +381,7 @@ export function NuxtInteractiveDemo() {
   const [pulse, setPulse] = useState(0)
   const [status, setStatus] = useState("Client hydrated · Web Audio ready on gesture")
   const { play } = usePipiu()
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
 
   return (
     <DemoShell
@@ -427,7 +418,6 @@ export function NuxtInteractiveDemo() {
 
         <button
           type="button"
-          onPointerEnter={onIconHover}
           onClick={(event) => {
             if (mode === "server") {
               setStatus("Simulated SSR: skipped AudioContext → { status: 'unavailable' }")
@@ -499,7 +489,6 @@ export function NoBuildInteractiveDemo() {
     { id: "sparkle" as const, pitch: 1, attr: 'data-pipiu-sound="sparkle"' },
   ]
   const { play } = usePipiu()
-  const { onIconHover } = useUiSound()
   const [counts, setCounts] = useState<Partial<Record<SoundId, number>>>({})
 
   return (
@@ -509,7 +498,6 @@ export function NoBuildInteractiveDemo() {
           <button
             key={item.id}
             type="button"
-            onPointerEnter={onIconHover}
             onClick={(event) => {
               setCounts((prev) => ({ ...prev, [item.id]: (prev[item.id] ?? 0) + 1 }))
               const coords = spatialFromEvent(event)

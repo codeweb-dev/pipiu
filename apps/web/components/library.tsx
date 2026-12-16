@@ -47,7 +47,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
     animated: boolean
   } | null>(null)
   const { play, preview, configuration, stop } = usePipiu()
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
   const categories = ["", ...new Set(sounds.map((sound) => sound.category))]
   const options = categories.map((value) => ({
     value,
@@ -194,7 +194,6 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                 )}
                 aria-label="Grid layout"
                 pressed={!list}
-                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   if (!list) return
                   setList(false)
@@ -222,7 +221,6 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                 )}
                 aria-label="List layout"
                 pressed={list}
-                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   if (list) return
                   setList(true)
@@ -273,7 +271,6 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
               size="icon-sm"
               aria-label="Clear search"
               className="absolute right-1.5 size-8 rounded-full text-muted-foreground transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.92] motion-reduce:transition-none motion-reduce:active:scale-100"
-              onPointerEnter={onIconHover}
               onClick={(event) => {
                 playUi("deselect", event)
                 clear(category)

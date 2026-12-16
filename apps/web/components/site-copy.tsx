@@ -8,13 +8,12 @@ export function SiteCopy({
   iconOnly,
   ...props
 }: Omit<ComponentProps<typeof CodeCopy>, "onCopySuccess" | "onCopyError" | "onPointerEnter">) {
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
   return (
     <CodeCopy
       iconOnly={iconOnly}
       onCopySuccess={(button) => playUi("success", button)}
       onCopyError={(button) => playUi("error", button)}
-      onPointerEnter={iconOnly ? onIconHover : undefined}
       {...props}
     />
   )

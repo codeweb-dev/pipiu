@@ -289,7 +289,6 @@ export function HomeExperience() {
                 <button
                   type="button"
                   aria-label="Dismiss notification"
-                  onPointerEnter={onIconHover}
                   onClick={(event) => {
                     setNotificationOpen(false)
                     triggerCue("close", event)
@@ -321,7 +320,6 @@ export function HomeExperience() {
               ref={sendBtnRef}
               type="submit"
               variant="default"
-              onPointerEnter={onIconHover}
               className="min-h-10 shrink-0 rounded-full px-4"
             >
               {sendPhase === "sent" && isSent ? (

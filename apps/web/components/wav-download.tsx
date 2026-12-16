@@ -33,7 +33,7 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
   const task = useRef<{ controller: AbortController; url?: string; pending?: boolean }>(null)
   const [current, setResult] = useState<{ message: string; url?: string }>()
   const [downloaded, setDownloaded] = useState(false)
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
   const busy = current?.message === "Preparing WAV…"
 
   useEffect(() => {
@@ -107,7 +107,6 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
               aria-label={`Download ${sound.name} WAV`}
               aria-busy={busy}
               disabled={disabled}
-              onPointerEnter={onIconHover}
               onClick={() => void download()}
             >
               {icon}

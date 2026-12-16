@@ -32,7 +32,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
   const [activeId, setActiveId] = useState<DocPageId>("introduction")
   const [mobileOpen, setMobileOpen] = useState(false)
   const articleRef = useRef<HTMLElement>(null)
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
 
   useEffect(() => {
     function syncFromHash() {
@@ -94,7 +94,6 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                           <a
                             href={`#${item.id}`}
                             aria-current={isCurrent ? "page" : undefined}
-                            onPointerEnter={onIconHover}
                             onClick={(event) => {
                               event.preventDefault()
                               selectPage(item.id, event)

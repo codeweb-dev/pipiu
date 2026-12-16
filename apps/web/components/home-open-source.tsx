@@ -11,7 +11,7 @@ import { SoundLink } from "./sound-link"
 
 export function HomeOpenSource() {
   const { playCue, stop } = usePipiu()
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
   const [codePulse, setCodePulse] = useState(0)
   const [audioPulse, setAudioPulse] = useState(0)
 
@@ -47,7 +47,6 @@ export function HomeOpenSource() {
               <button
                 type="button"
                 aria-label="Play success cue for MIT-licensed code"
-                onPointerEnter={onIconHover}
                 onClick={(event) => auditionCard("success", event)}
                 className="home-tile-icon-btn inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-black/[0.07] bg-[#FAFAFA] text-foreground transition-[border-color,box-shadow] duration-150 hover:border-black/[0.15] hover:shadow-[0_2px_5px_rgba(0,0,0,0.04)]"
               >
@@ -71,7 +70,6 @@ export function HomeOpenSource() {
               <button
                 type="button"
                 aria-label="Play sparkle cue for exported audio"
-                onPointerEnter={onIconHover}
                 onClick={(event) => auditionCard("sparkle", event)}
                 className="home-tile-icon-btn inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-black/[0.07] bg-[#FAFAFA] text-foreground transition-[border-color,box-shadow] duration-150 hover:border-black/[0.15] hover:shadow-[0_2px_5px_rgba(0,0,0,0.04)]"
               >
@@ -102,7 +100,6 @@ export function HomeOpenSource() {
                 href="https://github.com/codeweb-dev/pipiu"
                 target="_blank"
                 rel="noopener noreferrer"
-                onPointerEnter={onIconHover}
                 onClick={(event) => playUi("click", event)}
                 className="group"
               >

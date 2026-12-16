@@ -388,7 +388,6 @@ export function HomeFeatures() {
               <button
                 type="button"
                 aria-pressed={outputMode === "code"}
-                onPointerEnter={onIconHover}
                 onClick={(event) => selectOutput("code", event)}
                 className={cn(
                   "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 transition-[color,background-color,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -403,7 +402,6 @@ export function HomeFeatures() {
               <button
                 type="button"
                 aria-pressed={outputMode === "wav"}
-                onPointerEnter={onIconHover}
                 onClick={(event) => selectOutput("wav", event)}
                 className={cn(
                   "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 transition-[color,background-color,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -466,7 +464,6 @@ export function HomeFeatures() {
                     key={item.id}
                     type="button"
                     aria-pressed={active}
-                    onPointerEnter={onIconHover}
                     onClick={(event) => selectFramework(index, event)}
                     className={cn(
                       "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3.5 py-1 transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -508,7 +505,6 @@ export function HomeFeatures() {
             <Link
               href={activeFramework.href}
               onNavigate={stop}
-              onPointerEnter={onIconHover}
               onClick={(event) => playUi("tap", event)}
               className="group inline-flex shrink-0 items-center gap-1.5 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
             >
