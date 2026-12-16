@@ -16,6 +16,17 @@ export {
 export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./components/ui/collapsible"
 export { Input } from "./components/ui/input"
 export { NativeSelect, NativeSelectOption } from "./components/ui/native-select"
+export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "./components/ui/popover"
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "./components/ui/select"
 export { Separator } from "./components/ui/separator"
 export { Slider } from "./components/ui/slider"
 export {
@@ -62,10 +73,12 @@ export {
   Inbox,
   MessageCircle,
   CircleCheck,
+  Code2,
   Download,
   Grid2X2,
   Headphones,
   List,
+  Lock,
   MousePointer2,
   Orbit,
   Play,

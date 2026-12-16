@@ -10,7 +10,7 @@ import {
 } from "react"
 import { createStore, type PreviewSettings } from "./store"
 
-export type { Preview, PreviewSettings } from "./store"
+export type { CueOptions, Preview, PreviewSettings } from "./store"
 
 const Audio = createContext<ReturnType<typeof createStore> | null>(null)
 
@@ -34,6 +34,8 @@ export function usePipiu() {
     ...snapshot,
     configure: store.configure,
     play: store.play,
+    playCue: store.playCue,
+    setMutedWithCue: store.setMutedWithCue,
     stop: store.stop,
     pause: store.pause,
     resume: store.resume,

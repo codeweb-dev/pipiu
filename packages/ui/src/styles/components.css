@@ -101,6 +101,87 @@ input[type="range"].pipiu-slider::-moz-range-thumb {
       transform: scale(1);
     }
   }
+
+  .icon-swap {
+    animation: icon-swap-in 200ms var(--motion-spring-ease);
+  }
+  @keyframes icon-swap-in {
+    from {
+      opacity: 0.45;
+      transform: scale(0.76) rotate(-8deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+    }
+  }
+
+  .pipiu-popover-content {
+    transform-origin: var(
+      --radix-popover-content-transform-origin,
+      var(--radix-select-content-transform-origin, center top)
+    );
+  }
+  .pipiu-popover-content[data-state="open"] {
+    animation: pipiu-popover-in 150ms var(--motion-ease-out);
+  }
+  .pipiu-popover-content[data-state="closed"] {
+    animation: pipiu-popover-out 110ms var(--motion-ease-out);
+  }
+  @keyframes pipiu-popover-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-2px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  @keyframes pipiu-popover-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  .pipiu-tooltip-content {
+    transform-origin: var(--radix-tooltip-content-transform-origin, center);
+  }
+  .pipiu-tooltip-content[data-state="delayed-open"] {
+    animation: pipiu-tooltip-in 120ms var(--motion-ease-out);
+  }
+  .pipiu-tooltip-content[data-state="instant-open"] {
+    animation: none;
+  }
+  @keyframes pipiu-tooltip-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .pipiu-collapsible-content[data-state="open"] {
+    animation: pipiu-collapsible-in 160ms var(--motion-ease-out);
+  }
+  @keyframes pipiu-collapsible-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 @media (forced-colors: active) {

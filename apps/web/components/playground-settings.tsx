@@ -1,18 +1,22 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import {
   Button,
   ChevronRight,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-  NativeSelect,
-  NativeSelectOption,
   RotateCcw,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Slider,
 } from "@pipiu/ui"
 import type { Preset, SoundOptions } from "pipiu"
+import { useUiSound } from "../hooks/use-ui-sound"
 
 const fields = {
   volume: { label: "Sound volume", step: 0.01, unit: "%" },
@@ -36,6 +40,10 @@ export function PlaygroundSettings({
   change?: (options: SoundOptions) => void
 }) {
   const [advancedOpen, setAdvancedOpen] = useState(false)
+  const { playUi } = useUiSound()
+  const advancedTriggerRef = useRef<HTMLButtonElement>(null)
+  const waveformTriggerRef = useRef<HTMLButtonElement>(null)
+  const waveformJustSelectedRef = useRef(false)
 
   function control(key: keyof typeof fields) {
     const bounds = sound.parameters[key]
@@ -79,6 +87,7 @@ export function PlaygroundSettings({
   }
 
   const shapes = sound.parameters.waveform
+  const presetValue = sound.defaults.waveform ?? "preset"
   return (
     <section className="editor-settings mt-7 grid gap-4" aria-labelledby="settings">
       <div className="flex items-center justify-between gap-3">
@@ -93,7 +102,10 @@ export function PlaygroundSettings({
           size="sm"
           className="group h-8 rounded-full px-3 text-[13px] text-muted-foreground hover:bg-[#F3F3F3] hover:text-foreground"
           disabled={!change || !Object.keys(options).length}
-          onClick={() => change?.({})}
+          onClick={(event) => {
+            change?.({})
+            playUi("click", event)
+          }}
         >
           <RotateCcw
             className="size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
@@ -107,11 +119,15 @@ export function PlaygroundSettings({
 
       <Collapsible
         open={advancedOpen}
-        onOpenChange={setAdvancedOpen}
+        onOpenChange={(nextOpen) => {
+          setAdvancedOpen(nextOpen)
+          playUi(nextOpen ? "open" : "close", advancedTriggerRef.current)
+        }}
         className="border-t border-black/[0.06] pt-3"
       >
         <CollapsibleTrigger asChild>
           <Button
+            ref={advancedTriggerRef}
             variant="ghost"
             size="sm"
             className="group -ml-2.5 h-8 rounded-full px-2.5 text-[13.5px] font-medium text-secondary-text hover:bg-[#F3F3F3] hover:text-foreground"
@@ -132,30 +148,44 @@ export function PlaygroundSettings({
               >
                 Waveform
               </label>
-              <NativeSelect
-                id="editor-waveform"
-                wrapperClassName="w-full"
-                className="h-9 rounded-xl border-black/[0.08] bg-[#FAFAFA] text-[13.5px] shadow-none hover:border-black/[0.14]"
-                aria-describedby="waveform-help"
-                value={options.waveform ?? sound.defaults.waveform ?? ""}
+              <Select
+                value={options.waveform ?? presetValue}
                 disabled={!change}
-                onChange={(event) => {
-                  const waveform = shapes.find((shape) => shape === event.currentTarget.value)
+                onOpenChange={(open) => {
+                  if (open) {
+                    waveformJustSelectedRef.current = false
+                    playUi("open", waveformTriggerRef.current)
+                  } else if (!waveformJustSelectedRef.current) {
+                    playUi("close", waveformTriggerRef.current)
+                  }
+                }}
+                onValueChange={(value) => {
+                  waveformJustSelectedRef.current = true
+                  const waveform = shapes.find((shape) => shape === value)
                   const { waveform: previous, ...rest } = options
+                  playUi("select", waveformTriggerRef.current)
                   if (waveform !== previous) change?.(waveform ? { ...rest, waveform } : rest)
                 }}
               >
-                <NativeSelectOption value={sound.defaults.waveform ?? ""}>
-                  Preset
-                </NativeSelectOption>
-                {shapes
-                  .filter((shape) => shape !== sound.defaults.waveform)
-                  .map((shape) => (
-                    <NativeSelectOption key={shape} value={shape}>
-                      {shape === "sine" ? "Sine" : "Triangle"}
-                    </NativeSelectOption>
-                  ))}
-              </NativeSelect>
+                <SelectTrigger
+                  ref={waveformTriggerRef}
+                  id="editor-waveform"
+                  aria-describedby="waveform-help"
+                  className="h-9 w-full rounded-xl border-black/[0.08] bg-[#FAFAFA] text-[13.5px] hover:border-black/[0.14]"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={presetValue}>Preset</SelectItem>
+                  {shapes
+                    .filter((shape) => shape !== sound.defaults.waveform)
+                    .map((shape) => (
+                      <SelectItem key={shape} value={shape}>
+                        {shape === "sine" ? "Sine" : "Triangle"}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
               <small id="waveform-help" className="text-xs text-muted-foreground">
                 Sine sounds softer. Triangle sounds brighter.
               </small>

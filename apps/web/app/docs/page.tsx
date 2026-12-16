@@ -1,9 +1,7 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import {
   ArrowRight,
   CodeBlock,
-  CodeCopy,
   Table,
   TableBody,
   TableCaption,
@@ -14,6 +12,8 @@ import {
 } from "@pipiu/ui"
 import { Contents, type DocGroup } from "../../components/contents"
 import { Frameworks } from "../../components/frameworks"
+import { SiteCopy } from "../../components/site-copy"
+import { SoundLink } from "../../components/sound-link"
 import { playgroundHref } from "../../lib/sounds"
 
 export const metadata: Metadata = { title: "Documentation" }
@@ -60,11 +60,11 @@ export default function Page() {
           <section id="overview" tabIndex={-1}>
             <h1
               tabIndex={-1}
-              className="font-sans text-[18px] leading-snug font-semibold tracking-[-0.02em] text-foreground"
+              className="font-sans text-[20px] leading-tight font-semibold tracking-[-0.02em] text-foreground"
             >
               Documentation
             </h1>
-            <p className="mt-1.5 font-sans text-[14.5px] leading-[1.6] tracking-[-0.01em] text-muted-foreground">
+            <p className="mt-1.5 font-sans text-[14.5px] leading-[1.55] tracking-[-0.01em] text-secondary-text">
               Start with a button that plays Bubble, then swap in any of the 24 sounds.
             </p>
           </section>
@@ -83,13 +83,13 @@ export default function Page() {
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span className="font-sans text-[13.5px] font-medium text-foreground">pnpm</span>
                   <div className="docs-copy flex flex-col items-end gap-1">
-                    <CodeCopy text="pnpm install --frozen-lockfile" label="Copy command" />
+                    <SiteCopy text="pnpm install --frozen-lockfile" label="Copy command" />
                   </div>
                 </div>
                 <CodeBlock
                   label="Installation command"
                   text="pnpm install --frozen-lockfile"
-                  className="rounded-2xl border-0 bg-[#F6F6F7] px-5 py-4 text-[13.5px] leading-[1.65]"
+                  className="rounded-2xl border border-black/[0.06] bg-[#F6F6F7] px-5 py-4 text-[13.5px] leading-[1.65]"
                 />
               </div>
             </section>
@@ -114,7 +114,8 @@ export default function Page() {
                 <code>pipiu.play()</code>. The copy button beside each sound gives you the full
                 line.
               </p>
-              <Link
+              <SoundLink
+                cue="tap"
                 className="group inline-flex w-fit items-center gap-1.5 font-sans text-[14px] font-medium tracking-[-0.01em] text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
                 href="/sounds/"
               >
@@ -123,7 +124,7 @@ export default function Page() {
                   className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
                   aria-hidden="true"
                 />
-              </Link>
+              </SoundLink>
             </section>
 
             <section id="options" tabIndex={-1} className="grid min-w-0 gap-3">
@@ -238,7 +239,8 @@ export default function Page() {
                 mono when <code>spatial</code> is set to <code>false</code>). You can mute previews
                 without changing the file.
               </p>
-              <Link
+              <SoundLink
+                cue="tap"
                 className="group inline-flex w-fit items-center gap-1.5 font-sans text-[14px] font-medium tracking-[-0.01em] text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
                 href={playgroundHref("bubble")}
               >
@@ -247,7 +249,7 @@ export default function Page() {
                   className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
                   aria-hidden="true"
                 />
-              </Link>
+              </SoundLink>
             </section>
 
             <section id="results" tabIndex={-1} className="grid min-w-0 gap-3">

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { CircleCheck, SlidersHorizontal, Sparkles, cn } from "@pipiu/ui"
+import { useUiSound } from "../hooks/use-ui-sound"
 
 export type DocGroup = {
   id: string
@@ -29,6 +30,7 @@ export function Contents({
   const [fade, setFade] = useState({ left: false, right: true })
   const railRef = useRef<HTMLDivElement>(null)
   const suppressObserverUntil = useRef(0)
+  const { playUi } = useUiSound()
 
   const syncFade = useCallback(() => {
     const rail = railRef.current
@@ -113,7 +115,8 @@ export function Contents({
             <a
               key={id}
               href={`#${id}`}
-              className="inline-flex h-8 shrink-0 items-center rounded-full border border-black/[0.06] bg-[#F5F5F5] px-3 font-sans text-[13px] font-medium whitespace-nowrap tracking-[-0.008em] text-secondary-text no-underline transition-colors duration-150 hover:border-black/[0.1] hover:bg-[#ECECEC] hover:text-foreground"
+              onClick={(event) => playUi("tap", event)}
+              className="inline-flex h-8 shrink-0 items-center rounded-full border border-black/[0.07] bg-[#F5F5F5] px-3 font-sans text-[13px] font-medium whitespace-nowrap tracking-[-0.008em] text-secondary-text no-underline transition-[color,background-color,border-color,transform] duration-150 hover:border-black/[0.12] hover:bg-[#ECECEC] hover:text-foreground active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               {label}
             </a>
@@ -153,9 +156,10 @@ export function Contents({
               <button
                 type="button"
                 aria-expanded={isOpen}
-                onClick={() => {
+                onClick={(event) => {
                   const first = group.items[0]
                   suppressObserverUntil.current = Date.now() + 800
+                  playUi(isOpen ? "tap" : "open", event)
                   setOpenGroup(group.id)
                   if (first) {
                     setActiveId(first.id)
@@ -183,17 +187,18 @@ export function Contents({
                 <span>{group.label}</span>
               </button>
               {isOpen && (
-                <div className="mt-2 ml-[22px] flex flex-col gap-2">
+                <div className="mt-2 ml-[22px] flex flex-col gap-2 border-l border-black/[0.07] pl-2.5">
                   {group.items.map((item) => {
                     const isActive = activeId === item.id
                     return (
                       <a
                         key={item.id}
                         href={`#${item.id}`}
-                        onClick={() => {
+                        onClick={(event) => {
                           suppressObserverUntil.current = Date.now() + 800
                           setActiveId(item.id)
                           setOpenGroup(group.id)
+                          playUi("tap", event)
                         }}
                         className={cn(
                           "font-sans text-[13.5px] leading-snug tracking-[-0.01em] no-underline transition-colors",

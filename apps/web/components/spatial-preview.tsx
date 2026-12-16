@@ -1,8 +1,9 @@
 "use client"
 
-import { useRef, type KeyboardEvent, type PointerEvent } from "react"
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 import { Button, RotateCcw, Slider, cn } from "@pipiu/ui"
 import { spatialBounds, type Preset, type SpatialOptions } from "pipiu"
+import { useUiSound } from "../hooks/use-ui-sound"
 import {
   formatHorizontal,
   formatHorizontalLabel,
@@ -74,6 +75,8 @@ export function SpatialPreview({
   onReset: () => void
 }) {
   const stageRef = useRef<HTMLDivElement>(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const { playUi } = useUiSound()
   const dragRef = useRef<{
     pointerId: number
     startX: number
@@ -92,6 +95,7 @@ export function SpatialPreview({
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (disabled || (event.pointerType === "mouse" && event.button !== 0)) return
     event.currentTarget.setPointerCapture(event.pointerId)
+    setIsDragging(true)
     const nextCoords = coordsFromPointer(event.clientX, event.clientY)
     const next: SpatialOptions = { ...spatial, ...nextCoords }
     dragRef.current = {
@@ -122,6 +126,7 @@ export function SpatialPreview({
     const drag = dragRef.current
     if (!drag || drag.pointerId !== event.pointerId) return
     dragRef.current = null
+    setIsDragging(false)
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId)
     }
@@ -138,11 +143,20 @@ export function SpatialPreview({
     const delta = event.shiftKey ? 0.2 : 0.05
     let nextX = spatial.x
     let nextY = spatial.y
-    if (event.key === "ArrowLeft") nextX = snap(spatial.x - delta, -1, 1)
-    else if (event.key === "ArrowRight") nextX = snap(spatial.x + delta, -1, 1)
-    else if (event.key === "ArrowUp") nextY = snap(spatial.y + delta, -1, 1)
-    else if (event.key === "ArrowDown") nextY = snap(spatial.y - delta, -1, 1)
-    else if (event.key === "Home" || event.key === "0") {
+    let isMove = false
+    if (event.key === "ArrowLeft") {
+      nextX = snap(spatial.x - delta, -1, 1)
+      isMove = true
+    } else if (event.key === "ArrowRight") {
+      nextX = snap(spatial.x + delta, -1, 1)
+      isMove = true
+    } else if (event.key === "ArrowUp") {
+      nextY = snap(spatial.y + delta, -1, 1)
+      isMove = true
+    } else if (event.key === "ArrowDown") {
+      nextY = snap(spatial.y - delta, -1, 1)
+      isMove = true
+    } else if (event.key === "Home" || event.key === "0") {
       nextX = 0
       nextY = 0
     } else if (event.key === " " || event.key === "Enter") {
@@ -152,6 +166,10 @@ export function SpatialPreview({
     } else return
 
     event.preventDefault()
+    if (isMove && nextX === spatial.x && nextY === spatial.y) {
+      playUi("error", stageRef.current)
+      return
+    }
     const next: SpatialOptions = { ...spatial, x: nextX, y: nextY }
     onChange(next)
     onPreview(next)
@@ -178,7 +196,10 @@ export function SpatialPreview({
           size="sm"
           className="group h-8 rounded-full px-3 text-[13px] text-muted-foreground hover:bg-[#F3F3F3] hover:text-foreground"
           disabled={disabled || !canReset}
-          onClick={onReset}
+          onClick={(event) => {
+            onReset()
+            playUi("click", event)
+          }}
         >
           <RotateCcw
             className="size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
@@ -199,8 +220,8 @@ export function SpatialPreview({
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
         className={cn(
-          "relative h-[184px] w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-[#FAFAFA] touch-none select-none transition-[border-color,background-color] duration-150 focus-visible:border-black/25 sm:h-[196px]",
-          disabled ? "cursor-not-allowed opacity-50" : "cursor-crosshair hover:border-black/[0.12]",
+          "relative h-[184px] w-full overflow-hidden rounded-2xl border border-black/[0.07] bg-[#FAFAFA] touch-none select-none transition-[border-color,background-color] duration-150 focus-visible:border-black/25 sm:h-[196px]",
+          disabled ? "cursor-not-allowed opacity-50" : "cursor-crosshair hover:border-black/[0.13]",
         )}
       >
         <div
@@ -255,7 +276,12 @@ export function SpatialPreview({
             top: `${topPercent}%`,
             transform: `translate(-50%, -50%) scale(${puckScale})`,
           }}
-          className="spatial-puck pointer-events-none absolute flex size-6 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+          className={cn(
+            "spatial-puck pointer-events-none absolute flex size-6 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] motion-reduce:transition-none",
+            isDragging
+              ? "transition-none"
+              : "transition-[left,top,transform] duration-150 ease-[var(--motion-ease-out)]",
+          )}
           aria-hidden="true"
         >
           <span className="size-2 rounded-full bg-primary-foreground" />

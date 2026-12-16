@@ -1,0 +1,113 @@
+"use client"
+
+import { useCallback, type PointerEvent } from "react"
+import { usePipiu } from "@pipiu/react"
+import type { SoundId } from "pipiu"
+import { savePreviewPreferences, spatialFromEvent, type SpatialSource } from "../lib/spatial"
+
+export type UiSoundKind = Extract<
+  SoundId,
+  | "click"
+  | "tap"
+  | "hover"
+  | "open"
+  | "close"
+  | "toggle-on"
+  | "toggle-off"
+  | "select"
+  | "deselect"
+  | "success"
+  | "complete"
+  | "error"
+  | "pop"
+  | "back"
+>
+
+const uiProfiles: Record<UiSoundKind, { volume: number; distance: number; intensity: number }> = {
+  hover: { volume: 0.16, distance: 0.42, intensity: 0.65 },
+  click: { volume: 0.28, distance: 0.28, intensity: 0.7 },
+  tap: { volume: 0.28, distance: 0.3, intensity: 0.7 },
+  open: { volume: 0.28, distance: 0.32, intensity: 0.75 },
+  close: { volume: 0.26, distance: 0.34, intensity: 0.75 },
+  "toggle-on": { volume: 0.3, distance: 0.28, intensity: 0.75 },
+  "toggle-off": { volume: 0.28, distance: 0.3, intensity: 0.75 },
+  select: { volume: 0.26, distance: 0.3, intensity: 0.72 },
+  deselect: { volume: 0.25, distance: 0.32, intensity: 0.72 },
+  pop: { volume: 0.3, distance: 0.28, intensity: 0.75 },
+  back: { volume: 0.3, distance: 0.3, intensity: 0.78 },
+  success: { volume: 0.34, distance: 0.3, intensity: 0.75 },
+  complete: { volume: 0.36, distance: 0.3, intensity: 0.78 },
+  error: { volume: 0.32, distance: 0.3, intensity: 0.75 },
+}
+
+const HOVER_COOLDOWN_MS = 110
+const POST_ACTION_HOVER_QUIET_MS = 180
+const SAME_CUE_COOLDOWN_MS = 45
+
+let lastHoverAt = 0
+let lastActionAt = 0
+let lastCueKind: UiSoundKind | undefined
+let lastCueAt = 0
+
+export function useUiSound() {
+  const { playCue, setMutedWithCue, configuration } = usePipiu()
+
+  const playUi = useCallback(
+    (kind: UiSoundKind, source?: SpatialSource) => {
+      const now = Date.now()
+      if (kind === lastCueKind && now - lastCueAt < SAME_CUE_COOLDOWN_MS) return
+      lastCueKind = kind
+      lastCueAt = now
+      if (kind !== "hover") lastActionAt = now
+
+      const profile = uiProfiles[kind]
+      const spatial = spatialFromEvent(source, {
+        distance: profile.distance,
+        intensity: profile.intensity,
+      })
+      void playCue(kind, { volume: profile.volume, spatial }).catch(() => {})
+    },
+    [playCue],
+  )
+
+  const onIconHover = useCallback(
+    (event: PointerEvent<HTMLElement>) => {
+      if (event.pointerType && event.pointerType !== "mouse") return
+      const now = Date.now()
+      if (now - lastHoverAt < HOVER_COOLDOWN_MS) return
+      if (now - lastActionAt < POST_ACTION_HOVER_QUIET_MS) return
+      lastHoverAt = now
+
+      const profile = uiProfiles.hover
+      const spatial = spatialFromEvent(event, {
+        distance: profile.distance,
+        intensity: profile.intensity,
+      })
+      void playCue("hover", { volume: profile.volume, spatial }, { requireUnlocked: true }).catch(
+        () => {},
+      )
+    },
+    [playCue],
+  )
+
+  const toggleSound = useCallback(
+    (nextOn: boolean, source?: SpatialSource) => {
+      lastActionAt = Date.now()
+      const nextVolume = nextOn
+        ? configuration.volume > 0
+          ? configuration.volume
+          : 0.4
+        : configuration.volume
+      savePreviewPreferences({ muted: !nextOn, volume: nextVolume })
+      const profile = nextOn ? uiProfiles["toggle-on"] : uiProfiles["toggle-off"]
+      const spatial = spatialFromEvent(source, {
+        distance: profile.distance,
+        intensity: profile.intensity,
+      })
+      void setMutedWithCue(!nextOn, { volume: profile.volume, spatial }).catch(() => {})
+    },
+    [configuration.volume, setMutedWithCue],
+  )
+
+  return { playUi, onIconHover, toggleSound }
+}

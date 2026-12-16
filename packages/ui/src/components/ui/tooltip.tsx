@@ -37,7 +37,7 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-fit rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-balance text-primary-foreground shadow-md select-none",
+          "pipiu-tooltip-content z-50 w-fit rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-balance text-primary-foreground shadow-md select-none",
           className,
         )}
         {...props}

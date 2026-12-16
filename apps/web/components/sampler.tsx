@@ -1,18 +1,35 @@
 "use client"
 
 import Link from "next/link"
-import { useState, type MouseEvent } from "react"
+import { useRef, useState, type MouseEvent } from "react"
 import { usePipiu } from "@pipiu/react"
-import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, cn } from "@pipiu/ui"
+import {
+  Button,
+  Code2,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  SlidersHorizontal,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  cn,
+} from "@pipiu/ui"
 import type { Preset, SpatialOptions } from "pipiu"
-import { playgroundHref } from "../lib/sounds"
+import { useUiSound } from "../hooks/use-ui-sound"
+import { playCode, playgroundHref } from "../lib/sounds"
 import { savePreviewPreferences, spatialFromEvent } from "../lib/spatial"
+import { SiteCopy } from "./site-copy"
 import { SoundIcon, playbackText, playLabel, tileMotion } from "./sound"
 
 export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const [selection, select] = useState<Preset>()
   const [lastCoords, setLastCoords] = useState<SpatialOptions>()
+  const [codeOpen, setCodeOpen] = useState(false)
+  const codeTriggerRef = useRef<HTMLButtonElement>(null)
   const { play, preview, configuration, configure } = usePipiu()
+  const { playUi, onIconHover, toggleSound } = useUiSound()
   const selectedPreview = selection && preview?.id === selection.id ? preview : undefined
   const isMutedState = selectedPreview?.state === "muted"
   const isErrorState =
@@ -23,22 +40,25 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     selectedPreview?.state === "disposed"
 
   function listen(sound: Preset, event: MouseEvent<HTMLButtonElement>) {
+    setCodeOpen(false)
     select(sound)
     const coords = spatialFromEvent(event)
     setLastCoords(coords)
     void play(sound.id, { spatial: coords }).catch(console.error)
   }
 
-  function turnSoundOn() {
+  function turnSoundOn(event: MouseEvent<HTMLButtonElement>) {
+    if (!selection) {
+      toggleSound(true, event)
+      return
+    }
     const nextVolume = configuration.volume > 0 ? configuration.volume : 0.4
     configure({ muted: false, volume: nextVolume })
     savePreviewPreferences({
       muted: false,
       volume: nextVolume,
     })
-    if (selection) {
-      void play(selection.id, lastCoords ? { spatial: lastCoords } : undefined).catch(console.error)
-    }
+    void play(selection.id, lastCoords ? { spatial: lastCoords } : undefined).catch(console.error)
   }
 
   return (
@@ -61,7 +81,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       variant="secondary"
                       size="icon"
                       className={cn(
-                        "home-tile relative aspect-square h-auto w-full rounded-2xl border border-black/[0.06] bg-[#FAFAFA] p-0 text-[#262626] shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.12] hover:bg-[#F3F3F3] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.94]",
+                        "home-tile relative aspect-square h-auto w-full rounded-2xl border border-black/[0.07] bg-[#FAFAFA] p-0 text-[#262626] shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.13] hover:bg-[#F3F3F3] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.93]",
                         isSelected &&
                           !isPlaying &&
                           "border-black/[0.22] bg-background text-foreground shadow-[0_1px_4px_rgba(0,0,0,0.05)] hover:bg-background",
@@ -72,6 +92,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       aria-pressed={isSelected}
                       data-state={current?.state}
                       data-motion={tileMotion[sound.id]}
+                      onPointerEnter={onIconHover}
                       onClick={(event) => listen(sound, event)}
                     >
                       <span
@@ -95,7 +116,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
         </TooltipProvider>
 
         <div
-          className="mt-3 flex min-h-5 items-center justify-between gap-3 font-sans text-[13.5px] leading-5 tracking-[-0.008em] text-muted-foreground"
+          className="mt-3 flex min-h-6 items-center justify-between gap-3 font-sans text-[13.5px] leading-5 tracking-[-0.008em] text-muted-foreground"
           role="status"
           aria-live="polite"
         >
@@ -113,7 +134,59 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           ) : isErrorState ? (
             <span>{playbackText(selectedPreview, configuration.volume)}</span>
           ) : selection ? (
-            <span className="text-muted-foreground">{selection.name}</span>
+            <>
+              <span key={selection.id} className="selection-reveal text-muted-foreground">
+                {selection.name}
+              </span>
+              <Popover
+                open={codeOpen}
+                onOpenChange={(nextOpen) => {
+                  setCodeOpen(nextOpen)
+                  playUi(nextOpen ? "pop" : "close", codeTriggerRef.current)
+                }}
+              >
+                <PopoverTrigger asChild>
+                  <button
+                    ref={codeTriggerRef}
+                    type="button"
+                    aria-label={`Code snippet for ${selection.name}`}
+                    onPointerEnter={onIconHover}
+                    className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-2.5 text-[12px] font-medium text-muted-foreground transition-[color,background-color,border-color,transform] duration-150 hover:border-black/[0.13] hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                  >
+                    <Code2 className="size-3" aria-hidden="true" />
+                    Code
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent align="end" sideOffset={8} className="w-80 p-3">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span className="font-sans text-[12.5px] font-medium text-foreground">
+                      {selection.name}
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <Link
+                        href={playgroundHref(selection.id)}
+                        onClick={(event) => {
+                          setCodeOpen(false)
+                          playUi("tap", event)
+                        }}
+                        className="inline-flex h-7 items-center gap-1 rounded-full px-2 font-sans text-[12px] font-medium text-muted-foreground no-underline transition-colors hover:bg-[#F3F3F3] hover:text-foreground"
+                      >
+                        <SlidersHorizontal className="size-3" aria-hidden="true" />
+                        Customize
+                      </Link>
+                      <SiteCopy
+                        iconOnly
+                        label={`Copy ${selection.name} code`}
+                        text={playCode(selection.id)}
+                      />
+                    </div>
+                  </div>
+                  <pre className="m-0 overflow-x-auto rounded-xl border border-black/[0.06] bg-[#FAFAFA] px-3 py-2 font-mono text-[12px] leading-[1.55] text-foreground">
+                    <code className="border-0 bg-transparent p-0">{playCode(selection.id)}</code>
+                  </pre>
+                </PopoverContent>
+              </Popover>
+            </>
           ) : null}
         </div>
       </section>
@@ -139,14 +212,21 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
             variant="default"
             className="h-10 rounded-full px-5 font-sans text-[15px] font-medium tracking-[-0.01em] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
           >
-            <Link href="/sounds/">Browse sounds</Link>
+            <Link href="/sounds/" onClick={(event) => playUi("click", event)}>
+              Browse sounds
+            </Link>
           </Button>
           <Button
             asChild
             variant="outline"
-            className="h-10 rounded-full border-border bg-background px-5 font-sans text-[15px] font-medium tracking-[-0.01em] text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-muted/80"
+            className="h-10 rounded-full border-black/[0.09] bg-background px-5 font-sans text-[15px] font-medium tracking-[-0.01em] text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-black/[0.15] hover:bg-muted/80"
           >
-            <Link href={selection ? playgroundHref(selection.id) : "/playground/"}>Playground</Link>
+            <Link
+              href={selection ? playgroundHref(selection.id) : "/playground/"}
+              onClick={(event) => playUi("click", event)}
+            >
+              Playground
+            </Link>
           </Button>
         </div>
       </section>

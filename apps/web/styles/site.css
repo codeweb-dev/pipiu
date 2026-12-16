@@ -477,7 +477,7 @@ input[type="search"]::-webkit-search-cancel-button {
   align-items: center;
   gap: 4px 12px;
   padding: 12px 6px;
-  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
   background: var(--color-surface);
   transition: background-color 150ms var(--motion-ease-out);
 }
@@ -526,7 +526,7 @@ input[type="search"]::-webkit-search-cancel-button {
   min-width: 0;
   padding: 16px;
   border-radius: var(--radius-2xl);
-  border: 1px solid rgb(0 0 0 / 0.06);
+  border: 1px solid rgb(0 0 0 / 0.07);
   background: #fafafa;
   transition:
     background-color 150ms var(--motion-ease-out),
@@ -717,14 +717,16 @@ input[type="search"]::-webkit-search-cancel-button {
     align-items: start;
   }
 }
-.docs-page :not(pre) > code {
+.docs-page :not(pre) > code,
+.legal-page :not(pre) > code {
   border: 0;
   background: transparent;
   padding: 0;
   font-weight: 500;
   color: var(--color-text);
 }
-.docs-page [data-slot="table-container"] {
+.docs-page [data-slot="table-container"],
+.legal-page [data-slot="table-container"] {
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -952,12 +954,12 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 /* Home, Sounds, Playground & Docs: Minimal Compact Redesign */
-body:has(.home-page, .sounds-page, .playground-page, .docs-page) {
+body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
-body:has(.home-page, .sounds-page, .playground-page, .docs-page) main.frame {
+body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) main.frame {
   width: 100%;
   max-width: none;
   margin-inline: 0;
@@ -986,18 +988,31 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page) main.frame {
   flex: none;
   transition: transform 160ms var(--motion-ease-out);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(.home-tile, .sounds-tile):hover {
     transform: translateY(-1.5px);
   }
   :is(.home-tile, .sounds-tile):hover svg {
-    transform: scale(1.06);
+    transform: scale(1.08) rotate(-3deg);
   }
   :is(.home-tile, .sounds-tile):active {
-    transform: scale(0.94);
+    transform: scale(0.93);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .selection-reveal {
+    animation: selection-reveal-in 160ms var(--motion-ease-out);
+  }
+  @keyframes selection-reveal-in {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
   :is(.home-tile, .sounds-tile)[data-state="playing"]::before {
     content: "";
     position: absolute;
@@ -1106,20 +1121,34 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page) main.frame {
   .pipiu-mark .pipiu-dot {
     transition: transform 180ms var(--motion-spring-ease);
   }
-  .group:hover .pipiu-mark .pipiu-bar-1,
-  [data-playing="true"] .pipiu-mark .pipiu-bar-1 {
+  .group:hover .pipiu-mark .pipiu-bar-1 {
     transform: scaleY(1.12);
   }
-  .group:hover .pipiu-mark .pipiu-bar-2,
-  [data-playing="true"] .pipiu-mark .pipiu-bar-2 {
+  .group:hover .pipiu-mark .pipiu-bar-2 {
     transform: scaleY(0.9);
   }
-  .group:hover .pipiu-mark .pipiu-bar-3,
-  [data-playing="true"] .pipiu-mark .pipiu-bar-3 {
+  .group:hover .pipiu-mark .pipiu-bar-3 {
     transform: scaleY(1.15);
   }
   .group:hover .pipiu-mark .pipiu-dot,
   [data-playing="true"] .pipiu-mark .pipiu-dot {
     transform: translateY(-0.75px);
+  }
+  [data-playing="true"] .pipiu-mark .pipiu-bar-1 {
+    animation: pipiu-bar-bounce 420ms var(--motion-ease-out) infinite alternate;
+  }
+  [data-playing="true"] .pipiu-mark .pipiu-bar-2 {
+    animation: pipiu-bar-bounce 420ms var(--motion-ease-out) 110ms infinite alternate;
+  }
+  [data-playing="true"] .pipiu-mark .pipiu-bar-3 {
+    animation: pipiu-bar-bounce 420ms var(--motion-ease-out) 220ms infinite alternate;
+  }
+  @keyframes pipiu-bar-bounce {
+    from {
+      transform: scaleY(0.84);
+    }
+    to {
+      transform: scaleY(1.18);
+    }
   }
 }

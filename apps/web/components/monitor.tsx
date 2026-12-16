@@ -14,6 +14,7 @@ import {
   cn,
 } from "@pipiu/ui"
 import { readPreviewPreferences, savePreviewPreferences } from "../lib/spatial"
+import { useUiSound } from "../hooks/use-ui-sound"
 
 export function PreviewPreferencesSync() {
   const { configure, stop } = usePipiu()
@@ -53,6 +54,8 @@ function usePreviewPreferences() {
 
 export function PreviewControls() {
   const { muted, volume, update } = usePreviewPreferences()
+  const { toggleSound, onIconHover } = useUiSound()
+  const muteRef = useRef<HTMLButtonElement>(null)
   const id = useId()
 
   const percent = Math.round(volume * 100)
@@ -61,17 +64,21 @@ export function PreviewControls() {
       <Tooltip>
         <TooltipTrigger asChild>
           <Toggle
+            ref={muteRef}
             size="icon"
             className="mute shrink-0"
             aria-label="Mute previews"
             pressed={muted}
-            onPressedChange={(next) => update(next, volume)}
+            onPointerEnter={onIconHover}
+            onPressedChange={(next) => toggleSound(!next, muteRef.current)}
           >
-            {muted || volume === 0 ? (
-              <VolumeX className="size-4" aria-hidden="true" />
-            ) : (
-              <Volume2 className="size-4" aria-hidden="true" />
-            )}
+            <span key={muted || volume === 0 ? "off" : "on"} className="icon-swap inline-flex">
+              {muted || volume === 0 ? (
+                <VolumeX className="size-4" aria-hidden="true" />
+              ) : (
+                <Volume2 className="size-4" aria-hidden="true" />
+              )}
+            </span>
           </Toggle>
         </TooltipTrigger>
         <TooltipContent>{muted ? "Unmute previews" : "Mute previews"}</TooltipContent>
@@ -96,36 +103,36 @@ export function PreviewControls() {
 }
 
 export function SoundToggle() {
-  const { muted, volume, update } = usePreviewPreferences()
+  const {
+    configuration: { muted, volume },
+  } = usePipiu()
+  const { toggleSound, onIconHover } = useUiSound()
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const soundOn = !muted && volume > 0
-
-  function toggleSound(nextOn: boolean) {
-    if (nextOn) {
-      update(false, volume > 0 ? volume : 0.4)
-    } else {
-      update(true, volume)
-    }
-  }
 
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <Toggle
+          ref={toggleRef}
           variant="outline"
           pressed={soundOn}
-          onPressedChange={toggleSound}
+          onPointerEnter={onIconHover}
+          onPressedChange={(nextOn) => toggleSound(nextOn, toggleRef.current)}
           aria-label={soundOn ? "Sound on. Turn sound off" : "Sound off. Turn sound on"}
           className={cn(
-            "h-8 rounded-full px-2.5 text-[14.5px] font-medium tracking-[-0.01em] shadow-none transition-[color,background-color,border-color,transform] duration-150 min-[480px]:px-3",
-            "border-border bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground",
-            "data-[state=on]:border-border data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:hover:bg-muted/60",
+            "h-8 rounded-full px-2.5 text-[13.5px] font-medium tracking-[-0.01em] shadow-none transition-[color,background-color,border-color,transform] duration-150 min-[480px]:px-3",
+            "border-black/[0.08] bg-muted/70 text-muted-foreground hover:border-black/[0.12] hover:bg-muted hover:text-foreground",
+            "data-[state=on]:border-black/[0.08] data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:hover:border-black/[0.14] data-[state=on]:hover:bg-muted/60",
           )}
         >
-          {soundOn ? (
-            <Volume2 className="size-3.5 text-foreground" aria-hidden="true" />
-          ) : (
-            <VolumeX className="size-3.5 text-muted-foreground" aria-hidden="true" />
-          )}
+          <span key={soundOn ? "on" : "off"} className="icon-swap inline-flex">
+            {soundOn ? (
+              <Volume2 className="size-3.5 text-foreground" aria-hidden="true" />
+            ) : (
+              <VolumeX className="size-3.5 text-muted-foreground" aria-hidden="true" />
+            )}
+          </span>
           <span className="hidden min-[480px]:inline">{soundOn ? "Sound on" : "Sound off"}</span>
         </Toggle>
       </TooltipTrigger>

@@ -31,24 +31,42 @@ export function savePreviewPreferences(preferences: { muted: boolean; volume: nu
   }
 }
 
+export type SpatialSource =
+  | Element
+  | { clientX?: number; clientY?: number; currentTarget?: EventTarget | null }
+  | null
+  | undefined
+
 export function spatialFromEvent(
-  event?: { clientX?: number; clientY?: number; currentTarget?: EventTarget | null },
+  source?: SpatialSource,
   options?: Pick<SpatialOptions, "distance" | "intensity">,
 ): SpatialOptions {
   let clientX: number | undefined
   let clientY: number | undefined
-  if (
-    event &&
-    typeof event.clientX === "number" &&
-    typeof event.clientY === "number" &&
-    Number.isFinite(event.clientX) &&
-    Number.isFinite(event.clientY) &&
-    (event.clientX !== 0 || event.clientY !== 0)
+  if (typeof Element !== "undefined" && source instanceof Element) {
+    const rect = source.getBoundingClientRect()
+    clientX = rect.left + rect.width / 2
+    clientY = rect.top + rect.height / 2
+  } else if (
+    source &&
+    typeof source === "object" &&
+    "clientX" in source &&
+    typeof source.clientX === "number" &&
+    typeof source.clientY === "number" &&
+    Number.isFinite(source.clientX) &&
+    Number.isFinite(source.clientY) &&
+    (source.clientX !== 0 || source.clientY !== 0)
   ) {
-    clientX = event.clientX
-    clientY = event.clientY
-  } else if (event?.currentTarget instanceof Element) {
-    const rect = event.currentTarget.getBoundingClientRect()
+    clientX = source.clientX
+    clientY = source.clientY
+  } else if (
+    source &&
+    typeof source === "object" &&
+    "currentTarget" in source &&
+    typeof Element !== "undefined" &&
+    source.currentTarget instanceof Element
+  ) {
+    const rect = source.currentTarget.getBoundingClientRect()
     clientX = rect.left + rect.width / 2
     clientY = rect.top + rect.height / 2
   } else if (typeof window !== "undefined") {

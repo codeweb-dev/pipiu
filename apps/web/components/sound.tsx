@@ -10,7 +10,6 @@ import {
   CheckCheck,
   CircleCheck,
   CircleX,
-  CodeCopy,
   Folder,
   FolderOpen,
   Hand,
@@ -39,8 +38,10 @@ import {
 } from "@pipiu/ui"
 import type { Preview } from "@pipiu/react"
 import type { Preset, SoundId } from "pipiu"
+import { useUiSound } from "../hooks/use-ui-sound"
 import { playCode, playgroundHref } from "../lib/sounds"
 import waveforms from "../lib/waveforms.json"
+import { SiteCopy } from "./site-copy"
 import { WavDownload } from "./wav-download"
 
 const icons = {
@@ -199,7 +200,7 @@ export function PlayButton({
   const label = playLabel(sound.name, preview)
   return (
     <Button
-      className="play relative size-10 shrink-0 rounded-full p-0 hover:scale-[1.04] active:scale-[0.96] motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+      className="play relative size-10 shrink-0 rounded-full p-0 hover:scale-[1.04] active:scale-[0.94] motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
       variant="default"
       size="icon"
       title={label}
@@ -224,6 +225,7 @@ export function SoundCard({
   status: string
   onPlay: (event: MouseEvent<HTMLElement>) => void
 }) {
+  const { playUi, onIconHover } = useUiSound()
   const title = "title-" + sound.id
   const output = "preview-" + sound.id
   const label = playLabel(sound.name, preview)
@@ -253,9 +255,9 @@ export function SoundCard({
             variant="secondary"
             size="icon"
             className={cn(
-              "play sounds-tile relative size-10 shrink-0 rounded-xl border border-black/[0.06] bg-[#FAFAFA] p-0 text-[#262626] shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.12] hover:bg-[#F3F3F3] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.94]",
+              "play sounds-tile relative size-10 shrink-0 rounded-xl border border-black/[0.07] bg-[#FAFAFA] p-0 text-[#262626] shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.13] hover:bg-[#F3F3F3] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.93]",
               !isPlaying &&
-                "group-hover:border-black/[0.12] group-hover:bg-[#F3F3F3] group-hover:text-foreground",
+                "group-hover:border-black/[0.13] group-hover:bg-[#F3F3F3] group-hover:text-foreground",
               isPlaying &&
                 "border-primary bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:border-primary hover:bg-primary hover:text-primary-foreground",
             )}
@@ -263,6 +265,7 @@ export function SoundCard({
             aria-describedby={output}
             data-state={preview?.state}
             data-motion={tileMotion[sound.id]}
+            onPointerEnter={onIconHover}
             onClick={(event) => onPlay(event)}
           >
             <span
@@ -316,17 +319,22 @@ export function SoundCard({
               <Link
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "icon-sm" }),
-                  "edit rounded-full text-muted-foreground hover:text-foreground",
+                  "group/edit edit rounded-full text-muted-foreground hover:text-foreground",
                 )}
                 href={playgroundHref(sound.id)}
                 aria-label={`Customize ${sound.name}`}
+                onPointerEnter={onIconHover}
+                onClick={(event) => playUi("tap", event)}
               >
-                <SlidersHorizontal className="size-4" aria-hidden="true" />
+                <SlidersHorizontal
+                  className="size-4 transition-transform duration-150 group-hover/edit:scale-105 motion-reduce:transition-none motion-reduce:group-hover/edit:scale-100"
+                  aria-hidden="true"
+                />
               </Link>
             </TooltipTrigger>
             <TooltipContent>Open in Playground</TooltipContent>
           </Tooltip>
-          <CodeCopy iconOnly label={`Copy ${sound.name} code`} text={playCode(sound.id)} />
+          <SiteCopy iconOnly label={`Copy ${sound.name} code`} text={playCode(sound.id)} />
           <WavDownload sound={sound} iconOnly />
         </div>
       </div>

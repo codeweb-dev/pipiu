@@ -1,0 +1,192 @@
+import type { Metadata } from "next"
+import {
+  LegalDocument,
+  LegalExternalLink,
+  type LegalSection,
+} from "../../components/legal-document"
+
+export const metadata: Metadata = {
+  title: "Terms of Use",
+  description:
+    "Terms governing use of the Pipiu website, MIT-licensed source code, synthesized sounds, and brand assets.",
+}
+
+const summary = [
+  "Pipiu source code and technical documentation are licensed under the MIT License (Copyright (c) 2026 Pipiu contributors).",
+  "You may use, modify, and include sounds exported from Pipiu in personal and commercial projects such as apps, websites, games, videos, and prototypes.",
+  "Terms for standalone sound packs, resale of raw audio files, and audio attribution remain pending owner confirmation before release.",
+  "The Pipiu name, wordmark, favicon, profile artwork, and bird mascot are excluded from the MIT grant and may not be reused as another product's identity.",
+] as const
+
+const sections: readonly LegalSection[] = [
+  {
+    id: "purpose",
+    title: "Purpose and services",
+    content: (
+      <>
+        <p>
+          Pipiu is a web application and open-source TypeScript library offering 24 procedurally
+          synthesized UI sounds for developers and designers. On the website, you can audition
+          sounds in your browser, customize synthesis parameters in the Playground, copy integration
+          code examples, and export WAV audio files locally.
+        </p>
+        <p>
+          By accessing or using the Pipiu website, software, or exported audio, you agree to these
+          Terms of Use. No user account or registration is required.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "code-license",
+    title: "Source code license",
+    content: (
+      <>
+        <p>
+          Pipiu&apos;s source code and accompanying technical documentation are licensed under the{" "}
+          <strong className="font-medium text-foreground">MIT License</strong> (
+          <code>Copyright (c) 2026 Pipiu contributors</code>, subject to final release notice
+          confirmation). Under the MIT License, you may use, copy, modify, merge, publish,
+          distribute, sublicense, and sell copies of the software, provided that the copyright
+          notice and MIT permission notice are included in all copies or substantial portions of the
+          software.
+        </p>
+        <p>
+          Third-party dependencies retain their own licenses. The website self-hosts the{" "}
+          <strong className="font-medium text-foreground">Geist</strong> and{" "}
+          <strong className="font-medium text-foreground">IBM Plex Mono</strong> typefaces
+          unmodified under the SIL Open Font License 1.1 (with &ldquo;Plex&rdquo; as a reserved font
+          name); their respective license notices are preserved alongside the font files.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "sound-licensing",
+    title: "Sound licensing and permitted use",
+    content: (
+      <>
+        <p>
+          Permissions for audio output are kept distinct from the MIT source code grant in{" "}
+          <code>docs/LICENSING.md</code>:
+        </p>
+        <ul className="grid list-disc gap-2 pl-5">
+          <li>
+            <strong className="font-medium text-foreground">
+              Personal and commercial projects:
+            </strong>{" "}
+            You may use, edit, and include sounds exported from Pipiu in personal and commercial
+            projects, including applications, websites, games, videos, and prototypes, and you may
+            distribute those sounds as part of your projects.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">Modification:</strong> You may adjust
+            synthesis settings (such as pitch, duration, envelope, waveform, and spatial position)
+            in Pipiu or edit exported WAV files to fit your project.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">Redistribution and attribution:</strong>{" "}
+            If you distribute Pipiu&apos;s source code or synthesis engine, the MIT License
+            copyright and permission notice still applies to that code. Separate terms for
+            standalone sound packs, resale or redistribution of raw audio files on their own, and
+            any attribution requirements for exported audio are still pending owner confirmation
+            prior to public release. Until those terms are finalized, do not resell or redistribute
+            raw Pipiu audio files as standalone assets or sound libraries without permission.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "intellectual-property",
+    title: "Intellectual property and brand assets",
+    content: (
+      <>
+        <p>
+          The MIT License applies only to Pipiu&apos;s source code and technical documentation. It
+          does not grant rights to the Pipiu name as a trademark, the custom wordmark lettering,
+          logo, favicon, profile artwork, bird mascot, mascot poses, or their derivatives, nor does
+          it imply endorsement by Pipiu or its contributors.
+        </p>
+        <p>
+          You must keep supplied brand artwork intact when working with the local repository and
+          must obtain permission from the project owner before redistributing, adapting, or using
+          Pipiu&apos;s artwork or mascot as another product&apos;s identity.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "availability",
+    title: "Service availability",
+    content: (
+      <>
+        <p>
+          The Pipiu website, sound presets, APIs, and documentation are provided on an &ldquo;as
+          available&rdquo; basis. Features, presets, or availability may be updated, suspended, or
+          discontinued at any time without prior notice.
+        </p>
+        <p>
+          Browser audio previews, waveform rendering, and WAV exports rely on standard Web Audio API
+          support (<code>AudioContext</code> and <code>OfflineAudioContext</code>) and your
+          browser&apos;s audio playback permissions.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "liability",
+    title: "Disclaimer and limitation of liability",
+    content: (
+      <p>
+        Consistent with the MIT License, the Pipiu website, software, documentation, and sounds are
+        provided &ldquo;AS IS&rdquo;, without warranty of any kind, express or implied, including
+        but not limited to the warranties of merchantability, fitness for a particular purpose, and
+        noninfringement. To the fullest extent permitted by applicable law, in no event shall the
+        authors or copyright holders be liable for any claim, damages, or other liability, whether
+        in an action of contract, tort, or otherwise, arising from, out of, or in connection with
+        the website, software, or sounds.
+      </p>
+    ),
+  },
+  {
+    id: "changes",
+    title: "Changes to these terms",
+    content: (
+      <p>
+        These Terms of Use may be updated as Pipiu evolves or as remaining distribution,
+        attribution, and brand terms are finalized for public release. When changes are made, the
+        &ldquo;Last updated&rdquo; date at the top of this page will be revised. Continued use of
+        the website after an update indicates acceptance of the revised terms.
+      </p>
+    ),
+  },
+  {
+    id: "contact",
+    title: "Contact",
+    content: (
+      <p>
+        For questions about these Terms of Use, licensing, or brand asset permissions, please reach
+        out through the{" "}
+        <LegalExternalLink href="https://github.com/codeweb-dev/pipiu">
+          Pipiu GitHub repository
+        </LegalExternalLink>
+        .
+      </p>
+    ),
+  },
+]
+
+export default function TermsPage() {
+  return (
+    <LegalDocument
+      title="Terms of Use"
+      updatedLabel="December 16, 2026"
+      updatedDateTime="2026-12-16"
+      intro="These Terms of Use explain how you may use the Pipiu website, open-source code, synthesized UI sounds, and brand assets."
+      summary={summary}
+      sections={sections}
+      relatedLink={{ href: "/privacy/", label: "Read Privacy Policy" }}
+    />
+  )
+}

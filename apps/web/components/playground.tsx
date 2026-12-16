@@ -7,10 +7,13 @@ import {
   ArrowLeft,
   Button,
   IconButton,
-  NativeSelect,
-  NativeSelectOption,
   Pause,
   RotateCcw,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Square,
   Tooltip,
   TooltipContent,
@@ -19,6 +22,7 @@ import {
 import { usePipiu } from "@pipiu/react"
 import { spatialDefaults, type Preset, type SpatialOptions, type SoundOptions } from "pipiu"
 import { usePlaygroundEdits } from "../hooks/playground-edits"
+import { useUiSound } from "../hooks/use-ui-sound"
 import { playgroundHref } from "../lib/sounds"
 import { PlayButton, SoundIcon, playbackText } from "./sound"
 import { PlaygroundSettings } from "./playground-settings"
@@ -62,6 +66,11 @@ export function PlaygroundView({
   unknown?: boolean
   choose?: (id: Preset["id"]) => void
 }) {
+  const { stop } = usePipiu()
+  const { playUi } = useUiSound()
+  const soundTriggerRef = useRef<HTMLButtonElement>(null)
+  const soundJustSelectedRef = useRef(false)
+
   return (
     <div className="playground-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -71,32 +80,51 @@ export function PlaygroundView({
         >
           Playground
         </h1>
-        <label className="inline-flex max-w-full items-center gap-2 text-[13px] font-medium text-muted-foreground">
-          Sound
-          <NativeSelect
-            wrapperClassName="w-40 max-w-full"
-            className="h-9 rounded-full border-black/[0.08] bg-[#FAFAFA] pr-8 pl-3.5 text-[13.5px] font-medium text-foreground shadow-none hover:border-black/[0.14]"
+        <div className="inline-flex max-w-full items-center gap-2 text-[13px] font-medium text-muted-foreground">
+          <span id="playground-sound-label">Sound</span>
+          <Select
             value={sound.id}
             disabled={!choose}
-            onChange={(event) => {
-              const next = sounds.find(({ id }) => id === event.currentTarget.value)
-              if (next) choose?.(next.id)
+            onOpenChange={(open) => {
+              if (open) {
+                soundJustSelectedRef.current = false
+                playUi("open", soundTriggerRef.current)
+              } else if (!soundJustSelectedRef.current) {
+                playUi("close", soundTriggerRef.current)
+              }
+            }}
+            onValueChange={(value) => {
+              const next = sounds.find(({ id }) => id === value)
+              if (!next) return
+              soundJustSelectedRef.current = true
+              stop()
+              playUi("select", soundTriggerRef.current)
+              choose?.(next.id)
             }}
           >
-            {sounds.map(({ id, name }) => (
-              <NativeSelectOption value={id} key={id}>
-                {name}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </label>
+            <SelectTrigger
+              ref={soundTriggerRef}
+              aria-labelledby="playground-sound-label"
+              className="h-9 w-40 max-w-full rounded-full border-black/[0.08] bg-[#FAFAFA] pr-3 pl-3.5 text-[13.5px] font-medium text-foreground hover:border-black/[0.14]"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {sounds.map(({ id, name }) => (
+                <SelectItem key={id} value={id}>
+                  {name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
       <p className="mt-1.5 font-sans text-[14.5px] leading-[1.55] tracking-[-0.01em] text-secondary-text">
         Shape pitch, timing, envelope, and spatial position, then copy the code or download a WAV.
       </p>
       {unknown && (
         <p
-          className="mt-3 rounded-xl border border-black/[0.06] bg-[#FAFAFA] px-3.5 py-2 text-[13px] text-secondary-text"
+          className="mt-3 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-2 text-[13px] text-secondary-text"
           role="status"
         >
           That sound isn’t in the library. Showing {sound.name}.
@@ -104,8 +132,12 @@ export function PlaygroundView({
       )}
       <Editor key={sound.id} sound={sound} ready={Boolean(choose)} />
       <Link
-        className="return group mt-7 -ml-3 inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-sans text-[13.5px] font-medium text-muted-foreground no-underline transition-colors hover:bg-[#F3F3F3] hover:text-foreground"
+        className="return group mt-7 -ml-3 inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-sans text-[13.5px] font-medium text-muted-foreground no-underline transition-[color,background-color,transform] duration-150 hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
         href={`/sounds/#${sound.id}`}
+        onClick={(event) => {
+          stop()
+          playUi("back", event)
+        }}
       >
         <ArrowLeft
           className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
@@ -119,6 +151,7 @@ export function PlaygroundView({
 
 function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
   const { play, pause, resume, stop, preview, configuration } = usePipiu()
+  const { playUi, onIconHover } = useUiSound()
   const [edits, update] = usePlaygroundEdits(sound.id)
   const options = ready ? edits : {}
   const { spatial: savedSpatial, ...baseEdits } = options
@@ -178,7 +211,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
   return (
     <>
       <section
-        className="editor mt-5 flex flex-col gap-3.5 rounded-2xl border border-black/[0.06] bg-[#FAFAFA] p-4 transition-[border-color,background-color,box-shadow] duration-150 data-[state=playing]:border-black/[0.18] data-[state=playing]:bg-background data-[state=playing]:shadow-[0_2px_10px_rgba(0,0,0,0.04)] sm:p-5"
+        className="editor mt-5 flex flex-col gap-3.5 rounded-2xl border border-black/[0.07] bg-[#FAFAFA] p-4 transition-[border-color,background-color,box-shadow] duration-150 data-[state=playing]:border-black/[0.18] data-[state=playing]:bg-background data-[state=playing]:shadow-[0_2px_10px_rgba(0,0,0,0.04)] sm:p-5"
         aria-labelledby="preview"
         data-state={state}
       >
@@ -207,7 +240,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
           </span>
         </div>
 
-        <div className="transport flex items-center gap-3 rounded-xl border border-black/[0.06] bg-background px-3 py-2.5">
+        <div className="transport flex items-center gap-3 rounded-xl border border-black/[0.07] bg-background px-3 py-2.5">
           <PlayButton
             sound={sound}
             preview={current}
@@ -229,6 +262,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
                 variant="ghost"
                 className="group shrink-0 rounded-full text-muted-foreground hover:text-foreground"
                 aria-label="Replay from start"
+                onPointerEnter={onIconHover}
                 onClick={() => listen(showOriginal)}
                 disabled={!ready}
               >
@@ -268,7 +302,10 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
               size="sm"
               className="h-8 rounded-full border-black/[0.08] bg-background px-3 text-[13px] font-medium shadow-none hover:bg-[#F3F3F3]"
               disabled={!active}
-              onClick={stop}
+              onClick={(event) => {
+                stop()
+                playUi("click", event)
+              }}
             >
               <Square className="size-3 fill-current" aria-hidden="true" />
               Stop

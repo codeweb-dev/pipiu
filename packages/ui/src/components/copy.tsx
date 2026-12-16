@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type PointerEventHandler, type ReactNode } from "react"
 import { Check, Copy } from "lucide-react"
 import { cn } from "../lib/utils"
 import { Button, CodeBlock, IconButton } from "./actions"
@@ -10,14 +10,21 @@ export function CodeCopy({
   text,
   label = "Copy code",
   iconOnly = false,
+  onCopySuccess,
+  onCopyError,
+  onPointerEnter,
   children,
 }: {
   text: string
   label?: string
   iconOnly?: boolean
+  onCopySuccess?: (button: HTMLButtonElement | null) => void
+  onCopyError?: (button: HTMLButtonElement | null) => void
+  onPointerEnter?: PointerEventHandler<HTMLButtonElement>
   children?: ReactNode
 }) {
   const [status, setStatus] = useState<"ready" | "copying" | "copied" | "manual">("ready")
+  const buttonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (status !== "copied") return
@@ -31,8 +38,10 @@ export function CodeCopy({
     try {
       await navigator.clipboard.writeText(text)
       setStatus("copied")
+      onCopySuccess?.(buttonRef.current)
     } catch {
       setStatus("manual")
+      onCopyError?.(buttonRef.current)
     }
   }
 
@@ -40,22 +49,27 @@ export function CodeCopy({
     status === "copied" ? (
       <Check className="copied-icon size-4" aria-hidden="true" />
     ) : (
-      <Copy className="size-4" aria-hidden="true" />
+      <Copy
+        className="size-4 transition-transform duration-150 group-hover/copy:scale-105 motion-reduce:transition-none motion-reduce:group-hover/copy:scale-100"
+        aria-hidden="true"
+      />
     )
 
   const button = iconOnly ? (
     <Tooltip>
       <TooltipTrigger asChild>
         <IconButton
+          ref={buttonRef}
           size="icon-sm"
           variant="ghost"
           aria-label={label}
           data-copied={status === "copied" || undefined}
           className={cn(
-            "text-muted-foreground hover:text-foreground",
+            "group/copy text-muted-foreground hover:text-foreground",
             status === "copied" && "bg-accent text-accent-foreground",
           )}
           onClick={copy}
+          onPointerEnter={onPointerEnter}
           aria-busy={status === "copying"}
         >
           {icon}
@@ -65,11 +79,13 @@ export function CodeCopy({
     </Tooltip>
   ) : (
     <Button
+      ref={buttonRef}
       variant="outline"
       size="sm"
       data-copied={status === "copied" || undefined}
-      className={cn(status === "copied" && "bg-accent text-accent-foreground")}
+      className={cn("group/copy", status === "copied" && "bg-accent text-accent-foreground")}
       onClick={copy}
+      onPointerEnter={onPointerEnter}
       aria-busy={status === "copying"}
     >
       {icon}

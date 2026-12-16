@@ -1,9 +1,11 @@
 "use client"
 
-import { useState } from "react"
-import { CodeBlock, CodeCopy, CodeFrame, Tabs, TabsContent, TabsList, TabsTrigger } from "@pipiu/ui"
+import { useRef, useState } from "react"
+import { CodeBlock, CodeFrame, Tabs, TabsContent, TabsList, TabsTrigger } from "@pipiu/ui"
 import type { SoundId, SoundOptions } from "pipiu"
+import { useUiSound } from "../hooks/use-ui-sound"
 import { integrationExamples } from "../lib/sounds"
+import { SiteCopy } from "./site-copy"
 
 const languages = ["JavaScript", "TypeScript", "React"] as const
 
@@ -18,16 +20,25 @@ export function Frameworks({
 }) {
   const examples = integrationExamples(sound, options)
   const [language, setLanguage] = useState<(typeof languages)[number]>("JavaScript")
+  const listRef = useRef<HTMLDivElement>(null)
+  const { playUi } = useUiSound()
   const text = examples[language]
+
+  function handleLanguageChange(value: string) {
+    setLanguage(value as (typeof languages)[number])
+    const activeTab = listRef.current?.querySelector<HTMLElement>(`[data-state="active"]`)
+    playUi("select", activeTab ?? listRef.current)
+  }
 
   if (variant === "minimal") {
     return (
-      <Tabs
-        value={language}
-        onValueChange={(value) => setLanguage(value as (typeof languages)[number])}
-      >
+      <Tabs value={language} onValueChange={handleLanguageChange}>
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-          <TabsList aria-label="Integration" className="h-auto gap-3.5 bg-transparent p-0">
+          <TabsList
+            ref={listRef}
+            aria-label="Integration"
+            className="h-auto gap-3.5 bg-transparent p-0"
+          >
             {languages.map((item) => (
               <TabsTrigger
                 key={item}
@@ -39,7 +50,7 @@ export function Frameworks({
             ))}
           </TabsList>
           <div className="framework-copy flex flex-col items-end gap-1">
-            <CodeCopy key={text} text={text} />
+            <SiteCopy key={text} text={text} />
           </div>
         </div>
         {languages.map((item) => (
@@ -47,7 +58,7 @@ export function Frameworks({
             <CodeBlock
               label={item + " button example"}
               text={examples[item]}
-              className="rounded-2xl border-0 bg-[#F6F6F7] px-5 py-4 text-[13.5px] leading-[1.65]"
+              className="rounded-2xl border border-black/[0.06] bg-[#F6F6F7] px-5 py-4 text-[13.5px] leading-[1.65]"
             />
           </TabsContent>
         ))}
@@ -56,15 +67,13 @@ export function Frameworks({
   }
 
   return (
-    <Tabs
-      value={language}
-      onValueChange={(value) => setLanguage(value as (typeof languages)[number])}
-    >
+    <Tabs value={language} onValueChange={handleLanguageChange}>
       <CodeFrame
-        className="rounded-2xl border-black/[0.06] bg-[#FAFAFA] shadow-none"
+        className="rounded-2xl border-black/[0.07] bg-[#FAFAFA] shadow-none"
         header={
           <div className="flex flex-wrap items-center justify-between gap-2">
             <TabsList
+              ref={listRef}
               aria-label="Integration"
               className="h-8 flex-wrap rounded-full bg-[#F3F3F3] p-0.5"
             >
@@ -75,7 +84,7 @@ export function Frameworks({
               ))}
             </TabsList>
             <div className="framework-copy flex flex-col items-end gap-1">
-              <CodeCopy key={text} text={text} />
+              <SiteCopy key={text} text={text} />
             </div>
           </div>
         }

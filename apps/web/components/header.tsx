@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { useRef, useState } from "react"
 import { ArrowUpRight, Button, Menu, Separator, X } from "@pipiu/ui"
 import { usePipiu } from "@pipiu/react"
+import { useUiSound } from "../hooks/use-ui-sound"
 import { PreviewControls, PreviewPreferencesSync, SoundToggle } from "./monitor"
 import { PipiuLogo } from "./pipiu-logo"
 
@@ -20,6 +21,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const { stop, preview } = usePipiu()
+  const { playUi, onIconHover } = useUiSound()
 
   function navigate() {
     setMenuOpen(false)
@@ -28,7 +30,13 @@ export function Header() {
 
   const cleanPath = path.replace(/\/$/, "")
   const isDocs = cleanPath === "/docs"
-  const isMinimal = path === "/" || cleanPath === "/sounds" || cleanPath === "/playground" || isDocs
+  const isMinimal =
+    path === "/" ||
+    cleanPath === "/sounds" ||
+    cleanPath === "/playground" ||
+    isDocs ||
+    cleanPath === "/terms" ||
+    cleanPath === "/privacy"
 
   if (isMinimal) {
     return (
@@ -41,7 +49,11 @@ export function Header() {
           aria-label="Pipiu home"
           aria-current={path === "/" ? "page" : undefined}
           onNavigate={navigate}
-          className="group inline-flex min-h-[44px] shrink-0 items-center rounded-full py-1 text-foreground no-underline"
+          onPointerEnter={onIconHover}
+          onClick={(event) => {
+            if (path !== "/") playUi("tap", event)
+          }}
+          className="group inline-flex min-h-[44px] shrink-0 items-center rounded-full py-1 text-foreground no-underline transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <PipiuLogo playing={preview?.state === "playing"} />
         </Link>
@@ -59,10 +71,13 @@ export function Header() {
                   href={href}
                   aria-current={isCurrent ? "page" : undefined}
                   onNavigate={navigate}
+                  onClick={(event) => {
+                    if (!isCurrent) playUi("tap", event)
+                  }}
                   className={
                     isCurrent
-                      ? "inline-flex min-h-[36px] items-center rounded-full bg-muted/80 px-2.5 py-1.5 font-sans text-[15px] leading-none font-medium tracking-[-0.01em] text-foreground no-underline transition-colors duration-150 sm:px-3"
-                      : "inline-flex min-h-[36px] items-center rounded-full px-2.5 py-1.5 font-sans text-[15px] leading-none font-normal tracking-[-0.01em] text-muted-foreground no-underline transition-colors duration-150 hover:bg-muted/80 hover:text-foreground sm:px-3"
+                      ? "inline-flex min-h-[34px] items-center rounded-full bg-muted/90 px-2.5 py-1.5 font-sans text-[14px] leading-none font-medium tracking-[-0.01em] text-foreground no-underline transition-[color,background-color,transform] duration-150 active:scale-[0.97] sm:px-3"
+                      : "inline-flex min-h-[34px] items-center rounded-full px-2.5 py-1.5 font-sans text-[14px] leading-none font-normal tracking-[-0.01em] text-muted-foreground no-underline transition-[color,background-color,transform] duration-150 hover:bg-muted/80 hover:text-foreground active:scale-[0.97] sm:px-3"
                   }
                 >
                   {label}
@@ -87,6 +102,7 @@ export function Header() {
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
           setMenuOpen(false)
+          playUi("close", triggerRef.current)
           triggerRef.current?.focus()
         }
       }}
@@ -98,6 +114,10 @@ export function Header() {
         aria-label="Pipiu home"
         aria-current={path === "/" ? "page" : undefined}
         onNavigate={navigate}
+        onPointerEnter={onIconHover}
+        onClick={(event) => {
+          if (path !== "/") playUi("tap", event)
+        }}
       >
         <Image
           src="/branding/wordmark.svg"
@@ -115,7 +135,11 @@ export function Header() {
         className="mobile-menu-trigger h-9 gap-1.5 px-3"
         aria-expanded={menuOpen}
         aria-controls="main-nav"
-        onClick={() => setMenuOpen((open) => !open)}
+        onClick={(event) => {
+          const next = !menuOpen
+          setMenuOpen(next)
+          playUi(next ? "open" : "close", event)
+        }}
       >
         {menuOpen ? (
           <X className="size-4" aria-hidden="true" />
@@ -125,21 +149,28 @@ export function Header() {
         Menu
       </Button>
       <nav id="main-nav" aria-label="Main">
-        {routes.map(([label, href]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={path.replace(/\/$/, "") === href.slice(0, -1) ? "page" : undefined}
-            onNavigate={navigate}
-          >
-            {label}
-          </Link>
-        ))}
+        {routes.map(([label, href]) => {
+          const isCurrent = path.replace(/\/$/, "") === href.slice(0, -1)
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isCurrent ? "page" : undefined}
+              onNavigate={navigate}
+              onClick={(event) => {
+                if (!isCurrent) playUi("tap", event)
+              }}
+            >
+              {label}
+            </Link>
+          )
+        })}
         <a
           href="https://github.com/codeweb-dev/pipiu"
           target="_blank"
           rel="noopener"
           className="group"
+          onClick={(event) => playUi("tap", event)}
         >
           GitHub{" "}
           <ArrowUpRight
