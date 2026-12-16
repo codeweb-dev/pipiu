@@ -946,6 +946,7 @@ input[type="search"]::-webkit-search-cancel-button {
 @media (forced-colors: active) {
   .pads button[aria-pressed="true"],
   .home-tile[aria-pressed="true"],
+  .studio-pad[aria-pressed="true"],
   .sounds-tile[data-state="playing"],
   .pitches button[aria-pressed="true"],
   .choice:has(:checked) {
@@ -965,7 +966,7 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) ma
   margin-inline: 0;
   padding-block: 0;
 }
-:is(.home-tile, .sounds-tile) {
+:is(.home-tile, .studio-pad, .studio-stage-icon, .sounds-tile) {
   -webkit-tap-highlight-color: transparent;
   transition:
     border-color 150ms var(--motion-ease-out),
@@ -976,16 +977,37 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page) ma
   height: 28px;
   flex: none;
 }
+.studio-stage-icon svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.studio-pad svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.studio-wave .wave {
+  height: 36px;
+}
+.studio-wave .wave path {
+  stroke-width: 1.6;
+}
+.studio-wave[data-state="playing"] {
+  --wave-color: var(--color-waveform-active);
+}
 .sounds-tile svg {
   width: 22px;
   height: 22px;
   flex: none;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.home-tile, .sounds-tile, .playground-sound-icon) .home-tile-icon {
+  :is(.home-tile, .studio-pad, .studio-stage-icon, .sounds-tile, .playground-sound-icon)
+    .home-tile-icon {
     transition: transform 160ms var(--motion-ease-out);
   }
-  :is(.home-tile, .sounds-tile, .playground-sound-icon):hover .home-tile-icon {
+  :is(.home-tile, .studio-pad, .studio-stage-icon, .sounds-tile, .playground-sound-icon):hover
+    .home-tile-icon {
     transform: scale(1.06);
   }
 }

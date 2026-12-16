@@ -24,9 +24,13 @@ function LikeButton() {
     </button>
   )
 }`,
+  "WAV export": `import { exportWav } from "pipiu"
+
+const wav = await exportWav("bubble", { pitch: 1.15 })
+const file = new Blob([wav], { type: "audio/wav" })`,
 } as const
 
-const languages = ["JavaScript", "React"] as const
+const languages = ["JavaScript", "React", "WAV export"] as const
 
 export function HomeDeveloper() {
   const [language, setLanguage] = useState<(typeof languages)[number]>("JavaScript")
@@ -46,10 +50,11 @@ export function HomeDeveloper() {
       className="mt-16 border-t border-black/[0.06] pt-14 sm:mt-20 sm:pt-16"
     >
       <h2 id="home-developer-heading" className="text-foreground">
-        Built for developers.
+        Drop into your code.
       </h2>
       <p className="mt-1.5 text-secondary-text">
-        Drop spatial sound into any click handler or React component with a clean, typed API.
+        Trigger spatial UI cues from any event handler or React component, or render WAV files
+        offline.
       </p>
 
       <Tabs value={language} onValueChange={handleLanguageChange} className="mt-6">

@@ -11,8 +11,8 @@ export default function Home() {
       <Sampler sounds={catalog} />
       <HomeFeatures />
       <HomeExperience />
-      <HomeOpenSource />
       <HomeDeveloper />
+      <HomeOpenSource />
     </div>
   )
 }

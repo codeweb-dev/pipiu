@@ -6,17 +6,14 @@ import { SoundLink } from "./sound-link"
 
 const pillars = [
   {
-    title: "Personal & commercial",
-    description: "Use and edit exported sounds and code in apps, sites, games, and prototypes.",
-  },
-  {
     title: "MIT-licensed code",
     description:
-      "Inspect, customize, and adapt the synthesis engine and presets to fit your product.",
+      "Inspect, modify, and ship the TypeScript engine and React hook under the MIT License.",
   },
   {
-    title: "Community-driven",
-    description: "Share feedback, open issues, or contribute improvements on GitHub.",
+    title: "Exported audio for projects",
+    description:
+      "Use and edit exported sounds across apps, websites, games, videos, and prototypes.",
   },
 ] as const
 
@@ -32,11 +29,12 @@ export function HomeOpenSource() {
         Free and open source.
       </h2>
       <p className="mt-2 text-secondary-text">
-        Good sound should be accessible to everyone. Pipiu is built for designers, developers, and
-        anyone who believes small details make a big difference.
+        Thoughtful UI sound belongs in every product. Pipiu’s synthesis engine and website code are
+        MIT-licensed, and exported sounds are free to use and adapt in personal and commercial
+        projects.
       </p>
 
-      <dl className="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-3">
+      <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
         {pillars.map((pillar) => (
           <div key={pillar.title} className="min-w-0">
             <dt className="font-semibold text-foreground">{pillar.title}</dt>

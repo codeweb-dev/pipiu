@@ -88,6 +88,7 @@ export function HomeExperience() {
   }
 
   const isSent = sentNote !== undefined
+  const panPercent = lastSound ? 50 + Math.max(-1, Math.min(1, lastSound.x)) * 44 : 50
 
   return (
     <section
@@ -95,11 +96,11 @@ export function HomeExperience() {
       className="mt-16 border-t border-black/[0.06] pt-14 sm:mt-20 sm:pt-16"
     >
       <h2 id="home-experience-heading" className="text-foreground">
-        Hear the difference.
+        Hear it in context.
       </h2>
       <p className="mt-1.5 text-secondary-text">
-        Try real interface controls powered by Pipiu’s native spatial audio. Each interaction sounds
-        from where it happens.
+        Try real interface controls wired to Pipiu’s spatial audio engine. Every cue plays from
+        where you act.
       </p>
 
       <div className="mt-7 divide-y divide-black/[0.06] overflow-hidden rounded-2xl border border-black/[0.07] bg-[#FAFAFA]">
@@ -299,7 +300,7 @@ export function HomeExperience() {
       </div>
 
       <div
-        className="mt-2.5 flex min-h-6 items-center justify-between gap-3 text-muted-foreground"
+        className="mt-3 flex min-h-6 flex-wrap items-center justify-between gap-3 text-muted-foreground"
         role="status"
         aria-live="polite"
       >
@@ -320,11 +321,24 @@ export function HomeExperience() {
               Played <span className="font-code text-code text-foreground">{lastSound.id}</span> ·{" "}
               {formatHorizontal(lastSound.x)}
             </span>
-            {sentNote && (
-              <span className="selection-reveal truncate text-muted-foreground">
-                Sent &ldquo;{sentNote}&rdquo;
+            <div className="flex items-center gap-3">
+              {sentNote && (
+                <span className="selection-reveal max-w-[180px] truncate text-muted-foreground">
+                  Sent &ldquo;{sentNote}&rdquo;
+                </span>
+              )}
+              <span
+                aria-hidden="true"
+                className="relative inline-flex h-3 w-20 items-center justify-center"
+              >
+                <span className="h-[2px] w-full rounded-full bg-black/[0.1]" />
+                <span className="absolute top-0.5 bottom-0.5 left-1/2 w-px -translate-x-1/2 bg-black/[0.15]" />
+                <span
+                  className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground transition-[left] duration-150 ease-[var(--motion-ease-out)] motion-reduce:transition-none"
+                  style={{ left: `${panPercent}%` }}
+                />
               </span>
-            )}
+            </div>
           </>
         ) : (
           <span>Interact with any control above to hear its spatial cue.</span>

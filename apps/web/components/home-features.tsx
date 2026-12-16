@@ -1,82 +1,50 @@
-"use client"
-
-import { AudioLines, Code2, Download, Orbit, SlidersHorizontal, Zap } from "@pipiu/ui"
-import { useUiSound } from "../hooks/use-ui-sound"
-
-const features = [
+const capabilities = [
+  {
+    title: "Procedural synthesis",
+    description:
+      "All 24 cues are generated in real time with the Web Audio API. Zero audio files to bundle, host, or decode.",
+  },
   {
     title: "Native spatial audio",
     description:
-      "Sounds follow where interactions happen using HRTF spatial panning and subtle depth.",
-    icon: Orbit,
+      "HRTF panning and gentle depth cues position each sound where the user clicks, hovers, or taps on screen.",
   },
   {
-    title: "24 thoughtfully crafted UI sounds",
+    title: "Real-time customization",
     description:
-      "Covers clicks, toggles, feedback, navigation, delight, and messaging with cohesive character.",
-    icon: AudioLines,
+      "Shape pitch, duration, ADSR envelope, waveform, and 2D placement interactively inside the Playground.",
   },
   {
-    title: "Customizable pitch, timing, and spatial position",
+    title: "Code & WAV output",
     description:
-      "Tune pitch, duration, envelope, waveform, and 2D placement right in the Playground.",
-    icon: SlidersHorizontal,
-  },
-  {
-    title: "Lightweight native Web Audio engine",
-    description:
-      "Synthesized procedurally in the browser with zero external audio files to fetch or bundle.",
-    icon: Zap,
-  },
-  {
-    title: "Easy code integration",
-    description:
-      "Call one typed function from JavaScript, TypeScript, or React with built-in voice limits.",
-    icon: Code2,
-  },
-  {
-    title: "WAV downloads",
-    description:
-      "Export any preset or customized sound as 16-bit, 44.1 kHz WAV directly in your browser.",
-    icon: Download,
+      "Call one typed function from JavaScript or React, or render 16-bit, 44.1 kHz WAV files right in the browser.",
   },
 ] as const
 
 export function HomeFeatures() {
-  const { onIconHover } = useUiSound()
-
   return (
     <section
       aria-labelledby="home-features-heading"
       className="mt-16 border-t border-black/[0.06] pt-14 sm:mt-20 sm:pt-16"
     >
       <h2 id="home-features-heading" className="text-foreground">
-        Small sounds, thoughtful features.
+        Designed for living interfaces.
       </h2>
       <p className="mt-1.5 text-secondary-text">
-        Built from first principles so audio feels natural in the browser, never heavy or intrusive.
+        Everything runs natively in the browser with no external audio files to manage.
       </p>
 
-      <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-        {features.map((feature) => {
-          const Icon = feature.icon
-          return (
-            <li
-              key={feature.title}
-              onPointerEnter={onIconHover}
-              className="group flex items-start gap-3"
-            >
-              <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-black/[0.06] bg-[#FAFAFA] text-foreground/80 transition-[transform,border-color,background-color,color] duration-150 ease-[var(--motion-ease-out)] group-hover:-translate-y-0.5 group-hover:border-black/[0.12] group-hover:bg-[#F3F3F3] group-hover:text-foreground motion-reduce:transition-none motion-reduce:group-hover:translate-none">
-                <Icon className="size-4 stroke-[1.75]" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h3 className="font-semibold text-foreground">{feature.title}</h3>
-                <p className="mt-1 text-muted-foreground">{feature.description}</p>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
+      <dl className="mt-7 divide-y divide-black/[0.06] border-t border-b border-black/[0.06]">
+        {capabilities.map((item) => (
+          <div
+            key={item.title}
+            className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-6"
+          >
+            <dt className="font-semibold text-foreground">{item.title}</dt>
+            <dd className="text-muted-foreground">{item.description}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }
