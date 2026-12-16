@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { useRef, useState } from "react"
 import { ArrowUpRight, Button, Menu, Separator, X } from "@pipiu/ui"
 import { usePipiu } from "@pipiu/react"
-import { PreviewControls, SoundToggle } from "./monitor"
+import { PreviewControls, PreviewPreferencesSync, SoundToggle } from "./monitor"
 import { PipiuLogo } from "./pipiu-logo"
 
 const routes = [
@@ -35,6 +35,7 @@ export function Header() {
       <header
         className={`home-header mx-auto flex w-full ${isDocs ? "max-w-[900px]" : "max-w-[640px]"} flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-10`}
       >
+        <PreviewPreferencesSync />
         <Link
           href="/"
           aria-label="Pipiu home"
@@ -90,6 +91,7 @@ export function Header() {
         }
       }}
     >
+      <PreviewPreferencesSync />
       <Link
         className="brand"
         href="/"

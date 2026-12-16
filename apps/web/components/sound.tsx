@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import type { CSSProperties } from "react"
+import type { CSSProperties, MouseEvent } from "react"
 import {
   ArrowLeft,
   Bell,
@@ -222,7 +222,7 @@ export function SoundCard({
   sound: Preset
   preview?: Preview
   status: string
-  onPlay: () => void
+  onPlay: (event: MouseEvent<HTMLElement>) => void
 }) {
   const title = "title-" + sound.id
   const output = "preview-" + sound.id
@@ -244,7 +244,7 @@ export function SoundCard({
       aria-labelledby={title}
       onClick={(event) => {
         if ((event.target as HTMLElement).closest("a, button, pre, input")) return
-        onPlay()
+        onPlay(event)
       }}
     >
       <Tooltip>
@@ -263,7 +263,7 @@ export function SoundCard({
             aria-describedby={output}
             data-state={preview?.state}
             data-motion={tileMotion[sound.id]}
-            onClick={onPlay}
+            onClick={(event) => onPlay(event)}
           >
             <span
               key={preview?.request ?? 0}

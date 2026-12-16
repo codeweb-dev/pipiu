@@ -116,6 +116,10 @@ Phase 1 records owner requirements and working recommendations separately. For c
 
 **D46 · 2026-12-16 · Geist UI typography.** Supersedes the UI typeface portion of D41, D44 and D45. Replace Google Sans Flex with one self-hosted Geist variable WOFF2 file (weights 400–600 for UI, SIL OFL 1.1) while keeping IBM Plex Mono exclusively for code. Retain the existing type scale, negative tracking, fixed light canvas, mascot and audio behavior.
 
+**D47 · 2026-12-16 · Pipiu Spatial Audio.** Add an optional, framework-independent spatialization stage to `pipiu` using native Web Audio `PannerNode` (`panningModel: "HRTF"`) with `StereoPannerNode` fallback, distance-coupled air filtering, and per-preset spatial trajectories across all 24 sounds. Keep `configuration.spatial` defaulting to `false` in the standalone core engine for backward compatibility while defaulting `PipiuProvider` on the website to `spatial: true` with local persistence under `pipiu-preview`. Support stereo 2-channel offline rendering and `encodeWav` when spatial options are active, screen-coordinate positioning via `spatialFromScreen`, global toggle in the header, and Playground 2D pad + position/distance/intensity controls with Standard vs Spatial auditioning.
+
+**D48 · 2026-12-16 · Native default spatial audio and 24-sound acoustic refinement.** Make spatial audio the native default (`configuration.spatial = true` in core and stereo spatial rendering by default in `renderSound`/`exportWav`), remove the header Spatial on/off toggle and Playground Standard/Spatial selector, and refine all 24 presets alongside exponential pitch ramps, convex decay/release curves, flat Butterworth filter rolloff, psychoacoustic elevation shelving, and duration-neutral zero-click stereo early reflections.
+
 ## Owner decisions still needed
 
 | Needed by                           | Question                                                                                                                      | Recommendation                                                                                                                        |

@@ -1,4 +1,5 @@
 import { bounds, range, settings, type Settings } from "./settings"
+import type { SpatialProfile } from "./spatial"
 
 // Fractions of the layer's length, paired with Hz or linear gain.
 export type Curve = readonly (readonly [number, number])[]
@@ -23,6 +24,7 @@ export interface Definition {
   defaults: Settings
   parameters: typeof bounds & { waveform?: true }
   layers: readonly Layer[]
+  spatial?: SpatialProfile
 }
 
 function checkCurve(points: Curve, gain: boolean) {

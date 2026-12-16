@@ -2,6 +2,7 @@ import { available, lifecycle } from "./context"
 import { startPlayback, type Completion, type PlayResult } from "./playback"
 import { configure, defaults, type Configuration, type SoundOptions } from "./settings"
 import type { Recipe } from "./schedule"
+import { resolveSpatial } from "./spatial"
 
 export function createEngine<Id extends string>(
   resolve: (id: Id, options: SoundOptions) => Recipe,
@@ -26,7 +27,9 @@ export function createEngine<Id extends string>(
   }
 
   function play(id: Id, options: SoundOptions = {}): Promise<PlayResult> {
-    const recipe = resolve(id, options)
+    const resolved = resolve(id, options)
+    const spatial = resolveSpatial(resolved.config.spatial, config.spatial)
+    const recipe: Recipe = spatial ? { ...resolved, spatial } : resolved
     if (audio.disposed) return Promise.resolve({ status: "disposed" })
     if (muted()) return Promise.resolve({ status: "muted" })
     const ready = initialize()

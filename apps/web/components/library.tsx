@@ -24,6 +24,7 @@ import {
 } from "@pipiu/ui"
 import type { Preset } from "pipiu"
 import { searchSounds } from "../lib/sounds"
+import { spatialFromEvent } from "../lib/spatial"
 import { playbackText, SoundCard } from "./sound"
 
 const categoryIcons: Record<string, typeof Grid2X2> = {
@@ -257,8 +258,8 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
               sound={sound}
               preview={current}
               status={playbackText(current, configuration.volume)}
-              onPlay={() => {
-                void play(sound.id).catch(console.error)
+              onPlay={(event) => {
+                void play(sound.id, { spatial: spatialFromEvent(event) }).catch(console.error)
               }}
             />
           )

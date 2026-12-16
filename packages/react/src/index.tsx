@@ -8,14 +8,20 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react"
-import { createStore } from "./store"
+import { createStore, type PreviewSettings } from "./store"
 
 export type { Preview, PreviewSettings } from "./store"
 
 const Audio = createContext<ReturnType<typeof createStore> | null>(null)
 
-export function PipiuProvider({ children }: { children: ReactNode }) {
-  const [store] = useState(createStore)
+export function PipiuProvider({
+  children,
+  defaults,
+}: {
+  children: ReactNode
+  defaults?: Partial<PreviewSettings>
+}) {
+  const [store] = useState(() => createStore(defaults))
   useEffect(() => store.dispose, [store])
   return <Audio.Provider value={store}>{children}</Audio.Provider>
 }

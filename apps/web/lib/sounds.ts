@@ -1,8 +1,15 @@
 import type { Preset, SoundId, SoundOptions } from "pipiu"
 
 export const playgroundHref = (id: SoundId) => `/playground/?sound=${id}`
-export const playCode = (id: SoundId, pitch = 1) =>
-  `await pipiu.play("${id}"${pitch === 1 ? "" : `, { pitch: ${pitch} }`})`
+export function playCode(id: SoundId, pitchOrOptions?: number | SoundOptions) {
+  if (typeof pitchOrOptions === "number") {
+    return `await pipiu.play("${id}"${pitchOrOptions === 1 ? "" : `, { pitch: ${pitchOrOptions} }`})`
+  }
+  if (pitchOrOptions && Object.keys(pitchOrOptions).length > 0) {
+    return `await pipiu.play("${id}", ${JSON.stringify(pitchOrOptions)})`
+  }
+  return `await pipiu.play("${id}")`
+}
 const onClick = `document.querySelector("#sound-button")
   ?.addEventListener("click", play)`
 

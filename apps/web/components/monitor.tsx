@@ -13,15 +13,10 @@ import {
   VolumeX,
   cn,
 } from "@pipiu/ui"
+import { readPreviewPreferences, savePreviewPreferences } from "../lib/spatial"
 
-const storageKey = "pipiu-preview"
-
-function usePreviewPreferences() {
-  const {
-    configure,
-    configuration: { muted, volume },
-    stop,
-  } = usePipiu()
+export function PreviewPreferencesSync() {
+  const { configure, stop } = usePipiu()
   const path = usePathname()
   const previous = useRef(path)
   useLayoutEffect(() => {
@@ -35,27 +30,22 @@ function usePreviewPreferences() {
   }, [path, stop])
 
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) ?? "null")
-      if (!saved || typeof saved !== "object") return
-      configure({
-        ...(typeof saved.muted === "boolean" && { muted: saved.muted }),
-        ...(typeof saved.volume === "number" &&
-          saved.volume >= 0 &&
-          saved.volume <= 1 && { volume: saved.volume }),
-      })
-    } catch {
-      /* Malformed or unavailable storage leaves the core defaults in place. */
-    }
+    const saved = readPreviewPreferences()
+    if (Object.keys(saved).length) configure(saved)
   }, [configure])
+
+  return null
+}
+
+function usePreviewPreferences() {
+  const {
+    configure,
+    configuration: { muted, volume },
+  } = usePipiu()
 
   function update(nextMuted: boolean, nextVolume: number) {
     configure({ muted: nextMuted, volume: nextVolume })
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({ muted: nextMuted, volume: nextVolume }))
-    } catch {
-      /* Listening preferences still apply for this visit. */
-    }
+    savePreviewPreferences({ muted: nextMuted, volume: nextVolume })
   }
 
   return { muted, volume, update }

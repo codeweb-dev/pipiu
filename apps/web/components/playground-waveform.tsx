@@ -47,11 +47,13 @@ export function PlaygroundWaveform({
       try {
         const buffer = await loadSoundBuffer(id, options, signal)
         if (signal.aborted) return
-        const samples = buffer.getChannelData(0)
         const peaks = Array<number>(40).fill(0)
-        for (let i = 0; i < samples.length; i++) {
-          const bin = Math.floor((i * peaks.length) / samples.length)
-          peaks[bin] = Math.max(peaks[bin]!, Math.abs(samples[i]!))
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+          const samples = buffer.getChannelData(channel)
+          for (let i = 0; i < samples.length; i++) {
+            const bin = Math.floor((i * peaks.length) / samples.length)
+            peaks[bin] = Math.max(peaks[bin]!, Math.abs(samples[i]!))
+          }
         }
         setResult({ key, bars: peaks.map(displayPeak) })
       } catch {

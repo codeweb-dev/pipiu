@@ -1,5 +1,6 @@
 import type { Curve, Definition, Layer } from "../engine/definition"
 import { bounds } from "../engine/settings"
+import type { SpatialProfile } from "../engine/spatial"
 
 export function preset<Id extends string, Category extends string>(
   category: Category,
@@ -11,6 +12,7 @@ export function preset<Id extends string, Category extends string>(
   volume: number,
   [attack, decay, sustain, release]: [number, number, number, number],
   layers: Layer[],
+  spatial: SpatialProfile,
 ): Definition & { id: Id; category: Category } {
   return {
     category,
@@ -21,6 +23,7 @@ export function preset<Id extends string, Category extends string>(
     defaults: { duration, volume, pitch: 1, attack, decay, sustain, release },
     parameters: { ...bounds, waveform: true as const },
     layers,
+    spatial,
   }
 }
 

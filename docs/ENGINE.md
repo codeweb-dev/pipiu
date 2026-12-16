@@ -60,7 +60,7 @@ The snippet assumes a button and a text status element. For rapid interactions, 
 | `stopAll()`                    | Stops owned handles and invalidates pending play requests. No restart on recovery.                                                                                                                  |
 | `dispose()`                    | Terminal. Disconnects nodes and closes the owned context. Resolves to `disposed` or `failed` if close fails. Use `createPipiu()` for a fresh independent engine.                                    |
 
-The exported types are `Preset`, `SoundId`, `SoundOptions`, `Configuration`, `Initialization`, `PlayResult`, `Playback`, `PlaybackState` and `Completion`. IDs are inferred from the internal registry.
+The exported types are `Preset`, `SoundId`, `SoundOptions`, `SpatialOptions`, `SpatialProfile`, `SpatialMode`, `ScreenPoint`, `Configuration`, `Initialization`, `PlayResult`, `Playback`, `PlaybackState` and `Completion`. IDs are inferred from the internal registry.
 
 ### Handle and interruption semantics
 
@@ -75,15 +75,17 @@ The exported types are `Preset`, `SoundId`, `SoundOptions`, `Configuration`, `In
 
 [Validation](../packages/core/src/engine/settings.ts) accepts plain objects with supported own enumerable keys. Missing settings inherit defaults. Invalid values are rejected without clamping or coercion. Unknown IDs, nonfinite numbers and out-of-range values throw RangeError. Invalid objects, unsupported keys, booleans of the wrong type and unsupported waveform choices throw TypeError. Explicit undefined fields are invalid. Validate application inputs or catch these programmer errors at the call site.
 
-| Setting                       | Range and default                                                                                                                             |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Global volume, muted, overlap | Linear gain 0–1, default 0.4. Both flags are boolean and default false.                                                                       |
-| maxPolyphony                  | Integer 1–8, default 4. Applies with overlap enabled.                                                                                         |
-| Sound volume, pitch           | Gain 0–1, multiplier 0.5–2. Preset-specific gain and 1× pitch. Pitch scales oscillator frequency and noise filter cutoffs.                    |
-| duration                      | Total 40–1000 ms, including the tail. Defaults vary by preset.                                                                                |
-| waveform                      | Omit to retain each layer's original timbre. Sine or triangle overrides all tonal layers. Pure noise rejects waveform. Square is recipe-only. |
-| attack, decay, release        | Each 0–1000 ms. See [preset defaults](CATALOG.md).                                                                                            |
-| sustain                       | Gain 0–1, preset-specific default.                                                                                                            |
+| Setting                       | Range and default                                                                                                                                 |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Global volume, muted, overlap | Linear gain 0–1, default 0.4. Both flags are boolean and default false.                                                                           |
+| spatial (config)              | Boolean default `true` on the engine. Sets the default spatial behavior when `options.spatial` is omitted.                                        |
+| spatial (sound)               | `boolean` or `{ enabled?, x?, y?, distance?, intensity? }`. `x` and `y` span `[-1, 1]`; `distance` and `intensity` span `[0, 1]`. Default active. |
+| maxPolyphony                  | Integer 1–8, default 4. Applies with overlap enabled.                                                                                             |
+| Sound volume, pitch           | Gain 0–1, multiplier 0.5–2. Preset-specific gain and 1× pitch. Pitch scales oscillator frequency and noise filter cutoffs.                        |
+| duration                      | Total 40–1000 ms, including the tail. Defaults vary by preset.                                                                                    |
+| waveform                      | Omit to retain each layer's original timbre. Sine or triangle overrides all tonal layers. Pure noise rejects waveform. Square is recipe-only.     |
+| attack, decay, release        | Each 0–1000 ms. See [preset defaults](CATALOG.md).                                                                                                |
+| sustain                       | Gain 0–1, preset-specific default.                                                                                                                |
 
 Editor step sizes are presentation choices. The engine accepts fractional values within the ranges. Muting or zero global gain fades current voices, clears paused voices and suppresses new plays. Sound volume zero is a valid silent recipe. Use the site's own engine instance and configure its global gain from Preview volume. Never serialize monitor settings into a recipe. Offline rendering bypasses all live gain and mute.
 
@@ -111,7 +113,15 @@ const file = new Blob([await exportWav("bubble", options)], { type: "audio/wav" 
 
 `validateSoundOptions` checks inputs synchronously and returns canonical overrides relative to the preset. `renderSound` and `exportWav` return promises and use 44,100 Hz by default. Pass 48,000 Hz as their third argument for that rate. They reject invalid settings, unsupported sample rates and browser rendering failures. The [offline scheduler](../packages/core/src/engine/schedule.ts) rounds duration to the nearest frame, seeds noise and uses the same recipe as live playback. Small sample differences are possible across browser implementations.
 
-`encodeWav(buffer)` takes a mono buffer at either supported rate and returns an `ArrayBuffer` with a little-endian RIFF/WAVE header and signed 16-bit PCM. Encode a buffer you already rendered to avoid rendering twice. Sound volume changes those samples. Listening volume, mute and playback state have no effect on either offline function. Importing the module works in Node. Rendering requires browser support for `OfflineAudioContext`.
+`encodeWav(buffer)` takes a mono or stereo buffer at either supported rate and returns an `ArrayBuffer` with a little-endian RIFF/WAVE header and signed 16-bit PCM. Encode a buffer you already rendered to avoid rendering twice. Sound volume changes those samples. Listening volume, mute and playback state have no effect on either offline function. Importing the module works in Node. Rendering requires browser support for `OfflineAudioContext`.
+
+## Spatial audio
+
+`pipiu` enables native spatial audio by default via [spatial.ts](../packages/core/src/engine/spatial.ts). Each of the 24 presets pairs exponential pitch modulation and convex envelope shaping in [schedule.ts](../packages/core/src/engine/schedule.ts) with a tailored 3D trajectory and depth bias while preserving its original identity.
+
+- **HRTF, elevation & reflections** — Live and offline schedules prefer `PannerNode` with `panningModel = "HRTF"` and inverse distance attenuation, paired with distance-coupled air absorption, psychoacoustic vertical elevation shelving, and duration-neutral zero-click stereo early reflections. When `PannerNode` is unavailable or throws, the stage falls back to `StereoPannerNode` (and to a `ChannelMergerNode` equal-power stereo matrix or mono distance gain if needed).
+- **Screen coordinates** — Call `spatialFromScreen({ clientX, clientY })` to map pointer or element coordinates to `{ x, y, distance }` options for `pipiu.play()`.
+- **Stereo offline export** — `renderSound()` and `exportWav()` render a 2-channel stereo `AudioBuffer` and encode a stereo 16-bit PCM WAV by default (pass `spatial: false` to render mono).
 
 ## Production verification · 2026-12-14
 

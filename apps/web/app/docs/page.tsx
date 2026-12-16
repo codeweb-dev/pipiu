@@ -212,6 +212,18 @@ export default function Page() {
                     </th>
                     <TableCell className="text-[13.5px]">0–1 gain</TableCell>
                   </TableRow>
+                  <TableRow className="border-black/[0.06] hover:bg-transparent">
+                    <th
+                      scope="row"
+                      className="py-3 pr-3 pl-0 text-left align-middle font-mono text-[13px] font-normal text-foreground"
+                    >
+                      spatial
+                    </th>
+                    <TableCell className="text-[13.5px]">
+                      Enabled by default. Pass <code>{`{ x, y, distance, intensity }`}</code> or{" "}
+                      <code>false</code>
+                    </TableCell>
+                  </TableRow>
                 </TableBody>
               </Table>
             </section>
@@ -221,8 +233,9 @@ export default function Page() {
                 Edit and export
               </h2>
               <p className="font-sans text-[14.5px] leading-[1.65] tracking-[-0.01em] text-secondary-text">
-                Try a lower pitch or a shorter note in Playground. Compare it with the original,
-                then copy your code or save a 44.1 kHz, 16-bit mono WAV. You can mute previews
+                Try a lower pitch, a shorter note, or spatial positioning in Playground. Compare
+                with the original, then copy your code or save a 44.1 kHz, 16-bit stereo WAV (or
+                mono when <code>spatial</code> is set to <code>false</code>). You can mute previews
                 without changing the file.
               </p>
               <Link

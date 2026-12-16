@@ -17,12 +17,13 @@ import {
   TooltipTrigger,
 } from "@pipiu/ui"
 import { usePipiu } from "@pipiu/react"
-import type { Preset, SoundOptions } from "pipiu"
+import { spatialDefaults, type Preset, type SpatialOptions, type SoundOptions } from "pipiu"
 import { usePlaygroundEdits } from "../hooks/playground-edits"
 import { playgroundHref } from "../lib/sounds"
 import { PlayButton, SoundIcon, playbackText } from "./sound"
 import { PlaygroundSettings } from "./playground-settings"
 import { PlaygroundWaveform } from "./playground-waveform"
+import { SpatialPreview, type SpatialValues } from "./spatial-preview"
 import { Frameworks } from "./frameworks"
 import { WavDownload } from "./wav-download"
 
@@ -91,7 +92,7 @@ export function PlaygroundView({
         </label>
       </div>
       <p className="mt-1.5 font-sans text-[14.5px] leading-[1.55] tracking-[-0.01em] text-secondary-text">
-        Shape pitch, duration, and envelope, then copy the code or download a WAV.
+        Shape pitch, timing, envelope, and spatial position, then copy the code or download a WAV.
       </p>
       {unknown && (
         <p
@@ -120,6 +121,19 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
   const { play, pause, resume, stop, preview, configuration } = usePipiu()
   const [edits, update] = usePlaygroundEdits(sound.id)
   const options = ready ? edits : {}
+  const { spatial: savedSpatial, ...baseEdits } = options
+  const spatialObject = savedSpatial && typeof savedSpatial === "object" ? savedSpatial : undefined
+  const spatialValues: SpatialValues = {
+    x: spatialObject?.x ?? spatialDefaults.x,
+    y: spatialObject?.y ?? spatialDefaults.y,
+    distance: spatialObject?.distance ?? spatialDefaults.distance,
+    intensity: spatialObject?.intensity ?? spatialDefaults.intensity,
+  }
+  const hasCustomSpatial =
+    spatialValues.x !== spatialDefaults.x ||
+    spatialValues.y !== spatialDefaults.y ||
+    spatialValues.distance !== spatialDefaults.distance ||
+    spatialValues.intensity !== spatialDefaults.intensity
   const [original, setOriginal] = useState(false)
   const current = preview?.id === sound.id ? preview : undefined
   const state = current?.state
@@ -139,9 +153,26 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
     void play(sound.id, toOriginal ? {} : options).catch(console.error)
   }
 
-  function change(next: SoundOptions) {
+  function changeSettings(nextBase: SoundOptions) {
     stop()
-    update(next)
+    const cleaned = { ...nextBase }
+    delete cleaned.spatial
+    update(savedSpatial ? { ...cleaned, spatial: savedSpatial } : cleaned)
+  }
+
+  function changeSpatial(nextSpatial: SpatialOptions) {
+    stop()
+    update({ ...baseEdits, spatial: nextSpatial })
+  }
+
+  function resetSpatial() {
+    stop()
+    update(baseEdits)
+  }
+
+  function previewAt(coords: SpatialOptions) {
+    setOriginal(false)
+    void play(sound.id, { ...baseEdits, spatial: coords }).catch(console.error)
   }
 
   return (
@@ -263,7 +294,22 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
         </div>
       </section>
 
-      <PlaygroundSettings sound={sound} options={options} change={ready ? change : undefined} />
+      <SpatialPreview
+        sound={sound}
+        spatial={spatialValues}
+        isPlaying={state === "playing"}
+        disabled={!ready}
+        canReset={hasCustomSpatial}
+        onChange={changeSpatial}
+        onPreview={previewAt}
+        onReset={resetSpatial}
+      />
+
+      <PlaygroundSettings
+        sound={sound}
+        options={baseEdits}
+        change={ready ? changeSettings : undefined}
+      />
 
       <section className="mt-8 border-t border-black/[0.06] pt-7">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">

@@ -1,8 +1,11 @@
+import { spatialBounds, spatialDefaults, type SpatialOptions } from "./spatial"
+
 export interface Configuration {
   volume: number
   muted: boolean
   maxPolyphony: number
   overlap: boolean
+  spatial: boolean
 }
 
 export interface Envelope {
@@ -19,6 +22,7 @@ export interface Settings extends Envelope {
   /** Total milliseconds including all tails. */
   duration: number
   waveform?: "sine" | "triangle"
+  spatial?: boolean | SpatialOptions
 }
 export type SoundOptions = Partial<Settings>
 
@@ -27,6 +31,7 @@ export const defaults: Configuration = {
   muted: false,
   maxPolyphony: 4,
   overlap: false,
+  spatial: true,
 }
 
 export function range(name: string, value: number, min: number, max: number) {
@@ -62,13 +67,17 @@ export function configure(current: Configuration, patch: Partial<Configuration>)
   range("volume", next.volume, 0, 1)
   range("maxPolyphony", next.maxPolyphony, 1, 8)
   if (!Number.isInteger(next.maxPolyphony)) throw new RangeError("maxPolyphony must be an integer")
-  if (typeof next.muted !== "boolean" || typeof next.overlap !== "boolean")
-    throw new TypeError("muted and overlap must be boolean")
+  if (
+    typeof next.muted !== "boolean" ||
+    typeof next.overlap !== "boolean" ||
+    typeof next.spatial !== "boolean"
+  )
+    throw new TypeError("muted, overlap and spatial must be boolean")
   return next
 }
 
 export function settings(base: Settings, patch: SoundOptions) {
-  const result = { ...base, ...snapshot(patch, { ...bounds, waveform: true }) }
+  const result = { ...base, ...snapshot(patch, { ...bounds, waveform: true, spatial: true }) }
   for (const key of Object.keys(bounds) as (keyof typeof bounds)[]) {
     const [min, max] = bounds[key]
     range(key, result[key], min, max)
@@ -79,5 +88,19 @@ export function settings(base: Settings, patch: SoundOptions) {
     result.waveform !== "triangle"
   )
     throw new TypeError("waveform must be sine or triangle")
+  if (Object.hasOwn(result, "spatial")) {
+    const spatial = result.spatial
+    if (typeof spatial !== "boolean") {
+      const checked = snapshot(spatial as SpatialOptions, spatialDefaults)
+      if (Object.hasOwn(checked, "enabled") && typeof checked.enabled !== "boolean")
+        throw new TypeError("spatial.enabled must be boolean")
+      for (const key of Object.keys(spatialBounds) as (keyof typeof spatialBounds)[]) {
+        if (!Object.hasOwn(checked, key)) continue
+        const [min, max] = spatialBounds[key]
+        range(`spatial.${key}`, checked[key]!, min, max)
+      }
+      result.spatial = checked
+    }
+  }
   return result
 }

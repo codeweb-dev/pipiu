@@ -1,15 +1,17 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useState, type MouseEvent } from "react"
 import { usePipiu } from "@pipiu/react"
 import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, cn } from "@pipiu/ui"
-import type { Preset } from "pipiu"
+import type { Preset, SpatialOptions } from "pipiu"
 import { playgroundHref } from "../lib/sounds"
+import { savePreviewPreferences, spatialFromEvent } from "../lib/spatial"
 import { SoundIcon, playbackText, playLabel, tileMotion } from "./sound"
 
 export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const [selection, select] = useState<Preset>()
+  const [lastCoords, setLastCoords] = useState<SpatialOptions>()
   const { play, preview, configuration, configure } = usePipiu()
   const selectedPreview = selection && preview?.id === selection.id ? preview : undefined
   const isMutedState = selectedPreview?.state === "muted"
@@ -20,21 +22,22 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     selectedPreview?.state === "failed" ||
     selectedPreview?.state === "disposed"
 
-  function listen(sound: Preset) {
+  function listen(sound: Preset, event: MouseEvent<HTMLButtonElement>) {
     select(sound)
-    void play(sound.id).catch(console.error)
+    const coords = spatialFromEvent(event)
+    setLastCoords(coords)
+    void play(sound.id, { spatial: coords }).catch(console.error)
   }
 
   function turnSoundOn() {
     const nextVolume = configuration.volume > 0 ? configuration.volume : 0.4
     configure({ muted: false, volume: nextVolume })
-    try {
-      localStorage.setItem("pipiu-preview", JSON.stringify({ muted: false, volume: nextVolume }))
-    } catch {
-      /* Listening preferences still apply for this visit. */
-    }
+    savePreviewPreferences({
+      muted: false,
+      volume: nextVolume,
+    })
     if (selection) {
-      void play(selection.id).catch(console.error)
+      void play(selection.id, lastCoords ? { spatial: lastCoords } : undefined).catch(console.error)
     }
   }
 
@@ -69,7 +72,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       aria-pressed={isSelected}
                       data-state={current?.state}
                       data-motion={tileMotion[sound.id]}
-                      onClick={() => listen(sound)}
+                      onClick={(event) => listen(sound, event)}
                     >
                       <span
                         key={current?.request ?? 0}

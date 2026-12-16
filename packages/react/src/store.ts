@@ -8,7 +8,7 @@ import {
   type SoundOptions,
 } from "pipiu"
 
-export type PreviewSettings = Readonly<Pick<Configuration, "volume" | "muted">>
+export type PreviewSettings = Readonly<Pick<Configuration, "volume" | "muted" | "spatial">>
 export type Preview = {
   id: SoundId
   request: number
@@ -17,8 +17,9 @@ export type Preview = {
   canPause?: boolean
 }
 
-export function createStore() {
+export function createStore(defaults?: Partial<PreviewSettings>) {
   let engine = createPipiu()
+  if (defaults) engine.configure(defaults)
   const initial = {
     configuration: Object.freeze(engine.configuration),
     preview: undefined as Preview | undefined,

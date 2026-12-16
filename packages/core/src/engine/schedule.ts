@@ -1,5 +1,6 @@
 import type { Curve, Definition } from "./definition"
 import type { Envelope, Settings } from "./settings"
+import { createSpatialStage, neutralSpatialProfile, type ResolvedSpatial } from "./spatial"
 
 export const seconds = (ms: number) => ms / 1000
 
@@ -22,10 +23,51 @@ export function envelope(length: number, adsr: Envelope): Curve {
   return [...points, [1, 0]]
 }
 
-function automate(param: AudioParam, points: Curve, start: number, length: number, scale: number) {
+function automateFrequency(
+  param: AudioParam,
+  points: Curve,
+  start: number,
+  length: number,
+  scale: number,
+) {
   for (const [time, value] of points) {
-    if (time === 0) param.setValueAtTime(value * scale, start)
-    else param.linearRampToValueAtTime(value * scale, start + time * length)
+    const target = Math.max(1, value * scale)
+    if (time === 0) param.setValueAtTime(target, start)
+    else if (typeof param.exponentialRampToValueAtTime === "function")
+      param.exponentialRampToValueAtTime(target, start + time * length)
+    else param.linearRampToValueAtTime(target, start + time * length)
+  }
+}
+
+function automateAmplitude(
+  param: AudioParam,
+  points: Curve,
+  start: number,
+  length: number,
+  scale: number,
+) {
+  for (let idx = 0; idx < points.length; idx++) {
+    const [t1, v1] = points[idx]!
+    if (idx === 0) {
+      param.setValueAtTime(v1 * scale, start)
+      continue
+    }
+    const [t0, v0] = points[idx - 1]!
+    const dt = t1 - t0
+    if (dt <= 0.002 || v1 === v0) {
+      param.linearRampToValueAtTime(v1 * scale, start + t1 * length)
+      continue
+    }
+    const steps = v1 < v0 ? 4 : 2
+    for (let s = 1; s <= steps; s++) {
+      const u = s / steps
+      const t = t0 + dt * u
+      const shaped =
+        v1 < v0
+          ? v1 + (v0 - v1) * Math.pow(1 - u, 2.2)
+          : v0 + (v1 - v0) * (1 - Math.pow(1 - u, 1.4))
+      param.linearRampToValueAtTime(shaped * scale, start + t * length)
+    }
   }
 }
 
@@ -43,13 +85,14 @@ function noise(ctx: BaseAudioContext, length: number) {
 export interface Recipe {
   sound: Definition
   config: Settings
+  spatial?: ResolvedSpatial
 }
 
 export function schedule(
   ctx: BaseAudioContext,
   output: AudioNode,
   at: number,
-  { sound, config }: Recipe,
+  { sound, config, spatial }: Recipe,
   ended: () => void,
   buffer?: AudioBuffer,
   offset = 0,
@@ -86,6 +129,19 @@ export function schedule(
       sources.push(source)
       last = source
     } else {
+      let target = output
+      if (spatial) {
+        const stage = createSpatialStage(
+          ctx,
+          output,
+          at,
+          duration,
+          spatial,
+          sound.spatial ?? neutralSpatialProfile,
+        )
+        nodes.push(...stage.nodes)
+        target = stage.input
+      }
       for (const layer of sound.layers) {
         const start = at + layer.start * duration
         const length = layer.length * duration
@@ -96,7 +152,7 @@ export function schedule(
         } else {
           source = ctx.createOscillator()
           source.type = config.waveform ?? layer.source
-          automate(source.frequency, layer.frequency, start, length, config.pitch)
+          automateFrequency(source.frequency, layer.frequency, start, length, config.pitch)
         }
         nodes.push(source)
         let tail: AudioNode = source
@@ -107,20 +163,20 @@ export function schedule(
           nodes.push(filter)
           filter.type = type
           filter.frequency.value = layer.source === "noise" ? hz * config.pitch : hz
-          filter.Q.value = -6
+          filter.Q.value = 0
           tail.connect(filter)
           tail = filter
         }
         const gain = ctx.createGain()
         nodes.push(gain)
-        automate(
+        automateAmplitude(
           gain.gain,
           layer.amplitude ?? envelope(length, config),
           start,
           length,
           layer.level * config.volume,
         )
-        tail.connect(gain).connect(output)
+        tail.connect(gain).connect(target)
         source.start(start)
         sources.push(source)
         source.stop(start + length)
@@ -142,7 +198,8 @@ export function schedule(
 
 export async function render(recipe: Recipe, sampleRate: number) {
   const frames = Math.round(seconds(recipe.config.duration) * sampleRate)
-  const ctx = new OfflineAudioContext(1, frames, sampleRate)
+  const channels = recipe.spatial ? 2 : 1
+  const ctx = new OfflineAudioContext(channels, frames, sampleRate)
   const graph = schedule(ctx, ctx.destination, 0, recipe, () => {})
   try {
     return await ctx.startRendering()

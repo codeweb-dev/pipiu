@@ -23,7 +23,7 @@ const parameters = Object.freeze({
 })
 
 export const catalog = Object.freeze(
-  sounds.map(({ id, name, description, tags, category, defaults }) =>
+  sounds.map(({ id, name, description, tags, category, defaults, spatial }) =>
     Object.freeze({
       id,
       name,
@@ -32,6 +32,7 @@ export const catalog = Object.freeze(
       tags: Object.freeze(tags),
       defaults: Object.freeze(defaults),
       parameters,
+      spatial: Object.freeze({ label: spatial?.label ?? "Centered" }),
     }),
   ),
 )

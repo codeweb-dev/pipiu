@@ -574,7 +574,8 @@ input[type="search"]::-webkit-search-cancel-button {
   --wave-color: var(--color-waveform-active);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .editor[data-state="playing"] .play::after {
+  .editor[data-state="playing"] .play::after,
+  .spatial-puck[data-playing="true"]::after {
     content: "";
     position: absolute;
     inset: -3px;

@@ -1,0 +1,90 @@
+import { spatialFromScreen, type SpatialOptions } from "pipiu"
+
+export const previewStorageKey = "pipiu-preview"
+
+export interface PreviewPreferences {
+  muted?: boolean
+  volume?: number
+}
+
+export function readPreviewPreferences(): PreviewPreferences {
+  try {
+    const saved = JSON.parse(localStorage.getItem(previewStorageKey) ?? "null")
+    if (!saved || typeof saved !== "object") return {}
+    return {
+      ...(typeof saved.muted === "boolean" && { muted: saved.muted }),
+      ...(typeof saved.volume === "number" &&
+        Number.isFinite(saved.volume) &&
+        saved.volume >= 0 &&
+        saved.volume <= 1 && { volume: saved.volume }),
+    }
+  } catch {
+    return {}
+  }
+}
+
+export function savePreviewPreferences(preferences: { muted: boolean; volume: number }) {
+  try {
+    localStorage.setItem(previewStorageKey, JSON.stringify(preferences))
+  } catch {
+    /* Listening preferences still apply for this visit. */
+  }
+}
+
+export function spatialFromEvent(
+  event?: { clientX?: number; clientY?: number; currentTarget?: EventTarget | null },
+  options?: Pick<SpatialOptions, "distance" | "intensity">,
+): SpatialOptions {
+  let clientX: number | undefined
+  let clientY: number | undefined
+  if (
+    event &&
+    typeof event.clientX === "number" &&
+    typeof event.clientY === "number" &&
+    Number.isFinite(event.clientX) &&
+    Number.isFinite(event.clientY) &&
+    (event.clientX !== 0 || event.clientY !== 0)
+  ) {
+    clientX = event.clientX
+    clientY = event.clientY
+  } else if (event?.currentTarget instanceof Element) {
+    const rect = event.currentTarget.getBoundingClientRect()
+    clientX = rect.left + rect.width / 2
+    clientY = rect.top + rect.height / 2
+  } else if (typeof window !== "undefined") {
+    clientX = window.innerWidth / 2
+    clientY = window.innerHeight / 2
+  } else {
+    clientX = 0.5
+    clientY = 0.5
+  }
+  return spatialFromScreen({ clientX, clientY }, options)
+}
+
+export function formatHorizontal(x: number) {
+  const pct = Math.round(Math.abs(x) * 100)
+  if (pct < 2) return "Center"
+  return `${x < 0 ? "L" : "R"} ${pct}%`
+}
+
+export function formatHorizontalLabel(x: number) {
+  const pct = Math.round(Math.abs(x) * 100)
+  if (pct < 2) return "Center"
+  return `${pct}% ${x < 0 ? "left" : "right"}`
+}
+
+export function formatVertical(y: number) {
+  const pct = Math.round(Math.abs(y) * 100)
+  if (pct < 2) return "Center"
+  return `${y > 0 ? "Up" : "Down"} ${pct}%`
+}
+
+export function formatVerticalLabel(y: number) {
+  const pct = Math.round(Math.abs(y) * 100)
+  if (pct < 2) return "Center"
+  return `${pct}% ${y > 0 ? "up" : "down"}`
+}
+
+export function formatPercent(value: number) {
+  return `${Math.round(value * 100)}%`
+}
