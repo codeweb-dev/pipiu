@@ -138,6 +138,8 @@ Phase 1 records owner requirements and working recommendations separately. For c
 
 **D56 · 2026-12-17 · Dedicated Blog index and static article pages.** Add static `/blog/` (`apps/web/app/blog/page.tsx`) and `/blog/[slug]/` (`apps/web/app/blog/[slug]/page.tsx`) routes backed by `apps/web/lib/blog.ts`, supporting topic filtering, `BlogPosting` JSON-LD and `article` Open Graph metadata, copyable code cards, and inline Web Audio cue auditions in Pipiu's monochrome Geist 16px Medium design system. Link `/blog/` from the main header (highlighting nested article paths), footer, sitemap, and `llms.txt`.
 
+**D57 · 2026-12-17 · Single-row header and Home Releases & Blog section.** Remove `Releases` and `Blog` from the main header navigation (`apps/web/components/header.tsx`) so the `640px` header stays on one row alongside `Sounds`, `Playground`, `Docs`, and the `SoundToggle`. Surface both via a dedicated `Releases & blog.` section on Home (`apps/web/components/home-updates.tsx`) backed by `apps/web/lib/releases.ts` and `apps/web/lib/blog.ts`, while keeping all footer links, sitemaps, and static routes intact.
+
 ## Owner decisions still needed
 
 | Needed by                           | Question                                                                                                                                                                                                                  | Recommendation                                                                                                                                                                                            |

@@ -26,3 +26,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pac
 - Enhanced the core synthesizer (`pipiu`) with `white`/`pink`/`brown` noise synthesis, `bandpass` filtering (`q`), time-varying filter sweeps, smoother multi-step envelope interpolation, and per-preset spatial `room` intimacy with restrained stereo reflections.
 - Standardized UI typography on self-hosted `Geist` (`16px`, Medium `500`, Semibold `600`, `1.5` line height) and `IBM Plex Mono` for code, in a monochrome light-mode-only palette without a mascot.
 - Removed unused `MotionConfig` (`motion/react`) wrapper and legacy mascot/contents components from the web application bundle.
+- Removed `Releases` and `Blog` from the main header navigation to keep it on a single row and surfaced them in a new `Releases & blog.` section on the home page (`apps/web/components/home-updates.tsx`).

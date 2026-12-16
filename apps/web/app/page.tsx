@@ -4,9 +4,12 @@ import { HomeExperience } from "../components/home-experience"
 import { HomeFaq } from "../components/home-faq"
 import { HomeFeatures } from "../components/home-features"
 import { HomeOpenSource } from "../components/home-open-source"
+import { HomeUpdates } from "../components/home-updates"
 import { JsonLd } from "../components/json-ld"
 import { Sampler } from "../components/sampler"
+import { blogPosts } from "../lib/blog"
 import { homeFaqItems } from "../lib/faq"
+import { releases } from "../lib/releases"
 import { SITE_DESCRIPTION, createPageMetadata } from "../lib/site"
 import { buildFaqJsonLd } from "../lib/structured-data"
 
@@ -28,6 +31,7 @@ export default function Home() {
         <HomeExperience />
         <HomeDeveloper />
         <HomeOpenSource />
+        <HomeUpdates entries={releases} posts={blogPosts} />
         <HomeFaq items={homeFaqItems} />
       </div>
     </>

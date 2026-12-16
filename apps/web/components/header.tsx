@@ -12,8 +12,6 @@ const routes = [
   ["Sounds", "/sounds/"],
   ["Playground", "/playground/"],
   ["Docs", "/docs/"],
-  ["Releases", "/releases/"],
-  ["Blog", "/blog/"],
 ] as const
 
 export function Header() {
