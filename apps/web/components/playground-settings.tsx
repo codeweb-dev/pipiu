@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import {
-  Badge,
   Button,
   ChevronRight,
   Collapsible,
@@ -11,7 +10,6 @@ import {
   NativeSelect,
   NativeSelectOption,
   RotateCcw,
-  Separator,
   Slider,
 } from "@pipiu/ui"
 import type { Preset, SoundOptions } from "pipiu"
@@ -52,12 +50,15 @@ export function PlaygroundSettings({
     return (
       <div key={key} className="editor-field grid gap-1.5">
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor={id} className="text-sm font-medium text-foreground">
+          <label htmlFor={id} className="text-[13.5px] font-medium text-foreground">
             {label}
           </label>
-          <Badge variant="secondary" aria-hidden="true">
+          <span
+            className="text-[13px] font-medium text-muted-foreground tabular-nums"
+            aria-hidden="true"
+          >
             {format(value)}
-          </Badge>
+          </span>
         </div>
         <Slider
           id={id}
@@ -79,16 +80,18 @@ export function PlaygroundSettings({
 
   const shapes = sound.parameters.waveform
   return (
-    <section className="editor-settings mt-6 grid gap-4 pt-5" aria-labelledby="settings">
-      <Separator />
+    <section className="editor-settings mt-7 grid gap-4" aria-labelledby="settings">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="settings" className="text-lg font-semibold tracking-tight text-foreground">
+        <h2
+          id="settings"
+          className="font-sans text-[15px] font-semibold tracking-[-0.015em] text-foreground"
+        >
           Customize {sound.name}
         </h2>
         <Button
-          variant="outline"
+          variant="ghost"
           size="sm"
-          className="group"
+          className="group h-8 rounded-full px-3 text-[13px] text-muted-foreground hover:bg-[#F3F3F3] hover:text-foreground"
           disabled={!change || !Object.keys(options).length}
           onClick={() => change?.({})}
         >
@@ -100,18 +103,18 @@ export function PlaygroundSettings({
         </Button>
       </div>
 
-      <div className="grid gap-3">{basic.map(control)}</div>
+      <div className="grid gap-4">{basic.map(control)}</div>
 
       <Collapsible
         open={advancedOpen}
         onOpenChange={setAdvancedOpen}
-        className="border-t border-border pt-3"
+        className="border-t border-black/[0.06] pt-3"
       >
         <CollapsibleTrigger asChild>
           <Button
             variant="ghost"
             size="sm"
-            className="group -ml-2 px-2 text-sm font-medium text-foreground"
+            className="group -ml-2.5 h-8 rounded-full px-2.5 text-[13.5px] font-medium text-secondary-text hover:bg-[#F3F3F3] hover:text-foreground"
           >
             <ChevronRight
               className="size-4 text-muted-foreground transition-transform duration-150 group-data-[state=open]:rotate-90 motion-reduce:transition-none"
@@ -120,15 +123,19 @@ export function PlaygroundSettings({
             Advanced
           </Button>
         </CollapsibleTrigger>
-        <CollapsibleContent className="grid gap-3 pt-3">
+        <CollapsibleContent className="grid gap-4 pt-3">
           {shapes && (
             <div className="grid gap-2">
-              <label htmlFor="editor-waveform" className="text-sm font-medium text-foreground">
+              <label
+                htmlFor="editor-waveform"
+                className="text-[13.5px] font-medium text-foreground"
+              >
                 Waveform
               </label>
               <NativeSelect
                 id="editor-waveform"
                 wrapperClassName="w-full"
+                className="h-9 rounded-xl border-black/[0.08] bg-[#FAFAFA] text-[13.5px] shadow-none hover:border-black/[0.14]"
                 aria-describedby="waveform-help"
                 value={options.waveform ?? sound.defaults.waveform ?? ""}
                 disabled={!change}
@@ -163,7 +170,7 @@ export function PlaygroundSettings({
       </Collapsible>
 
       <small className="text-xs text-muted-foreground">
-        Sound volume changes your WAV and code. Use the speaker at the top to adjust previews.
+        Sound volume changes your WAV and code. Use the speaker at the top to mute previews.
       </small>
     </section>
   )

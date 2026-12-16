@@ -24,11 +24,15 @@ export function Frameworks({
       onValueChange={(value) => setLanguage(value as (typeof languages)[number])}
     >
       <CodeFrame
+        className="rounded-2xl border-black/[0.06] bg-[#FAFAFA] shadow-none"
         header={
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <TabsList aria-label="Integration" className="h-auto min-h-9 flex-wrap">
+            <TabsList
+              aria-label="Integration"
+              className="h-8 flex-wrap rounded-full bg-[#F3F3F3] p-0.5"
+            >
               {languages.map((item) => (
-                <TabsTrigger key={item} value={item}>
+                <TabsTrigger key={item} value={item} className="rounded-full px-3 text-[13px]">
                   {item}
                 </TabsTrigger>
               ))}

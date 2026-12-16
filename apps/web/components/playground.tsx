@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { useLayoutEffect, useRef, useState } from "react"
 import {
   ArrowLeft,
-  Badge,
   Button,
   IconButton,
   NativeSelect,
@@ -16,15 +15,12 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-  buttonVariants,
-  cn,
 } from "@pipiu/ui"
 import { usePipiu } from "@pipiu/react"
 import type { Preset, SoundOptions } from "pipiu"
 import { usePlaygroundEdits } from "../hooks/playground-edits"
 import { playgroundHref } from "../lib/sounds"
-import { PlayButton, playbackText } from "./sound"
-import { Mascot } from "./mascot"
+import { PlayButton, SoundIcon, playbackText } from "./sound"
 import { PlaygroundSettings } from "./playground-settings"
 import { PlaygroundWaveform } from "./playground-waveform"
 import { Frameworks } from "./frameworks"
@@ -66,13 +62,19 @@ export function PlaygroundView({
   choose?: (id: Preset["id"]) => void
 }) {
   return (
-    <>
-      <div className="page-title flex flex-wrap items-center justify-between gap-3">
-        <h1 tabIndex={-1}>Playground</h1>
-        <label className="inline-flex max-w-full items-center gap-2.5 text-sm font-medium text-foreground">
+    <div className="playground-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1
+          tabIndex={-1}
+          className="font-sans text-[20px] leading-tight font-semibold tracking-[-0.02em] text-foreground"
+        >
+          Playground
+        </h1>
+        <label className="inline-flex max-w-full items-center gap-2 text-[13px] font-medium text-muted-foreground">
           Sound
           <NativeSelect
-            className="w-44 max-w-full"
+            wrapperClassName="w-40 max-w-full"
+            className="h-9 rounded-full border-black/[0.08] bg-[#FAFAFA] pr-8 pl-3.5 text-[13.5px] font-medium text-foreground shadow-none hover:border-black/[0.14]"
             value={sound.id}
             disabled={!choose}
             onChange={(event) => {
@@ -88,17 +90,20 @@ export function PlaygroundView({
           </NativeSelect>
         </label>
       </div>
+      <p className="mt-1.5 font-sans text-[14.5px] leading-[1.55] tracking-[-0.01em] text-secondary-text">
+        Shape pitch, duration, and envelope, then copy the code or download a WAV.
+      </p>
       {unknown && (
-        <p className="mb-4 text-sm text-secondary-text" role="status">
+        <p
+          className="mt-3 rounded-xl border border-black/[0.06] bg-[#FAFAFA] px-3.5 py-2 text-[13px] text-secondary-text"
+          role="status"
+        >
           That sound isn’t in the library. Showing {sound.name}.
         </p>
       )}
       <Editor key={sound.id} sound={sound} ready={Boolean(choose)} />
       <Link
-        className={cn(
-          buttonVariants({ variant: "ghost", size: "sm" }),
-          "return group mt-6 text-secondary-text hover:text-foreground",
-        )}
+        className="return group mt-7 -ml-3 inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-sans text-[13.5px] font-medium text-muted-foreground no-underline transition-colors hover:bg-[#F3F3F3] hover:text-foreground"
         href={`/sounds/#${sound.id}`}
       >
         <ArrowLeft
@@ -107,7 +112,7 @@ export function PlaygroundView({
         />{" "}
         Back to sounds
       </Link>
-    </>
+    </div>
   )
 }
 
@@ -140,72 +145,78 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
   }
 
   return (
-    <div className="split">
-      <div className="min-w-0">
-        <section
-          data-slot="card"
-          className="editor flex flex-col gap-3.5 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs"
-          aria-labelledby="preview"
-          data-state={state}
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div className="editor-head flex min-w-0 items-center gap-3">
-              <Mascot size="compact" className="editor-mascot" />
-              <div className="min-w-0">
-                <h2
-                  id="preview"
-                  className="text-[16px] leading-[22px] font-semibold tracking-[-0.015em] text-foreground"
-                >
+    <>
+      <section
+        className="editor mt-5 flex flex-col gap-3.5 rounded-2xl border border-black/[0.06] bg-[#FAFAFA] p-4 transition-[border-color,background-color,box-shadow] duration-150 data-[state=playing]:border-black/[0.18] data-[state=playing]:bg-background data-[state=playing]:shadow-[0_2px_10px_rgba(0,0,0,0.04)] sm:p-5"
+        aria-labelledby="preview"
+        data-state={state}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="playground-sound-icon inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-black/[0.06] bg-background text-[#262626] shadow-[0_1px_1px_rgba(0,0,0,0.02)]">
+              <SoundIcon id={sound.id} />
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-baseline gap-2">
+                <span className="truncate font-sans text-[15px] leading-5 font-semibold tracking-[-0.015em] text-foreground">
+                  {sound.name}
+                </span>
+                <h2 id="preview" className="sr-only">
                   Preview
                 </h2>
-                <p className="mt-0.5 text-sm text-secondary-text">{sound.description}</p>
               </div>
+              <p className="mt-0.5 truncate font-sans text-[13px] leading-snug text-muted-foreground">
+                {sound.description}
+              </p>
             </div>
-            <Badge variant="secondary" className="duration shrink-0">
-              {showOriginal && "Original · "}
-              {duration} ms
-            </Badge>
           </div>
+          <span className="duration shrink-0 rounded-full border border-black/[0.06] bg-background px-2.5 py-1 font-sans text-[12px] font-medium text-secondary-text tabular-nums">
+            {showOriginal && "Original · "}
+            {duration} ms
+          </span>
+        </div>
 
-          <div className="transport editor-transport-well flex items-center gap-3 rounded-lg border border-border/80 bg-muted/40 px-3 py-2">
-            <PlayButton
-              sound={sound}
-              preview={current}
-              describedBy="editor-status"
-              onPlay={() => listen()}
-              disabled={!ready}
-            />
-            <PlaygroundWaveform
-              id={sound.id}
-              options={options}
-              preview={current}
-              duration={duration}
-              original={showOriginal}
-            />
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <IconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  className="group shrink-0 text-muted-foreground hover:text-foreground"
-                  aria-label="Replay from start"
-                  onClick={() => listen(showOriginal)}
-                  disabled={!ready}
-                >
-                  <RotateCcw
-                    className="size-4 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
-                    aria-hidden="true"
-                  />
-                </IconButton>
-              </TooltipTrigger>
-              <TooltipContent>Replay from start</TooltipContent>
-            </Tooltip>
-          </div>
+        <div className="transport flex items-center gap-3 rounded-xl border border-black/[0.06] bg-background px-3 py-2.5">
+          <PlayButton
+            sound={sound}
+            preview={current}
+            describedBy="editor-status"
+            onPlay={() => listen()}
+            disabled={!ready}
+          />
+          <PlaygroundWaveform
+            id={sound.id}
+            options={options}
+            preview={current}
+            duration={duration}
+            original={showOriginal}
+          />
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <IconButton
+                size="icon-sm"
+                variant="ghost"
+                className="group shrink-0 rounded-full text-muted-foreground hover:text-foreground"
+                aria-label="Replay from start"
+                onClick={() => listen(showOriginal)}
+                disabled={!ready}
+              >
+                <RotateCcw
+                  className="size-4 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+                  aria-hidden="true"
+                />
+              </IconButton>
+            </TooltipTrigger>
+            <TooltipContent>Replay from start</TooltipContent>
+          </Tooltip>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             <Button
               variant="outline"
               size="sm"
+              className="h-8 rounded-full border-black/[0.08] bg-background px-3 text-[13px] font-medium shadow-none hover:bg-[#F3F3F3]"
               disabled={state !== "paused" && !(state === "playing" && current?.canPause)}
               onClick={() => (state === "paused" ? void resume() : pause())}
             >
@@ -221,14 +232,20 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
                 </>
               )}
             </Button>
-            <Button variant="outline" size="sm" disabled={!active} onClick={stop}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-8 rounded-full border-black/[0.08] bg-background px-3 text-[13px] font-medium shadow-none hover:bg-[#F3F3F3]"
+              disabled={!active}
+              onClick={stop}
+            >
               <Square className="size-3 fill-current" aria-hidden="true" />
               Stop
             </Button>
             <Button
               variant="ghost"
               size="sm"
-              className="text-secondary-text hover:text-foreground"
+              className="h-8 rounded-full px-3 text-[13px] font-medium text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground"
               disabled={!ready}
               onClick={() => listen(true)}
             >
@@ -237,26 +254,28 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
           </div>
 
           <div
-            className="status editor-status text-xs text-muted-foreground"
+            className="status editor-status text-[12px] text-muted-foreground"
             id="editor-status"
             role="status"
           >
             {playbackText(current, configuration.volume) || "Ready"}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <PlaygroundSettings sound={sound} options={options} change={ready ? change : undefined} />
-      </div>
+      <PlaygroundSettings sound={sound} options={options} change={ready ? change : undefined} />
 
-      <section className="takeaway min-w-0">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">Use {sound.name}</h2>
-          <div className="flex flex-wrap items-center gap-2">
+      <section className="mt-8 border-t border-black/[0.06] pt-7">
+        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-sans text-[15px] font-semibold tracking-[-0.015em] text-foreground">
+            Use {sound.name}
+          </h2>
+          <div className="flex flex-wrap items-center justify-end gap-2.5">
             <WavDownload sound={sound} options={options} disabled={!ready} />
           </div>
         </div>
         <Frameworks sound={sound.id} options={options} />
       </section>
-    </div>
+    </>
   )
 }

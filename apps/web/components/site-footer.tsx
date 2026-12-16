@@ -7,7 +7,10 @@ import { ArrowUpRight } from "@pipiu/ui"
 export function SiteFooter() {
   const path = usePathname()
 
-  const isMinimal = path === "/" || path.replace(/\/$/, "") === "/sounds"
+  const isMinimal =
+    path === "/" ||
+    path.replace(/\/$/, "") === "/sounds" ||
+    path.replace(/\/$/, "") === "/playground"
 
   if (isMinimal) {
     return (

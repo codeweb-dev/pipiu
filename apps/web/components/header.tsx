@@ -26,7 +26,10 @@ export function Header() {
     stop()
   }
 
-  const isMinimal = path === "/" || path.replace(/\/$/, "") === "/sounds"
+  const isMinimal =
+    path === "/" ||
+    path.replace(/\/$/, "") === "/sounds" ||
+    path.replace(/\/$/, "") === "/playground"
 
   if (isMinimal) {
     return (
