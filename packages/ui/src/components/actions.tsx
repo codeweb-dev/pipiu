@@ -1,25 +1,44 @@
 import type { ComponentProps } from "react"
+import { cn } from "../lib/utils"
+import { Button, buttonVariants } from "./ui/button"
 
-export const actionClass = (variant = "ghost", className = "") =>
-  `action ${variant} ${className}`.trim()
+export { Button, buttonVariants }
 
-export function Button({
-  variant,
+export function actionClass(
+  variant: "default" | "secondary" | "outline" | "ghost" | "link" = "ghost",
+  className = "",
+) {
+  return cn(buttonVariants({ variant }), className)
+}
+
+export function IconButton({
   className,
-  type = "button",
+  size = "icon",
+  variant = "ghost",
   ...props
-}: ComponentProps<"button"> & { variant?: "ghost" | "primary" | "secondary" | "outline" }) {
-  return <button type={type} className={actionClass(variant, className)} {...props} />
+}: ComponentProps<typeof Button> & { "aria-label": string }) {
+  return <Button variant={variant} size={size} className={className} {...props} />
 }
 
-export function IconButton(props: ComponentProps<"button"> & { "aria-label": string }) {
-  return <Button {...props} className={`icon ${props.className ?? ""}`} />
-}
-
-export function CodeBlock({ label, text }: { label: string; text: string }) {
+export function CodeBlock({
+  label,
+  text,
+  className,
+}: {
+  label: string
+  text: string
+  className?: string
+}) {
   return (
-    <pre tabIndex={0} aria-label={label}>
-      <code>{text}</code>
+    <pre
+      tabIndex={0}
+      aria-label={label}
+      className={cn(
+        "m-0 rounded-md border border-border bg-muted/40 p-4 font-mono text-[13px] leading-[21px] tracking-[-0.006em] text-foreground",
+        className,
+      )}
+    >
+      <code className="border-0 bg-transparent p-0">{text}</code>
     </pre>
   )
 }

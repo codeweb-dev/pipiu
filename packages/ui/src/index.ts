@@ -1,7 +1,36 @@
 export { default as foundations } from "../../../docs/foundations/tokens.json"
 export { default as components } from "../../../docs/components/component-tokens.json"
-export { Button, IconButton, CodeBlock, actionClass } from "./components/actions"
-export { CodeCopy, CodePanel } from "./components/copy"
+export { cn } from "./lib/utils"
+export { Button, buttonVariants, IconButton, CodeBlock, actionClass } from "./components/actions"
+export { CodeCopy, CodeFrame } from "./components/copy"
+export { Badge, badgeVariants } from "./components/ui/badge"
+export {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "./components/ui/card"
+export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./components/ui/collapsible"
+export { Input } from "./components/ui/input"
+export { NativeSelect, NativeSelectOption } from "./components/ui/native-select"
+export { Separator } from "./components/ui/separator"
+export { Slider } from "./components/ui/slider"
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "./components/ui/table"
+export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
+export { Toggle, toggleVariants } from "./components/ui/toggle"
+export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./components/ui/tooltip"
+export { MotionConfig } from "motion/react"
 export {
   ArrowRight,
   ArrowUpRight,
@@ -12,10 +41,16 @@ export {
   CircleX,
   TriangleAlert,
   CheckCheck,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Copy,
   FolderOpen,
   Folder,
   ArrowLeft,
+  Menu,
   MoveHorizontal,
+  Pause,
   ToggleRight,
   ToggleLeft,
   SquareCheck,

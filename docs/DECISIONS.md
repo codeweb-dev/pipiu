@@ -112,6 +112,8 @@ Phase 1 records owner requirements and working recommendations separately. For c
 
 **D44 · Compact layouts.** Refines D15 and D41. Use Google Sans Flex at 400, 500 and 600 for the interface, with mono reserved for code. Keep 44px targets even when reducing whitespace. Default to rows for comparing sounds and retain the grid. Put the preview before settings for phone users. Collapse the Docs sidebar to a disclosure at narrow widths. See [desktop and mobile captures](pages/README.md#production-review). The redesign needs owner approval before Phase 10.
 
+**D45 · Tactile monochrome polish and mascot integration.** Refines D41–D44 after reviewing `jiggicons.com` and `madebyallen.fun`. Tighten Google Sans Flex scale and negative tracking while keeping IBM Plex Mono exclusively for code. Replace heavy gray slabs with pure white surfaces, `1px` hairline borders (`#EAEAEA`), crisp `#0F0F0F` ink, hardware-fader sliders, framed code blocks with `Copy` → `Check` confirmation, and subtle spring micro-interactions (`(0.34, 1.56, 0.64, 1)`). Pair the pitch workbench with a live waveform preview and integrate the reactive white headphone bird across Home, Sounds, Playground and Docs without adding audio initialization on load. Pending owner approval before Phase 10.
+
 ## Owner decisions still needed
 
 | Needed by                           | Question                                                                                                                      | Recommendation                                                                                                                        |

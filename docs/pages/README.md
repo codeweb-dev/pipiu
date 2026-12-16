@@ -19,10 +19,10 @@ Open **Prototype settings** in the footer to try blocked playback, clipboard den
 
 The [Jiggicons sampler](https://jiggicons.com/) and [library](https://jiggicons.com/library) informed the short introduction, open spacing, repeated preview targets and counted filters. Pipiu uses its own composition, [original art](../BRANDING.md), [type and spacing](../DESIGN_SYSTEM.md) and [approved controls](../components/README.md).
 
-- All 24 sounds sit above the introduction. The [648px reading column](../foundations/LAYOUT.md) opens out for the pitch comparison and working JavaScript example. Choose a tile to reset the comparison to its original pitch.
-- Sounds opens in list view. The production grid option fits three, two or one column. Categories switch to a native select when the full chip row needs more room. Both controls use the same filter state.
-- Playground places the preview above settings. The code and WAV sit alongside on desktop and follow on phones. The editor has a separate Replay button. The sampler and library use one action to play or restart at the brief’s target duration.
-- Documentation keeps the contents beside the text on wide screens and above it in a disclosure on smaller ones. Navigation cancels active previews. Listening controls stay available throughout.
+- All 24 tactile sound pads sit above the introduction. The [648px reading column](../foundations/LAYOUT.md) opens out for the balanced pitch workbench (with live waveform preview and WAV download) and framed JavaScript example. Choose a tile to reset the comparison to its original pitch, or tap the white bird to audition the active cue.
+- Sounds opens in hairline-divided list view with a live `/ 24` counter and reactive mascot companion. The grid option fits three, two or one hairline-bordered cards. Categories switch to a native select when the full chip row needs more room. Both controls use the same filter state.
+- Playground places the preview deck (with reactive mascot and recessed waveform well) above fader settings. The framed multi-language code viewer and WAV download sit sticky alongside on desktop and follow on phones. The editor has a separate Replay button. The sampler and library use one action to play or restart at the brief’s target duration.
+- Documentation keeps the left-ruled contents beside the text on wide screens and above it in a disclosure on smaller ones. Navigation cancels active previews. A unified header audio cluster keeps mute and preview volume accessible throughout.
 
 For later Figma transfer, use the [existing handoff](../DESIGN_SYSTEM.md). Place the sampler and filter patterns on 04, Home, Sounds and Docs on 05 and the editor on 06. Include empty, playing, paused, edited and failed states. Keep the local proof authoritative until verified.
 

@@ -2,9 +2,26 @@
 
 import { useEffect, useRef, useState } from "react"
 import { usePipiu } from "@pipiu/react"
-import { Button, IconButton, Grid2X2, List, Search, X } from "@pipiu/ui"
+import {
+  Button,
+  Card,
+  Grid2X2,
+  IconButton,
+  Input,
+  List,
+  NativeSelect,
+  NativeSelectOption,
+  Search,
+  Toggle,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  X,
+  cn,
+} from "@pipiu/ui"
 import type { Preset } from "pipiu"
 import { searchSounds } from "../lib/sounds"
+import { Mascot } from "./mascot"
 import { playbackText, SoundCard } from "./sound"
 
 export function Library({ sounds }: { sounds: readonly Preset[] }) {
@@ -40,13 +57,28 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
 
   return (
     <>
-      <div className="between page-title library-title">
-        <h1 tabIndex={-1}>Sound library</h1>
-        <div className="search row">
-          <label htmlFor="query">
-            <Search aria-hidden="true" />
+      <div className="page-title library-title flex flex-wrap items-center justify-between gap-3">
+        <div className="title-with-count mr-auto inline-flex items-baseline gap-2">
+          <h1 tabIndex={-1}>Sound library</h1>
+          <span
+            className="text-sm font-medium text-muted-foreground tabular-nums"
+            aria-hidden="true"
+          >
+            /{" "}
+            {matches.length === sounds.length
+              ? sounds.length
+              : `${matches.length} of ${sounds.length}`}
+          </span>
+        </div>
+
+        <div className="search-field relative flex w-full items-center sm:w-72">
+          <label
+            htmlFor="query"
+            className="pointer-events-none absolute left-3 flex items-center text-muted-foreground"
+          >
+            <Search className="size-4" aria-hidden="true" />
           </label>
-          <input
+          <Input
             id="query"
             ref={search}
             type="search"
@@ -54,63 +86,104 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
             placeholder="Search sounds"
             value={query}
             onChange={(event) => updateFilters(event.currentTarget.value, category)}
+            className="pr-9 pl-9"
           />
           {query && (
-            <IconButton aria-label="Clear search" onClick={() => clear(category)}>
-              <X aria-hidden="true" />
+            <IconButton
+              size="icon-sm"
+              aria-label="Clear search"
+              className="absolute right-1 size-7 text-muted-foreground hover:text-foreground"
+              onClick={() => clear(category)}
+            >
+              <X className="size-4" aria-hidden="true" />
             </IconButton>
           )}
         </div>
-        <div className="segment" role="group" aria-label="Sound layout">
-          <IconButton
-            aria-label="Grid layout"
-            title="Grid layout"
-            aria-pressed={!list}
-            onClick={() => setList(false)}
-          >
-            <Grid2X2 aria-hidden="true" />
-          </IconButton>
-          <IconButton
-            aria-label="List layout"
-            title="List layout"
-            aria-pressed={list}
-            onClick={() => setList(true)}
-          >
-            <List aria-hidden="true" />
-          </IconButton>
+
+        <div
+          className="inline-flex h-9 items-center rounded-lg bg-muted p-[3px]"
+          role="group"
+          aria-label="Sound layout"
+        >
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Toggle
+                variant="segment"
+                size="icon"
+                className="h-[calc(100%-1px)] w-8"
+                aria-label="Grid layout"
+                pressed={!list}
+                onPressedChange={() => setList(false)}
+              >
+                <Grid2X2 className="size-4" aria-hidden="true" />
+              </Toggle>
+            </TooltipTrigger>
+            <TooltipContent>Grid layout</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Toggle
+                variant="segment"
+                size="icon"
+                className="h-[calc(100%-1px)] w-8"
+                aria-label="List layout"
+                pressed={list}
+                onPressedChange={() => setList(true)}
+              >
+                <List className="size-4" aria-hidden="true" />
+              </Toggle>
+            </TooltipTrigger>
+            <TooltipContent>List layout</TooltipContent>
+          </Tooltip>
         </div>
+        <Mascot size="compact" className="page-mascot ml-1" />
       </div>
-      <fieldset className="filters">
+
+      <fieldset className="filters mb-5">
         <legend className="sr-only">Sound category</legend>
-        <div className="row">
-          {options.map(({ value, label }) => (
-            <label className="choice" key={value}>
-              <input
-                className="sr-only"
-                type="radio"
-                name="category"
-                value={value}
-                checked={category === value}
-                onChange={() => updateFilters(query, value)}
-              />
-              <span>{label}</span>
-            </label>
-          ))}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {options.map(({ value, label }) => {
+            const active = category === value
+            return (
+              <label
+                key={value}
+                className={cn(
+                  "choice inline-flex h-8 cursor-pointer items-center rounded-md border px-3 text-[13px] font-medium transition-colors duration-150 select-none",
+                  active
+                    ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                    : "border-input bg-background text-secondary-text shadow-xs hover:bg-accent hover:text-accent-foreground",
+                )}
+              >
+                <input
+                  className="sr-only"
+                  type="radio"
+                  name="category"
+                  value={value}
+                  checked={active}
+                  onChange={() => updateFilters(query, value)}
+                />
+                <span>{label}</span>
+              </label>
+            )
+          })}
         </div>
       </fieldset>
-      <label className="compact-filter">
+
+      <label className="compact-filter mb-5 flex items-center gap-2 text-sm font-medium">
         Category
-        <select
+        <NativeSelect
+          wrapperClassName="flex-1"
           value={category}
           onChange={(event) => updateFilters(query, event.currentTarget.value)}
         >
           {options.map(({ value, label }) => (
-            <option key={value} value={value}>
+            <NativeSelectOption key={value} value={value}>
               {label}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
+        </NativeSelect>
       </label>
+
       <strong className="sr-only" role="status">
         {matches.length} {matches.length === 1 ? "sound" : "sounds"}
       </strong>
@@ -131,16 +204,16 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
           )
         })}
       </div>
+
       {matches.length === 0 && (
-        <div className="panel">
-          <h2>No matching sounds</h2>
-          <p>Try a shorter name or clear your filters.</p>
-          <div>
-            <Button variant="outline" onClick={() => clear("")}>
-              Clear filters
-            </Button>
-          </div>
-        </div>
+        <Card className="mt-4 items-center gap-3 px-6 py-10 text-center">
+          <Mascot size="compact" />
+          <h2 className="text-lg font-semibold tracking-tight">No matching sounds</h2>
+          <p className="text-sm text-muted-foreground">Try a shorter name or clear your filters.</p>
+          <Button variant="outline" className="mt-1" onClick={() => clear("")}>
+            Clear filters
+          </Button>
+        </Card>
       )}
     </>
   )

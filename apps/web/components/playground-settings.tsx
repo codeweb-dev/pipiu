@@ -1,5 +1,19 @@
-import type { CSSProperties } from "react"
-import { Button, RotateCcw } from "@pipiu/ui"
+"use client"
+
+import { useState } from "react"
+import {
+  Badge,
+  Button,
+  ChevronRight,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  NativeSelect,
+  NativeSelectOption,
+  RotateCcw,
+  Separator,
+  Slider,
+} from "@pipiu/ui"
 import type { Preset, SoundOptions } from "pipiu"
 
 const fields = {
@@ -23,6 +37,8 @@ export function PlaygroundSettings({
   options: SoundOptions
   change?: (options: SoundOptions) => void
 }) {
+  const [advancedOpen, setAdvancedOpen] = useState(false)
+
   function control(key: keyof typeof fields) {
     const bounds = sound.parameters[key]
     if (!bounds) return null
@@ -34,15 +50,16 @@ export function PlaygroundSettings({
       (unit === "%" ? Number((number * 100).toFixed(2)) : number) + unit
     const id = "editor-" + key
     return (
-      <div key={key} className="editor-field">
-        <div className="between">
-          <label htmlFor={id}>{label}</label>
-          <span className="meta" aria-hidden="true">
+      <div key={key} className="editor-field grid gap-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <label htmlFor={id} className="text-sm font-medium text-foreground">
+            {label}
+          </label>
+          <Badge variant="secondary" aria-hidden="true">
             {format(value)}
-          </span>
+          </Badge>
         </div>
-        <input
-          type="range"
+        <Slider
           id={id}
           min={min}
           max={max}
@@ -51,7 +68,6 @@ export function PlaygroundSettings({
           disabled={!change}
           aria-valuetext={format(value)}
           aria-describedby={id + "-range"}
-          style={{ "--range-value": `${((value - min) / (max - min)) * 100}%` } as CSSProperties}
           onChange={(event) => change?.({ ...options, [key]: event.currentTarget.valueAsNumber })}
         />
         <small className="sr-only" id={id + "-range"}>
@@ -63,26 +79,56 @@ export function PlaygroundSettings({
 
   const shapes = sound.parameters.waveform
   return (
-    <section className="panel editor-settings" aria-labelledby="settings">
-      <div className="between">
-        <h2 id="settings">Customize {sound.name}</h2>
+    <section className="editor-settings mt-6 grid gap-4 pt-5" aria-labelledby="settings">
+      <Separator />
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="settings" className="text-lg font-semibold tracking-tight text-foreground">
+          Customize {sound.name}
+        </h2>
         <Button
-          variant="secondary"
+          variant="outline"
+          size="sm"
+          className="group"
           disabled={!change || !Object.keys(options).length}
           onClick={() => change?.({})}
         >
-          <RotateCcw aria-hidden="true" /> Reset
+          <RotateCcw
+            className="size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+            aria-hidden="true"
+          />{" "}
+          Reset
         </Button>
       </div>
-      <div className="editor-fields">{basic.map(control)}</div>
-      <details>
-        <summary>Advanced</summary>
-        <div className="editor-fields">
+
+      <div className="grid gap-3">{basic.map(control)}</div>
+
+      <Collapsible
+        open={advancedOpen}
+        onOpenChange={setAdvancedOpen}
+        className="border-t border-border pt-3"
+      >
+        <CollapsibleTrigger asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="group -ml-2 px-2 text-sm font-medium text-foreground"
+          >
+            <ChevronRight
+              className="size-4 text-muted-foreground transition-transform duration-150 group-data-[state=open]:rotate-90 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+            Advanced
+          </Button>
+        </CollapsibleTrigger>
+        <CollapsibleContent className="grid gap-3 pt-3">
           {shapes && (
-            <div className="editor-fields">
-              <label htmlFor="editor-waveform">Waveform</label>
-              <select
+            <div className="grid gap-2">
+              <label htmlFor="editor-waveform" className="text-sm font-medium text-foreground">
+                Waveform
+              </label>
+              <NativeSelect
                 id="editor-waveform"
+                wrapperClassName="w-full"
                 aria-describedby="waveform-help"
                 value={options.waveform ?? sound.defaults.waveform ?? ""}
                 disabled={!change}
@@ -92,26 +138,31 @@ export function PlaygroundSettings({
                   if (waveform !== previous) change?.(waveform ? { ...rest, waveform } : rest)
                 }}
               >
-                <option value={sound.defaults.waveform ?? ""}>Preset</option>
+                <NativeSelectOption value={sound.defaults.waveform ?? ""}>
+                  Preset
+                </NativeSelectOption>
                 {shapes
                   .filter((shape) => shape !== sound.defaults.waveform)
                   .map((shape) => (
-                    <option key={shape} value={shape}>
+                    <NativeSelectOption key={shape} value={shape}>
                       {shape === "sine" ? "Sine" : "Triangle"}
-                    </option>
+                    </NativeSelectOption>
                   ))}
-              </select>
-              <small id="waveform-help">Sine sounds softer. Triangle sounds brighter.</small>
+              </NativeSelect>
+              <small id="waveform-help" className="text-xs text-muted-foreground">
+                Sine sounds softer. Triangle sounds brighter.
+              </small>
             </div>
           )}
           {advanced.map(control)}
-          <small>
+          <small className="text-xs text-muted-foreground">
             Attack fades in. Decay lowers the volume to the sustain level. Release fades out. Each
             note fits these stages into its duration.
           </small>
-        </div>
-      </details>
-      <small>
+        </CollapsibleContent>
+      </Collapsible>
+
+      <small className="text-xs text-muted-foreground">
         Sound volume changes your WAV and code. Use the speaker at the top to adjust previews.
       </small>
     </section>

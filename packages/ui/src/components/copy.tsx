@@ -1,8 +1,10 @@
 "use client"
 
-import { useState } from "react"
-import { Copy } from "lucide-react"
+import { useState, type ReactNode } from "react"
+import { Check, Copy } from "lucide-react"
+import { cn } from "../lib/utils"
 import { Button, CodeBlock, IconButton } from "./actions"
+import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip"
 
 export function CodeCopy({
   text,
@@ -13,7 +15,7 @@ export function CodeCopy({
   text: string
   label?: string
   iconOnly?: boolean
-  children?: React.ReactNode
+  children?: ReactNode
 }) {
   const [status, setStatus] = useState<"ready" | "copying" | "copied" | "manual">("ready")
   async function copy() {
@@ -27,26 +29,57 @@ export function CodeCopy({
     }
   }
 
+  const icon =
+    status === "copied" ? (
+      <Check className="copied-icon size-4" aria-hidden="true" />
+    ) : (
+      <Copy className="size-4" aria-hidden="true" />
+    )
+
+  const button = iconOnly ? (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <IconButton
+          size="icon-sm"
+          variant="ghost"
+          aria-label={label}
+          data-copied={status === "copied" || undefined}
+          className={cn(
+            "text-muted-foreground hover:text-foreground",
+            status === "copied" && "bg-accent text-accent-foreground",
+          )}
+          onClick={copy}
+          aria-busy={status === "copying"}
+        >
+          {icon}
+        </IconButton>
+      </TooltipTrigger>
+      <TooltipContent>{status === "copied" ? "Copied" : label}</TooltipContent>
+    </Tooltip>
+  ) : (
+    <Button
+      variant="outline"
+      size="sm"
+      data-copied={status === "copied" || undefined}
+      className={cn(status === "copied" && "bg-accent text-accent-foreground")}
+      onClick={copy}
+      aria-busy={status === "copying"}
+    >
+      {icon}
+      <span>{status === "copied" ? "Copied" : label}</span>
+    </Button>
+  )
+
   return (
     <>
-      <div className={children ? "between" : undefined}>
-        {children}
-        {iconOnly ? (
-          <IconButton
-            aria-label={label}
-            title={label}
-            onClick={copy}
-            aria-busy={status === "copying"}
-          >
-            <Copy aria-hidden="true" />
-          </IconButton>
-        ) : (
-          <Button variant="secondary" onClick={copy} aria-busy={status === "copying"}>
-            <Copy aria-hidden="true" />
-            {label}
-          </Button>
-        )}
-      </div>
+      {children ? (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {children}
+          {button}
+        </div>
+      ) : (
+        button
+      )}
       <div className={status === "ready" ? "sr-only" : "result"} role="status">
         {status === "copying" && "Copying…"}
         {status === "copied" && "Copied to clipboard."}
@@ -57,21 +90,31 @@ export function CodeCopy({
   )
 }
 
-export function CodePanel({
-  title,
-  text,
-  label = "Copy code",
+export function CodeFrame({
+  header,
+  children,
+  footer,
+  className,
 }: {
-  title: string
-  text: string
-  label?: string
+  header: ReactNode
+  children: ReactNode
+  footer?: ReactNode
+  className?: string
 }) {
   return (
-    <div className="panel">
-      <CodeCopy key={text} text={text} label={label}>
-        <strong>{title}</strong>
-      </CodeCopy>
-      <CodeBlock label={title} text={text} />
+    <div
+      data-slot="code-frame"
+      className={cn(
+        "grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-xl border border-border bg-muted/40 shadow-xs",
+        footer ? "grid-rows-[auto_1fr_auto]" : "grid-rows-[auto_1fr]",
+        className,
+      )}
+    >
+      <div className="border-b border-border bg-background px-4 py-2.5">{header}</div>
+      <div className="min-w-0 [&_pre]:rounded-none [&_pre]:border-0 [&_pre]:bg-transparent">
+        {children}
+      </div>
+      {footer && <div className="border-t border-border bg-background px-4 py-2">{footer}</div>}
     </div>
   )
 }

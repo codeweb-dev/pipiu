@@ -1,8 +1,23 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { CodeBlock, CodeCopy, actionClass, ArrowRight } from "@pipiu/ui"
+import {
+  ArrowRight,
+  CodeBlock,
+  CodeCopy,
+  CodeFrame,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  buttonVariants,
+  cn,
+} from "@pipiu/ui"
 import { Contents } from "../../components/contents"
 import { Frameworks } from "../../components/frameworks"
+import { Mascot } from "../../components/mascot"
 import { playgroundHref } from "../../lib/sounds"
 
 export const metadata: Metadata = { title: "Documentation" }
@@ -22,17 +37,33 @@ export default function Page() {
         <a href="#access">Accessibility</a>
       </Contents>
       <div className="developer">
-        <div className="page-title">
-          <h1 tabIndex={-1}>Documentation</h1>
-          <p>Start with a button that plays Bubble. Then swap in any of the 24 sounds.</p>
+        <div className="page-title docs-title mb-0 flex items-center justify-between gap-4">
+          <div>
+            <h1 tabIndex={-1}>Documentation</h1>
+            <p className="mt-2 text-secondary-text">
+              Start with a button that plays Bubble. Then swap in any of the 24 sounds.
+            </p>
+          </div>
+          <Mascot size="compact" className="page-mascot" />
         </div>
-        <section id="install" tabIndex={-1} className="panel">
-          <CodeCopy text="pnpm install --frozen-lockfile" label="Copy command">
-            <h2>Installation</h2>
-          </CodeCopy>
-          <CodeBlock label="Installation command" text="pnpm install --frozen-lockfile" />
-          <small>Run this once in the Pipiu folder after you clone the project.</small>
+
+        <section id="install" tabIndex={-1}>
+          <CodeFrame
+            header={
+              <CodeCopy text="pnpm install --frozen-lockfile" label="Copy command">
+                <h2 className="text-base font-semibold tracking-tight text-foreground">
+                  Installation
+                </h2>
+              </CodeCopy>
+            }
+          >
+            <CodeBlock label="Installation command" text="pnpm install --frozen-lockfile" />
+          </CodeFrame>
+          <small className="text-xs text-muted-foreground">
+            Run this once in the Pipiu folder after you clone the project.
+          </small>
         </section>
+
         <section id="quick" tabIndex={-1}>
           <h2>Quick start</h2>
           <p>
@@ -41,16 +72,25 @@ export default function Page() {
           </p>
           <Frameworks />
         </section>
+
         <section id="catalogue" tabIndex={-1}>
           <h2>Choose a sound</h2>
           <p>
             Pass a sound ID such as <code>click</code> or <code>toggle-on</code> to{" "}
             <code>pipiu.play()</code>. The copy button beside each sound gives you the full line.
           </p>
-          <Link className={actionClass()} href="/sounds/">
-            Explore all 24 sounds <ArrowRight aria-hidden="true" />
+          <Link
+            className={cn(buttonVariants({ variant: "outline" }), "group w-fit")}
+            href="/sounds/"
+          >
+            Explore all 24 sounds{" "}
+            <ArrowRight
+              className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+              aria-hidden="true"
+            />
           </Link>
         </section>
+
         <section id="options" tabIndex={-1}>
           <h2>Playback settings</h2>
           <p>
@@ -58,42 +98,73 @@ export default function Page() {
             <code>pipiu.configure()</code> to change the volume or let sounds overlap. The default
             limit is four at once.
           </p>
-          <table>
-            <caption>Settings for one sound</caption>
-            <thead>
-              <tr>
-                <th scope="col">Option</th>
-                <th scope="col">Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">volume</th>
-                <td>0–1 gain</td>
-              </tr>
-              <tr>
-                <th scope="row">pitch</th>
-                <td>0.5–2× the preset pitch</td>
-              </tr>
-              <tr>
-                <th scope="row">duration</th>
-                <td>40–1000 ms, including the tail</td>
-              </tr>
-              <tr>
-                <th scope="row">waveform</th>
-                <td>Sine or triangle for tonal layers</td>
-              </tr>
-              <tr>
-                <th scope="row">attack, decay, release</th>
-                <td>0–1000 ms each, scaled to fit each note</td>
-              </tr>
-              <tr>
-                <th scope="row">sustain</th>
-                <td>0–1 gain</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table>
+            <TableCaption>Settings for one sound</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead scope="col">Option</TableHead>
+                <TableHead scope="col">Value</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <th
+                  scope="row"
+                  className="p-3 text-left align-middle font-mono text-[13px] font-normal text-foreground"
+                >
+                  volume
+                </th>
+                <TableCell>0–1 gain</TableCell>
+              </TableRow>
+              <TableRow>
+                <th
+                  scope="row"
+                  className="p-3 text-left align-middle font-mono text-[13px] font-normal text-foreground"
+                >
+                  pitch
+                </th>
+                <TableCell>0.5–2× the preset pitch</TableCell>
+              </TableRow>
+              <TableRow>
+                <th
+                  scope="row"
+                  className="p-3 text-left align-middle font-mono text-[13px] font-normal text-foreground"
+                >
+                  duration
+                </th>
+                <TableCell>40–1000 ms, including the tail</TableCell>
+              </TableRow>
+              <TableRow>
+                <th
+                  scope="row"
+                  className="p-3 text-left align-middle font-mono text-[13px] font-normal text-foreground"
+                >
+                  waveform
+                </th>
+                <TableCell>Sine or triangle for tonal layers</TableCell>
+              </TableRow>
+              <TableRow>
+                <th
+                  scope="row"
+                  className="p-3 text-left align-middle font-mono text-[13px] font-normal text-foreground"
+                >
+                  attack, decay, release
+                </th>
+                <TableCell>0–1000 ms each, scaled to fit each note</TableCell>
+              </TableRow>
+              <TableRow>
+                <th
+                  scope="row"
+                  className="p-3 text-left align-middle font-mono text-[13px] font-normal text-foreground"
+                >
+                  sustain
+                </th>
+                <TableCell>0–1 gain</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </section>
+
         <section id="variants" tabIndex={-1}>
           <h2>Edit and export</h2>
           <p>
@@ -101,10 +172,18 @@ export default function Page() {
             copy your code or save a 44.1 kHz, 16-bit mono WAV. You can mute previews without
             changing the file.
           </p>
-          <Link className={actionClass()} href={playgroundHref("bubble")}>
-            Customize Bubble <ArrowRight aria-hidden="true" />
+          <Link
+            className={cn(buttonVariants({ variant: "outline" }), "group w-fit")}
+            href={playgroundHref("bubble")}
+          >
+            Customize Bubble{" "}
+            <ArrowRight
+              className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+              aria-hidden="true"
+            />
           </Link>
         </section>
+
         <section id="results" tabIndex={-1}>
           <h2>Playback results</h2>
           <p>
@@ -114,6 +193,7 @@ export default function Page() {
             throw synchronously.
           </p>
         </section>
+
         <section id="access" tabIndex={-1}>
           <h2>Accessibility</h2>
           <p>

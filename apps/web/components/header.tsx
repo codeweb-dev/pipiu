@@ -3,10 +3,11 @@
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { useRef } from "react"
-import { ArrowUpRight } from "@pipiu/ui"
+import { useRef, useState } from "react"
+import { ArrowUpRight, Button, Menu, Separator, X } from "@pipiu/ui"
 import { usePipiu } from "@pipiu/react"
-import { PreviewControls } from "./monitor"
+import { PreviewControls, SoundToggle } from "./monitor"
+import { PipiuLogo } from "./pipiu-logo"
 
 const routes = [
   ["Sounds", "/sounds/"],
@@ -16,21 +17,58 @@ const routes = [
 
 export function Header() {
   const path = usePathname()
-  const menu = useRef<HTMLDetailsElement>(null)
-  const { stop } = usePipiu()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const { stop, preview } = usePipiu()
 
   function navigate() {
-    if (menu.current) menu.current.open = false
+    setMenuOpen(false)
     stop()
+  }
+
+  if (path === "/") {
+    return (
+      <header className="home-header mx-auto flex w-full max-w-[640px] items-center justify-between gap-3 px-5 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-10">
+        <Link
+          href="/"
+          aria-label="Pipiu home"
+          aria-current="page"
+          onNavigate={navigate}
+          className="group inline-flex min-h-[44px] shrink-0 items-center rounded-full py-1 text-foreground no-underline"
+        >
+          <PipiuLogo playing={preview?.state === "playing"} />
+        </Link>
+        <div className="flex items-center gap-1 sm:gap-1.5">
+          <nav id="main-nav-home" aria-label="Main" className="flex items-center gap-0.5 sm:gap-1">
+            {routes.map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                onNavigate={navigate}
+                className="inline-flex min-h-[36px] items-center rounded-full px-2.5 py-1.5 font-sans text-[15px] leading-none font-normal tracking-[-0.01em] text-muted-foreground no-underline transition-colors duration-150 hover:bg-muted/80 hover:text-foreground sm:px-3"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <Separator
+            orientation="vertical"
+            className="mx-1 hidden data-[orientation=vertical]:h-4 sm:block"
+          />
+          <SoundToggle />
+        </div>
+      </header>
+    )
   }
 
   return (
     <header
       className="frame site-header"
+      data-menu-open={menuOpen || undefined}
       onKeyDown={(event) => {
-        if (event.key === "Escape" && menu.current?.open) {
-          menu.current.open = false
-          menu.current.querySelector("summary")?.focus()
+        if (event.key === "Escape" && menuOpen) {
+          setMenuOpen(false)
+          triggerRef.current?.focus()
         }
       }}
     >
@@ -50,9 +88,22 @@ export function Header() {
           unoptimized
         />
       </Link>
-      <details ref={menu} className="mobile-menu">
-        <summary aria-controls="main-nav">Menu</summary>
-      </details>
+      <Button
+        ref={triggerRef}
+        variant="outline"
+        size="sm"
+        className="mobile-menu-trigger h-9 gap-1.5 px-3"
+        aria-expanded={menuOpen}
+        aria-controls="main-nav"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? (
+          <X className="size-4" aria-hidden="true" />
+        ) : (
+          <Menu className="size-4" aria-hidden="true" />
+        )}
+        Menu
+      </Button>
       <nav id="main-nav" aria-label="Main">
         {routes.map(([label, href]) => (
           <Link
@@ -64,8 +115,17 @@ export function Header() {
             {label}
           </Link>
         ))}
-        <a href="https://github.com/codeweb-dev/pipiu" target="_blank" rel="noopener">
-          GitHub <ArrowUpRight aria-hidden="true" />
+        <a
+          href="https://github.com/codeweb-dev/pipiu"
+          target="_blank"
+          rel="noopener"
+          className="group"
+        >
+          GitHub{" "}
+          <ArrowUpRight
+            className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+            aria-hidden="true"
+          />
         </a>
       </nav>
       <PreviewControls />

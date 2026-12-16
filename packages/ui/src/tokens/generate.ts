@@ -49,6 +49,8 @@ export function tokenCss() {
       reduced.push(`--${name}: ${motion.reduced}ms;`)
     }
   }
+  vars.set("motion-spring-ease", "cubic-bezier(0.34, 1.56, 0.64, 1)")
+  reduced.push("--motion-spring-ease: linear;")
   for (const [group, aliases] of Object.entries(components)) {
     for (const [key, path] of Object.entries(aliases)) {
       const ref = kebab(path.replace(".", "-"))
@@ -56,10 +58,31 @@ export function tokenCss() {
       vars.set(group + "-" + kebab(key), `var(--${ref})`)
     }
   }
+  const shadcn: Record<string, string> = {
+    "font-sans": '"Google Sans Flex", system-ui, sans-serif',
+    "font-mono": '"IBM Plex Mono", ui-monospace, monospace',
+    "color-foreground": "var(--neutral-n100)",
+    "color-card": "var(--neutral-n1100)",
+    "color-card-foreground": "var(--neutral-n100)",
+    "color-popover": "var(--neutral-n1100)",
+    "color-popover-foreground": "var(--neutral-n100)",
+    "color-primary": "var(--neutral-n100)",
+    "color-primary-foreground": "var(--neutral-n1100)",
+    "color-secondary": "var(--neutral-n1000)",
+    "color-secondary-foreground": "var(--neutral-n100)",
+    "color-muted": "var(--neutral-n1000)",
+    "color-muted-foreground": "var(--neutral-n500)",
+    "color-accent": "var(--neutral-n1000)",
+    "color-accent-foreground": "var(--neutral-n100)",
+    "color-destructive": "var(--neutral-n100)",
+    "color-destructive-foreground": "var(--neutral-n1100)",
+    "color-input": "var(--neutral-n900)",
+    "color-ring": "var(--neutral-n0)",
+  }
+  for (const [key, value] of Object.entries(shadcn)) vars.set(key, value)
   const declarations = Array.from(vars, ([key, v]) => `  --${key}: ${v};`)
   return [
     "@theme static {",
-    "  --*: initial;",
     ...declarations,
     "}",
     ...layouts,

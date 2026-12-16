@@ -17,9 +17,13 @@
   :root {
     color-scheme: only light;
   }
+  html {
+    background: var(--color-background);
+  }
   body {
-    @apply font-body-medium text-body-medium bg-background text-text;
+    @apply font-body-medium text-body-medium bg-background text-foreground antialiased;
     overflow-wrap: anywhere;
+    text-rendering: optimizeLegibility;
   }
   h1 {
     @apply font-h1 text-h1;
@@ -30,6 +34,15 @@
   :focus-visible {
     outline: var(--border-focus) solid var(--color-focus-ring);
     outline-offset: var(--border-focus-offset);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
   }
 }
 

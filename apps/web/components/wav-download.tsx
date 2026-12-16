@@ -1,7 +1,7 @@
 "use client"
 
 import { useLayoutEffect, useRef, useState } from "react"
-import { Button, Download } from "@pipiu/ui"
+import { Button, Download, IconButton, Tooltip, TooltipContent, TooltipTrigger } from "@pipiu/ui"
 import { encodeWav, type Preset, type SoundOptions } from "pipiu"
 import { loadSoundBuffer } from "../lib/offline"
 
@@ -64,24 +64,44 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
 
   return (
     <>
-      <Button
-        className={iconOnly ? "icon" : undefined}
-        variant={iconOnly ? "ghost" : "primary"}
-        aria-label={iconOnly ? `Download ${sound.name} WAV` : undefined}
-        title={iconOnly ? "Download WAV" : undefined}
-        aria-busy={busy}
-        disabled={disabled}
-        onClick={() => void download()}
-      >
-        <Download aria-hidden="true" />
-        {!iconOnly && "Download WAV"}
-      </Button>
+      {iconOnly ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <IconButton
+              size="icon-sm"
+              variant="ghost"
+              className="text-muted-foreground hover:text-foreground"
+              aria-label={`Download ${sound.name} WAV`}
+              aria-busy={busy}
+              disabled={disabled}
+              onClick={() => void download()}
+            >
+              <Download className="size-4" aria-hidden="true" />
+            </IconButton>
+          </TooltipTrigger>
+          <TooltipContent>Download WAV</TooltipContent>
+        </Tooltip>
+      ) : (
+        <Button
+          variant="default"
+          className="group"
+          aria-busy={busy}
+          disabled={disabled}
+          onClick={() => void download()}
+        >
+          <Download
+            className="size-4 transition-transform duration-150 group-hover:translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+            aria-hidden="true"
+          />
+          Download WAV
+        </Button>
+      )}
       <div className={current ? "result wav-result" : "sr-only"} role="status">
         {current?.message}
         {current?.url && (
           <>
             {" "}
-            <a href={current.url} download={filename}>
+            <a href={current.url} download={filename} className="underline underline-offset-4">
               Save WAV
             </a>
           </>

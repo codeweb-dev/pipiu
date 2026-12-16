@@ -1,40 +1,45 @@
 "use client"
 
 import Link from "next/link"
+import type { CSSProperties } from "react"
 import {
+  ArrowLeft,
+  Badge,
+  Bell,
+  Bubbles,
   Button,
-  CodeCopy,
-  actionClass,
-  Play,
-  SlidersHorizontal,
-  MousePointerClick,
-  Hand,
-  MousePointer2,
-  PartyPopper,
+  CheckCheck,
   CircleCheck,
   CircleX,
-  TriangleAlert,
-  CheckCheck,
-  FolderOpen,
+  CodeCopy,
   Folder,
-  ArrowLeft,
-  MoveHorizontal,
-  ToggleRight,
-  ToggleLeft,
-  SquareCheck,
-  Square,
-  Sparkles,
-  Bubbles,
+  FolderOpen,
+  Hand,
   Heart,
-  Trophy,
-  Bell,
-  Send,
   Inbox,
   MessageCircle,
+  MousePointer2,
+  MousePointerClick,
+  MoveHorizontal,
+  PartyPopper,
+  Play,
+  Send,
+  SlidersHorizontal,
+  Sparkles,
+  Square,
+  SquareCheck,
+  ToggleLeft,
+  ToggleRight,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  TriangleAlert,
+  Trophy,
+  buttonVariants,
+  cn,
 } from "@pipiu/ui"
 import type { Preview } from "@pipiu/react"
 import type { Preset, SoundId } from "pipiu"
-import type { CSSProperties } from "react"
 import { playCode, playgroundHref } from "../lib/sounds"
 import waveforms from "../lib/waveforms.json"
 import { WavDownload } from "./wav-download"
@@ -72,7 +77,11 @@ export function SoundIcon({ id }: { id: SoundId }) {
 }
 
 export function Duration({ sound }: { sound: Preset }) {
-  return <span className="duration meta">{sound.defaults.duration} ms</span>
+  return (
+    <span className="duration text-[13px] leading-[18px] text-muted-foreground tabular-nums">
+      {sound.defaults.duration} ms
+    </span>
+  )
 }
 
 export function Waveform({
@@ -164,15 +173,16 @@ export function PlayButton({
   const label = playLabel(sound.name, preview)
   return (
     <Button
-      className="play"
-      variant="primary"
+      className="play relative size-10 shrink-0 rounded-full p-0 hover:scale-[1.04] active:scale-[0.96] motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+      variant="default"
+      size="icon"
       title={label}
       aria-label={label}
       aria-describedby={describedBy}
       disabled={disabled}
       onClick={onPlay}
     >
-      <Play aria-hidden="true" />
+      <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
     </Button>
   )
 }
@@ -191,39 +201,56 @@ export function SoundCard({
   const title = "title-" + sound.id
   const output = "preview-" + sound.id
   return (
-    <article className="card" id={sound.id} data-state={preview?.state} aria-labelledby={title}>
+    <article
+      className={cn("card group")}
+      id={sound.id}
+      data-state={preview?.state}
+      aria-labelledby={title}
+    >
       <div className="identity">
         <span className="tile">
           <SoundIcon id={sound.id} />
         </span>
-        <div className="info">
-          <div className="between">
-            <h3 id={title}>{sound.name}</h3>
-            <small>{sound.category}</small>
+        <div className="info min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3
+              id={title}
+              className="text-[15px] leading-5 font-semibold tracking-[-0.012em] text-foreground"
+            >
+              {sound.name}
+            </h3>
+            <Badge variant="secondary">{sound.category}</Badge>
           </div>
-          <p>{sound.description}</p>
-          <span className="tags">{sound.tags.join(" · ")}</span>
+          <p className="mt-0.5 text-sm text-secondary-text">{sound.description}</p>
+          <span className="tags text-xs text-muted-foreground">{sound.tags.join(" · ")}</span>
         </div>
       </div>
-      <div className="listen">
-        <div className="transport">
+      <div className="listen min-w-0">
+        <div className="transport flex items-center gap-3">
           <PlayButton sound={sound} preview={preview} describedBy={output} onPlay={onPlay} />
           <Waveform id={sound.id} preview={preview} duration={sound.defaults.duration} />
           <Duration sound={sound} />
         </div>
-        <span className="status" id={output} role="status">
+        <span className="status text-xs text-muted-foreground" id={output} role="status">
           {status}
         </span>
       </div>
       <div className="actions">
-        <Link
-          className={actionClass("ghost", "edit")}
-          href={playgroundHref(sound.id)}
-          aria-label={`Customize ${sound.name}`}
-          title={`Customize ${sound.name}`}
-        >
-          <SlidersHorizontal aria-hidden="true" /> <span>Customize</span>
-        </Link>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Link
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "sm" }),
+                "edit justify-start text-secondary-text hover:text-foreground",
+              )}
+              href={playgroundHref(sound.id)}
+              aria-label={`Customize ${sound.name}`}
+            >
+              <SlidersHorizontal className="size-4" aria-hidden="true" /> <span>Customize</span>
+            </Link>
+          </TooltipTrigger>
+          <TooltipContent>Open in Playground</TooltipContent>
+        </Tooltip>
         <CodeCopy iconOnly label={`Copy ${sound.name} code`} text={playCode(sound.id)} />
         <WavDownload sound={sound} iconOnly />
       </div>
