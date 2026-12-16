@@ -101,7 +101,7 @@ export function LegalDocument({
           </button>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <ul className="mt-3 grid list-disc gap-1.5 border-t border-black/[0.06] pt-3 pl-4 text-secondary-text">
+          <ul className="mt-3 grid list-disc gap-1.5 pl-4 text-secondary-text">
             {summary.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -130,7 +130,7 @@ export function LegalDocument({
         ))}
       </nav>
 
-      <div className="mt-9 grid gap-9 border-t border-black/[0.06] pt-9">
+      <div className="mt-10 grid gap-9">
         {sections.map((section) => (
           <section key={section.id} id={section.id} tabIndex={-1} className="grid min-w-0 gap-3">
             <h2 className="text-foreground">{section.title}</h2>
@@ -139,7 +139,7 @@ export function LegalDocument({
         ))}
       </div>
 
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.06] pt-6">
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
         <Link
           href={relatedLink.href}
           onNavigate={stop}

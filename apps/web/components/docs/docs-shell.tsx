@@ -52,7 +52,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
     <div className="docs-page mx-auto w-full max-w-[960px] px-5 sm:px-6">
       <div className="docs-layout">
         <aside className="docs-sidebar sticky top-8 hidden md:block">
-          <nav aria-label="Documentation" className="grid gap-5 border-r border-black/[0.06] pr-6">
+          <nav aria-label="Documentation" className="grid gap-5 pr-4">
             {docGroups.map((group) => (
               <div key={group.id} className="grid gap-1.5">
                 <div className="px-2.5 font-semibold text-foreground">{group.label}</div>
@@ -188,10 +188,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
               <ResourcePage pageId={activeId as ResourcePageId} />
             )}
 
-            <nav
-              aria-label="Documentation pagination"
-              className="mt-12 grid gap-3 border-t border-black/[0.06] pt-6 sm:grid-cols-2"
-            >
+            <nav aria-label="Documentation pagination" className="mt-12 grid gap-3 sm:grid-cols-2">
               {prevItem ? (
                 <a
                   href={`#${prevItem.id}`}

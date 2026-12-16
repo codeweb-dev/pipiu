@@ -376,7 +376,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] bg-[#FAFAFA] px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#FAFAFA] px-4 py-3 sm:px-5">
           <div className="flex flex-wrap items-center gap-1.5">
             <Button
               variant="outline"
@@ -465,7 +465,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
         onReset={resetSpatial}
       />
 
-      <section className="mt-7 border-t border-black/[0.06] pt-7">
+      <section className="mt-10">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-foreground">Use {sound.name}</h2>
           <div className="flex flex-wrap items-center justify-end gap-2.5">

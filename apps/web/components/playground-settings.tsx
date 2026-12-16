@@ -189,7 +189,7 @@ export function PlaygroundSettings({
           setAdvancedOpen(nextOpen)
           playUi(nextOpen ? "open" : "close", advancedTriggerRef.current)
         }}
-        className="border-t border-black/[0.06] pt-2"
+        className="pt-1"
       >
         <CollapsibleTrigger asChild>
           <Button

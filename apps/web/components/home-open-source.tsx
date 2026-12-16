@@ -31,10 +31,7 @@ export function HomeOpenSource() {
   }
 
   return (
-    <section
-      aria-labelledby="home-open-source-heading"
-      className="mt-16 border-t border-black/[0.06] pt-14 sm:mt-20 sm:pt-16"
-    >
+    <section aria-labelledby="home-open-source-heading" className="mt-20 sm:mt-24">
       <h2 id="home-open-source-heading" className="text-foreground">
         Free and open source.
       </h2>

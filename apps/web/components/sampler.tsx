@@ -448,7 +448,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
             </div>
           </div>
 
-          <div className="border-t border-black/[0.06] bg-[#FAFAFA] px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="bg-[#FAFAFA] px-4 py-3.5 sm:px-5 sm:py-4">
             <div className="mb-2.5 flex items-center justify-between gap-3 text-muted-foreground">
               <span>Sound bank</span>
               <span className="tabular-nums">

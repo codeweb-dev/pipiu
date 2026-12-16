@@ -115,10 +115,7 @@ export function HomeExperience() {
   const panPercent = lastSound ? 50 + Math.max(-1, Math.min(1, lastSound.x)) * 44 : 50
 
   return (
-    <section
-      aria-labelledby="home-experience-heading"
-      className="mt-16 border-t border-black/[0.06] pt-14 sm:mt-20 sm:pt-16"
-    >
+    <section aria-labelledby="home-experience-heading" className="mt-20 sm:mt-24">
       <h2 id="home-experience-heading" className="text-foreground">
         Hear it in context.
       </h2>
@@ -134,7 +131,7 @@ export function HomeExperience() {
             <span className="text-muted-foreground tabular-nums">{enabledCount} / 3 on</span>
           </div>
 
-          <ul className="mt-3 divide-y divide-black/[0.06] rounded-xl border border-black/[0.06] bg-background">
+          <ul className="mt-3 rounded-xl border border-black/[0.06] bg-background">
             {settings.map((item) => {
               const inputId = `demo-switch-${item.id}`
               return (
@@ -168,7 +165,7 @@ export function HomeExperience() {
             </span>
           </div>
 
-          <ul className="mt-3 divide-y divide-black/[0.06] rounded-xl border border-black/[0.06] bg-background">
+          <ul className="mt-3 rounded-xl border border-black/[0.06] bg-background">
             {checklist.map((item) => {
               const inputId = `demo-check-${item.id}`
               return (

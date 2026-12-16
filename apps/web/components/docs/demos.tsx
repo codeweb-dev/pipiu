@@ -585,7 +585,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <span className="font-semibold text-foreground">{selected.name}</span>{" "}
           <span className="text-muted-foreground">

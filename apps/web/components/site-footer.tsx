@@ -72,7 +72,7 @@ export function SiteFooter() {
       <div
         className={`mx-auto w-full ${isDocs ? "max-w-[960px]" : "max-w-[640px]"} px-5 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-16`}
       >
-        <div className="border-t border-black/[0.06] pt-12 sm:pt-14">
+        <div className="pt-4 sm:pt-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <Link
@@ -114,7 +114,7 @@ export function SiteFooter() {
 
           <nav
             aria-label="Footer"
-            className="mt-10 grid grid-cols-2 items-start gap-x-8 gap-y-8 border-t border-black/[0.06] pt-10 sm:grid-cols-4 sm:gap-x-6"
+            className="mt-10 grid grid-cols-2 items-start gap-x-8 gap-y-8 sm:grid-cols-4 sm:gap-x-6"
           >
             {columns.map((column) => (
               <div key={column.id} className="min-w-0">
@@ -174,7 +174,7 @@ export function SiteFooter() {
             ))}
           </nav>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-black/[0.06] pt-6 text-muted-foreground">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted-foreground">
             <span>
               © 2026 Pipiu by{" "}
               <a

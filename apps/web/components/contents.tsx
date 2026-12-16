@@ -187,7 +187,7 @@ export function Contents({
                 <span>{group.label}</span>
               </button>
               {isOpen && (
-                <div className="mt-2 ml-[22px] flex flex-col gap-2 border-l border-black/[0.07] pl-2.5">
+                <div className="mt-2 ml-[22px] flex flex-col gap-2 pl-2.5">
                   {group.items.map((item) => {
                     const isActive = activeId === item.id
                     return (

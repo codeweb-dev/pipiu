@@ -395,7 +395,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
         </fieldset>
 
         {hasActiveFilters && (
-          <div className="playground-reveal flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-2.5">
+          <div className="playground-reveal flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-muted-foreground">Active</span>
               {category !== "" && (

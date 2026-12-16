@@ -136,11 +136,11 @@ export function CodeFrame({
         className,
       )}
     >
-      <div className="border-b border-border bg-background px-4 py-2.5">{header}</div>
+      <div className="bg-background px-4 py-2.5">{header}</div>
       <div className="min-w-0 [&_pre]:rounded-none [&_pre]:border-0 [&_pre]:bg-transparent">
         {children}
       </div>
-      {footer && <div className="border-t border-border bg-background px-4 py-2">{footer}</div>}
+      {footer && <div className="bg-background px-4 py-2">{footer}</div>}
     </div>
   )
 }
