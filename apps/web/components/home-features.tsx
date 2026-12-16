@@ -366,7 +366,8 @@ export function HomeFeatures() {
           <div className="mt-4">
             <h3 className="font-semibold text-foreground">Code &amp; WAV output</h3>
             <p className="mt-1.5 text-muted-foreground">
-              Trigger cues from JavaScript or React, or export 16-bit, 44.1 kHz WAV files locally.
+              Trigger cues in any web framework or plain HTML, or export 16-bit, 44.1 kHz WAV files
+              locally.
             </p>
           </div>
         </article>

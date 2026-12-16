@@ -65,7 +65,7 @@ export function HomeOpenSource() {
 
             <h3 className="mt-3.5 font-semibold text-foreground">MIT-licensed code</h3>
             <p className="mt-1 text-muted-foreground">
-              Inspect, modify, and ship the TypeScript engine and React hook.
+              Inspect, modify, and ship the TypeScript core and framework adapters.
             </p>
           </div>
 
