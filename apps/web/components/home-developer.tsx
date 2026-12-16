@@ -1,7 +1,15 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { ArrowRight, CodeBlock, Tabs, TabsContent, TabsList, TabsTrigger } from "@pipiu/ui"
+import {
+  ArrowRight,
+  CodeBlock,
+  CodeFrame,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { SiteCopy } from "./site-copy"
 import { SoundLink } from "./sound-link"
@@ -58,36 +66,33 @@ export function HomeDeveloper() {
       </p>
 
       <Tabs value={language} onValueChange={handleLanguageChange} className="mt-6">
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-          <TabsList
-            ref={listRef}
-            aria-label="Code example"
-            className="h-auto gap-3.5 bg-transparent p-0"
-          >
-            {languages.map((item) => (
-              <TabsTrigger
-                key={item}
-                value={item}
-                className="h-auto flex-none rounded-none border-0 bg-transparent p-0 text-muted-foreground shadow-none hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none"
+        <CodeFrame
+          className="rounded-2xl border-black/[0.07] bg-[#FAFAFA] shadow-none"
+          header={
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <TabsList
+                ref={listRef}
+                aria-label="Code example"
+                className="min-h-10 flex-wrap rounded-full bg-[#F3F3F3] p-0.5"
               >
-                {item}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <div className="home-dev-copy flex flex-col items-end gap-1">
-            <SiteCopy key={code} text={code} />
-          </div>
-        </div>
-
-        {languages.map((item) => (
-          <TabsContent key={item} value={item}>
-            <CodeBlock
-              label={`${item} integration example`}
-              text={snippets[item]}
-              className="rounded-2xl border border-black/[0.06] bg-[#F6F6F7] px-5 py-4"
-            />
-          </TabsContent>
-        ))}
+                {languages.map((item) => (
+                  <TabsTrigger key={item} value={item} className="rounded-full px-3">
+                    {item}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              <div className="home-dev-copy flex flex-col items-end gap-1">
+                <SiteCopy key={code} text={code} />
+              </div>
+            </div>
+          }
+        >
+          {languages.map((item) => (
+            <TabsContent key={item} value={item}>
+              <CodeBlock label={`${item} integration example`} text={snippets[item]} />
+            </TabsContent>
+          ))}
+        </CodeFrame>
       </Tabs>
 
       <div className="mt-5">
