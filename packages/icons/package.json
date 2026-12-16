@@ -38,6 +38,7 @@
   },
   "files": [
     "dist",
+    "src/styles.css",
     "README.md"
   ],
   "publishConfig": {
@@ -46,16 +47,21 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./svg": {
       "types": "./dist/svg.d.ts",
-      "import": "./dist/svg.js"
+      "import": "./dist/svg.js",
+      "default": "./dist/svg.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": {
+      "style": "./src/styles.css",
+      "default": "./src/styles.css"
+    }
   },
   "scripts": {
-    "build": "tsup && cp src/styles.css dist/styles.css",
+    "build": "tsup",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {

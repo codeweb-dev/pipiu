@@ -1,3 +1,6 @@
+import { statSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+
 // Exercise the actual ESM entry points from the consumer's workspace.
 for (const name of [
   "window",
@@ -21,6 +24,12 @@ for (const name of [
   "@pipiu/react",
 ]) {
   await import(name)
+}
+for (const name of ["@pipiu/icons/styles.css", "@pipiu/ui/styles.css"]) {
+  const resolvedPath = fileURLToPath(import.meta.resolve(name))
+  if (statSync(resolvedPath).size <= 0) {
+    throw new Error("Resolved CSS export is empty: " + name)
+  }
 }
 await import("../../../packages/next/dist/index.js")
 export {}

@@ -1,11 +1,33 @@
-import { copyFileSync, mkdirSync, readdirSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
+import { execFileSync } from "node:child_process"
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs"
 import { resolve } from "node:path"
 import { tokenCss } from "../../../packages/ui/src/tokens/generate.ts"
 
 const root = resolve(import.meta.dirname, "../../..")
 const publicDir = resolve(root, "apps/web/public")
 
-writeFileSync(resolve(root, "packages/ui/src/tokens/generated.css"), tokenCss())
+const workspaceDependencies: ReadonlyArray<readonly [pkg: string, outputs: readonly string[]]> = [
+  ["pipiu", ["packages/core/dist/index.js"]],
+  ["@pipiu/icons", ["packages/icons/dist/index.js", "packages/icons/dist/svg.js"]],
+  ["@pipiu/react", ["packages/react/dist/index.js"]],
+]
+
+for (const [pkg, outputs] of workspaceDependencies) {
+  if (outputs.some((file) => !existsSync(resolve(root, file)))) {
+    execFileSync("pnpm", ["--filter", pkg, "build"], { cwd: root, stdio: "inherit" })
+  }
+}
+
+const generatedTokensPath = resolve(root, "packages/ui/src/tokens/generated.css")
+writeFileSync(generatedTokensPath, tokenCss())
 
 // Remove retired mascot public directory if present from earlier phases.
 rmSync(resolve(publicDir, "mascot"), { recursive: true, force: true })
@@ -60,3 +82,13 @@ copyBrandFiles("", {
   "og-docs.png": "og-docs.png",
   "twitter-image.png": "twitter-image.png",
 })
+
+for (const requiredAsset of [
+  "packages/icons/src/styles.css",
+  "packages/ui/src/tokens/generated.css",
+]) {
+  const assetPath = resolve(root, requiredAsset)
+  if (!existsSync(assetPath)) {
+    throw new Error(`Missing required CSS asset before starting web app: ${requiredAsset}`)
+  }
+}
