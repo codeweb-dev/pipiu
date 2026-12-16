@@ -1,10 +1,14 @@
 import { catalog } from "pipiu"
 import { HomeDeveloper } from "../components/home-developer"
 import { HomeExperience } from "../components/home-experience"
+import { HomeFaq } from "../components/home-faq"
 import { HomeFeatures } from "../components/home-features"
 import { HomeOpenSource } from "../components/home-open-source"
+import { JsonLd } from "../components/json-ld"
 import { Sampler } from "../components/sampler"
+import { homeFaqItems } from "../lib/faq"
 import { SITE_DESCRIPTION, createPageMetadata } from "../lib/site"
+import { buildFaqJsonLd } from "../lib/structured-data"
 
 export const metadata = createPageMetadata({
   description: SITE_DESCRIPTION,
@@ -16,12 +20,16 @@ export const metadata = createPageMetadata({
 
 export default function Home() {
   return (
-    <div className="home-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
-      <Sampler sounds={catalog} />
-      <HomeFeatures />
-      <HomeExperience />
-      <HomeDeveloper />
-      <HomeOpenSource />
-    </div>
+    <>
+      <JsonLd data={buildFaqJsonLd(homeFaqItems)} />
+      <div className="home-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
+        <Sampler sounds={catalog} />
+        <HomeFeatures />
+        <HomeExperience />
+        <HomeDeveloper />
+        <HomeOpenSource />
+        <HomeFaq items={homeFaqItems} />
+      </div>
+    </>
   )
 }

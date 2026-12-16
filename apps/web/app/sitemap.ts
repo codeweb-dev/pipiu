@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { blogPosts } from "../lib/blog"
 import { absoluteUrl, getSiteUrl } from "../lib/site"
 
 export const dynamic = "force-static"
@@ -9,6 +10,7 @@ const publicRoutes = [
   { path: "/playground/", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/docs/", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/releases/", changeFrequency: "weekly" as const, priority: 0.7 },
+  { path: "/blog/", changeFrequency: "weekly" as const, priority: 0.8 },
   { path: "/terms/", changeFrequency: "monthly" as const, priority: 0.4 },
   { path: "/privacy/", changeFrequency: "monthly" as const, priority: 0.4 },
   { path: "/license/", changeFrequency: "monthly" as const, priority: 0.4 },
@@ -19,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const lastModified = new Date("2026-12-17T00:00:00.000Z")
 
-  return publicRoutes.flatMap((route) => {
+  const staticEntries = publicRoutes.flatMap((route) => {
     const url = absoluteUrl(route.path)
     if (!url) return []
     return [
@@ -31,4 +33,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     ]
   })
+
+  const blogEntries = blogPosts.flatMap((post) => {
+    const url = absoluteUrl(`/blog/${post.slug}/`)
+    if (!url) return []
+    return [
+      {
+        url,
+        lastModified: new Date(`${post.date}T00:00:00.000Z`),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      },
+    ]
+  })
+
+  return [...staticEntries, ...blogEntries]
 }

@@ -1,3 +1,5 @@
+import type { BlogPost } from "./blog"
+import type { FaqItem } from "./faq"
 import {
   SITE_CREATOR,
   SITE_CREATOR_URL,
@@ -78,6 +80,51 @@ export function buildBreadcrumbJsonLd(
       position: index + 1,
       name: item.name,
       item: absoluteUrl(item.path),
+    })),
+  }
+}
+
+export function buildBlogPostingJsonLd(post: BlogPost): JsonLdObject | null {
+  const siteUrl = getSiteUrl()
+  if (!siteUrl) return null
+
+  const baseUrl = `${siteUrl.origin}/`
+  const creatorId = `${baseUrl}#creator`
+  const postUrl = absoluteUrl(`/blog/${post.slug}/`)
+  const publishedIso = `${post.date}T00:00:00.000Z`
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: publishedIso,
+    dateModified: publishedIso,
+    inLanguage: SITE_LANGUAGE,
+    ...(postUrl ? { url: postUrl, mainEntityOfPage: postUrl } : {}),
+    author: { "@id": creatorId },
+    publisher: { "@id": creatorId },
+    isPartOf: { "@id": `${baseUrl}#website` },
+    keywords: [post.topic, "Pipiu", "UI sounds"],
+  }
+}
+
+export function buildFaqJsonLd(items: readonly FaqItem[]): JsonLdObject {
+  const siteUrl = getSiteUrl()
+  const faqUrl = siteUrl ? `${siteUrl.origin}/#faq` : undefined
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    ...(faqUrl ? { "@id": faqUrl, url: faqUrl } : {}),
+    inLanguage: SITE_LANGUAGE,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
     })),
   }
 }

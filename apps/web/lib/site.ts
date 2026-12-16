@@ -75,6 +75,9 @@ export function createPageMetadata({
   twitterImage,
   ogAlt = "Pipiu — Little sounds. Big feelings. Free and open-source UI sounds.",
   noIndex = false,
+  type = "website",
+  publishedTime,
+  authors,
 }: {
   title?: string
   description: string
@@ -83,6 +86,9 @@ export function createPageMetadata({
   twitterImage?: string
   ogAlt?: string
   noIndex?: boolean
+  type?: "website" | "article"
+  publishedTime?: string
+  authors?: readonly string[]
 }): Metadata {
   const resolvedTitle = title ? `${title} — ${SITE_NAME}` : SITE_DEFAULT_TITLE
   const canonical = absoluteUrl(path)
@@ -97,10 +103,12 @@ export function createPageMetadata({
     openGraph: {
       title: resolvedTitle,
       description,
-      type: "website",
+      type,
       siteName: SITE_NAME,
       locale: SITE_LOCALE,
       ...(canonical ? { url: canonical } : {}),
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(type === "article" && authors?.length ? { authors: [...authors] } : {}),
       images: [
         {
           url: resolvedOgImage,

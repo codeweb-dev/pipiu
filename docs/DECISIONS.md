@@ -136,6 +136,8 @@ Phase 1 records owner requirements and working recommendations separately. For c
 
 **D55 · 2026-12-17 · Dedicated Releases page and structured release log.** Add a static `/releases/` route (`apps/web/app/releases/page.tsx`) powered by a single typed data file (`apps/web/lib/releases.ts`) so future updates and package releases can be published by prepending a `ReleaseEntry` record. Keep the page aligned with the monochrome Geist 16px Medium (`IBM Plex Mono` for versions/package names/code) system, include scope filters, a workspace package status collapsible, copyable anchor links, and inline sound cue auditions via `usePipiu()`, and link `/releases/` from the main header, footer, Docs Changelog, sitemap, `llms.txt`, and `docs/RELEASE.md`.
 
+**D56 · 2026-12-17 · Dedicated Blog index and static article pages.** Add static `/blog/` (`apps/web/app/blog/page.tsx`) and `/blog/[slug]/` (`apps/web/app/blog/[slug]/page.tsx`) routes backed by `apps/web/lib/blog.ts`, supporting topic filtering, `BlogPosting` JSON-LD and `article` Open Graph metadata, copyable code cards, and inline Web Audio cue auditions in Pipiu's monochrome Geist 16px Medium design system. Link `/blog/` from the main header (highlighting nested article paths), footer, sitemap, and `llms.txt`.
+
 ## Owner decisions still needed
 
 | Needed by                           | Question                                                                                                                                                                                                                  | Recommendation                                                                                                                                                                                            |

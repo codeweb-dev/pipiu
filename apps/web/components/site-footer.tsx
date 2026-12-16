@@ -58,6 +58,7 @@ const columns: readonly FooterColumn[] = [
     title: "Connect",
     icon: MessageCircle,
     links: [
+      { label: "Blog", href: "/blog/" },
       { label: "GitHub", href: "https://github.com/codeweb-dev/pipiu", external: true },
       { label: "X", href: "https://x.com/a11endev", external: true },
     ],
@@ -162,8 +163,12 @@ export function SiteFooter() {
                         )
                       }
 
+                      const target = item.href.replace(/\/$/, "")
                       const isCurrent =
-                        !item.href.includes("#") && cleanPath === item.href.replace(/\/$/, "")
+                        !item.href.includes("#") &&
+                        (target === ""
+                          ? cleanPath === ""
+                          : cleanPath === target || cleanPath.startsWith(`${target}/`))
 
                       return (
                         <li key={item.href}>

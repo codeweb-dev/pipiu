@@ -13,6 +13,7 @@ const routes = [
   ["Playground", "/playground/"],
   ["Docs", "/docs/"],
   ["Releases", "/releases/"],
+  ["Blog", "/blog/"],
 ] as const
 
 export function Header() {
@@ -44,13 +45,10 @@ export function Header() {
         <PipiuLogo playing={preview?.state === "playing"} />
       </Link>
       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <nav
-          id="main-nav-home"
-          aria-label="Main"
-          className="flex flex-wrap items-center gap-0.5 sm:gap-1"
-        >
+        <nav id="main-nav-home" aria-label="Main" className="flex flex-wrap items-center gap-0.5">
           {routes.map(([label, href]) => {
-            const isCurrent = path.replace(/\/$/, "") === href.slice(0, -1)
+            const routePrefix = href.slice(0, -1)
+            const isCurrent = cleanPath === routePrefix || cleanPath.startsWith(`${routePrefix}/`)
             return (
               <Link
                 key={href}
@@ -62,8 +60,8 @@ export function Header() {
                 }}
                 className={
                   isCurrent
-                    ? "inline-flex min-h-9 items-center rounded-full bg-muted/90 px-2.5 py-1.5 font-sans text-base leading-6 font-medium tracking-normal text-foreground no-underline transition-[color,background-color,transform] duration-150 active:scale-[0.97] sm:px-3"
-                    : "inline-flex min-h-9 items-center rounded-full px-2.5 py-1.5 font-sans text-base leading-6 font-medium tracking-normal text-muted-foreground no-underline transition-[color,background-color,transform] duration-150 hover:bg-muted/80 hover:text-foreground active:scale-[0.97] sm:px-3"
+                    ? "inline-flex min-h-9 items-center rounded-full bg-muted/90 px-2 py-1.5 font-sans text-base leading-6 font-medium tracking-normal text-foreground no-underline transition-[color,background-color,transform] duration-150 active:scale-[0.97] sm:px-2.5"
+                    : "inline-flex min-h-9 items-center rounded-full px-2 py-1.5 font-sans text-base leading-6 font-medium tracking-normal text-muted-foreground no-underline transition-[color,background-color,transform] duration-150 hover:bg-muted/80 hover:text-foreground active:scale-[0.97] sm:px-2.5"
                 }
               >
                 {label}
