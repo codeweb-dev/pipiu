@@ -86,7 +86,7 @@ export const metadata: Metadata = {
         url: absoluteAssetUrl("/og-image.png"),
         width: 1200,
         height: 630,
-        alt: "Pipiu: Little sounds. Big feelings. Free and open-source UI sounds.",
+        alt: "Pipiu: Little sounds. Big feelings. Open-source UI sound library.",
       },
     ],
   },
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: absoluteAssetUrl("/twitter-image.png"),
-        alt: "Pipiu: Little sounds. Big feelings. Free and open-source UI sounds.",
+        alt: "Pipiu: Little sounds. Big feelings. Open-source UI sound library.",
       },
     ],
   },

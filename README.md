@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="brand/pipiu-logo.svg" alt="Pipiu" width="190" />
+  <img src="brand/pipiu-logo.svg" alt="Pipiu" width="120" />
 </p>
 
 # Pipiu

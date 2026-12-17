@@ -14,9 +14,9 @@ All canonical brand files live in `/brand/` at the repository root and are synce
 | Asset            | File                                                                                           | Purpose                                                                                     |
 | ---------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | Standalone icon  | `brand/pipiu-icon.svg`                                                                         | 24×24 rounded-square sound mark (`rx="7"`, `#0F0F0F` with `#FFFFFF` equalizer bars and dot) |
-| SVG wordmark     | `brand/pipiu-wordmark.svg`                                                                     | Custom rounded Pipiu lettering with three acoustic rays (`388×164` viewBox)                 |
-| Primary logo     | `brand/pipiu-logo.svg`                                                                         | Horizontal lockup pairing the sound mark and wordmark (`380×96` viewBox)                    |
-| Inverted logo    | `brand/pipiu-logo-inverted.svg`                                                                | Light-on-dark lockup (`#FFFFFF` mark & lettering with `#0F0F0F` inner bars)                 |
+| SVG wordmark     | `brand/pipiu-wordmark.svg`                                                                     | Minimalist monochrome Pipiu wordmark in outlined Geist Semibold (`248×108` viewBox)         |
+| Primary logo     | `brand/pipiu-logo.svg`                                                                         | Horizontal lockup pairing the sound mark and Geist Semibold wordmark (`240×96` viewBox)     |
+| Inverted logo    | `brand/pipiu-logo-inverted.svg`                                                                | Light-on-dark lockup (`#FFFFFF` mark & wordmark with `#0F0F0F` inner bars, `240×96`)        |
 | Browser favicons | `brand/favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`                                  | Multi-size `.ico` (16/32/48) and PNG browser tab icons                                      |
 | Apple touch icon | `brand/apple-icon.png`                                                                         | 180×180 iOS home screen icon (`#FFFFFF` canvas, 10% padding)                                |
 | Manifest icons   | `brand/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`                                  | PWA & web manifest icons (including 20% safe-zone maskable variant)                         |
@@ -30,9 +30,10 @@ All canonical brand files live in `/brand/` at the repository root and are synce
 - **Inverted lockup (`pipiu-logo-inverted.svg`)**: Use only when placing the Pipiu brand on dark ink surfaces (`#0F0F0F` or `#000000`).
 - **Clear space**: Maintain at least `0.5×` the height of the sound mark as clear padding on all four sides of any logo lockup.
 - **Minimum sizes**:
-  - Primary lockup (`pipiu-logo.svg`): minimum `120px` wide in web UI, `24px` height for compact inline `<PipiuLogo />` navbar lockup.
-  - Standalone wordmark (`pipiu-wordmark.svg`): minimum `84px` wide.
+  - Primary lockup (`pipiu-logo.svg`): minimum `100px` wide in web UI; inline `<PipiuLogo />` pairs the `22×22` sound mark with `16px` Geist Semibold (`600`) `"Pipiu"`.
+  - Standalone wordmark (`pipiu-wordmark.svg`): minimum `64px` wide.
 - **Do not**:
+  - Reuse the retired chunky cartoon wordmark or three-ray spark lettering.
   - Add gradients, drop shadows, outlines, neon glows, or non-monochrome colors.
   - Stretch, rotate, skew, or rearrange the bars/dot inside the mark.
   - Introduce or pair a mascot character with the brand identity.
@@ -59,7 +60,7 @@ Pipiu uses a strict, calm, single-size UI typography scale so hierarchy relies o
   - Emphasis & headings (`h1`–`h4`, `strong`, `b`): `600` (Semibold) at `16px`
   - Line height: `1.5` (`24px`)
   - Letter spacing: `normal` (`0`)
-- **Code & technical metadata font**: `IBM Plex Mono` (self-hosted WOFF2, SIL OFL 1.1)
+- **Code & technical metadata font**: `Geist Mono` (self-hosted WOFF2, SIL OFL 1.1)
   - Size: `13px` (`0.8125rem`)
   - Weight: `400` (Regular)
   - Line height: `21px` (`1.615`)

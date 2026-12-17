@@ -122,7 +122,7 @@ export function createPageMetadata({
   path,
   ogImage = "/og-image.png",
   twitterImage,
-  ogAlt = "Pipiu: Little sounds. Big feelings. Free and open-source UI sounds.",
+  ogAlt = "Pipiu: Little sounds. Big feelings. Open-source UI sound library.",
   noIndex = false,
 }: {
   title?: string

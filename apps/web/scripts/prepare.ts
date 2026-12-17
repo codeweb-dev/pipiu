@@ -78,6 +78,14 @@ function copyFromDocs(source: string, directory: string, files: string[]) {
 function copyBrandFiles(directory: string, mapping: Record<string, string>) {
   const target = directory ? resolve(publicDir, directory) : publicDir
   mkdirSync(target, { recursive: true })
+  if (directory) {
+    const expected = new Set(Object.keys(mapping))
+    for (const file of readdirSync(target)) {
+      if (!expected.has(file) && /\.(svg|png|ico)$/.test(file)) {
+        unlinkSync(resolve(target, file))
+      }
+    }
+  }
   for (const [destName, srcName] of Object.entries(mapping)) {
     copyFileSync(resolve(root, "brand", srcName), resolve(target, destName))
   }
