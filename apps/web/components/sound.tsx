@@ -25,9 +25,14 @@ export { SoundIcon } from "./sound-icons"
 
 export function Duration({ sound }: { sound: Preset }) {
   return (
-    <span className="duration text-muted-foreground tabular-nums">
-      {sound.defaults.duration} ms
-    </span>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="duration text-muted-foreground tabular-nums">
+          {sound.defaults.duration} ms
+        </span>
+      </TooltipTrigger>
+      <TooltipContent>Sound duration: {sound.defaults.duration} milliseconds</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -37,12 +42,14 @@ export function Waveform({
   duration,
   bars = waveforms[id].bars,
   position,
+  tooltip,
 }: {
   id: SoundId
   preview?: Preview
   duration?: number
   bars?: readonly number[]
   position?: number
+  tooltip?: string
 }) {
   if (!bars?.length) return <small className="wave-missing">Waveform unavailable</small>
   const path = bars
@@ -51,7 +58,7 @@ export function Waveform({
       return `M${bin * 3 + 1.5} ${(100 - height) / 2}v${height}`
     })
     .join("")
-  return (
+  const wave = (
     <span className="wave" aria-hidden="true">
       <svg viewBox={`0 0 ${bars.length * 3} 100`} preserveAspectRatio="none">
         <path d={path} />
@@ -68,6 +75,13 @@ export function Waveform({
         )
       )}
     </span>
+  )
+  if (!tooltip) return wave
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{wave}</TooltipTrigger>
+      <TooltipContent>{tooltip}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -122,23 +136,27 @@ export function PlayButton({
   const label = playLabel(sound.name, preview)
   const isPlaying = preview?.state === "playing"
   return (
-    <Button
-      className="play group/play relative size-10 shrink-0 rounded-full p-0 transition-transform duration-150 hover:scale-[1.04] active:scale-[0.94] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
-      variant="default"
-      size="icon"
-      title={label}
-      aria-label={label}
-      aria-describedby={describedBy}
-      data-playing={isPlaying ? "true" : undefined}
-      disabled={disabled}
-      onPointerEnter={onPointerEnter}
-      onClick={onPlay}
-    >
-      <Play
-        className="ml-0.5 size-4 fill-current transition-transform duration-150 group-active/play:scale-90 motion-reduce:transition-none motion-reduce:group-active/play:scale-100"
-        aria-hidden="true"
-      />
-    </Button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          className="play group/play relative size-10 shrink-0 rounded-full p-0 transition-transform duration-150 hover:scale-[1.04] active:scale-[0.94] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+          variant="default"
+          size="icon"
+          aria-label={label}
+          aria-describedby={describedBy}
+          data-playing={isPlaying ? "true" : undefined}
+          disabled={disabled}
+          onPointerEnter={onPointerEnter}
+          onClick={onPlay}
+        >
+          <Play
+            className="ml-0.5 size-4 fill-current transition-transform duration-150 group-active/play:scale-90 motion-reduce:transition-none motion-reduce:group-active/play:scale-100"
+            aria-hidden="true"
+          />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -159,19 +177,29 @@ export function SoundStageButton({
   onPlay: (event: MouseEvent<HTMLButtonElement>) => void
   onPointerEnter?: PointerEventHandler<HTMLButtonElement>
 }) {
+  const label = playLabel(sound.name, preview)
   return (
-    <button
-      type="button"
-      disabled={disabled}
-      aria-label={playLabel(sound.name, preview)}
-      onPointerEnter={onPointerEnter}
-      onClick={onPlay}
-      className="studio-stage-icon inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/[0.08] bg-[#FAFAFA] text-foreground transition-[border-color,box-shadow,transform] duration-150 hover:border-black/[0.16] hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100"
-    >
-      <span className="home-tile-icon inline-flex items-center justify-center">
-        <SoundIcon id={sound.id} playId={playId} duration={duration ?? sound.defaults.duration} />
-      </span>
-    </button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          disabled={disabled}
+          aria-label={label}
+          onPointerEnter={onPointerEnter}
+          onClick={onPlay}
+          className="studio-stage-icon inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/[0.08] bg-[#FAFAFA] text-foreground transition-[border-color,box-shadow,transform] duration-150 hover:border-black/[0.16] hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100"
+        >
+          <span className="home-tile-icon inline-flex items-center justify-center">
+            <SoundIcon
+              id={sound.id}
+              playId={playId}
+              duration={duration ?? sound.defaults.duration}
+            />
+          </span>
+        </button>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -232,9 +260,7 @@ export function SoundCard({
             </span>
           </Button>
         </TooltipTrigger>
-        <TooltipContent sideOffset={6} className="rounded-lg shadow-sm">
-          {label}
-        </TooltipContent>
+        <TooltipContent sideOffset={6}>{label}</TooltipContent>
       </Tooltip>
 
       <div className="sounds-identity min-w-0">
@@ -253,7 +279,12 @@ export function SoundCard({
       </div>
 
       <div className="sounds-preview min-w-0">
-        <Waveform id={sound.id} preview={preview} duration={sound.defaults.duration} />
+        <Waveform
+          id={sound.id}
+          preview={preview}
+          duration={sound.defaults.duration}
+          tooltip="Waveform: a visual representation of the sound's amplitude over time."
+        />
         <Duration sound={sound} />
       </div>
 
@@ -285,7 +316,7 @@ export function SoundCard({
                 />
               </Link>
             </TooltipTrigger>
-            <TooltipContent>Open in Playground</TooltipContent>
+            <TooltipContent>Customize in Playground</TooltipContent>
           </Tooltip>
           <SiteCopy iconOnly label={`Copy ${sound.name} code`} text={playCode(sound.id)} />
           <WavDownload sound={sound} iconOnly />

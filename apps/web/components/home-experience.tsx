@@ -2,7 +2,18 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { usePipiu } from "@pipiu/react"
-import { Button, Checkbox, Input, Switch, X, cn } from "@pipiu/ui"
+import {
+  Button,
+  Checkbox,
+  InfoTooltip,
+  Input,
+  Switch,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  X,
+  cn,
+} from "@pipiu/ui"
 import type { SoundId } from "pipiu"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { formatHorizontal, spatialFromEvent, type SpatialSource } from "../lib/spatial"
@@ -286,17 +297,22 @@ export function HomeExperience() {
                     </p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  aria-label="Dismiss notification"
-                  onClick={(event) => {
-                    setNotificationOpen(false)
-                    triggerCue("close", event)
-                  }}
-                  className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
-                >
-                  <X className="size-3.5" aria-hidden="true" />
-                </button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      aria-label="Dismiss notification"
+                      onClick={(event) => {
+                        setNotificationOpen(false)
+                        triggerCue("close", event)
+                      }}
+                      className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
+                    >
+                      <X className="size-3.5" aria-hidden="true" />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent>Dismiss notification</TooltipContent>
+                </Tooltip>
               </div>
             )}
           </div>
@@ -368,15 +384,22 @@ export function HomeExperience() {
                   Sent &ldquo;{sentNote}&rdquo;
                 </span>
               )}
-              <span
-                aria-hidden="true"
-                className="relative inline-flex h-3 w-20 items-center justify-center"
-              >
-                <span className="h-[2px] w-full rounded-full bg-black/[0.1]" />
-                <span className="absolute top-0.5 bottom-0.5 left-1/2 w-px -translate-x-1/2 bg-black/[0.15]" />
+              <span className="inline-flex items-center gap-1.5">
                 <span
-                  className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground transition-[left] duration-150 ease-[var(--motion-ease-out)] motion-reduce:transition-none"
-                  style={{ left: `${panPercent}%` }}
+                  aria-hidden="true"
+                  className="relative inline-flex h-3 w-20 items-center justify-center"
+                >
+                  <span className="h-[2px] w-full rounded-full bg-black/[0.1]" />
+                  <span className="absolute top-0.5 bottom-0.5 left-1/2 w-px -translate-x-1/2 bg-black/[0.15]" />
+                  <span
+                    className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground transition-[left] duration-150 ease-[var(--motion-ease-out)] motion-reduce:transition-none"
+                    style={{ left: `${panPercent}%` }}
+                  />
+                </span>
+                <InfoTooltip
+                  label="About spatial position indicator"
+                  content="Shows where the sound is positioned left, right, or center relative to the listener based on where you clicked."
+                  align="end"
                 />
               </span>
             </div>

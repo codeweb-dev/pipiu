@@ -3,6 +3,7 @@ import type { DocPageId } from "./docs-navigation.ts"
 export type DocInline =
   | string
   | { type: "code"; text: string }
+  | { type: "term"; text: string; tooltip: string; code?: boolean }
   | { type: "strong"; content: string | readonly DocInline[] }
   | { type: "link"; label: string; href: string; external?: boolean; docId?: DocPageId }
 
@@ -44,14 +45,19 @@ export type DocSectionBlock =
       type: "table"
       caption: string
       columns: readonly [string, string]
-      rows: readonly (readonly [string, string])[]
+      rows: readonly (readonly [string, string, string?])[]
     }
   | { type: "links"; items: readonly DocLinkItem[]; topPadding?: boolean }
   | { type: "ai-prompt-card" }
 
 export type DocBlock =
   | { type: "demo"; id: DocDemoId }
-  | { type: "section"; heading: string; blocks: readonly DocSectionBlock[] }
+  | {
+      type: "section"
+      heading: string
+      headingTooltip?: string
+      blocks: readonly DocSectionBlock[]
+    }
   | { type: "links"; items: readonly DocLinkItem[] }
 
 export type DocPageDefinition = {
@@ -62,6 +68,12 @@ export type DocPageDefinition = {
 }
 
 const code = (text: string): DocInline => ({ type: "code", text })
+const term = (text: string, tooltip: string, isCode = false): DocInline => ({
+  type: "term",
+  text,
+  tooltip,
+  ...(isCode ? { code: true } : {}),
+})
 const strong = (content: string | readonly DocInline[]): DocInline => ({
   type: "strong",
   content,
@@ -82,7 +94,12 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
     id: "introduction",
     title: "Introduction",
     description: [
-      "Pipiu is a framework-independent UI sound library of 24 procedurally synthesized cues and a native Web Audio spatial engine. Every cue is rendered mathematically at runtime or offline to WAV without loading external audio files.",
+      "Pipiu is a framework-independent UI sound library of 24 ",
+      term(
+        "procedurally synthesized",
+        "Sounds are generated live using math and Web Audio nodes instead of downloading MP3 or WAV files.",
+      ),
+      " cues and a native Web Audio spatial engine. Every cue is rendered mathematically at runtime or offline to WAV without loading external audio files.",
     ],
     blocks: [
       { type: "demo", id: "intro-quick" },
@@ -106,14 +123,25 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
                 " procedural Web Audio oscillators, shaped noise, and filters keep bundle weight small.",
               ],
               [
-                strong("Tree-shakeable sounds:"),
+                strong([
+                  term(
+                    "Tree-shakeable",
+                    "Unused sounds are automatically excluded from your final app bundle when you import a single sound module.",
+                  ),
+                  " sounds:",
+                ]),
                 " import a single cue from ",
                 code("pipiu/sounds/bubble"),
                 " without bundling unused definitions.",
               ],
               [
                 strong("Native spatial audio:"),
-                " HRTF 3D positioning with automatic ",
+                " ",
+                term(
+                  "HRTF",
+                  "Head-Related Transfer Function — models how human ears perceive direction and depth in 3D space.",
+                ),
+                " 3D positioning with automatic ",
                 code("StereoPannerNode"),
                 " and equal-power fallbacks.",
               ],
@@ -158,7 +186,12 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
     id: "installation",
     title: "Installation",
     description: [
-      "Pipiu packages are structured in this monorepo and prepared for npm distribution. Use the workspace packages locally today, or build the browser bundles for HTML projects without a bundler.",
+      "Pipiu packages are structured in this ",
+      term(
+        "monorepo",
+        "A single repository containing the core engine, framework adapters, and website packages together.",
+      ),
+      " and prepared for npm distribution. Use the workspace packages locally today, or build the browser bundles for HTML projects without a bundler.",
     ],
     blocks: [
       {
@@ -182,6 +215,8 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
       {
         type: "section",
         heading: "Packages",
+        headingTooltip:
+          "Use pipiu alone for vanilla JavaScript/TypeScript, or add the adapter package for your framework (packages remain private: true locally until npm release).",
         blocks: [
           {
             type: "code-tabs",
@@ -224,6 +259,8 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
       {
         type: "section",
         heading: "Browser bundles (no build step)",
+        headingTooltip:
+          'Use pipiu.mjs for modern <script type="module"> imports, or pipiu.global.js to expose window.Pipiu in classic script tags.',
         blocks: [
           {
             type: "paragraph",
@@ -250,7 +287,12 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
     id: "quick-start",
     title: "Quick Start",
     description: [
-      "Trigger any sound inside a user interaction handler. Pipiu unlocks Web Audio lazily on the first gesture and applies spatial positioning automatically when passed an event.",
+      "Trigger any sound inside a user interaction handler. Pipiu ",
+      term(
+        "unlocks Web Audio lazily",
+        "Browsers block audio until a user clicks, taps, or presses a key. Pipiu waits for that first gesture before starting AudioContext.",
+      ),
+      " on the first gesture and applies spatial positioning automatically when passed an event.",
     ],
     blocks: [
       { type: "demo", id: "quick-start" },
@@ -322,7 +364,11 @@ import { SoundButton } from "@pipiu/vue"
     title: "AI Integration",
     description: [
       "Use the public ",
-      code("agents.md"),
+      term(
+        "agents.md",
+        "Instructions that help AI coding agents integrate Pipiu into your project.",
+        true,
+      ),
       " guide to let an AI coding agent inspect your project, install the matching Pipiu package, and integrate spatial UI sounds across meaningful interactions.",
     ],
     blocks: [
@@ -399,7 +445,11 @@ import { SoundButton } from "@pipiu/vue"
     description: [
       code("@pipiu/react"),
       " provides hooks and accessible components backed by ",
-      code("useSyncExternalStore"),
+      term(
+        "useSyncExternalStore",
+        "A React hook that safely subscribes components to external audio state without tearing or extra re-renders.",
+        true,
+      ),
       ". Wrap your app in ",
       code("PipiuProvider"),
       " or use ",
@@ -414,6 +464,8 @@ import { SoundButton } from "@pipiu/vue"
       {
         type: "section",
         heading: "Setup",
+        headingTooltip:
+          "Requires React 18 or 19 alongside pipiu. Wrap your root component in PipiuProvider so hooks and SoundButton share one audio runtime.",
         blocks: [
           {
             type: "paragraph",
@@ -523,7 +575,12 @@ export function BubbleTrigger() {
     title: "Next.js",
     description: [
       code("@pipiu/next"),
-      " is built for SSR and static exports. It avoids ",
+      " is built for ",
+      term(
+        "SSR",
+        "Server-Side Rendering — HTML is rendered on the server first where browser APIs like window and AudioContext do not exist.",
+      ),
+      " and static exports. It avoids ",
       code("window"),
       " and ",
       code("AudioContext"),
@@ -533,6 +590,8 @@ export function BubbleTrigger() {
       {
         type: "section",
         heading: "Setup",
+        headingTooltip:
+          'Add "use client" in App Router components that call hooks or handle clicks, and mount PipiuAppProvider in your root layout.',
         blocks: [
           {
             type: "paragraph",
@@ -658,6 +717,8 @@ export default function App({ Component, pageProps }: AppProps) {
       {
         type: "section",
         heading: "Setup",
+        headingTooltip:
+          "Requires Vue 3.3 or newer. Register createPipiuPlugin once in main.ts so composables and v-sound share global mute and volume state.",
         blocks: [
           {
             type: "paragraph",
@@ -764,7 +825,12 @@ const { play } = useSound(bubble)
     title: "Nuxt",
     description: [
       code("@pipiu/nuxt"),
-      " is designed for Nuxt 3 and Nuxt 4 universal rendering. Server renders skip ",
+      " is designed for Nuxt 3 and Nuxt 4 ",
+      term(
+        "universal rendering",
+        "Pages render on the server first and then hydrate in the browser; Pipiu defers AudioContext and localStorage until client hydration.",
+      ),
+      ". Server renders skip ",
       code("AudioContext"),
       " and storage access, hydrate cleanly, and clear active sounds on route transitions.",
     ],
@@ -772,6 +838,8 @@ const { play } = useSound(bubble)
       {
         type: "section",
         heading: "Setup",
+        headingTooltip:
+          "Supports Nuxt 3 and 4. Register createPipiuNuxtPlugin in plugins/ or enable @pipiu/nuxt/plugin in nuxt.config.ts for SSR safety and route cleanup.",
         blocks: [
           {
             type: "paragraph",
@@ -1012,9 +1080,19 @@ await player.play("success", { pitch: 1.05 })`,
     description: [
       "Use Pipiu in plain HTML files without npm or a bundler. Building ",
       code("pipiu"),
-      " outputs both a native browser ES module (",
+      " outputs both a native browser ",
+      term(
+        "ES module",
+        'A standard JavaScript module loaded with <script type="module"> that supports import/export directly in browsers.',
+      ),
+      " (",
       code("pipiu.mjs"),
-      ") and a classic global script (",
+      ") and a classic ",
+      term(
+        "global script",
+        "An IIFE bundle loaded with a regular <script> tag that attaches all exports to window.Pipiu.",
+      ),
+      " (",
       code("pipiu.global.js"),
       ").",
     ],
@@ -1136,7 +1214,12 @@ await player.play("success", { pitch: 1.05 })`,
     id: "playback",
     title: "Playback",
     description: [
-      "Pipiu defaults to 40% master volume and replaces older cues automatically so rapid clicks stay clean. Control global mute, volume, overlap, polyphony, and pause/resume transport from one shared runtime.",
+      "Pipiu defaults to 40% master volume and replaces older cues automatically so rapid clicks stay clean. Control global mute, volume, overlap, ",
+      term(
+        "polyphony",
+        "How many overlapping sounds can play at the same time (capped up to 8 voices when overlap is enabled).",
+      ),
+      ", and pause/resume transport from one shared runtime.",
     ],
     blocks: [
       { type: "demo", id: "playback" },
@@ -1175,8 +1258,17 @@ if (result.status === "started") {
     description: [
       "Spatialization is enabled natively by default. Each sound blends its own spatial trajectory with coordinates you pass via ",
       code("spatial"),
-      ", rendering through Web Audio HRTF ",
-      code("PannerNode"),
+      ", rendering through Web Audio ",
+      term(
+        "HRTF",
+        "Head-Related Transfer Function — simulates how sound reaches both ears from a 3D position.",
+      ),
+      " ",
+      term(
+        "PannerNode",
+        "A built-in Web Audio node that places sound in 3D space relative to the listener.",
+        true,
+      ),
       " with automatic ",
       code("StereoPannerNode"),
       " and gain-matrix fallbacks.",
@@ -1213,7 +1305,12 @@ await pipiu.play("success", { spatial: false })`,
     id: "customization",
     title: "Customization",
     description: [
-      "Shape pitch, duration, start delay, waveform, and ADSR envelope on any sound call or offline WAV export without mutating the preset defaults.",
+      "Shape pitch, duration, start delay, waveform, and ",
+      term(
+        "ADSR envelope",
+        "Attack, Decay, Sustain, and Release — four timing and level stages that shape a sound's volume over its lifetime.",
+      ),
+      " on any sound call or offline WAV export without mutating the preset defaults.",
     ],
     blocks: [
       { type: "demo", id: "customization" },
@@ -1226,14 +1323,46 @@ await pipiu.play("success", { spatial: false })`,
             caption: "Per-sound playback options",
             columns: ["Option", "Range / Effect"],
             rows: [
-              ["pitch", "0.5–2× preset frequency scale"],
-              ["duration", "40–1000 ms including tail"],
-              ["delay", "0–5000 ms start offset"],
-              ["volume", "0–1 per-cue gain"],
-              ["waveform", '"sine" or "triangle" for tonal layers'],
-              ["attack, decay, release", "0–1000 ms each, proportional fit"],
-              ["sustain", "0–1 envelope sustain level"],
-              ["spatial", "boolean or { x, y, distance, intensity }"],
+              [
+                "pitch",
+                "0.5–2× preset frequency scale",
+                "Changes how high or low the sound feels by multiplying its frequencies.",
+              ],
+              [
+                "duration",
+                "40–1000 ms including tail",
+                "Sets total sound length in milliseconds, including the release fade-out.",
+              ],
+              [
+                "delay",
+                "0–5000 ms start offset",
+                "Waits this many milliseconds before the sound starts playing.",
+              ],
+              [
+                "volume",
+                "0–1 per-cue gain",
+                "Sets this cue's volume relative to master volume; included in WAV exports.",
+              ],
+              [
+                "waveform",
+                '"sine" or "triangle" for tonal layers',
+                "Sine sounds smooth and rounded; triangle adds brighter upper harmonics.",
+              ],
+              [
+                "attack, decay, release",
+                "0–1000 ms each, proportional fit",
+                "Attack controls rise time, decay controls initial drop, and release controls fade-out.",
+              ],
+              [
+                "sustain",
+                "0–1 envelope sustain level",
+                "Sets the steady volume held between decay and release.",
+              ],
+              [
+                "spatial",
+                "boolean or { x, y, distance, intensity }",
+                "Positions the sound relative to the listener, or pass false for mono output.",
+              ],
             ],
           },
           {
@@ -1316,8 +1445,17 @@ unsubscribe()`,
     title: "WAV Export",
     description: [
       "Render any sound offline with ",
-      code("OfflineAudioContext"),
-      " and encode a standard 16-bit PCM WAV buffer at ",
+      term(
+        "OfflineAudioContext",
+        "A Web Audio context that renders audio straight into memory faster than real time instead of playing through speakers.",
+        true,
+      ),
+      " and encode a standard ",
+      term(
+        "16-bit PCM WAV",
+        "An uncompressed audio file format widely supported across browsers, video editors, and game engines.",
+      ),
+      " buffer at ",
       code("44100"),
       " or ",
       code("48000"),
@@ -1380,9 +1518,14 @@ setTimeout(() => URL.revokeObjectURL(url), 1000)`,
               [
                 "pipiu/sounds/<id>",
                 "Tree-shakeable single SoundModule (.play, .render, .exportWav)",
+                "Import just one sound so bundlers exclude the other 23 presets.",
               ],
               ["createSoundPlayer(mods)", "Isolated engine bundling only the passed SoundModules"],
-              ["spatialFromInteraction(src)", "Compute { x, y, distance } from pointer or element"],
+              [
+                "spatialFromInteraction(src)",
+                "Compute { x, y, distance } from pointer or element",
+                "Turns a click or element's screen position into spatial coordinates automatically.",
+              ],
               [
                 "attachSound / bindSounds",
                 "DOM listener and data-pipiu-sound attribute delegation",
@@ -1391,8 +1534,16 @@ setTimeout(() => URL.revokeObjectURL(url), 1000)`,
                 "setMuted / toggleMute / setVolume",
                 "Global runtime controls shared with single sounds",
               ],
-              ["exportWav / renderSound", "Offline 16-bit PCM WAV export at 44.1 or 48 kHz"],
-              ["getAudioSupport()", "SSR-safe Web Audio, OfflineAudioContext, and HRTF checks"],
+              [
+                "exportWav / renderSound",
+                "Offline 16-bit PCM WAV export at 44.1 or 48 kHz",
+                "Download or process uncompressed audio without playing it live.",
+              ],
+              [
+                "getAudioSupport()",
+                "SSR-safe Web Audio, OfflineAudioContext, and HRTF checks",
+                "Safely check browser capabilities before showing WAV export or spatial UI.",
+              ],
             ],
           },
         ],
@@ -1497,7 +1648,11 @@ if (result.status === "started") {
     title: "Browser Compatibility",
     description: [
       "Pipiu relies on standard Web Audio APIs with graceful fallbacks when optional features such as HRTF panning or ",
-      code("OfflineAudioContext"),
+      term(
+        "OfflineAudioContext",
+        "Used for rendering WAV files and resuming paused sounds; falls back gracefully when unavailable.",
+        true,
+      ),
       " are unavailable.",
     ],
     blocks: [
@@ -1558,7 +1713,12 @@ if (result.status === "started") {
             items: [
               [
                 strong([code('result.status === "blocked"'), ":"]),
-                " the browser’s autoplay policy requires an active pointer or keyboard gesture. Trigger ",
+                " the browser’s ",
+                term(
+                  "autoplay policy",
+                  "Browsers block audio triggered on page load or timers until the user clicks, taps, or presses a key.",
+                ),
+                " requires an active pointer or keyboard gesture. Trigger ",
                 code("play()"),
                 " directly inside ",
                 code("click"),

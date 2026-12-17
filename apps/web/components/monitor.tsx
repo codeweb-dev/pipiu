@@ -136,9 +136,7 @@ export function SoundToggle() {
           <span className="hidden min-[480px]:inline">{soundOn ? "Sound on" : "Sound off"}</span>
         </Toggle>
       </TooltipTrigger>
-      <TooltipContent sideOffset={6} className="rounded-lg">
-        {soundOn ? "Turn sound off" : "Turn sound on"}
-      </TooltipContent>
+      <TooltipContent sideOffset={6}>{soundOn ? "Turn sound off" : "Turn sound on"}</TooltipContent>
     </Tooltip>
   )
 }

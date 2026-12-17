@@ -25,9 +25,14 @@ function TooltipTrigger(props: ComponentProps<typeof TooltipPrimitive.Trigger>) 
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
+export const tooltipSurfaceClass =
+  "z-50 w-fit max-w-[min(280px,calc(100vw-24px))] rounded-xl bg-black px-3.5 py-2 font-sans text-base leading-6 font-medium tracking-normal text-left text-white shadow-[0_10px_28px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.1)] select-none"
+
 function TooltipContent({
   className,
-  sideOffset = 4,
+  sideOffset = 6,
+  collisionPadding = 12,
+  avoidCollisions = true,
   children,
   ...props
 }: ComponentProps<typeof TooltipPrimitive.Content>) {
@@ -36,14 +41,12 @@ function TooltipContent({
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
         sideOffset={sideOffset}
-        className={cn(
-          "pipiu-tooltip-content z-50 w-fit rounded-md bg-primary px-3 py-1.5 text-base leading-6 font-medium tracking-normal text-balance text-primary-foreground shadow-md select-none",
-          className,
-        )}
+        collisionPadding={collisionPadding}
+        avoidCollisions={avoidCollisions}
+        className={cn("pipiu-tooltip-content", tooltipSurfaceClass, className)}
         {...props}
       >
         {children}
-        <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-primary fill-primary" />
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   )

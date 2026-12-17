@@ -6,6 +6,7 @@ import {
   Button,
   Grid2X2,
   IconButton,
+  InfoTooltip,
   Input,
   List,
   Search,
@@ -206,7 +207,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                 <Grid2X2 className="size-4" aria-hidden="true" />
               </Toggle>
             </TooltipTrigger>
-            <TooltipContent>Grid layout</TooltipContent>
+            <TooltipContent>Grid view — compare waveforms in cards</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -233,13 +234,18 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                 <List className="size-4" aria-hidden="true" />
               </Toggle>
             </TooltipTrigger>
-            <TooltipContent>List layout</TooltipContent>
+            <TooltipContent>List view — compact rows for fast scanning</TooltipContent>
           </Tooltip>
         </div>
       </div>
 
       <p className="mt-1.5 text-secondary-text">
-        Tap any sound to preview. Copy the call, customize it, or download a WAV.
+        Tap any sound to preview. Copy the call, customize it, or download a WAV.{" "}
+        <InfoTooltip
+          label="About Sound Library controls"
+          content="Each sound shows a waveform preview of its amplitude over time, its duration in milliseconds, and actions to customize, copy code, or download an uncompressed WAV file."
+          className="align-[-3px]"
+        />
       </p>
 
       <div className="mt-5 grid gap-3 rounded-2xl border border-black/[0.08] bg-[#FAFAFA] p-3 sm:p-3.5">
@@ -267,17 +273,22 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
             className="h-10 rounded-xl border-black/[0.07] bg-background pr-10 pl-10 shadow-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-black/[0.15] focus-visible:border-black/[0.25]"
           />
           {query && (
-            <IconButton
-              size="icon-sm"
-              aria-label="Clear search"
-              className="absolute right-1.5 size-8 rounded-full text-muted-foreground transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.92] motion-reduce:transition-none motion-reduce:active:scale-100"
-              onClick={(event) => {
-                playUi("deselect", event)
-                clear(category)
-              }}
-            >
-              <X className="size-4" aria-hidden="true" />
-            </IconButton>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <IconButton
+                  size="icon-sm"
+                  aria-label="Clear search"
+                  className="absolute right-1.5 size-8 rounded-full text-muted-foreground transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.92] motion-reduce:transition-none motion-reduce:active:scale-100"
+                  onClick={(event) => {
+                    playUi("deselect", event)
+                    clear(category)
+                  }}
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </IconButton>
+              </TooltipTrigger>
+              <TooltipContent>Clear search</TooltipContent>
+            </Tooltip>
           )}
         </div>
 

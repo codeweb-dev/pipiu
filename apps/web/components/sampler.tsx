@@ -9,6 +9,7 @@ import {
   Button,
   Code2,
   IconButton,
+  InfoTooltip,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -202,7 +203,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     />
                   </button>
                 </TooltipTrigger>
-                <TooltipContent sideOffset={6}>Play a random cue</TooltipContent>
+                <TooltipContent sideOffset={6}>Play a random procedural UI sound</TooltipContent>
               </Tooltip>
             </span>
           </span>{" "}
@@ -245,7 +246,9 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     </span>
                   </button>
                 </TooltipTrigger>
-                <TooltipContent sideOffset={6}>Hear spatial pan</TooltipContent>
+                <TooltipContent sideOffset={6}>
+                  Hear native spatial audio pan left, center, and right
+                </TooltipContent>
               </Tooltip>
             </span>
             .
@@ -319,16 +322,21 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                 </div>
               </div>
 
-              <span className="duration inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3 py-1 text-secondary-text tabular-nums">
-                {pitch !== 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 rounded-full bg-foreground"
-                    title="Pitch adjusted"
-                  />
-                )}
-                {selected.defaults.duration} ms
-              </span>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <span className="duration inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3 py-1 text-secondary-text tabular-nums">
+                    {pitch !== 1 && (
+                      <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
+                    )}
+                    {selected.defaults.duration} ms
+                  </span>
+                </TooltipTrigger>
+                <TooltipContent>
+                  {pitch !== 1
+                    ? `Default duration is ${selected.defaults.duration} ms (pitch adjusted to ${pitch}×)`
+                    : `Sound duration: ${selected.defaults.duration} milliseconds`}
+                </TooltipContent>
+              </Tooltip>
             </div>
 
             <div className="mt-4 flex items-center gap-2 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-2 sm:gap-2.5 sm:px-3">
@@ -339,20 +347,28 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                 onPlay={(event) => audition(selected, { source: event })}
               />
 
-              <button
-                type="button"
-                aria-label={`Play ${selected.name} waveform`}
-                data-state={selectedPreview?.state}
-                onClick={(event) => audition(selected, { source: event })}
-                className="studio-wave flex min-h-10 min-w-0 flex-1 cursor-pointer items-center rounded-lg px-1.5 text-left transition-colors hover:bg-black/[0.02]"
-              >
-                <Waveform
-                  id={selected.id}
-                  bars={activeBars}
-                  preview={selectedPreview}
-                  duration={selected.defaults.duration}
-                />
-              </button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label={`Play ${selected.name} waveform`}
+                    data-state={selectedPreview?.state}
+                    onClick={(event) => audition(selected, { source: event })}
+                    className="studio-wave flex min-h-10 min-w-0 flex-1 cursor-pointer items-center rounded-lg px-1.5 text-left transition-colors hover:bg-black/[0.02]"
+                  >
+                    <Waveform
+                      id={selected.id}
+                      bars={activeBars}
+                      preview={selectedPreview}
+                      duration={selected.defaults.duration}
+                    />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  Waveform: a visual representation of the sound&apos;s amplitude over time. Click
+                  to play.
+                </TooltipContent>
+              </Tooltip>
 
               <div className="flex shrink-0 items-center gap-0.5">
                 <Tooltip>
@@ -387,32 +403,38 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <div
-                className="inline-flex items-center rounded-full border border-black/[0.07] bg-[#FAFAFA] p-0.5"
-                role="group"
-                aria-label="Pitch preview"
-              >
-                {pitchOptions.map((option) => {
-                  const active = pitch === option.value
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={(event) =>
-                        audition(selected, { pitch: option.value, source: event })
-                      }
-                      className={cn(
-                        "min-h-8 cursor-pointer rounded-full px-3 tabular-nums transition-[color,background-color,box-shadow,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
-                        active
-                          ? "bg-background font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
-                          : "text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      {option.label}
-                    </button>
-                  )
-                })}
+              <div className="inline-flex items-center gap-1.5">
+                <div
+                  className="inline-flex items-center rounded-full border border-black/[0.07] bg-[#FAFAFA] p-0.5"
+                  role="group"
+                  aria-label="Pitch preview"
+                >
+                  {pitchOptions.map((option) => {
+                    const active = pitch === option.value
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={(event) =>
+                          audition(selected, { pitch: option.value, source: event })
+                        }
+                        className={cn(
+                          "min-h-8 cursor-pointer rounded-full px-3 tabular-nums transition-[color,background-color,box-shadow,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
+                          active
+                            ? "bg-background font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                            : "text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        {option.label}
+                      </button>
+                    )
+                  })}
+                </div>
+                <InfoTooltip
+                  label="About pitch"
+                  content="Changes how high or low the sound feels."
+                />
               </div>
 
               <Popover
@@ -507,9 +529,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                           )}
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent sideOffset={6} className="rounded-lg shadow-sm">
-                        {sound.name}
-                      </TooltipContent>
+                      <TooltipContent sideOffset={6}>{sound.name}</TooltipContent>
                     </Tooltip>
                   )
                 })}
@@ -538,26 +558,46 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
             <span>{playbackText(selectedPreview, configuration.volume)}</span>
           ) : lastSpatial ? (
             <>
-              <span
-                key={lastSpatial.seq}
-                className="selection-reveal inline-flex items-center gap-2"
-              >
-                {selectedPreview?.state === "playing" && (
-                  <span
-                    aria-hidden="true"
-                    className="playground-live-dot size-1.5 rounded-full bg-foreground"
-                  />
-                )}
-                <span>
-                  Played{" "}
-                  <span className="font-code text-code text-foreground">{lastSpatial.id}</span> ·{" "}
-                  {formatHorizontal(lastSpatial.x)}
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  key={lastSpatial.seq}
+                  className="selection-reveal inline-flex items-center gap-2"
+                >
+                  {selectedPreview?.state === "playing" && (
+                    <span
+                      aria-hidden="true"
+                      className="playground-live-dot size-1.5 rounded-full bg-foreground"
+                    />
+                  )}
+                  <span>
+                    Played{" "}
+                    <span className="font-code text-code text-foreground">{lastSpatial.id}</span> ·{" "}
+                    {formatHorizontal(lastSpatial.x)}
+                  </span>
                 </span>
+                <InfoTooltip
+                  label="About spatial position and playback status"
+                  content="Shows the active sound status and its left, right, or center position percentage based on where you clicked."
+                />
               </span>
-              <span className="text-muted-foreground">{selected.spatial.label}</span>
+              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                <span>{selected.spatial.label}</span>
+                <InfoTooltip
+                  label="About spatial profile"
+                  content="Each sound has a built-in 3D spatial feel that blends with where you interact."
+                  align="end"
+                />
+              </span>
             </>
           ) : (
-            <span>Click any pad or the waveform to audition.</span>
+            <>
+              <span>Click any pad or the waveform to audition.</span>
+              <InfoTooltip
+                label="About playback status"
+                content="Shows playback status and left, right, or center spatial positioning when a sound plays."
+                align="end"
+              />
+            </>
           )}
         </div>
       </section>

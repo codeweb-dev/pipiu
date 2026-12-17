@@ -5,6 +5,7 @@ import Link from "next/link"
 import {
   ArrowRight,
   ArrowUpRight,
+  InfoTooltip,
   Table,
   TableBody,
   TableCaption,
@@ -62,6 +63,14 @@ function renderInline(
   if (typeof node === "string") return node
   if (node.type === "code") {
     return <code key={key}>{node.text}</code>
+  }
+  if (node.type === "term") {
+    return (
+      <span key={key} className="inline-flex items-baseline gap-1">
+        {node.code ? <code>{node.text}</code> : <span>{node.text}</span>}
+        <InfoTooltip label={`About ${node.text}`} content={node.tooltip} className="align-[-2px]" />
+      </span>
+    )
   }
   if (node.type === "strong") {
     const inner =
@@ -224,7 +233,14 @@ function AiPromptCard() {
   return (
     <div className="overflow-hidden rounded-2xl border border-black/[0.07] bg-[#FAFAFA]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-background px-4 py-2.5">
-        <span className="font-code text-code text-muted-foreground">agents.md</span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="font-code text-code text-muted-foreground">agents.md</span>
+          <InfoTooltip
+            label="About agents.md"
+            content="Instructions that help AI coding agents integrate Pipiu into your project."
+            align="start"
+          />
+        </span>
         <SiteCopy text={prompt} label="Copy prompt" />
       </div>
       <div className="px-4 py-3.5">
@@ -318,13 +334,20 @@ function renderSectionBlock(
             </TableRow>
           </TableHeader>
           <TableBody>
-            {block.rows.map(([col1, col2]) => (
+            {block.rows.map(([col1, col2, tip]) => (
               <TableRow key={col1} className="border-black/[0.06] hover:bg-transparent">
                 <th
                   scope="row"
                   className="py-2.5 pr-3 pl-0 text-left align-middle font-code text-code text-foreground"
                 >
-                  {col1}
+                  {tip ? (
+                    <div className="inline-flex items-center gap-1.5">
+                      <span>{col1}</span>
+                      <InfoTooltip label={`About ${col1}`} content={tip} align="start" />
+                    </div>
+                  ) : (
+                    col1
+                  )}
                 </th>
                 <TableCell>{col2}</TableCell>
               </TableRow>
@@ -354,7 +377,18 @@ function renderBlock(
     case "section":
       return (
         <section key={key} className="grid gap-3">
-          <h2 className="text-foreground">{block.heading}</h2>
+          {block.headingTooltip ? (
+            <div className="inline-flex items-center gap-1.5">
+              <h2 className="text-foreground">{block.heading}</h2>
+              <InfoTooltip
+                label={`About ${block.heading}`}
+                content={block.headingTooltip}
+                align="start"
+              />
+            </div>
+          ) : (
+            <h2 className="text-foreground">{block.heading}</h2>
+          )}
           {block.blocks.map((inner, index) =>
             renderSectionBlock(inner, `${key}-${index}`, onNavigate, playUi),
           )}

@@ -3,7 +3,16 @@
 import Link from "next/link"
 import { useState, type MouseEvent } from "react"
 import { usePipiu } from "@pipiu/react"
-import { ArrowRight, Code2, Download, cn } from "@pipiu/ui"
+import {
+  ArrowRight,
+  Code2,
+  Download,
+  InfoTooltip,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  cn,
+} from "@pipiu/ui"
 import type { SoundId } from "pipiu"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { spatialFromEvent } from "../lib/spatial"
@@ -185,70 +194,83 @@ export function HomeFeatures() {
       <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
         <article className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-5 sm:p-6">
           <div className="flex h-[136px] flex-col items-center justify-center">
-            <button
-              type="button"
-              onPointerEnter={onIconHover}
-              onClick={toggleWaveform}
-              aria-label={`Switch oscillator waveform, currently ${waveform}`}
-              className="flex w-full max-w-[216px] cursor-pointer flex-col items-center gap-3 rounded-xl py-2 text-foreground transition-transform duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
-            >
-              <svg
-                viewBox="0 0 180 64"
-                className="h-[64px] w-[180px] overflow-visible"
-                aria-hidden="true"
-              >
-                <line
-                  x1="12"
-                  y1="32"
-                  x2="168"
-                  y2="32"
-                  stroke="rgba(15,15,15,0.12)"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 4"
-                />
-                <g key={wavePulse} className={wavePulse > 0 ? "feature-wave-pulse" : undefined}>
-                  <path
-                    d={
-                      waveform === "sine"
-                        ? "M12 32 C24 10 39 10 51 32 C63 54 78 54 90 32 C102 10 117 10 129 32 C141 54 156 54 168 32"
-                        : "M12 32 L31.5 10 L70.5 54 L109.5 10 L148.5 54 L168 32"
-                    }
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </g>
-              </svg>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onPointerEnter={onIconHover}
+                  onClick={toggleWaveform}
+                  aria-label={`Switch oscillator waveform, currently ${waveform}`}
+                  className="flex w-full max-w-[216px] cursor-pointer flex-col items-center gap-3 rounded-xl py-2 text-foreground transition-transform duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+                >
+                  <svg
+                    viewBox="0 0 180 64"
+                    className="h-[64px] w-[180px] overflow-visible"
+                    aria-hidden="true"
+                  >
+                    <line
+                      x1="12"
+                      y1="32"
+                      x2="168"
+                      y2="32"
+                      stroke="rgba(15,15,15,0.12)"
+                      strokeWidth="1.5"
+                      strokeDasharray="3 4"
+                    />
+                    <g key={wavePulse} className={wavePulse > 0 ? "feature-wave-pulse" : undefined}>
+                      <path
+                        d={
+                          waveform === "sine"
+                            ? "M12 32 C24 10 39 10 51 32 C63 54 78 54 90 32 C102 10 117 10 129 32 C141 54 156 54 168 32"
+                            : "M12 32 L31.5 10 L70.5 54 L109.5 10 L148.5 54 L168 32"
+                        }
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </g>
+                  </svg>
 
-              <span className="inline-flex items-center rounded-full border border-black/[0.06] bg-black/[0.03] p-0.5 font-code text-code">
-                <span
-                  className={cn(
-                    "rounded-full px-2.5 py-0.5 transition-colors duration-150",
-                    waveform === "sine"
-                      ? "bg-background font-medium text-foreground shadow-xs"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  sine
-                </span>
-                <span
-                  className={cn(
-                    "rounded-full px-2.5 py-0.5 transition-colors duration-150",
-                    waveform === "triangle"
-                      ? "bg-background font-medium text-foreground shadow-xs"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  triangle
-                </span>
-              </span>
-            </button>
+                  <span className="inline-flex items-center rounded-full border border-black/[0.06] bg-black/[0.03] p-0.5 font-code text-code">
+                    <span
+                      className={cn(
+                        "rounded-full px-2.5 py-0.5 transition-colors duration-150",
+                        waveform === "sine"
+                          ? "bg-background font-medium text-foreground shadow-xs"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      sine
+                    </span>
+                    <span
+                      className={cn(
+                        "rounded-full px-2.5 py-0.5 transition-colors duration-150",
+                        waveform === "triangle"
+                          ? "bg-background font-medium text-foreground shadow-xs"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      triangle
+                    </span>
+                  </span>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>
+                Switch between sine (smooth) and triangle (brighter) oscillator waveforms
+              </TooltipContent>
+            </Tooltip>
           </div>
 
           <div className="mt-4">
-            <h3 className="font-semibold text-foreground">Procedural synthesis</h3>
+            <div className="inline-flex items-center gap-1.5">
+              <h3 className="font-semibold text-foreground">Procedural synthesis</h3>
+              <InfoTooltip
+                label="About procedural synthesis"
+                content="Sounds are generated mathematically in your browser with the Web Audio API instead of loading external audio files."
+              />
+            </div>
             <p className="mt-1.5 text-muted-foreground">
               All 24 cues are generated in real time with Web Audio. Zero files to bundle or fetch.
             </p>
@@ -270,50 +292,68 @@ export function HomeFeatures() {
                 const idx = index as 0 | 1 | 2
                 const active = panIndex === idx
                 return (
-                  <button
-                    key={point.id}
-                    type="button"
-                    aria-label={`Play ${point.name} (${point.label})`}
-                    aria-pressed={active}
-                    onPointerEnter={onIconHover}
-                    onClick={() => selectSpatial(idx)}
-                    className="group relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full"
-                  >
-                    {active && panPulse > 0 && (
-                      <>
+                  <Tooltip key={point.id}>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        aria-label={`Play ${point.name} (${point.label})`}
+                        aria-pressed={active}
+                        onPointerEnter={onIconHover}
+                        onClick={() => selectSpatial(idx)}
+                        className="group relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full"
+                      >
+                        {active && panPulse > 0 && (
+                          <>
+                            <span
+                              key={`r1-${panPulse}`}
+                              aria-hidden="true"
+                              className="feature-spatial-ring pointer-events-none absolute size-6 rounded-full border-[1.5px] border-foreground"
+                            />
+                            <span
+                              key={`r2-${panPulse}`}
+                              aria-hidden="true"
+                              className="feature-spatial-ring feature-spatial-ring-delay pointer-events-none absolute size-6 rounded-full border-[1.5px] border-foreground"
+                            />
+                          </>
+                        )}
                         <span
-                          key={`r1-${panPulse}`}
                           aria-hidden="true"
-                          className="feature-spatial-ring pointer-events-none absolute size-6 rounded-full border-[1.5px] border-foreground"
+                          className={cn(
+                            "relative rounded-full transition-transform duration-150 group-active:scale-90 motion-reduce:transition-none",
+                            active
+                              ? "size-4 bg-foreground shadow-[0_1px_3px_rgba(0,0,0,0.2)]"
+                              : "size-3 border-2 border-black/25 bg-background group-hover:border-black/50",
+                          )}
                         />
-                        <span
-                          key={`r2-${panPulse}`}
-                          aria-hidden="true"
-                          className="feature-spatial-ring feature-spatial-ring-delay pointer-events-none absolute size-6 rounded-full border-[1.5px] border-foreground"
-                        />
-                      </>
-                    )}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "relative rounded-full transition-transform duration-150 group-active:scale-90 motion-reduce:transition-none",
-                        active
-                          ? "size-4 bg-foreground shadow-[0_1px_3px_rgba(0,0,0,0.2)]"
-                          : "size-3 border-2 border-black/25 bg-background group-hover:border-black/50",
-                      )}
-                    />
-                  </button>
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      Play {point.name.toLowerCase()} ({point.label})
+                    </TooltipContent>
+                  </Tooltip>
                 )
               })}
             </div>
 
-            <span className="mt-2 font-code text-code text-muted-foreground tabular-nums">
-              {activePoint.label}
-            </span>
+            <div className="mt-2 inline-flex items-center gap-1.5">
+              <span className="font-code text-code text-muted-foreground tabular-nums">
+                {activePoint.label}
+              </span>
+              <InfoTooltip
+                label="About spatial positioning percentage"
+                content="Shows how far left, right, or center the sound is panned relative to the listener."
+              />
+            </div>
           </div>
 
           <div className="mt-4">
-            <h3 className="font-semibold text-foreground">Native spatial audio</h3>
+            <div className="inline-flex items-center gap-1.5">
+              <h3 className="font-semibold text-foreground">Native spatial audio</h3>
+              <InfoTooltip
+                label="About native spatial audio"
+                content="Positions each sound around the listener using Web Audio HRTF 3D panning, enabled by default."
+              />
+            </div>
             <p className="mt-1.5 text-muted-foreground">
               HRTF panning and subtle depth place each cue right where interactions happen.
             </p>
@@ -333,34 +373,40 @@ export function HomeFeatures() {
                 const isSelected = presetIndex === idx
                 const offsetY = (0.5 - level) * 52
                 return (
-                  <button
-                    key={preset.name}
-                    type="button"
-                    aria-label={`Select ${preset.name} preset (${preset.label})`}
-                    aria-pressed={isSelected}
-                    onPointerEnter={onIconHover}
-                    onClick={(event) => selectMixerPreset(idx, event)}
-                    className="group flex h-[72px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="relative h-16 w-[3px] rounded-full bg-black/[0.12]"
-                    >
-                      <span
-                        className="absolute inset-x-0 bottom-0 h-full origin-bottom rounded-full bg-foreground transition-transform duration-200 ease-[var(--motion-spring-ease)] motion-reduce:transition-none"
-                        style={{ transform: `scaleY(${level})` }}
-                      />
-                      <span
-                        className={cn(
-                          "absolute top-1/2 left-1/2 size-4 rounded-full border-2 border-foreground bg-background shadow-xs transition-transform duration-200 ease-[var(--motion-spring-ease)] motion-reduce:transition-none",
-                          isSelected && "scale-110",
-                        )}
-                        style={{
-                          transform: `translate(-50%, calc(-50% + ${offsetY}px))`,
-                        }}
-                      />
-                    </span>
-                  </button>
+                  <Tooltip key={preset.name}>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        aria-label={`Select ${preset.name} preset (${preset.label})`}
+                        aria-pressed={isSelected}
+                        onPointerEnter={onIconHover}
+                        onClick={(event) => selectMixerPreset(idx, event)}
+                        className="group flex h-[72px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="relative h-16 w-[3px] rounded-full bg-black/[0.12]"
+                        >
+                          <span
+                            className="absolute inset-x-0 bottom-0 h-full origin-bottom rounded-full bg-foreground transition-transform duration-200 ease-[var(--motion-spring-ease)] motion-reduce:transition-none"
+                            style={{ transform: `scaleY(${level})` }}
+                          />
+                          <span
+                            className={cn(
+                              "absolute top-1/2 left-1/2 size-4 rounded-full border-2 border-foreground bg-background shadow-xs transition-transform duration-200 ease-[var(--motion-spring-ease)] motion-reduce:transition-none",
+                              isSelected && "scale-110",
+                            )}
+                            style={{
+                              transform: `translate(-50%, calc(-50% + ${offsetY}px))`,
+                            }}
+                          />
+                        </span>
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      {preset.name}: {preset.label}
+                    </TooltipContent>
+                  </Tooltip>
                 )
               })}
             </div>
@@ -442,7 +488,13 @@ export function HomeFeatures() {
           </div>
 
           <div className="mt-4">
-            <h3 className="font-semibold text-foreground">Code &amp; WAV output</h3>
+            <div className="inline-flex items-center gap-1.5">
+              <h3 className="font-semibold text-foreground">Code &amp; WAV output</h3>
+              <InfoTooltip
+                label="About WAV output"
+                content="Download the sound as an uncompressed 16-bit, 44.1 kHz WAV audio file rendered locally in your browser."
+              />
+            </div>
             <p className="mt-1.5 text-muted-foreground">
               Trigger cues in any web framework or plain HTML, or export 16-bit, 44.1 kHz WAV files
               locally.

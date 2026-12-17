@@ -45,6 +45,7 @@ function formatInlineCode(text: string): string {
 function renderInline(node: DocInline, siteUrl: string | undefined): string {
   if (typeof node === "string") return node
   if (node.type === "code") return formatInlineCode(node.text)
+  if (node.type === "term") return node.code ? formatInlineCode(node.text) : node.text
   if (node.type === "strong") {
     const inner =
       typeof node.content === "string" ? node.content : renderInlines(node.content, siteUrl)

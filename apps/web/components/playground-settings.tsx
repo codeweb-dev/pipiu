@@ -7,21 +7,60 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  InfoTooltip,
   RotateCcw,
   Slider,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
   cn,
 } from "@pipiu/ui"
 import type { Preset, SoundOptions } from "pipiu"
 import { useUiSound } from "../hooks/use-ui-sound"
 
 const fields = {
-  volume: { label: "Sound volume", step: 0.01, unit: "%" },
-  pitch: { label: "Pitch", step: 0.05, unit: "×" },
-  duration: { label: "Duration", step: 5, unit: " ms" },
-  attack: { label: "Attack", step: 1, unit: " ms" },
-  decay: { label: "Decay", step: 1, unit: " ms" },
-  sustain: { label: "Sustain", step: 0.01, unit: "%" },
-  release: { label: "Release", step: 1, unit: " ms" },
+  volume: {
+    label: "Sound volume",
+    step: 0.01,
+    unit: "%",
+    help: "Sets this sound's output volume in exported WAV files and code snippets, separate from the header mute toggle.",
+  },
+  pitch: {
+    label: "Pitch",
+    step: 0.05,
+    unit: "×",
+    help: "Changes how high or low the sound feels by scaling its frequencies.",
+  },
+  duration: {
+    label: "Duration",
+    step: 5,
+    unit: " ms",
+    help: "Controls the total length of the sound in milliseconds, including its fade-out.",
+  },
+  attack: {
+    label: "Attack",
+    step: 1,
+    unit: " ms",
+    help: "Controls how quickly the sound reaches its initial volume.",
+  },
+  decay: {
+    label: "Decay",
+    step: 1,
+    unit: " ms",
+    help: "Controls how quickly the sound decreases after its initial peak.",
+  },
+  sustain: {
+    label: "Sustain",
+    step: 0.01,
+    unit: "%",
+    help: "Sets the steady volume level the sound holds between decay and release.",
+  },
+  release: {
+    label: "Release",
+    step: 1,
+    unit: " ms",
+    help: "Controls how quickly the sound fades out at the end.",
+  },
 } as const
 const basic = ["volume", "pitch", "duration"] as const
 const advanced = ["attack", "decay", "sustain", "release"] as const
@@ -94,7 +133,7 @@ export function PlaygroundSettings({
     const [min, max] = bounds
     const value = options[key] ?? sound.defaults[key]
     const isModified = options[key] !== undefined && options[key] !== sound.defaults[key]
-    const { label, step, unit } = fields[key]
+    const { label, step, unit, help } = fields[key]
     const steps = (value - min) / step
     const format = (number: number) =>
       (unit === "%" ? Number((number * 100).toFixed(2)) : number) + unit
@@ -102,12 +141,15 @@ export function PlaygroundSettings({
     return (
       <div key={key} className="editor-field grid gap-1.5">
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor={id} className="inline-flex items-center gap-1.5 text-foreground">
-            <span>{label}</span>
-            {isModified && (
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
-            )}
-          </label>
+          <div className="inline-flex items-center gap-1.5">
+            <label htmlFor={id} className="inline-flex items-center gap-1.5 text-foreground">
+              <span>{label}</span>
+              {isModified && (
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
+              )}
+            </label>
+            <InfoTooltip label={`About ${label.toLowerCase()}`} content={help} align="start" />
+          </div>
           <span className="text-muted-foreground tabular-nums" aria-hidden="true">
             {format(value)}
           </span>
@@ -156,27 +198,34 @@ export function PlaygroundSettings({
             </span>
           )}
         </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="group rounded-full px-3 text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
-          disabled={!change || !modifiedCount}
-          onClick={(event) => {
-            setResetSpin((count) => count + 1)
-            change?.({})
-            playUi("click", event)
-          }}
-        >
-          <RotateCcw
-            key={resetSpin}
-            className={cn(
-              "size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
-              resetSpin > 0 && "playground-reset-spin",
-            )}
-            aria-hidden="true"
-          />{" "}
-          Reset
-        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="group rounded-full px-3 text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+              disabled={!change || !modifiedCount}
+              onClick={(event) => {
+                setResetSpin((count) => count + 1)
+                change?.({})
+                playUi("click", event)
+              }}
+            >
+              <RotateCcw
+                key={resetSpin}
+                className={cn(
+                  "size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
+                  resetSpin > 0 && "playground-reset-spin",
+                )}
+                aria-hidden="true"
+              />{" "}
+              Reset
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            Reset volume, pitch, duration, and envelope to preset defaults
+          </TooltipContent>
+        </Tooltip>
       </div>
 
       <div className="grid gap-4 rounded-xl border border-black/[0.06] bg-background p-4">
@@ -208,8 +257,15 @@ export function PlaygroundSettings({
         <CollapsibleContent className="playground-reveal grid gap-4 pt-3">
           {shapes && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/[0.06] bg-background px-4 py-3">
-              <span id="editor-waveform-label" className="text-foreground">
-                Waveform
+              <span className="inline-flex items-center gap-1.5">
+                <span id="editor-waveform-label" className="text-foreground">
+                  Waveform
+                </span>
+                <InfoTooltip
+                  label="About waveform"
+                  content="Changes the tone shape of melodic layers: Sine is smooth, while Triangle adds brighter harmonics."
+                  align="start"
+                />
               </span>
               <div
                 role="group"
@@ -257,7 +313,14 @@ export function PlaygroundSettings({
 
           <div className="rounded-xl border border-black/[0.06] bg-background p-4">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="text-foreground">Envelope curve</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-foreground">Envelope curve</span>
+                <InfoTooltip
+                  label="About ADSR envelope"
+                  content="ADSR (Attack, Decay, Sustain, Release) shapes how the sound's volume rises, holds, and fades over time."
+                  align="start"
+                />
+              </span>
               <span className="text-muted-foreground tabular-nums">ADSR</span>
             </div>
             <svg

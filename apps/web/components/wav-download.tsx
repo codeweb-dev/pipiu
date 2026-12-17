@@ -112,7 +112,9 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
               {icon}
             </IconButton>
           </TooltipTrigger>
-          <TooltipContent>{downloaded ? "Downloaded" : "Download WAV"}</TooltipContent>
+          <TooltipContent>
+            {downloaded ? "WAV downloaded" : "Download uncompressed 16-bit WAV audio"}
+          </TooltipContent>
         </Tooltip>
       ) : (
         <Button

@@ -52,7 +52,14 @@ export {
 } from "./components/ui/table"
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
 export { Toggle, toggleVariants } from "./components/ui/toggle"
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./components/ui/tooltip"
+export { InfoTooltip, type InfoTooltipProps } from "./components/ui/info-tooltip"
+export {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  tooltipSurfaceClass,
+} from "./components/ui/tooltip"
 export {
   ArrowRight,
   ArrowUpRight,
@@ -83,6 +90,7 @@ export {
   Trophy,
   Send,
   Inbox,
+  Info,
   MessageCircle,
   CircleCheck,
   Code2,

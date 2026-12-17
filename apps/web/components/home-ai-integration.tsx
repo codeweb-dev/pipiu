@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight } from "@pipiu/ui"
+import { ArrowRight, InfoTooltip } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import {
   AI_COMPATIBLE_AGENTS,
@@ -26,7 +26,14 @@ export function HomeAiIntegration() {
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-black/[0.07] bg-[#FAFAFA]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-background px-4 py-2.5">
-          <span className="font-code text-code text-muted-foreground">agents.md</span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="font-code text-code text-muted-foreground">agents.md</span>
+            <InfoTooltip
+              label="About agents.md"
+              content="Instructions that help AI coding agents integrate Pipiu into your project."
+              align="start"
+            />
+          </span>
           <div className="home-dev-copy flex shrink-0 flex-col items-end gap-1">
             <SiteCopy text={prompt} label="Copy prompt" />
           </div>

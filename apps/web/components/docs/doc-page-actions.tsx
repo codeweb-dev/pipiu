@@ -52,6 +52,7 @@ export function DocPageActions({
 }) {
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle")
   const [menuOpen, setMenuOpen] = useState(false)
+  const [menuTipOpen, setMenuTipOpen] = useState(false)
   const copyButtonRef = useRef<HTMLButtonElement>(null)
   const menuTriggerRef = useRef<HTMLButtonElement>(null)
   const skipNextCloseSoundRef = useRef(false)
@@ -146,59 +147,74 @@ export function DocPageActions({
     "size-7 min-h-0 rounded-lg border border-black/[0.08] bg-[#FAFAFA] p-0 text-foreground shadow-none hover:border-black/[0.14] hover:bg-[#F3F3F3] disabled:pointer-events-none disabled:opacity-35"
 
   const menuItemClass = "gap-2 px-2 py-1.5 text-[13px] leading-5"
-  const tooltipClass = "px-2.5 py-1 text-[13px] leading-4"
 
   return (
     <div className="flex shrink-0 items-center gap-1">
       <div className="inline-flex items-stretch overflow-hidden rounded-lg border border-black/[0.08] bg-[#FAFAFA] transition-[border-color] duration-150 hover:border-black/[0.14]">
-        <Button
-          ref={copyButtonRef}
-          variant="ghost"
-          size="sm"
-          onClick={() => void handleCopyPage()}
-          onPointerEnter={onIconHover}
-          data-copied={isCopied || undefined}
-          aria-label={
-            copyStatus === "copied-page"
-              ? `Copied ${pageTitle} page as Markdown`
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              ref={copyButtonRef}
+              variant="ghost"
+              size="sm"
+              onClick={() => void handleCopyPage()}
+              onPointerEnter={onIconHover}
+              data-copied={isCopied || undefined}
+              aria-label={
+                copyStatus === "copied-page"
+                  ? `Copied ${pageTitle} page as Markdown`
+                  : copyStatus === "copied-prompt"
+                    ? `Copied AI prompt for ${pageTitle}`
+                    : `Copy ${pageTitle} page as Markdown`
+              }
+              className={cn(
+                "h-7 min-h-0 gap-1.5 rounded-none border-0 bg-transparent px-2 py-0 text-[13px] leading-none font-medium text-foreground shadow-none hover:bg-[#F3F3F3] active:scale-[0.98] has-[>svg]:px-2",
+                isCopied && "bg-[#F3F3F3]",
+              )}
+            >
+              {isCopied ? (
+                <Check className="copied-icon size-3.5" aria-hidden="true" />
+              ) : (
+                <Copy className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              )}
+              <span className="whitespace-nowrap">{copyButtonLabel}</span>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            {copyStatus === "copied-page"
+              ? "Page copied as Markdown"
               : copyStatus === "copied-prompt"
-                ? `Copied AI prompt for ${pageTitle}`
-                : `Copy ${pageTitle} page as Markdown`
-          }
-          className={cn(
-            "h-7 min-h-0 gap-1.5 rounded-none border-0 bg-transparent px-2 py-0 text-[13px] leading-none font-medium text-foreground shadow-none hover:bg-[#F3F3F3] active:scale-[0.98] has-[>svg]:px-2",
-            isCopied && "bg-[#F3F3F3]",
-          )}
-        >
-          {isCopied ? (
-            <Check className="copied-icon size-3.5" aria-hidden="true" />
-          ) : (
-            <Copy className="size-3.5 text-muted-foreground" aria-hidden="true" />
-          )}
-          <span className="whitespace-nowrap">{copyButtonLabel}</span>
-        </Button>
+                ? "AI prompt copied"
+                : "Copy this page as clean Markdown for AI tools or notes"}
+          </TooltipContent>
+        </Tooltip>
 
         <span aria-hidden="true" className="w-px self-stretch bg-black/[0.08]" />
 
         <DropdownMenu open={menuOpen} onOpenChange={handleMenuOpenChange}>
-          <DropdownMenuTrigger asChild>
-            <Button
-              ref={menuTriggerRef}
-              variant="ghost"
-              size="icon"
-              onPointerEnter={onIconHover}
-              aria-label="More documentation actions"
-              className="h-7 w-6 min-h-0 rounded-none border-0 bg-transparent p-0 text-muted-foreground shadow-none hover:bg-[#F3F3F3] hover:text-foreground data-[state=open]:bg-[#EFEFEF] data-[state=open]:text-foreground"
-            >
-              <ChevronDown
-                className={cn(
-                  "size-3.5 transition-transform duration-150 ease-[var(--motion-ease-out)] motion-reduce:transition-none",
-                  menuOpen && "rotate-180",
-                )}
-                aria-hidden="true"
-              />
-            </Button>
-          </DropdownMenuTrigger>
+          <Tooltip open={!menuOpen && menuTipOpen} onOpenChange={setMenuTipOpen}>
+            <TooltipTrigger asChild>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  ref={menuTriggerRef}
+                  variant="ghost"
+                  size="icon"
+                  onPointerEnter={onIconHover}
+                  aria-label="More documentation actions"
+                  className="h-7 w-6 min-h-0 rounded-none border-0 bg-transparent p-0 text-muted-foreground shadow-none hover:bg-[#F3F3F3] hover:text-foreground data-[state=open]:bg-[#EFEFEF] data-[state=open]:text-foreground"
+                >
+                  <ChevronDown
+                    className={cn(
+                      "size-3.5 transition-transform duration-150 ease-[var(--motion-ease-out)] motion-reduce:transition-none",
+                      menuOpen && "rotate-180",
+                    )}
+                    aria-hidden="true"
+                  />
+                </Button>
+              </DropdownMenuTrigger>
+            </TooltipTrigger>
+            <TooltipContent>View Markdown or open this page in ChatGPT or Claude</TooltipContent>
+          </Tooltip>
           <DropdownMenuContent align="end" className="min-w-[12rem]">
             <DropdownMenuItem className={menuItemClass} onSelect={handleViewMarkdown}>
               <MarkdownIcon className="size-3.5 shrink-0 text-muted-foreground" />
@@ -245,7 +261,7 @@ export function DocPageActions({
                 <ArrowLeft className="size-3.5" aria-hidden="true" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent className={tooltipClass}>Previous: {prevItem.label}</TooltipContent>
+            <TooltipContent>Previous: {prevItem.label}</TooltipContent>
           </Tooltip>
         ) : (
           <Button
@@ -273,7 +289,7 @@ export function DocPageActions({
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent className={tooltipClass}>Next: {nextItem.label}</TooltipContent>
+            <TooltipContent>Next: {nextItem.label}</TooltipContent>
           </Tooltip>
         ) : (
           <Button

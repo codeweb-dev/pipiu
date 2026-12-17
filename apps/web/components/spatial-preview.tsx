@@ -1,7 +1,16 @@
 "use client"
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
-import { Button, RotateCcw, Slider, cn } from "@pipiu/ui"
+import {
+  Button,
+  InfoTooltip,
+  RotateCcw,
+  Slider,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  cn,
+} from "@pipiu/ui"
 import { spatialBounds, spatialDefaults, type Preset, type SpatialOptions } from "pipiu"
 import { useUiSound } from "../hooks/use-ui-sound"
 import {
@@ -26,6 +35,7 @@ const spatialSliders = [
     step: 0.05,
     format: formatHorizontal,
     spoken: formatHorizontalLabel,
+    help: "Moves the sound left, center, or right relative to the listener.",
   },
   {
     key: "y",
@@ -33,6 +43,7 @@ const spatialSliders = [
     step: 0.05,
     format: formatVertical,
     spoken: formatVerticalLabel,
+    help: "Raises or lowers the sound's perceived vertical height.",
   },
   {
     key: "distance",
@@ -40,6 +51,7 @@ const spatialSliders = [
     step: 0.05,
     format: formatPercent,
     spoken: formatPercent,
+    help: "Adjusts how near or far away the sound appears.",
   },
   {
     key: "intensity",
@@ -47,6 +59,7 @@ const spatialSliders = [
     step: 0.05,
     format: formatPercent,
     spoken: formatPercent,
+    help: "Controls how strongly directional audio effects are applied.",
   },
 ] as const
 
@@ -211,33 +224,47 @@ export function SpatialPreview({
       aria-labelledby="spatial-heading"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-          <h2 id="spatial-heading" className="text-foreground">
-            Spatial position
-          </h2>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
+          <span className="inline-flex items-center gap-1.5">
+            <h2 id="spatial-heading" className="text-foreground">
+              Spatial position
+            </h2>
+            <InfoTooltip
+              label="About spatial position"
+              content="Shows where the sound is positioned relative to the listener. Drag the pad or use arrow keys to move it."
+              align="start"
+            />
+          </span>
           <span className="text-muted-foreground">{sound.spatial.label}</span>
         </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="group rounded-full px-3 text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
-          disabled={disabled || !canReset}
-          onClick={(event) => {
-            setResetSpin((count) => count + 1)
-            onReset()
-            playUi("click", event)
-          }}
-        >
-          <RotateCcw
-            key={resetSpin}
-            className={cn(
-              "size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
-              resetSpin > 0 && "playground-reset-spin",
-            )}
-            aria-hidden="true"
-          />{" "}
-          Reset
-        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="group rounded-full px-3 text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+              disabled={disabled || !canReset}
+              onClick={(event) => {
+                setResetSpin((count) => count + 1)
+                onReset()
+                playUi("click", event)
+              }}
+            >
+              <RotateCcw
+                key={resetSpin}
+                className={cn(
+                  "size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
+                  resetSpin > 0 && "playground-reset-spin",
+                )}
+                aria-hidden="true"
+              />{" "}
+              Reset
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            Reset spatial position, distance, and intensity to defaults
+          </TooltipContent>
+        </Tooltip>
       </div>
 
       <div
@@ -385,7 +412,7 @@ export function SpatialPreview({
       </div>
 
       <div className="grid gap-4 rounded-xl border border-black/[0.06] bg-background p-4 sm:grid-cols-2 sm:gap-x-6">
-        {spatialSliders.map(({ key, label, step, format, spoken }) => {
+        {spatialSliders.map(({ key, label, step, format, spoken, help }) => {
           const [min, max] = spatialBounds[key]
           const value = spatial[key]
           const isModified = value !== spatialDefaults[key]
@@ -393,12 +420,19 @@ export function SpatialPreview({
           return (
             <div key={key} className="editor-field grid gap-1.5">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor={id} className="inline-flex items-center gap-1.5 text-foreground">
-                  <span>{label}</span>
-                  {isModified && (
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
-                  )}
-                </label>
+                <div className="inline-flex items-center gap-1.5">
+                  <label htmlFor={id} className="inline-flex items-center gap-1.5 text-foreground">
+                    <span>{label}</span>
+                    {isModified && (
+                      <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
+                    )}
+                  </label>
+                  <InfoTooltip
+                    label={`About ${label.toLowerCase()}`}
+                    content={help}
+                    align="start"
+                  />
+                </div>
                 <span className="text-muted-foreground tabular-nums" aria-hidden="true">
                   {format(value)}
                 </span>

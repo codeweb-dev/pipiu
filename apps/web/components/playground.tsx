@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Button,
   IconButton,
+  InfoTooltip,
   Pause,
   RotateCcw,
   Select,
@@ -307,17 +308,24 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
               </div>
             </div>
 
-            <span className="duration inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3 py-1 text-secondary-text tabular-nums">
-              {hasAnyEdits && !showOriginal && (
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-full bg-foreground"
-                  title="Customized"
-                />
-              )}
-              {showOriginal && "Original · "}
-              {duration} ms
-            </span>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="duration inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3 py-1 text-secondary-text tabular-nums">
+                  {hasAnyEdits && !showOriginal && (
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
+                  )}
+                  {showOriginal && "Original · "}
+                  {duration} ms
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>
+                {showOriginal
+                  ? `Original preset duration: ${duration} ms`
+                  : hasAnyEdits
+                    ? `Customized duration: ${duration} ms`
+                    : `Sound duration: ${duration} milliseconds`}
+              </TooltipContent>
+            </Tooltip>
           </div>
 
           <div className="transport mt-4 flex items-center gap-2.5 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-2 sm:px-3">
@@ -329,21 +337,29 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
               onPlay={() => listen()}
               disabled={!ready}
             />
-            <button
-              type="button"
-              disabled={!ready}
-              aria-label={`Play ${sound.name} waveform`}
-              onClick={() => listen()}
-              className="flex min-h-10 min-w-0 flex-1 cursor-pointer items-center rounded-lg px-1.5 text-left transition-colors hover:bg-black/[0.02] disabled:cursor-not-allowed"
-            >
-              <PlaygroundWaveform
-                id={sound.id}
-                options={options}
-                preview={current}
-                duration={duration}
-                original={showOriginal}
-              />
-            </button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  disabled={!ready}
+                  aria-label={`Play ${sound.name} waveform`}
+                  onClick={() => listen()}
+                  className="flex min-h-10 min-w-0 flex-1 cursor-pointer items-center rounded-lg px-1.5 text-left transition-colors hover:bg-black/[0.02] disabled:cursor-not-allowed"
+                >
+                  <PlaygroundWaveform
+                    id={sound.id}
+                    options={options}
+                    preview={current}
+                    duration={duration}
+                    original={showOriginal}
+                  />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>
+                Waveform: a visual representation of the sound&apos;s amplitude over time. Click to
+                play.
+              </TooltipContent>
+            </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
@@ -406,30 +422,44 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
               <Square className="size-3 fill-current" aria-hidden="true" />
               Stop
             </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="rounded-full px-3.5 text-muted-foreground transition-[background-color,color,transform] duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
-              disabled={!ready}
-              onClick={() => listen(true)}
-            >
-              Play original
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="rounded-full px-3.5 text-muted-foreground transition-[background-color,color,transform] duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                  disabled={!ready}
+                  onClick={() => listen(true)}
+                >
+                  Play original
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                Audition the unedited preset to compare against your changes
+              </TooltipContent>
+            </Tooltip>
             {hasAnyEdits && (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="selection-reveal rounded-full px-3 text-muted-foreground transition-[background-color,color,transform] duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
-                disabled={!ready}
-                onClick={resetAll}
-              >
-                Reset all
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="selection-reveal rounded-full px-3 text-muted-foreground transition-[background-color,color,transform] duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                    disabled={!ready}
+                    onClick={resetAll}
+                  >
+                    Reset all
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  Reset all sound and spatial settings back to preset defaults
+                </TooltipContent>
+              </Tooltip>
             )}
           </div>
 
           <div
-            className="status editor-status inline-flex items-center gap-2 text-muted-foreground"
+            className="status editor-status inline-flex items-center gap-1.5 text-muted-foreground"
             id="editor-status"
             role="status"
           >
@@ -440,6 +470,11 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
               />
             )}
             <span>{playbackText(current, configuration.volume) || "Ready"}</span>
+            <InfoTooltip
+              label="About playback status"
+              content="Shows the current preview state, such as Ready, Playing, Paused, or muted."
+              align="end"
+            />
           </div>
         </div>
       </section>
@@ -464,8 +499,13 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
       <section className="mt-10">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-foreground">Use {sound.name}</h2>
-          <div className="flex flex-wrap items-center justify-end gap-2.5">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <WavDownload sound={sound} options={options} disabled={!ready} />
+            <InfoTooltip
+              label="About WAV export"
+              content="Downloads your customized sound as an uncompressed 16-bit, 44.1 kHz stereo WAV file rendered locally in your browser."
+              align="end"
+            />
           </div>
         </div>
         <Frameworks sound={sound.id} options={options} />

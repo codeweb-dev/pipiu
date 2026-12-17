@@ -2,7 +2,21 @@
 
 import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react"
 import { usePipiu } from "@pipiu/react"
-import { Button, Pause, Play, RotateCcw, Slider, Switch, Volume2, VolumeX, cn } from "@pipiu/ui"
+import {
+  Button,
+  InfoTooltip,
+  Pause,
+  Play,
+  RotateCcw,
+  Slider,
+  Switch,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  Volume2,
+  VolumeX,
+  cn,
+} from "@pipiu/ui"
 import type { Preset, SoundId, SoundOptions } from "pipiu"
 import { useUiSound } from "../../hooks/use-ui-sound"
 import { playCode } from "../../lib/sounds"
@@ -648,6 +662,14 @@ export function SpatialAudioDemo() {
 
   return (
     <DemoShell title="2D spatial audition pad" meta={formatHorizontal(coords.x)}>
+      <div className="mb-2 flex items-center justify-end gap-1.5 text-muted-foreground">
+        <span>Drag or use arrow keys</span>
+        <InfoTooltip
+          label="About spatial pad"
+          content="Shows where the sound is positioned relative to the listener. Click or use arrow keys to test directions."
+          align="end"
+        />
+      </div>
       <div
         ref={stageRef}
         role="application"
@@ -713,9 +735,16 @@ export function CustomizationDemo() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1.5">
           <div className="flex justify-between">
-            <label htmlFor="docs-cust-pitch" className="text-foreground">
-              Pitch
-            </label>
+            <div className="inline-flex items-center gap-1.5">
+              <label htmlFor="docs-cust-pitch" className="text-foreground">
+                Pitch
+              </label>
+              <InfoTooltip
+                label="About pitch"
+                content="Changes how high or low the sound feels."
+                align="start"
+              />
+            </div>
             <span className="text-muted-foreground tabular-nums">{pitch}×</span>
           </div>
           <Slider
@@ -730,9 +759,16 @@ export function CustomizationDemo() {
 
         <div className="grid gap-1.5">
           <div className="flex justify-between">
-            <label htmlFor="docs-cust-dur" className="text-foreground">
-              Duration
-            </label>
+            <div className="inline-flex items-center gap-1.5">
+              <label htmlFor="docs-cust-dur" className="text-foreground">
+                Duration
+              </label>
+              <InfoTooltip
+                label="About duration"
+                content="Controls the total length of the sound in milliseconds."
+                align="start"
+              />
+            </div>
             <span className="text-muted-foreground tabular-nums">{duration} ms</span>
           </div>
           <Slider
@@ -764,19 +800,24 @@ export function CustomizationDemo() {
               {wave}
             </button>
           ))}
-          <button
-            type="button"
-            aria-pressed={delay > 0}
-            onClick={() => setDelay((prev) => (prev === 0 ? 150 : 0))}
-            className={cn(
-              "min-h-8 cursor-pointer rounded-full border px-3 tabular-nums transition-colors",
-              delay > 0
-                ? "border-black/[0.25] bg-background font-semibold text-foreground"
-                : "border-black/[0.07] bg-background text-muted-foreground hover:text-foreground",
-            )}
-          >
-            Delay: {delay} ms
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                aria-pressed={delay > 0}
+                onClick={() => setDelay((prev) => (prev === 0 ? 150 : 0))}
+                className={cn(
+                  "min-h-8 cursor-pointer rounded-full border px-3 tabular-nums transition-colors",
+                  delay > 0
+                    ? "border-black/[0.25] bg-background font-semibold text-foreground"
+                    : "border-black/[0.07] bg-background text-muted-foreground hover:text-foreground",
+                )}
+              >
+                Delay: {delay} ms
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>Waits this many milliseconds before starting playback</TooltipContent>
+          </Tooltip>
         </div>
 
         <Button
@@ -817,9 +858,16 @@ export function PlaybackControlsDemo() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1.5">
           <div className="flex justify-between">
-            <label htmlFor="docs-master-vol" className="text-foreground">
-              Master volume
-            </label>
+            <div className="inline-flex items-center gap-1.5">
+              <label htmlFor="docs-master-vol" className="text-foreground">
+                Master volume
+              </label>
+              <InfoTooltip
+                label="About master volume"
+                content="Scales playback volume globally without changing exported WAV files."
+                align="start"
+              />
+            </div>
             <span className="text-muted-foreground tabular-nums">
               {formatPercent(configuration.volume)}
             </span>
@@ -837,7 +885,14 @@ export function PlaybackControlsDemo() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/[0.06] bg-background px-3.5 py-2">
-          <span className="text-foreground">Global mute</span>
+          <span className="inline-flex items-center gap-1.5 text-foreground">
+            <span>Global mute</span>
+            <InfoTooltip
+              label="About global mute"
+              content="Silences all playback and skips creating an AudioContext while muted."
+              align="start"
+            />
+          </span>
           <Switch
             aria-label="Global mute"
             checked={configuration.muted}
