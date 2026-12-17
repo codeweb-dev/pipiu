@@ -26,6 +26,7 @@ export type UiSoundKind = Extract<
   | "error"
   | "pop"
   | "back"
+  | "send"
 >
 
 const uiProfiles: Record<UiSoundKind, { volume: number; distance: number; intensity: number }> = {
@@ -40,6 +41,7 @@ const uiProfiles: Record<UiSoundKind, { volume: number; distance: number; intens
   deselect: { volume: 0.42, distance: 0.2, intensity: 0.72 },
   pop: { volume: 0.56, distance: 0.18, intensity: 0.75 },
   back: { volume: 0.54, distance: 0.18, intensity: 0.78 },
+  send: { volume: 0.56, distance: 0.18, intensity: 0.75 },
   success: { volume: 0.72, distance: 0.18, intensity: 0.75 },
   complete: { volume: 0.76, distance: 0.18, intensity: 0.78 },
   error: { volume: 0.62, distance: 0.18, intensity: 0.75 },
