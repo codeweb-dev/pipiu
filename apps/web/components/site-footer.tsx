@@ -4,7 +4,12 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { AudioLines, Button, Code2, LinkArrow, Lock, MessageCircle, PageContainer } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
-import { SITE_GITHUB_URL, SITE_NPM_CORE_URL, SITE_X_URL } from "../lib/site"
+import {
+  SITE_GITHUB_DISCUSSIONS_URL,
+  SITE_GITHUB_URL,
+  SITE_NPM_CORE_URL,
+  SITE_X_URL,
+} from "../lib/site"
 import { dispatchDocsNavigate, resolveDocPageId } from "./docs/navigation"
 import { LivePipiuLogo } from "./pipiu-logo"
 import { useWebAudioActions } from "./providers"
@@ -56,6 +61,7 @@ const columns: readonly FooterColumn[] = [
     links: [
       { label: "Sponsor", href: "/sponsor/" },
       { label: "Feedback", href: "/#feedback" },
+      { label: "Community", href: SITE_GITHUB_DISCUSSIONS_URL, external: true },
       { label: "npm", href: SITE_NPM_CORE_URL, external: true },
       { label: "GitHub", href: SITE_GITHUB_URL, external: true },
       { label: "X", href: SITE_X_URL, external: true },

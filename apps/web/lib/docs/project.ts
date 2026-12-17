@@ -1,5 +1,5 @@
 import type { DocPageDefinition } from "./types.ts"
-import { code, strong } from "./types.ts"
+import { code, extLink, strong } from "./types.ts"
 
 export const projectPages: Record<
   "license" | "contributing" | "changelog" | "github",
@@ -67,13 +67,46 @@ export const projectPages: Record<
   contributing: {
     id: "contributing",
     title: "Contributing",
-    keywords: ["contributing", "development", "monorepo", "pnpm", "checks", "pull request"],
+    keywords: [
+      "contributing",
+      "community",
+      "discussions",
+      "issues",
+      "development",
+      "monorepo",
+      "pnpm",
+      "checks",
+      "pull request",
+    ],
     description: [
       "Pull requests improving accessibility, engine reliability, framework ergonomics, and docs are welcome. See ",
       code("CONTRIBUTING.md"),
       ".",
     ],
     blocks: [
+      {
+        type: "section",
+        heading: "Community & issues",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              [
+                strong("Questions, feature requests, sound suggestions & feedback:"),
+                " Join ",
+                extLink("GitHub Discussions", "https://github.com/codeweb-dev/pipiu/discussions"),
+                ".",
+              ],
+              [
+                strong("Reproducible bugs:"),
+                " Open a report with reproduction steps in ",
+                extLink("GitHub Issues", "https://github.com/codeweb-dev/pipiu/issues"),
+                ".",
+              ],
+            ],
+          },
+        ],
+      },
       {
         type: "section",
         heading: "Local checks",
@@ -216,9 +249,19 @@ pnpm build`,
   github: {
     id: "github",
     title: "GitHub",
-    keywords: ["github", "repository", "monorepo", "npm", "source", "sponsors"],
+    keywords: [
+      "github",
+      "repository",
+      "monorepo",
+      "npm",
+      "source",
+      "sponsors",
+      "community",
+      "discussions",
+      "issues",
+    ],
     description: [
-      "Browse the Pipiu monorepo, synthesis recipes, and published npm packages on GitHub.",
+      "Browse the Pipiu monorepo, join GitHub Discussions, report bugs in Issues, and explore published npm packages.",
     ],
     blocks: [
       {
@@ -236,6 +279,38 @@ packages/vue      # Vue 3 plugin, composables, SoundButton, v-sound directive
 packages/nuxt     # SSR-safe Nuxt 3/4 plugin, composables & directive
 brand/            # Canonical brand SVGs, favicons, social cards & guidelines
 apps/web          # Studio website, Sound Library, Playground, Docs & internal sound demos`,
+          },
+        ],
+      },
+      {
+        type: "section",
+        heading: "Community & support",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              [
+                strong("Questions, feature requests, sound suggestions & feedback:"),
+                " Start or join a conversation in ",
+                extLink("GitHub Discussions", "https://github.com/codeweb-dev/pipiu/discussions"),
+                ".",
+              ],
+              [
+                strong("Reproducible bugs:"),
+                " Report the affected package, environment, and reproduction steps in ",
+                extLink("GitHub Issues", "https://github.com/codeweb-dev/pipiu/issues"),
+                ".",
+              ],
+              [
+                strong("Security vulnerabilities:"),
+                " Report privately through ",
+                extLink(
+                  "GitHub Security Advisories",
+                  "https://github.com/codeweb-dev/pipiu/security/advisories/new",
+                ),
+                ".",
+              ],
+            ],
           },
         ],
       },

@@ -1,5 +1,5 @@
 import type { DocPageDefinition } from "./types.ts"
-import { code, docLink, strong } from "./types.ts"
+import { code, docLink, extLink, strong } from "./types.ts"
 
 export const referencePages: Record<
   "api-reference" | "typescript-types" | "browser-compatibility" | "troubleshooting",
@@ -965,6 +965,9 @@ if (support.offlineAudio) {
       "spatial",
       "cdn",
       "nuxt",
+      "community",
+      "discussions",
+      "issues",
     ],
     description: [
       "Quick fixes for common issues with playback, autoplay, SSR, imports, TypeScript, spatial audio, and CDNs.",
@@ -1336,6 +1339,29 @@ console.log(result.status, pipiu.configuration)`,
                 code("@pipiu/core@0.1.0"),
                 " in production CDN URLs. See ",
                 docLink("No Build Step", "no-build-step"),
+                ".",
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        type: "section",
+        heading: "Need more help?",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              [
+                strong("Questions, ideas & general feedback:"),
+                " Ask the community in ",
+                extLink("GitHub Discussions", "https://github.com/codeweb-dev/pipiu/discussions"),
+                ".",
+              ],
+              [
+                strong("Reproducible bugs:"),
+                " Share the affected package, browser, and reproduction steps in ",
+                extLink("GitHub Issues", "https://github.com/codeweb-dev/pipiu/issues"),
                 ".",
               ],
             ],

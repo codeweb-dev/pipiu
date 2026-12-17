@@ -2,6 +2,12 @@
 
 Thank you for your interest in contributing to Pipiu.
 
+## Community, issues, and feedback
+
+- **Questions, feature requests, sound suggestions, and general feedback:** Start or join a conversation in [GitHub Discussions](https://github.com/codeweb-dev/pipiu/discussions).
+- **Reproducible bugs:** Report the affected package or route, browser/OS details, and clear reproduction steps in [GitHub Issues](https://github.com/codeweb-dev/pipiu/issues).
+- **Security vulnerabilities:** Report privately via [GitHub Security Advisories](https://github.com/codeweb-dev/pipiu/security/advisories/new) (see [SECURITY.md](SECURITY.md)).
+
 ## Prerequisites
 
 - **Node.js** `22.18+` (or `^24.11.0 || >=26.0.0`)

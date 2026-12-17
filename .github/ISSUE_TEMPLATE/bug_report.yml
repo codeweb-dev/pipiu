@@ -1,18 +1,18 @@
 name: Bug report
-description: Report an audio, framework integration, documentation, or website issue in Pipiu
+description: Report a reproducible bug in a Pipiu package, documentation, or website
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for reporting an issue. Please share clear reproduction details so we can diagnose it quickly.
+        Use GitHub Issues for reproducible bugs. For questions, feature requests, sound suggestions, or general feedback, please start a thread in [GitHub Discussions](https://github.com/codeweb-dev/pipiu/discussions).
   - type: dropdown
     id: area
     attributes:
       label: Affected package or area
       options:
-        - pipiu (core engine / sounds / spatial / WAV)
+        - "@pipiu/core (core engine / sounds / spatial / WAV)"
         - "@pipiu/react"
         - "@pipiu/next"
         - "@pipiu/vue"

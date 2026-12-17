@@ -3,6 +3,7 @@
 > **Product:** Pipiu ("Little sounds. Big feelings.")  
 > **Creator:** Allen Labrague (https://www.madebyallen.fun/, https://x.com/a11endev)  
 > **Repository:** https://github.com/codeweb-dev/pipiu  
+> **Community:** https://github.com/codeweb-dev/pipiu/discussions  
 > **Sponsors:** https://github.com/sponsors/codeweb-dev  
 > **AI Integration Guide:** `/agents.md` (`apps/web/public/agents.md`) for external coding agents integrating Pipiu into another project  
 > **Per-Page Markdown Docs:** `/docs/<id>.md` (e.g., `/docs/introduction.md`, `/docs/examples.md`, `/docs/react.md`, `/docs/api-reference.md`)  

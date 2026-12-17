@@ -14,7 +14,7 @@ import {
 import { useUiSound } from "../hooks/use-ui-sound"
 import {
   FEEDBACK_MAX_LENGTH,
-  buildFeedbackIssueUrl,
+  buildFeedbackUrl,
   feedbackTopics,
   type FeedbackTopicId,
 } from "../lib/feedback"
@@ -33,7 +33,7 @@ export function HomeFeedback() {
   const { playUi } = useUiSound()
 
   const activeTopic = feedbackTopics.find((topic) => topic.id === topicId) ?? feedbackTopics[0]!
-  const issueUrl = buildFeedbackIssueUrl(activeTopic, message)
+  const feedbackUrl = buildFeedbackUrl(activeTopic, message)
 
   function handleSelectTopic(nextTopicId: FeedbackTopicId, event: MouseEvent<HTMLButtonElement>) {
     setTopicId(nextTopicId)
@@ -60,9 +60,9 @@ export function HomeFeedback() {
       return
     }
 
-    window.open(issueUrl, "_blank", "noopener,noreferrer")
+    window.open(feedbackUrl, "_blank", "noopener,noreferrer")
     setValidationError(false)
-    setStatusMessage("Opened draft on GitHub.")
+    setStatusMessage(activeTopic.openedStatus)
     playUi("send", textareaRef.current)
   }
 
@@ -77,7 +77,7 @@ export function HomeFeedback() {
     }
 
     setValidationError(false)
-    setStatusMessage("Opened draft on GitHub.")
+    setStatusMessage(activeTopic.openedStatus)
     playUi("send", event)
   }
 
@@ -86,7 +86,7 @@ export function HomeFeedback() {
       <SectionHeader
         headingId="home-feedback-heading"
         title="Feedback."
-        description="Share a sound idea, report a bug, or leave a note."
+        description="Share sound ideas, questions, and feedback in GitHub Discussions, or report reproducible bugs in Issues."
       />
 
       <Surface variant="muted" padding="md" className="mt-7">
@@ -139,12 +139,12 @@ export function HomeFeedback() {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <Button asChild variant="default" size="md" className="group">
               <a
-                href={issueUrl}
+                href={feedbackUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleOpenGithub}
               >
-                Open on GitHub
+                {activeTopic.actionLabel}
                 <LinkArrow direction="up-right" tone="on-primary" />
               </a>
             </Button>

@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Integrated the official Pipiu GitHub Discussions community (`https://github.com/codeweb-dev/pipiu/discussions`) across the website footer (`Community` under `Connect`), Home feedback routing (routing sound ideas and general feedback to GitHub Discussions and reproducible bugs to GitHub Issues), website developer docs (`Contributing`, `GitHub`, and `Troubleshooting`), `README.md`, `CONTRIBUTING.md`, AI reference guides (`/agents.md`, `/llms.txt`, `/llms-full.txt`), and GitHub issue templates (keeping all five published `v0.1.0` public sound packages untouched).
 - Integrated Vercel Web Analytics (`@vercel/analytics/next`) and Vercel Speed Insights (`@vercel/speed-insights/next`) into `apps/web/app/layout.tsx` for production builds (omitted in local development and Vercel preview deployments), keeping all five published `v0.1.0` public sound packages untouched and completely free of analytics or telemetry.
 
 ### Changed

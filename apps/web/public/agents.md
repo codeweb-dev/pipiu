@@ -2,6 +2,7 @@
 
 > **Product:** Pipiu ("Little sounds. Big feelings.")  
 > **Repository:** https://github.com/codeweb-dev/pipiu  
+> **Community:** https://github.com/codeweb-dev/pipiu/discussions  
 > **Sponsors:** https://github.com/sponsors/codeweb-dev  
 > **Creator:** Allen Labrague (https://www.madebyallen.fun/, X: https://x.com/a11endev)  
 > **Status:** Version `0.1.0` published on npm (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`); website, `@pipiu/ui`, and internal animated icons remain private

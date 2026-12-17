@@ -223,6 +223,14 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 
 ---
 
+## Community & feedback
+
+- **Questions, feature requests, sound suggestions, and general feedback:** Start or join a conversation in [GitHub Discussions](https://github.com/codeweb-dev/pipiu/discussions).
+- **Reproducible bugs:** Open a report with reproduction steps and environment details in [GitHub Issues](https://github.com/codeweb-dev/pipiu/issues).
+- **Security vulnerabilities:** Report privately via [GitHub Security Advisories](https://github.com/codeweb-dev/pipiu/security/advisories/new) (see [SECURITY.md](SECURITY.md)).
+
+---
+
 ## Sponsors
 
 Pipiu is free and open source under the MIT License. If Pipiu improves your product, consider supporting ongoing sound design, spatial audio R&D, and framework maintenance on [GitHub Sponsors](https://github.com/sponsors/codeweb-dev):
