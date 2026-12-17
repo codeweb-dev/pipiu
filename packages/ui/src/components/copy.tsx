@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState, type PointerEventHandler, type ReactNode } from "react"
 import { Check, Copy } from "lucide-react"
 import { cn } from "../lib/utils"
-import { Button, CodeBlock, IconButton } from "./actions"
+import { Button, CodeBlock, IconButton, type ButtonProps } from "./actions"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip"
 
 export function CodeCopy({
   text,
   label = "Copy code",
   iconOnly = false,
+  size = "sm",
+  variant = "outline",
   onCopySuccess,
   onCopyError,
   onPointerEnter,
@@ -18,6 +20,11 @@ export function CodeCopy({
   text: string
   label?: string
   iconOnly?: boolean
+  size?: "xs" | "sm" | "md"
+  variant?: Extract<
+    NonNullable<ButtonProps["variant"]>,
+    "outline" | "subtle" | "secondary" | "ghost"
+  >
   onCopySuccess?: (button: HTMLButtonElement | null) => void
   onCopyError?: (button: HTMLButtonElement | null) => void
   onPointerEnter?: PointerEventHandler<HTMLButtonElement>
@@ -60,13 +67,13 @@ export function CodeCopy({
       <TooltipTrigger asChild>
         <IconButton
           ref={buttonRef}
-          size="icon-sm"
+          size="sm"
           variant="ghost"
           aria-label={label}
           data-copied={status === "copied" || undefined}
           className={cn(
             "group/copy text-muted-foreground hover:text-foreground",
-            status === "copied" && "bg-accent text-accent-foreground",
+            status === "copied" && "bg-[#EFEFEF] text-foreground",
           )}
           onClick={copy}
           onPointerEnter={onPointerEnter}
@@ -80,10 +87,10 @@ export function CodeCopy({
   ) : (
     <Button
       ref={buttonRef}
-      variant="outline"
-      size="sm"
+      variant={variant}
+      size={size}
       data-copied={status === "copied" || undefined}
-      className={cn("group/copy", status === "copied" && "bg-accent text-accent-foreground")}
+      className={cn("group/copy", status === "copied" && "bg-[#EFEFEF] text-foreground")}
       onClick={copy}
       onPointerEnter={onPointerEnter}
       aria-busy={status === "copying"}
@@ -118,26 +125,34 @@ export function CodeFrame({
   children,
   footer,
   className,
+  headerClassName,
 }: {
   header: ReactNode
   children: ReactNode
   footer?: ReactNode
   className?: string
+  headerClassName?: string
 }) {
   return (
     <div
       data-slot="code-frame"
       className={cn(
-        "grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-xl border border-border bg-muted/40 shadow-xs",
+        "grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-black/[0.07] bg-[#FAFAFA] shadow-none",
         footer ? "grid-rows-[auto_1fr_auto]" : "grid-rows-[auto_1fr]",
         className,
       )}
     >
-      <div className="bg-background px-4 py-2.5">{header}</div>
+      <div
+        className={cn("border-b border-black/[0.06] bg-background px-4 py-2.5", headerClassName)}
+      >
+        {header}
+      </div>
       <div className="min-w-0 [&_pre]:rounded-none [&_pre]:border-0 [&_pre]:bg-transparent">
         {children}
       </div>
-      {footer && <div className="bg-background px-4 py-2">{footer}</div>}
+      {footer && (
+        <div className="border-t border-black/[0.06] bg-background px-4 py-2">{footer}</div>
+      )}
     </div>
   )
 }

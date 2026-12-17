@@ -1,18 +1,19 @@
 "use client"
 
-import Link from "next/link"
 import { useRef, useState, type ReactNode } from "react"
-import { usePipiu } from "@pipiu/react"
 import {
-  ArrowRight,
-  ArrowUpRight,
   ChevronRight,
+  Chip,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  Surface,
   cn,
+  pageContainerVariants,
 } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
+import { PageEndNav } from "./page-end-nav"
+import { ExternalLink } from "./sound-link"
 
 export type LegalSection = {
   id: string
@@ -21,23 +22,7 @@ export type LegalSection = {
 }
 
 export function LegalExternalLink({ href, children }: { href: string; children: ReactNode }) {
-  const { playUi } = useUiSound()
-
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={(event) => playUi("click", event)}
-      className="group inline-flex items-center gap-0.5 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-    >
-      {children}
-      <ArrowUpRight
-        className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-        aria-hidden="true"
-      />
-    </a>
-  )
+  return <ExternalLink href={href}>{children}</ExternalLink>
 }
 
 export function LegalDocument({
@@ -59,7 +44,6 @@ export function LegalDocument({
 }) {
   const [summaryOpen, setSummaryOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const { stop } = usePipiu()
   const { playUi } = useUiSound()
 
   function handleSummaryChange(nextOpen: boolean) {
@@ -68,7 +52,7 @@ export function LegalDocument({
   }
 
   return (
-    <article className="legal-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
+    <article className={cn("legal-page", pageContainerVariants({ size: "md" }))}>
       <header>
         <h1 tabIndex={-1} className="text-foreground">
           {title}
@@ -79,54 +63,52 @@ export function LegalDocument({
         <p className="mt-4 text-secondary-text">{intro}</p>
       </header>
 
-      <Collapsible
-        open={summaryOpen}
-        onOpenChange={handleSummaryChange}
-        className="mt-6 rounded-2xl border border-black/[0.06] bg-[#FAFAFA] px-4 py-3"
-      >
-        <CollapsibleTrigger asChild>
-          <button
-            ref={triggerRef}
-            type="button"
-            className="group flex min-h-9 w-full cursor-pointer items-center justify-between gap-3 text-left text-foreground"
-          >
-            <span>Plain-language summary</span>
-            <ChevronRight
-              className={cn(
-                "size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none",
-                summaryOpen && "rotate-90",
-              )}
-              aria-hidden="true"
-            />
-          </button>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <ul className="mt-3 grid list-disc gap-1.5 pl-4 text-secondary-text">
-            {summary.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </CollapsibleContent>
-      </Collapsible>
+      <Surface asChild variant="subtle" padding="bar" className="mt-6 border-black/[0.06]">
+        <Collapsible open={summaryOpen} onOpenChange={handleSummaryChange}>
+          <CollapsibleTrigger asChild>
+            <button
+              ref={triggerRef}
+              type="button"
+              className="group flex min-h-9 w-full cursor-pointer items-center justify-between gap-3 text-left text-foreground"
+            >
+              <span>Plain-language summary</span>
+              <ChevronRight
+                className={cn(
+                  "size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none",
+                  summaryOpen && "rotate-90",
+                )}
+                aria-hidden="true"
+              />
+            </button>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <ul className="mt-3 grid list-disc gap-1.5 pl-4 text-secondary-text">
+              {summary.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </CollapsibleContent>
+        </Collapsible>
+      </Surface>
 
       <nav aria-label="On this page" className="mt-6 flex flex-wrap items-center gap-1.5">
         {sections.map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            onClick={(event) => {
-              event.preventDefault()
-              playUi("tap", event)
-              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-              document
-                .getElementById(section.id)
-                ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
-              window.history.replaceState(null, "", `#${section.id}`)
-            }}
-            className="inline-flex min-h-9 items-center rounded-full border border-black/[0.06] bg-[#F5F5F5] px-3.5 py-1 text-secondary-text no-underline transition-colors duration-150 hover:border-black/[0.1] hover:bg-[#ECECEC] hover:text-foreground"
-          >
-            {section.title}
-          </a>
+          <Chip key={section.id} asChild variant="soft" size="md">
+            <a
+              href={`#${section.id}`}
+              onClick={(event) => {
+                event.preventDefault()
+                playUi("tap", event)
+                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                document
+                  .getElementById(section.id)
+                  ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
+                window.history.replaceState(null, "", `#${section.id}`)
+              }}
+            >
+              {section.title}
+            </a>
+          </Chip>
         ))}
       </nav>
 
@@ -139,32 +121,7 @@ export function LegalDocument({
         ))}
       </div>
 
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
-        <Link
-          href={relatedLink.href}
-          onNavigate={stop}
-          onClick={(event) => playUi("tap", event)}
-          className="group inline-flex min-h-9 items-center gap-1.5 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-        >
-          {relatedLink.label}
-          <ArrowRight
-            className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-            aria-hidden="true"
-          />
-        </Link>
-
-        <button
-          type="button"
-          onClick={(event) => {
-            playUi("back", event)
-            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
-          }}
-          className="inline-flex min-h-9 cursor-pointer items-center gap-1 text-muted-foreground transition-colors duration-150 hover:text-foreground"
-        >
-          Back to top
-        </button>
-      </div>
+      <PageEndNav href={relatedLink.href} label={relatedLink.label} />
     </article>
   )
 }

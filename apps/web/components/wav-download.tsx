@@ -101,9 +101,9 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
           <TooltipTrigger asChild>
             <IconButton
               ref={buttonRef}
-              size="icon-sm"
+              size="sm"
               variant="ghost"
-              className="group/wav text-muted-foreground hover:text-foreground"
+              className="group/wav"
               aria-label={`Download ${sound.name} WAV`}
               aria-busy={busy}
               disabled={disabled}
@@ -120,7 +120,8 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
         <Button
           ref={buttonRef}
           variant="default"
-          className="group/wav rounded-full px-4 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+          size="md"
+          className="group/wav"
           aria-busy={busy}
           disabled={disabled}
           onClick={() => void download()}

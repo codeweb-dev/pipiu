@@ -1,7 +1,6 @@
 "use client"
 
-import { usePipiu } from "@pipiu/react"
-import { ArrowUpRight } from "@pipiu/ui"
+import { Badge, LinkArrow, Surface } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import {
   getSponsorHref,
@@ -9,7 +8,7 @@ import {
   sponsorTierLabels,
   type SponsorRecord,
 } from "../lib/sponsors"
-import { SoundLink } from "./sound-link"
+import { ExternalLink, SoundLink } from "./sound-link"
 
 export function SponsorShowcase({
   sponsors,
@@ -20,7 +19,6 @@ export function SponsorShowcase({
   slotHref?: string
   slotExternal?: boolean
 }) {
-  const { stop } = usePipiu()
   const { playUi } = useUiSound()
 
   const partners = getVisibleSponsors(sponsors, "partner")
@@ -40,10 +38,7 @@ export function SponsorShowcase({
             {partners.map((sponsor) => {
               const href = getSponsorHref(sponsor)
               return (
-                <div
-                  key={sponsor.id}
-                  className="rounded-2xl border border-black/[0.1] bg-background p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-6"
-                >
+                <Surface key={sponsor.id} variant="elevated" padding="lg">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                       {sponsor.logo && (
@@ -59,36 +54,30 @@ export function SponsorShowcase({
                         />
                       )}
                       {href ? (
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer sponsored"
-                          onClick={(event) => playUi("click", event)}
-                          className="group inline-flex items-center gap-1 font-semibold text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-                        >
+                        <ExternalLink href={href} sponsored className="font-semibold">
                           {sponsor.name}
-                          <ArrowUpRight
-                            className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-                            aria-hidden="true"
-                          />
-                        </a>
+                        </ExternalLink>
                       ) : (
                         <span className="font-semibold text-foreground">{sponsor.name}</span>
                       )}
                     </div>
 
-                    <span className="inline-flex items-center rounded-full border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-0.5 font-code text-code text-muted-foreground">
+                    <Badge variant="subtle" size="md" mono>
                       {sponsorTierLabels[sponsor.tier]}
-                    </span>
+                    </Badge>
                   </div>
 
                   {sponsor.tagline && <p className="mt-2 text-secondary-text">{sponsor.tagline}</p>}
-                </div>
+                </Surface>
               )
             })}
           </div>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-black/[0.14] bg-background/80 p-5 sm:p-6">
+          <Surface
+            variant="dashed"
+            padding="lg"
+            className="flex flex-wrap items-center justify-between gap-3"
+          >
             <div className="min-w-0">
               <span className="block font-semibold text-foreground">Featured partner spot</span>
               <span className="mt-1 block text-muted-foreground">
@@ -98,30 +87,22 @@ export function SponsorShowcase({
             </div>
 
             {slotExternal ? (
-              <a
-                href={slotHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(event) => playUi("click", event)}
-                className="group inline-flex min-h-9 shrink-0 items-center gap-1 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-              >
+              <ExternalLink href={slotHref} size="md" className="shrink-0">
                 Become a partner
-                <ArrowUpRight
-                  className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-                  aria-hidden="true"
-                />
-              </a>
+              </ExternalLink>
             ) : (
               <SoundLink
                 cue="tap"
                 href={slotHref}
-                onNavigate={stop}
-                className="inline-flex min-h-9 shrink-0 items-center text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+                stopOnNavigate
+                variant="default"
+                size="md"
+                className="shrink-0"
               >
                 Become a partner
               </SoundLink>
             )}
-          </div>
+          </Surface>
         )}
       </div>
 
@@ -138,10 +119,7 @@ export function SponsorShowcase({
             {backers.map((sponsor) => {
               const href = getSponsorHref(sponsor)
               return (
-                <div
-                  key={sponsor.id}
-                  className="rounded-xl border border-black/[0.06] bg-background px-3.5 py-2.5"
-                >
+                <Surface key={sponsor.id} variant="default" padding="xs" radius="xl">
                   <div className="flex items-center gap-2">
                     {sponsor.logo && (
                       /* eslint-disable-next-line @next/next/no-img-element */
@@ -156,19 +134,9 @@ export function SponsorShowcase({
                       />
                     )}
                     {href ? (
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        onClick={(event) => playUi("click", event)}
-                        className="group inline-flex items-center gap-1 font-semibold text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-                      >
+                      <ExternalLink href={href} sponsored className="font-semibold">
                         {sponsor.name}
-                        <ArrowUpRight
-                          className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-                          aria-hidden="true"
-                        />
-                      </a>
+                      </ExternalLink>
                     ) : (
                       <span className="font-semibold text-foreground">{sponsor.name}</span>
                     )}
@@ -177,20 +145,30 @@ export function SponsorShowcase({
                   {sponsor.tagline && (
                     <p className="mt-0.5 text-muted-foreground">{sponsor.tagline}</p>
                   )}
-                </div>
+                </Surface>
               )
             })}
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="rounded-xl border border-dashed border-black/[0.12] bg-background/70 px-3.5 py-2.5">
+            <Surface
+              variant="dashed"
+              padding="xs"
+              radius="xl"
+              className="border-black/[0.12] bg-background/70"
+            >
               <span className="block font-medium text-foreground">Backer slot</span>
               <span className="block text-muted-foreground">Compact studio card</span>
-            </div>
-            <div className="rounded-xl border border-dashed border-black/[0.12] bg-background/70 px-3.5 py-2.5">
+            </Surface>
+            <Surface
+              variant="dashed"
+              padding="xs"
+              radius="xl"
+              className="border-black/[0.12] bg-background/70"
+            >
               <span className="block font-medium text-foreground">Backer slot</span>
               <span className="block text-muted-foreground">Compact studio card</span>
-            </div>
+            </Surface>
           </div>
         )}
       </div>
@@ -209,43 +187,43 @@ export function SponsorShowcase({
               const href = getSponsorHref(sponsor)
               const label = sponsor.github ? `@${sponsor.github.replace(/^@/, "")}` : sponsor.name
               return href ? (
-                <a
+                <Badge
                   key={sponsor.id}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  onClick={(event) => playUi("click", event)}
-                  className="group inline-flex items-center gap-1 rounded-full border border-black/[0.07] bg-background px-3 py-1 text-foreground no-underline transition-colors hover:border-black/[0.16]"
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="group no-underline hover:border-black/[0.16]"
                 >
-                  <span className={sponsor.github ? "font-code text-code" : undefined}>
-                    {label}
-                  </span>
-                  <ArrowUpRight
-                    className="size-3.5 text-muted-foreground transition-[color,transform] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-                    aria-hidden="true"
-                  />
-                </a>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    onClick={(event) => playUi("click", event)}
+                  >
+                    <span className={sponsor.github ? "font-code text-code" : undefined}>
+                      {label}
+                    </span>
+                    <LinkArrow direction="up-right" tone="muted" />
+                  </a>
+                </Badge>
               ) : (
-                <span
-                  key={sponsor.id}
-                  className="inline-flex items-center rounded-full border border-black/[0.07] bg-background px-3 py-1 text-foreground"
-                >
+                <Badge key={sponsor.id} variant="outline" size="lg">
                   {label}
-                </span>
+                </Badge>
               )
             })}
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center rounded-full border border-dashed border-black/[0.12] bg-background/70 px-3 py-1 font-code text-code text-muted-foreground">
+            <Badge variant="dashed" size="lg" mono>
               @your-github
-            </span>
-            <span className="inline-flex items-center rounded-full border border-dashed border-black/[0.12] bg-background/70 px-3 py-1 font-code text-code text-muted-foreground">
+            </Badge>
+            <Badge variant="dashed" size="lg" mono>
               @supporter
-            </span>
-            <span className="inline-flex items-center rounded-full border border-dashed border-black/[0.12] bg-background/70 px-3 py-1 font-code text-code text-muted-foreground">
+            </Badge>
+            <Badge variant="dashed" size="lg" mono>
               @supporter
-            </span>
+            </Badge>
           </div>
         )}
       </div>

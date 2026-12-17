@@ -3,18 +3,24 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { usePipiu } from "@pipiu/react"
 import {
+  Badge,
   Button,
+  Chip,
   Grid2X2,
   IconButton,
   InfoTooltip,
   Input,
   List,
+  PageContainer,
+  ScrollableRail,
   Search,
+  Surface,
   Toggle,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
   X,
+  type ScrollableRailHandle,
   cn,
 } from "@pipiu/ui"
 import type { Preset, SoundId } from "pipiu"
@@ -36,10 +42,9 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState("")
   const [list, setList] = useState(true)
-  const [fade, setFade] = useState({ left: false, right: true })
   const [categoryPulse, setCategoryPulse] = useState<Record<string, number>>({})
   const search = useRef<HTMLInputElement>(null)
-  const railRef = useRef<HTMLDivElement>(null)
+  const railRef = useRef<ScrollableRailHandle>(null)
   const labelRefs = useRef<Record<string, HTMLLabelElement | null>>({})
   const mountedRef = useRef(false)
   const [indicator, setIndicator] = useState<{
@@ -60,14 +65,6 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
   const hasActiveFilters = category !== "" || trimmedQuery !== ""
   const activeCategoryIcon = category ? categorySoundIcons[category] : undefined
 
-  const syncFade = useCallback(() => {
-    const rail = railRef.current
-    if (!rail) return
-    const left = rail.scrollLeft > 4
-    const right = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4
-    setFade((prev) => (prev.left === left && prev.right === right ? prev : { left, right }))
-  }, [])
-
   const syncIndicator = useCallback(
     (animated: boolean) => {
       const el = labelRefs.current[category]
@@ -81,6 +78,10 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
     [category],
   )
 
+  const handleRailResize = useCallback(() => {
+    syncIndicator(false)
+  }, [syncIndicator])
+
   useEffect(() => {
     const animated = mountedRef.current
     mountedRef.current = true
@@ -89,22 +90,13 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
 
   useEffect(() => {
     let cancelled = false
-    syncFade()
-    const rail = railRef.current
-    if (!rail || typeof ResizeObserver === "undefined") return
-    const observer = new ResizeObserver(() => {
-      syncFade()
-      syncIndicator(false)
-    })
-    observer.observe(rail)
     void document.fonts?.ready.then(() => {
       if (!cancelled) syncIndicator(false)
     })
     return () => {
       cancelled = true
-      observer.disconnect()
     }
-  }, [syncFade, syncIndicator])
+  }, [syncIndicator])
 
   useEffect(() => {
     const id = window.location.hash.slice(1)
@@ -128,46 +120,27 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
     if (value) {
       setCategoryPulse((prev) => ({ ...prev, [value]: (prev[value] ?? 0) + 1 }))
     }
-    const rail = railRef.current
-    if (element && rail) {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      const padding = 12
-      const railRect = rail.getBoundingClientRect()
-      const elementRect = element.getBoundingClientRect()
-      const elementLeft = elementRect.left - railRect.left + rail.scrollLeft
-      const elementRight = elementLeft + elementRect.width
-      let nextLeft: number | null = null
-      if (elementLeft < rail.scrollLeft + padding) {
-        nextLeft = elementLeft - padding
-      } else if (elementRight > rail.scrollLeft + rail.clientWidth - padding) {
-        nextLeft = elementRight - rail.clientWidth + padding
-      }
-      if (nextLeft !== null) {
-        const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth)
-        rail.scrollTo({
-          left: Math.min(Math.max(0, nextLeft), maxLeft),
-          behavior: reduced ? "auto" : "smooth",
-        })
-      }
-    }
+    railRef.current?.scrollElementIntoView(element, 12)
   }
 
   return (
-    <div className="sounds-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
+    <PageContainer className="sounds-page">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <h1 tabIndex={-1} className="text-foreground">
             Sound library
           </h1>
-          <span
+          <Badge
             key={matches.length}
-            className="selection-reveal inline-flex items-center rounded-full border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-0.5 text-muted-foreground tabular-nums"
+            variant="subtle"
+            size="md"
+            className="selection-reveal"
             aria-hidden="true"
           >
             {matches.length === sounds.length
               ? sounds.length
               : `${matches.length} / ${sounds.length}`}
-          </span>
+          </Badge>
         </div>
 
         <div
@@ -186,9 +159,9 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
             <TooltipTrigger asChild>
               <Toggle
                 variant="segment"
-                size="icon"
+                size="icon-sm"
                 className={cn(
-                  "relative z-10 size-8 rounded-full bg-transparent shadow-none transition-[color,transform] duration-150 active:scale-[0.94] data-[state=on]:bg-transparent data-[state=on]:shadow-none motion-reduce:transition-none motion-reduce:active:scale-100",
+                  "relative z-10 bg-transparent shadow-none active:scale-[0.94] data-[state=on]:bg-transparent data-[state=on]:shadow-none",
                   !list
                     ? "text-primary-foreground hover:text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -213,9 +186,9 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
             <TooltipTrigger asChild>
               <Toggle
                 variant="segment"
-                size="icon"
+                size="icon-sm"
                 className={cn(
-                  "relative z-10 size-8 rounded-full bg-transparent shadow-none transition-[color,transform] duration-150 active:scale-[0.94] data-[state=on]:bg-transparent data-[state=on]:shadow-none motion-reduce:transition-none motion-reduce:active:scale-100",
+                  "relative z-10 bg-transparent shadow-none active:scale-[0.94] data-[state=on]:bg-transparent data-[state=on]:shadow-none",
                   list
                     ? "text-primary-foreground hover:text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -248,7 +221,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
         />
       </p>
 
-      <div className="mt-5 grid gap-3 rounded-2xl border border-black/[0.08] bg-[#FAFAFA] p-3 sm:p-3.5">
+      <Surface variant="subtle" padding="sm" className="mt-5 grid gap-3">
         <div className="relative flex w-full items-center">
           <label
             htmlFor="query"
@@ -261,6 +234,8 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
             id="query"
             ref={search}
             type="search"
+            size="md"
+            shape="rounded"
             aria-label="Search sounds"
             placeholder="Search 24 sounds…"
             value={query}
@@ -270,15 +245,16 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                 playUi("error", event)
               }
             }}
-            className="h-10 rounded-xl border-black/[0.07] bg-background pr-10 pl-10 shadow-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-black/[0.15] focus-visible:border-black/[0.25]"
+            className="pr-10 pl-10"
           />
           {query && (
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
-                  size="icon-sm"
+                  size="sm"
+                  variant="ghost"
                   aria-label="Clear search"
-                  className="absolute right-1.5 size-8 rounded-full text-muted-foreground transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.92] motion-reduce:transition-none motion-reduce:active:scale-100"
+                  className="absolute right-1.5"
                   onClick={(event) => {
                     playUi("deselect", event)
                     clear(category)
@@ -294,113 +270,99 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
 
         <fieldset className="sounds-filters w-full max-w-full min-w-0">
           <legend className="sr-only">Sound category</legend>
-          <div className="relative w-full min-w-0 overflow-clip rounded-full border border-black/[0.06] bg-[#EFEFEF] p-1">
-            <div
-              ref={railRef}
-              onScroll={syncFade}
-              className="sounds-filter-rail relative flex w-full min-w-0 flex-nowrap items-center gap-0.5 overflow-x-auto"
-            >
-              {indicator && (
-                <span
-                  aria-hidden="true"
-                  style={{
-                    transform: `translateX(${indicator.left}px)`,
-                    width: `${indicator.width}px`,
+          <ScrollableRail
+            ref={railRef}
+            fadeTone="soft"
+            onResize={handleRailResize}
+            className="w-full rounded-full border border-black/[0.06] bg-[#EFEFEF]"
+            railClassName="relative flex-nowrap items-center gap-0.5 p-1"
+          >
+            {indicator && (
+              <span
+                aria-hidden="true"
+                style={{
+                  transform: `translateX(${indicator.left}px)`,
+                  width: `${indicator.width}px`,
+                }}
+                className={cn(
+                  "pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-primary shadow-[0_1px_3px_rgba(0,0,0,0.14)]",
+                  indicator.animated &&
+                    "transition-[transform,width] duration-200 ease-[var(--motion-ease-out)] motion-reduce:transition-none",
+                )}
+              />
+            )}
+            {options.map(({ value, name, count }) => {
+              const active = category === value
+              const soundIconId = categorySoundIcons[value]
+              return (
+                <label
+                  key={value}
+                  ref={(node) => {
+                    labelRefs.current[value] = node
+                  }}
+                  onClick={(event) => {
+                    if (active && value !== "") {
+                      event.preventDefault()
+                      updateFilters(query, "")
+                      playUi("deselect", event)
+                    }
                   }}
                   className={cn(
-                    "pointer-events-none absolute top-0 bottom-0 left-0 rounded-full bg-primary shadow-[0_1px_3px_rgba(0,0,0,0.14)]",
-                    indicator.animated &&
-                      "transition-[transform,width] duration-200 ease-[var(--motion-ease-out)] motion-reduce:transition-none",
+                    "choice relative z-10 inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 whitespace-nowrap transition-[color,transform] duration-150 select-none active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
+                    active
+                      ? indicator
+                        ? "text-primary-foreground"
+                        : "bg-primary text-primary-foreground shadow-[0_1px_3px_rgba(0,0,0,0.14)]"
+                      : "text-secondary-text hover:text-foreground",
                   )}
-                />
-              )}
-              {options.map(({ value, name, count }) => {
-                const active = category === value
-                const soundIconId = categorySoundIcons[value]
-                return (
-                  <label
-                    key={value}
-                    ref={(node) => {
-                      labelRefs.current[value] = node
+                >
+                  <input
+                    className="sr-only"
+                    type="radio"
+                    name="category"
+                    value={value}
+                    checked={active}
+                    onChange={(event) => {
+                      if (value === category) return
+                      updateFilters(query, value)
+                      pulseCategory(value, event.currentTarget.parentElement)
+                      playUi(
+                        value === "" ? "deselect" : "select",
+                        event.currentTarget.parentElement,
+                      )
                     }}
-                    onClick={(event) => {
-                      if (active && value !== "") {
-                        event.preventDefault()
-                        updateFilters(query, "")
-                        playUi("deselect", event)
-                      }
-                    }}
+                  />
+                  {soundIconId ? (
+                    <SoundIcon
+                      id={soundIconId}
+                      playId={categoryPulse[value] ?? 0}
+                      className={cn(
+                        "size-4 shrink-0",
+                        active ? "text-primary-foreground" : "text-muted-foreground",
+                      )}
+                    />
+                  ) : (
+                    <Grid2X2
+                      className={cn(
+                        "size-3.5 shrink-0",
+                        active ? "text-primary-foreground" : "text-muted-foreground",
+                      )}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{name}</span>
+                  <span
                     className={cn(
-                      "choice relative z-10 inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 whitespace-nowrap transition-[color,transform] duration-150 select-none active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
-                      active
-                        ? indicator
-                          ? "text-primary-foreground"
-                          : "bg-primary text-primary-foreground shadow-[0_1px_3px_rgba(0,0,0,0.14)]"
-                        : "text-secondary-text hover:text-foreground",
+                      "tabular-nums",
+                      active ? "text-primary-foreground/75" : "text-muted-foreground",
                     )}
                   >
-                    <input
-                      className="sr-only"
-                      type="radio"
-                      name="category"
-                      value={value}
-                      checked={active}
-                      onChange={(event) => {
-                        if (value === category) return
-                        updateFilters(query, value)
-                        pulseCategory(value, event.currentTarget.parentElement)
-                        playUi(
-                          value === "" ? "deselect" : "select",
-                          event.currentTarget.parentElement,
-                        )
-                      }}
-                    />
-                    {soundIconId ? (
-                      <SoundIcon
-                        id={soundIconId}
-                        playId={categoryPulse[value] ?? 0}
-                        className={cn(
-                          "size-4 shrink-0",
-                          active ? "text-primary-foreground" : "text-muted-foreground",
-                        )}
-                      />
-                    ) : (
-                      <Grid2X2
-                        className={cn(
-                          "size-3.5 shrink-0",
-                          active ? "text-primary-foreground" : "text-muted-foreground",
-                        )}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span>{name}</span>
-                    <span
-                      className={cn(
-                        "tabular-nums",
-                        active ? "text-primary-foreground/75" : "text-muted-foreground",
-                      )}
-                    >
-                      {count}
-                    </span>
-                  </label>
-                )
-              })}
-            </div>
-            <div
-              className={cn(
-                "pointer-events-none absolute inset-y-1 left-1 z-20 w-8 rounded-l-full bg-gradient-to-r from-[#EFEFEF] via-[#EFEFEF]/85 to-transparent transition-opacity duration-200",
-                fade.left ? "opacity-100" : "opacity-0",
-              )}
-              aria-hidden="true"
-            />
-            <div
-              className={cn(
-                "pointer-events-none absolute inset-y-1 right-1 z-20 w-10 rounded-r-full bg-gradient-to-l from-[#EFEFEF] via-[#EFEFEF]/85 to-transparent transition-opacity duration-200",
-                fade.right ? "opacity-100" : "opacity-0",
-              )}
-              aria-hidden="true"
-            />
-          </div>
+                    {count}
+                  </span>
+                </label>
+              )
+            })}
+          </ScrollableRail>
         </fieldset>
 
         {hasActiveFilters && (
@@ -408,15 +370,16 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-muted-foreground">Active</span>
               {category !== "" && (
-                <button
-                  type="button"
+                <Chip
+                  variant="default"
+                  size="sm"
                   onClick={(event) => {
                     updateFilters(query, "")
                     pulseCategory("", labelRefs.current[""])
                     playUi("deselect", event)
                   }}
                   aria-label={`Clear ${category} category filter`}
-                  className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.08] bg-background px-2.5 py-0.5 text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.18] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                  className="text-foreground"
                 >
                   {activeCategoryIcon && (
                     <SoundIcon
@@ -427,39 +390,40 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                   )}
                   <span>{category}</span>
                   <X className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                </button>
+                </Chip>
               )}
               {trimmedQuery !== "" && (
-                <button
-                  type="button"
+                <Chip
+                  variant="default"
+                  size="sm"
                   onClick={(event) => {
                     playUi("deselect", event)
                     clear(category)
                   }}
                   aria-label={`Clear search query ${trimmedQuery}`}
-                  className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.08] bg-background px-2.5 py-0.5 text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.18] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                  className="text-foreground"
                 >
                   <span>“{trimmedQuery}”</span>
                   <X className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                </button>
+                </Chip>
               )}
             </div>
             {category !== "" && trimmedQuery !== "" && (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="xs"
                 onClick={(event) => {
                   playUi("deselect", event)
                   clear("")
                   pulseCategory("", labelRefs.current[""])
                 }}
-                className="cursor-pointer rounded-full px-2 py-0.5 text-muted-foreground transition-colors duration-150 hover:text-foreground"
               >
                 Clear all
-              </button>
+              </Button>
             )}
           </div>
         )}
-      </div>
+      </Surface>
 
       <strong className="sr-only" role="status">
         {matches.length} {matches.length === 1 ? "sound" : "sounds"}
@@ -486,13 +450,17 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
       </div>
 
       {matches.length === 0 && (
-        <div className="playground-reveal mt-5 rounded-2xl border border-black/[0.08] bg-[#FAFAFA] px-6 py-12 text-center">
+        <Surface
+          variant="subtle"
+          padding="none"
+          className="playground-reveal mt-5 px-6 py-12 text-center"
+        >
           <h2 className="text-foreground">No matching sounds</h2>
           <p className="mt-1 text-muted-foreground">Try a shorter name or clear your filters.</p>
           <Button
             variant="outline"
             size="sm"
-            className="mt-4 rounded-full border-black/[0.09] bg-background px-4 shadow-none transition-[background-color,transform] duration-150 hover:bg-[#F3F3F3] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+            className="mt-4"
             onClick={(event) => {
               playUi("deselect", event)
               clear("")
@@ -500,8 +468,8 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
           >
             Clear filters
           </Button>
-        </div>
+        </Surface>
       )}
-    </div>
+    </PageContainer>
   )
 }

@@ -4,18 +4,19 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { usePipiu } from "@pipiu/react"
 import {
-  ArrowRight,
-  ArrowUpRight,
   AudioLines,
   Button,
   Code2,
+  LinkArrow,
   Lock,
   MessageCircle,
+  PageContainer,
   cn,
 } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { dispatchDocsNavigate, resolveDocPageId } from "./docs/navigation"
 import { PipiuLogo } from "./pipiu-logo"
+import { ExternalLink } from "./sound-link"
 
 type FooterLink = {
   label: string
@@ -140,9 +141,7 @@ export function SiteFooter() {
 
   return (
     <footer className="home-footer mt-auto w-full">
-      <div
-        className={`mx-auto w-full ${isDocs ? "max-w-[960px]" : "max-w-[640px]"} px-5 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-16`}
-      >
+      <PageContainer size={isDocs ? "lg" : "md"} className="pt-16 pb-12 sm:pt-20 sm:pb-16">
         <div className="pt-4 sm:pt-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -158,21 +157,14 @@ export function SiteFooter() {
               <p className="mt-1.5 text-muted-foreground">Little sounds. Big feelings.</p>
             </div>
 
-            <Button
-              asChild
-              variant="secondary"
-              className="group min-h-10 rounded-full border border-black/[0.06] bg-[#F3F3F3] px-5 text-foreground shadow-none transition-[background-color,border-color,transform] duration-150 hover:border-black/[0.1] hover:bg-[#EAEAEA] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
-            >
+            <Button asChild variant="secondary" size="md" className="group px-5">
               <Link
                 href="/sounds/"
                 onNavigate={stop}
                 onClick={(event) => handleInternalLinkClick("/sounds/", event, "click")}
               >
                 Explore sounds
-                <ArrowRight
-                  className="size-3.5 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-                  aria-hidden="true"
-                />
+                <LinkArrow direction="right" tone="muted" />
               </Link>
             </Button>
           </div>
@@ -197,19 +189,13 @@ export function SiteFooter() {
                       if (item.external) {
                         return (
                           <li key={item.href}>
-                            <a
+                            <ExternalLink
                               href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(event) => playUi("click", event)}
-                              className="group inline-flex w-fit items-center gap-1 py-0.5 text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+                              variant="plain"
+                              className="py-0.5 active:scale-[0.98]"
                             >
                               {item.label}
-                              <ArrowUpRight
-                                className="size-3 opacity-60 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-                                aria-hidden="true"
-                              />
-                            </a>
+                            </ExternalLink>
                           </li>
                         )
                       }
@@ -263,20 +249,14 @@ export function SiteFooter() {
           <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted-foreground">
             <span>
               © 2026 Pipiu by{" "}
-              <a
-                href="https://www.madebyallen.fun/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(event) => playUi("click", event)}
-                className="text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-              >
+              <ExternalLink href="https://www.madebyallen.fun/" arrow={false}>
                 Allen Labrague
-              </a>
+              </ExternalLink>
             </span>
             <span>Made to be heard.</span>
           </div>
         </div>
-      </div>
+      </PageContainer>
     </footer>
   )
 }

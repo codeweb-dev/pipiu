@@ -1,3 +1,4 @@
+import { PageContainer } from "@pipiu/ui"
 import { catalog } from "pipiu"
 import { HomeAiIntegration } from "../components/home-ai-integration"
 import { HomeDeveloper } from "../components/home-developer"
@@ -26,7 +27,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={buildFaqJsonLd(homeFaqItems)} />
-      <div className="home-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
+      <PageContainer className="home-page">
         <Sampler sounds={catalog} />
         <HomeFeatures />
         <HomeExperience />
@@ -36,7 +37,7 @@ export default function Home() {
         <HomeSponsors sponsors={sponsors} />
         <HomeFaq items={homeFaqItems} />
         <HomeFeedback />
-      </div>
+      </PageContainer>
     </>
   )
 }

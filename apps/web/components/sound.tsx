@@ -4,12 +4,12 @@ import Link from "next/link"
 import { useState, type CSSProperties, type MouseEvent, type PointerEventHandler } from "react"
 import {
   Button,
+  IconButton,
   Play,
   SlidersHorizontal,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-  buttonVariants,
   cn,
 } from "@pipiu/ui"
 import type { Preview } from "@pipiu/react"
@@ -22,6 +22,77 @@ import { SoundIcon } from "./sound-icons"
 import { WavDownload } from "./wav-download"
 
 export { SoundIcon } from "./sound-icons"
+
+const soundTileSizeClasses = {
+  sm: "size-10",
+  md: "size-11",
+  lg: "size-12",
+} as const
+
+export function SoundTileButton({
+  soundId,
+  label,
+  playId = 0,
+  duration,
+  size = "sm",
+  tooltip,
+  disabled,
+  dataState,
+  describedBy,
+  className,
+  iconClassName,
+  onClick,
+  onPointerEnter,
+}: {
+  soundId: SoundId
+  label: string
+  playId?: number
+  duration?: number
+  size?: keyof typeof soundTileSizeClasses
+  tooltip?: string
+  disabled?: boolean
+  dataState?: string
+  describedBy?: string
+  className?: string
+  iconClassName?: string
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void
+  onPointerEnter?: PointerEventHandler<HTMLButtonElement>
+}) {
+  const button = (
+    <button
+      type="button"
+      disabled={disabled}
+      aria-label={label}
+      aria-describedby={describedBy}
+      data-state={dataState}
+      onPointerEnter={onPointerEnter}
+      onClick={onClick}
+      className={cn(
+        "home-tile-icon-btn relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/[0.08] bg-[#FAFAFA] text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] transition-[border-color,box-shadow,transform] duration-150 hover:border-black/[0.16] hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
+        soundTileSizeClasses[size],
+        className,
+      )}
+    >
+      <span className="home-tile-icon inline-flex items-center justify-center">
+        <SoundIcon
+          id={soundId}
+          playId={playId}
+          duration={duration}
+          className={cn(size === "sm" && "size-5", iconClassName)}
+        />
+      </span>
+    </button>
+  )
+
+  if (!tooltip) return button
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{button}</TooltipTrigger>
+      <TooltipContent sideOffset={6}>{tooltip}</TooltipContent>
+    </Tooltip>
+  )
+}
 
 export function Duration({ sound }: { sound: Preset }) {
   return (
@@ -139,9 +210,9 @@ export function PlayButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
-          className="play group/play relative size-10 shrink-0 rounded-full p-0 transition-transform duration-150 hover:scale-[1.04] active:scale-[0.94] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+          className="play group/play relative hover:scale-[1.04] active:scale-[0.94] motion-reduce:hover:scale-100"
           variant="default"
-          size="icon"
+          size="icon-lg"
           aria-label={label}
           aria-describedby={describedBy}
           data-playing={isPlaying ? "true" : undefined}
@@ -179,27 +250,18 @@ export function SoundStageButton({
 }) {
   const label = playLabel(sound.name, preview)
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          disabled={disabled}
-          aria-label={label}
-          onPointerEnter={onPointerEnter}
-          onClick={onPlay}
-          className="studio-stage-icon inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/[0.08] bg-[#FAFAFA] text-foreground transition-[border-color,box-shadow,transform] duration-150 hover:border-black/[0.16] hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100"
-        >
-          <span className="home-tile-icon inline-flex items-center justify-center">
-            <SoundIcon
-              id={sound.id}
-              playId={playId}
-              duration={duration ?? sound.defaults.duration}
-            />
-          </span>
-        </button>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
+    <SoundTileButton
+      soundId={sound.id}
+      label={label}
+      tooltip={label}
+      playId={playId}
+      duration={duration ?? sound.defaults.duration}
+      size="lg"
+      disabled={disabled}
+      className="studio-stage-icon"
+      onPointerEnter={onPointerEnter}
+      onClick={onPlay}
+    />
   )
 }
 
@@ -234,7 +296,7 @@ export function SoundCard({
 
   return (
     <article
-      className={cn("card sounds-item group cursor-pointer")}
+      className="card sounds-item group cursor-pointer"
       id={sound.id}
       data-state={preview?.state}
       aria-labelledby={title}
@@ -243,25 +305,19 @@ export function SoundCard({
         handlePlay(event)
       }}
     >
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="secondary"
-            size="icon"
-            className="play sounds-tile relative size-11 shrink-0 rounded-xl border border-black/[0.08] bg-[#FAFAFA] p-0 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] transition-[border-color,box-shadow,transform] duration-150 hover:border-black/[0.16] hover:bg-[#FAFAFA] hover:text-foreground hover:shadow-[0_2px_6px_rgba(0,0,0,0.04)] active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
-            aria-label={label}
-            aria-describedby={output}
-            data-state={preview?.state}
-            onPointerEnter={onIconHover}
-            onClick={(event) => handlePlay(event)}
-          >
-            <span className="home-tile-icon inline-flex items-center justify-center">
-              <SoundIcon id={sound.id} playId={playCount} duration={sound.defaults.duration} />
-            </span>
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent sideOffset={6}>{label}</TooltipContent>
-      </Tooltip>
+      <SoundTileButton
+        soundId={sound.id}
+        label={label}
+        tooltip={label}
+        playId={playCount}
+        duration={sound.defaults.duration}
+        size="md"
+        describedBy={output}
+        dataState={preview?.state}
+        className="play sounds-tile"
+        onPointerEnter={onIconHover}
+        onClick={(event) => handlePlay(event)}
+      />
 
       <div className="sounds-identity min-w-0">
         <div className="flex min-w-0 items-center gap-2">
@@ -301,20 +357,20 @@ export function SoundCard({
         <div className="actions">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Link
-                className={cn(
-                  buttonVariants({ variant: "ghost", size: "icon-sm" }),
-                  "group/edit edit rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100",
-                )}
-                href={playgroundHref(sound.id)}
+              <IconButton
+                asChild
+                size="sm"
+                variant="ghost"
                 aria-label={`Customize ${sound.name}`}
-                onClick={(event) => playUi("tap", event)}
+                className="group/edit edit"
               >
-                <SlidersHorizontal
-                  className="size-4 transition-transform duration-150 group-hover/edit:scale-105 motion-reduce:transition-none motion-reduce:group-hover/edit:scale-100"
-                  aria-hidden="true"
-                />
-              </Link>
+                <Link href={playgroundHref(sound.id)} onClick={(event) => playUi("tap", event)}>
+                  <SlidersHorizontal
+                    className="size-4 transition-transform duration-150 group-hover/edit:scale-105 motion-reduce:transition-none motion-reduce:group-hover/edit:scale-100"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </IconButton>
             </TooltipTrigger>
             <TooltipContent>Customize in Playground</TooltipContent>
           </Tooltip>

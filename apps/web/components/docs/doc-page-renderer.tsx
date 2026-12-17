@@ -3,9 +3,8 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 import {
-  ArrowRight,
-  ArrowUpRight,
   InfoTooltip,
+  LinkArrow,
   Table,
   TableBody,
   TableCaption,
@@ -13,11 +12,11 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  textLinkVariants,
   cn,
 } from "@pipiu/ui"
 import type { Preset } from "pipiu"
 import { useUiSound } from "../../hooks/use-ui-sound"
-import { useAiIntegrationPrompt } from "../../lib/ai-integration"
 import type {
   DocBlock,
   DocDemoId,
@@ -28,8 +27,8 @@ import type {
 } from "../../lib/docs-content"
 import type { DocPageId } from "../../lib/docs-navigation"
 import { AGENTS_GUIDE_PATH } from "../../lib/site"
-import { SiteCopy } from "../site-copy"
-import { SoundLink } from "../sound-link"
+import { AiPromptCard } from "../ai-prompt-card"
+import { ExternalLink, SoundLink } from "../sound-link"
 import { DocCodeCard, DocCodeTabs } from "./code-card"
 import {
   CustomizationDemo,
@@ -90,7 +89,7 @@ function renderInline(
         key={key}
         type="button"
         onClick={(event) => onNavigate(docId, event, "tap")}
-        className="cursor-pointer text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+        className={cn(textLinkVariants({ variant: "default" }), "inline cursor-pointer")}
       >
         {node.label}
       </button>
@@ -98,16 +97,9 @@ function renderInline(
   }
   if (node.external) {
     return (
-      <a
-        key={key}
-        href={node.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={(event) => playUi("click", event)}
-        className="text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-      >
+      <ExternalLink key={key} href={node.href} arrow={false} className="inline">
         {node.label}
-      </a>
+      </ExternalLink>
     )
   }
   return (
@@ -115,7 +107,7 @@ function renderInline(
       key={key}
       href={node.href}
       onClick={(event) => playUi("tap", event)}
-      className="text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+      className={cn(textLinkVariants({ variant: "default" }), "inline")}
     >
       {node.label}
     </Link>
@@ -141,22 +133,13 @@ function renderLinkItems(
       {items.map((item) => {
         const arrow =
           item.arrow === "right" ? (
-            <ArrowRight
-              className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-              aria-hidden="true"
-            />
+            <LinkArrow direction="right" />
           ) : item.arrow === "up-right" ? (
-            <ArrowUpRight
-              className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-              aria-hidden="true"
-            />
+            <LinkArrow direction="up-right" />
           ) : null
 
-        const baseClass = item.emphasized
-          ? "group inline-flex w-fit items-center gap-1.5 font-medium text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-          : item.useSoundLink || item.arrow
-            ? "group inline-flex w-fit items-center gap-1.5 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-            : "inline-flex w-fit items-center gap-1.5 text-muted-foreground underline decoration-black/15 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+        const variant = item.emphasized || item.useSoundLink || item.arrow ? "default" : "muted"
+        const baseClass = textLinkVariants({ variant })
 
         if (item.docId) {
           const docId = item.docId
@@ -175,17 +158,15 @@ function renderLinkItems(
 
         if (item.external) {
           return (
-            <a
+            <ExternalLink
               key={item.href}
               href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event) => playUi("click", event)}
-              className={baseClass}
+              variant={variant}
+              arrow={item.arrow === "up-right"}
             >
               {item.label}
-              {arrow}
-            </a>
+              {item.arrow === "right" && <LinkArrow direction="right" />}
+            </ExternalLink>
           )
         }
 
@@ -205,9 +186,14 @@ function renderLinkItems(
 
         if (item.useSoundLink) {
           return (
-            <SoundLink key={item.href} cue="tap" href={item.href} className={baseClass}>
+            <SoundLink
+              key={item.href}
+              cue="tap"
+              href={item.href}
+              variant={variant}
+              arrow={item.arrow === "right" ? "right" : "none"}
+            >
               {item.label}
-              {arrow}
             </SoundLink>
           )
         }
@@ -224,30 +210,6 @@ function renderLinkItems(
           </Link>
         )
       })}
-    </div>
-  )
-}
-
-function AiPromptCard() {
-  const { prompt } = useAiIntegrationPrompt()
-  return (
-    <div className="overflow-hidden rounded-2xl border border-black/[0.07] bg-[#FAFAFA]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-background px-4 py-2.5">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="font-code text-code text-muted-foreground">agents.md</span>
-          <InfoTooltip
-            label="About agents.md"
-            content="Instructions that help AI coding agents integrate Pipiu into your project."
-            align="start"
-          />
-        </span>
-        <SiteCopy text={prompt} label="Copy prompt" />
-      </div>
-      <div className="px-4 py-3.5">
-        <p className="m-0 break-words font-code text-code leading-6 text-foreground select-all">
-          {prompt}
-        </p>
-      </div>
     </div>
   )
 }

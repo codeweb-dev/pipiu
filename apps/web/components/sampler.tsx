@@ -6,14 +6,20 @@ import { usePipiu } from "@pipiu/react"
 import {
   ArrowLeft,
   ArrowRight,
+  Badge,
   Button,
   Code2,
   IconButton,
   InfoTooltip,
+  LinkArrow,
   Popover,
   PopoverContent,
   PopoverTrigger,
+  SegmentedControl,
+  SegmentedControlItem,
   SlidersHorizontal,
+  Surface,
+  TextLink,
   Tooltip,
   TooltipContent,
   TooltipProvider,
@@ -23,6 +29,7 @@ import {
 import type { Preset, SoundId, SpatialOptions } from "pipiu"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { loadSoundBuffer } from "../lib/offline"
+import { AGENTS_GUIDE_PATH } from "../lib/site"
 import { playCode, playgroundHref } from "../lib/sounds"
 import {
   WEBSITE_DEFAULT_VOLUME,
@@ -32,7 +39,6 @@ import {
   type SpatialSource,
 } from "../lib/spatial"
 import waveforms from "../lib/waveforms.json"
-import { AGENTS_GUIDE_PATH } from "../lib/site"
 import { AgentsCopyButton } from "./agents-copy-button"
 import { SiteCopy } from "./site-copy"
 import { PlayButton, SoundIcon, SoundStageButton, Waveform, playLabel, playbackText } from "./sound"
@@ -188,12 +194,14 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
               <span>24 procedural UI cues</span>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button
-                    type="button"
+                  <IconButton
+                    size="2xs"
+                    variant="subtle"
+                    shape="compact"
                     aria-label="Play a random sound cue"
                     onPointerEnter={onIconHover}
                     onClick={auditionRandom}
-                    className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md border border-black/[0.08] bg-[#F5F5F5] text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.16] hover:bg-[#EFEFEF] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
+                    className="bg-[#F5F5F5] hover:bg-[#EFEFEF]"
                   >
                     <SoundIcon
                       id={selected.id}
@@ -201,7 +209,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                       duration={selected.defaults.duration}
                       className="size-4"
                     />
-                  </button>
+                  </IconButton>
                 </TooltipTrigger>
                 <TooltipContent sideOffset={6}>Play a random procedural UI sound</TooltipContent>
               </Tooltip>
@@ -213,12 +221,13 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
               <span className="text-foreground">native spatial audio</span>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button
-                    type="button"
+                  <Button
+                    variant="subtle"
+                    size="xs"
                     aria-label="Hear native spatial audio pan"
                     onPointerEnter={onIconHover}
                     onClick={auditionIntroSpatial}
-                    className="inline-flex h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/[0.08] bg-[#F5F5F5] px-2 text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-black/[0.16] hover:bg-[#EFEFEF] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
+                    className="h-6 min-h-0 min-w-6 bg-[#F5F5F5] px-2 py-0 hover:bg-[#EFEFEF]"
                   >
                     <span
                       key={introSpatialStep}
@@ -244,7 +253,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                         )}
                       />
                     </span>
-                  </button>
+                  </Button>
                 </TooltipTrigger>
                 <TooltipContent sideOffset={6}>
                   Hear native spatial audio pan left, center, and right
@@ -259,36 +268,37 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           <SoundLink
             cue="tap"
             href={playgroundHref(selected.id)}
-            className="font-medium text-foreground underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-foreground"
+            variant="default"
+            className="inline decoration-black/25"
           >
             Playground
           </SoundLink>
           , try{" "}
-          <a
+          <TextLink
             href="#home-experience-heading"
             onClick={(event) => playUi("tap", event)}
-            className="font-medium text-foreground underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-foreground"
+            className="inline decoration-black/25"
           >
             live controls
-          </a>
+          </TextLink>
           , export{" "}
-          <a
+          <TextLink
             href="#home-developer-heading"
             onClick={(event) => playUi("tap", event)}
-            className="font-medium text-foreground underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-foreground"
+            className="inline decoration-black/25"
           >
             code &amp; WAV
-          </a>
+          </TextLink>
           , or add with{" "}
           <span className="whitespace-nowrap">
             <span className="inline-flex items-center gap-1.5">
-              <a
+              <TextLink
                 href={AGENTS_GUIDE_PATH}
                 onClick={(event) => playUi("tap", event)}
-                className="font-medium text-foreground underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-foreground"
+                className="inline decoration-black/25"
               >
                 agents.md
-              </a>
+              </TextLink>
               <AgentsCopyButton />
             </span>
             .
@@ -297,9 +307,11 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
       </section>
 
       <section className="home-studio mt-8" aria-label="Interactive sound sampler">
-        <div
+        <Surface
+          variant="subtle"
+          padding="none"
           data-state={selectedPreview?.state}
-          className="overflow-hidden rounded-2xl border border-black/[0.08] bg-[#FAFAFA] transition-[border-color,box-shadow] duration-200 data-[state=playing]:border-black/[0.2] data-[state=playing]:shadow-[0_3px_14px_rgba(0,0,0,0.05)]"
+          className="overflow-hidden transition-[border-color,box-shadow] duration-200 data-[state=playing]:border-black/[0.2] data-[state=playing]:shadow-[0_3px_14px_rgba(0,0,0,0.05)]"
         >
           <div className="bg-background p-4 sm:p-5">
             <div className="flex items-start justify-between gap-3">
@@ -324,12 +336,12 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
 
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <span className="duration inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3 py-1 text-secondary-text tabular-nums">
+                  <Badge variant="subtle" size="lg" className="duration text-secondary-text">
                     {pitch !== 1 && (
                       <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
                     )}
                     {selected.defaults.duration} ms
-                  </span>
+                  </Badge>
                 </TooltipTrigger>
                 <TooltipContent>
                   {pitch !== 1
@@ -374,9 +386,8 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <IconButton
-                      size="icon-sm"
+                      size="md"
                       variant="ghost"
-                      className="size-9 rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
                       aria-label="Previous sound"
                       onClick={(event) => stepSound(-1, event)}
                     >
@@ -388,9 +399,8 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <IconButton
-                      size="icon-sm"
+                      size="md"
                       variant="ghost"
-                      className="size-9 rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
                       aria-label="Next sound"
                       onClick={(event) => stepSound(1, event)}
                     >
@@ -404,33 +414,22 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5">
-                <div
-                  className="inline-flex items-center rounded-full border border-black/[0.07] bg-[#FAFAFA] p-0.5"
-                  role="group"
-                  aria-label="Pitch preview"
-                >
-                  {pitchOptions.map((option) => {
-                    const active = pitch === option.value
-                    return (
-                      <button
-                        key={option.value}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={(event) =>
-                          audition(selected, { pitch: option.value, source: event })
-                        }
-                        className={cn(
-                          "min-h-8 cursor-pointer rounded-full px-3 tabular-nums transition-[color,background-color,box-shadow,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
-                          active
-                            ? "bg-background font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
-                            : "text-muted-foreground hover:text-foreground",
-                        )}
-                      >
-                        {option.label}
-                      </button>
-                    )
-                  })}
-                </div>
+                <SegmentedControl variant="subtle" size="sm" aria-label="Pitch preview">
+                  {pitchOptions.map((option) => (
+                    <SegmentedControlItem
+                      key={option.value}
+                      variant="elevated"
+                      size="sm"
+                      active={pitch === option.value}
+                      className="tabular-nums"
+                      onClick={(event) =>
+                        audition(selected, { pitch: option.value, source: event })
+                      }
+                    >
+                      {option.label}
+                    </SegmentedControlItem>
+                  ))}
+                </SegmentedControl>
                 <InfoTooltip
                   label="About pitch"
                   content="Changes how high or low the sound feels."
@@ -445,31 +444,34 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                 }}
               >
                 <PopoverTrigger asChild>
-                  <button
+                  <Button
                     ref={codeTriggerRef}
-                    type="button"
+                    variant="subtle"
+                    size="sm"
                     aria-label={`Code snippet for ${selected.name}`}
-                    className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-1 text-muted-foreground transition-[color,background-color,border-color,transform] duration-150 hover:border-black/[0.13] hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                    className="text-muted-foreground hover:text-foreground"
                   >
                     <Code2 className="size-3.5" aria-hidden="true" />
                     Code
-                  </button>
+                  </Button>
                 </PopoverTrigger>
                 <PopoverContent align="end" sideOffset={8} className="w-80 p-3">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="font-semibold text-foreground">{selected.name}</span>
                     <div className="flex items-center gap-1">
-                      <Link
-                        href={playgroundHref(selected.id)}
-                        onClick={(event) => {
-                          setCodeOpen(false)
-                          playUi("tap", event)
-                        }}
-                        className="inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 py-1 text-muted-foreground no-underline transition-colors hover:bg-[#F3F3F3] hover:text-foreground"
-                      >
-                        <SlidersHorizontal className="size-3.5" aria-hidden="true" />
-                        Customize
-                      </Link>
+                      <Button asChild variant="ghost" size="xs">
+                        <Link
+                          href={playgroundHref(selected.id)}
+                          onClick={(event) => {
+                            setCodeOpen(false)
+                            playUi("tap", event)
+                          }}
+                          className="no-underline"
+                        >
+                          <SlidersHorizontal className="size-3.5" aria-hidden="true" />
+                          Customize
+                        </Link>
+                      </Button>
                       <SiteCopy iconOnly label={`Copy ${selected.name} code`} text={snippet} />
                     </div>
                   </div>
@@ -502,10 +504,11 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     <Tooltip key={sound.id}>
                       <TooltipTrigger asChild>
                         <Button
-                          variant="secondary"
-                          size="icon"
+                          variant="outline"
+                          size="icon-md"
+                          shape="square"
                           className={cn(
-                            "studio-pad relative aspect-square h-auto w-full rounded-lg border border-black/[0.06] bg-background p-0 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.15] hover:bg-background hover:text-foreground hover:shadow-[0_2px_5px_rgba(0,0,0,0.04)]",
+                            "studio-pad relative aspect-square h-auto w-full border-black/[0.06] bg-background hover:border-black/[0.15] hover:bg-background hover:shadow-[0_2px_5px_rgba(0,0,0,0.04)]",
                             isSelected && "border-black/[0.28] shadow-[0_1px_3px_rgba(0,0,0,0.06)]",
                           )}
                           aria-label={playLabel(sound.name, current)}
@@ -536,7 +539,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
               </div>
             </TooltipProvider>
           </div>
-        </div>
+        </Surface>
 
         <div
           className="mt-3 flex min-h-7 flex-wrap items-center justify-between gap-3 text-muted-foreground"
@@ -546,13 +549,9 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           {isMutedState ? (
             <>
               <span>Sound is off.</span>
-              <button
-                type="button"
-                onClick={turnSoundOn}
-                className="cursor-pointer font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-              >
+              <Button variant="link" size="xs" onClick={turnSoundOn} className="min-h-0 px-0 py-0">
                 Turn sound on
-              </button>
+              </Button>
             </>
           ) : isErrorState ? (
             <span>{playbackText(selectedPreview, configuration.volume)}</span>
@@ -603,24 +602,13 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
       </section>
 
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        <Button
-          asChild
-          variant="default"
-          className="group min-h-10 rounded-full px-5 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
-        >
+        <Button asChild variant="default" size="md" className="group px-5">
           <Link href="/sounds/" onClick={(event) => playUi("click", event)}>
             Explore sounds
-            <ArrowRight
-              className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-              aria-hidden="true"
-            />
+            <LinkArrow direction="right" tone="on-primary" />
           </Link>
         </Button>
-        <Button
-          asChild
-          variant="outline"
-          className="min-h-10 rounded-full border-black/[0.09] bg-background px-5 text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-black/[0.15] hover:bg-muted/80"
-        >
+        <Button asChild variant="outline" size="md" className="px-5">
           <Link href={playgroundHref(selected.id)} onClick={(event) => playUi("click", event)}>
             <SlidersHorizontal className="size-3.5 text-muted-foreground" aria-hidden="true" />
             Playground

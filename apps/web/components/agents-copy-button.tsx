@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Check, Copy, Tooltip, TooltipContent, TooltipTrigger, cn } from "@pipiu/ui"
+import { Check, Copy, IconButton, Tooltip, TooltipContent, TooltipTrigger, cn } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { copyTextToClipboard, useAiIntegrationPrompt } from "../lib/ai-integration"
 import { buildAiIntegrationPrompt } from "../lib/site"
@@ -39,9 +39,11 @@ export function AgentsCopyButton() {
     <>
       <Tooltip>
         <TooltipTrigger asChild>
-          <button
+          <IconButton
             ref={buttonRef}
-            type="button"
+            size="2xs"
+            variant="subtle"
+            shape="compact"
             onClick={() => void handleCopy()}
             onPointerEnter={onIconHover}
             data-copied={isCopied || undefined}
@@ -51,10 +53,8 @@ export function AgentsCopyButton() {
                 : "Copy AI integration prompt for agents.md"
             }
             className={cn(
-              "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md border align-middle transition-[border-color,background-color,transform] duration-150 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100",
-              isCopied
-                ? "border-black/[0.18] bg-[#EAEAEA] text-foreground"
-                : "border-black/[0.08] bg-[#F5F5F5] text-foreground hover:border-black/[0.16] hover:bg-[#EFEFEF]",
+              "align-middle bg-[#F5F5F5] hover:bg-[#EFEFEF]",
+              isCopied && "border-black/[0.18] bg-[#EAEAEA]",
             )}
           >
             <span key={isCopied ? "copied" : "copy"} className="icon-swap inline-flex">
@@ -64,7 +64,7 @@ export function AgentsCopyButton() {
                 <Copy className="size-3.5 text-foreground" aria-hidden="true" />
               )}
             </span>
-          </button>
+          </IconButton>
         </TooltipTrigger>
         <TooltipContent sideOffset={6}>
           {isCopied ? "Prompt copied" : isError ? "Clipboard unavailable" : "Copy agents.md prompt"}

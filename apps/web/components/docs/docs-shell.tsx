@@ -9,6 +9,8 @@ import {
   Code2,
   FolderOpen,
   List,
+  PageContainer,
+  Surface,
   Zap,
   cn,
 } from "@pipiu/ui"
@@ -134,7 +136,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
     currentIndex < flatDocItems.length - 1 ? flatDocItems[currentIndex + 1] : undefined
 
   return (
-    <div className="docs-page mx-auto w-full max-w-[960px] px-5 sm:px-6">
+    <PageContainer size="lg" className="docs-page">
       <div className="docs-layout">
         <aside className="docs-sidebar sticky top-8 hidden md:block">
           <nav aria-label="Documentation" className="grid gap-5 pr-4">
@@ -191,7 +193,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                 setMobileOpen(next)
                 playUi(next ? "open" : "close", event)
               }}
-              className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-[#FAFAFA] px-4 py-2.5 text-left text-foreground"
+              className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-[#FAFAFA] px-4 py-2.5 text-left text-foreground transition-colors hover:border-black/[0.15]"
             >
               <span className="flex min-w-0 items-center gap-2 truncate">
                 <ActiveGroupIcon
@@ -213,51 +215,55 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
             </button>
 
             {mobileOpen && (
-              <nav
-                id="docs-mobile-nav"
-                aria-label="Documentation sections"
-                className="mt-2 grid gap-4 rounded-xl border border-black/[0.08] bg-background p-4"
+              <Surface
+                asChild
+                variant="default"
+                padding="none"
+                radius="xl"
+                className="mt-2 grid gap-4 border-black/[0.08] p-4"
               >
-                {docGroups.map((group) => {
-                  const GroupIcon = docGroupIcons[group.id] ?? FolderOpen
-                  return (
-                    <div key={group.id} className="grid gap-1">
-                      <div className="flex items-center gap-2 px-2 font-semibold text-foreground">
-                        <GroupIcon
-                          className="size-4 shrink-0 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                        <span>{group.label}</span>
+                <nav id="docs-mobile-nav" aria-label="Documentation sections">
+                  {docGroups.map((group) => {
+                    const GroupIcon = docGroupIcons[group.id] ?? FolderOpen
+                    return (
+                      <div key={group.id} className="grid gap-1">
+                        <div className="flex items-center gap-2 px-2 font-semibold text-foreground">
+                          <GroupIcon
+                            className="size-4 shrink-0 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                          <span>{group.label}</span>
+                        </div>
+                        <ul className="grid gap-0.5 pl-6">
+                          {group.items.map((item) => {
+                            const isCurrent = item.id === activeId
+                            return (
+                              <li key={item.id}>
+                                <a
+                                  href={`#${item.id}`}
+                                  aria-current={isCurrent ? "page" : undefined}
+                                  onClick={(event) => {
+                                    event.preventDefault()
+                                    selectPage(item.id, event)
+                                  }}
+                                  className={cn(
+                                    "flex min-h-9 items-center rounded-lg px-2 py-1.5 no-underline",
+                                    isCurrent
+                                      ? "bg-[#F3F3F3] font-semibold text-foreground"
+                                      : "text-muted-foreground hover:text-foreground",
+                                  )}
+                                >
+                                  {item.label}
+                                </a>
+                              </li>
+                            )
+                          })}
+                        </ul>
                       </div>
-                      <ul className="grid gap-0.5 pl-6">
-                        {group.items.map((item) => {
-                          const isCurrent = item.id === activeId
-                          return (
-                            <li key={item.id}>
-                              <a
-                                href={`#${item.id}`}
-                                aria-current={isCurrent ? "page" : undefined}
-                                onClick={(event) => {
-                                  event.preventDefault()
-                                  selectPage(item.id, event)
-                                }}
-                                className={cn(
-                                  "flex min-h-9 items-center rounded-lg px-2 py-1.5 no-underline",
-                                  isCurrent
-                                    ? "bg-[#F3F3F3] font-semibold text-foreground"
-                                    : "text-muted-foreground hover:text-foreground",
-                                )}
-                              >
-                                {item.label}
-                              </a>
-                            </li>
-                          )
-                        })}
-                      </ul>
-                    </div>
-                  )
-                })}
-              </nav>
+                    )
+                  })}
+                </nav>
+              </Surface>
             )}
           </div>
 
@@ -286,39 +292,53 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
 
             <nav aria-label="Documentation pagination" className="mt-12 grid gap-3 sm:grid-cols-2">
               {prevItem ? (
-                <a
-                  href={`#${prevItem.id}`}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    selectPage(prevItem.id, event, "back")
-                  }}
-                  className="group flex min-h-14 flex-col justify-center rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-4 py-3 no-underline transition-[border-color,background-color] duration-150 hover:border-black/[0.16] hover:bg-background"
+                <Surface
+                  asChild
+                  variant="subtle"
+                  padding="bar"
+                  radius="xl"
+                  className="group flex min-h-14 flex-col justify-center no-underline transition-[border-color,background-color] duration-150 hover:border-black/[0.16] hover:bg-background"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                    <ArrowLeft className="size-3.5" aria-hidden="true" />
-                    Previous
-                  </span>
-                  <span className="mt-0.5 font-semibold text-foreground">{prevItem.label}</span>
-                </a>
+                  <a
+                    href={`#${prevItem.id}`}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      selectPage(prevItem.id, event, "back")
+                    }}
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                      <ArrowLeft className="size-3.5" aria-hidden="true" />
+                      Previous
+                    </span>
+                    <span className="mt-0.5 font-semibold text-foreground">{prevItem.label}</span>
+                  </a>
+                </Surface>
               ) : (
                 <div aria-hidden="true" />
               )}
 
               {nextItem && (
-                <a
-                  href={`#${nextItem.id}`}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    selectPage(nextItem.id, event, "tap")
-                  }}
-                  className="group flex min-h-14 flex-col items-end justify-center rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-4 py-3 text-right no-underline transition-[border-color,background-color] duration-150 hover:border-black/[0.16] hover:bg-background"
+                <Surface
+                  asChild
+                  variant="subtle"
+                  padding="bar"
+                  radius="xl"
+                  className="group flex min-h-14 flex-col items-end justify-center text-right no-underline transition-[border-color,background-color] duration-150 hover:border-black/[0.16] hover:bg-background"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                    Next
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </span>
-                  <span className="mt-0.5 font-semibold text-foreground">{nextItem.label}</span>
-                </a>
+                  <a
+                    href={`#${nextItem.id}`}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      selectPage(nextItem.id, event, "tap")
+                    }}
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                      Next
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </span>
+                    <span className="mt-0.5 font-semibold text-foreground">{nextItem.label}</span>
+                  </a>
+                </Surface>
               )}
             </nav>
 
@@ -326,6 +346,6 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
           </article>
         </div>
       </div>
-    </div>
+    </PageContainer>
   )
 }

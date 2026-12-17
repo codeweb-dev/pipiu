@@ -4,11 +4,15 @@ import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEven
 import { usePipiu } from "@pipiu/react"
 import {
   Button,
+  Chip,
   InfoTooltip,
   Pause,
   Play,
   RotateCcw,
-  Slider,
+  SegmentedControl,
+  SegmentedControlItem,
+  SliderField,
+  Surface,
   Switch,
   Tooltip,
   TooltipContent,
@@ -34,13 +38,13 @@ function DemoShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="rounded-2xl border border-black/[0.08] bg-[#FAFAFA] p-4 sm:p-5">
+    <Surface variant="subtle" padding="md">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold text-foreground">{title}</span>
         {meta && <span className="text-muted-foreground">{meta}</span>}
       </div>
       {children}
-    </div>
+    </Surface>
   )
 }
 
@@ -69,13 +73,15 @@ export function IntroQuickDemo({ sounds }: { sounds: readonly Preset[] }) {
         {featured.map((sound) => {
           const isPlaying = preview?.id === sound.id && preview.state === "playing"
           return (
-            <button
+            <Button
               key={sound.id}
-              type="button"
+              variant="outline"
+              size="lg"
+              shape="rounded"
               onPointerEnter={onIconHover}
               onClick={(event) => trigger(sound, event)}
               className={cn(
-                "flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-black/[0.07] bg-background px-3 py-2.5 text-left transition-[border-color,box-shadow,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
+                "justify-start px-3 py-2.5 text-left shadow-none hover:bg-background",
                 isPlaying && "border-black/[0.28] shadow-[0_1px_3px_rgba(0,0,0,0.06)]",
               )}
             >
@@ -86,7 +92,7 @@ export function IntroQuickDemo({ sounds }: { sounds: readonly Preset[] }) {
                 className="size-5 shrink-0 text-foreground"
               />
               <span className="truncate font-medium text-foreground">{sound.name}</span>
-            </button>
+            </Button>
           )
         })}
       </div>
@@ -128,17 +134,12 @@ export function QuickStartDemo() {
         {quickSounds.map((id) => {
           const active = soundId === id
           return (
-            <button
+            <Chip
               key={id}
-              type="button"
-              aria-pressed={active}
+              variant="surface"
+              size="lg"
+              active={active}
               onClick={(event) => audition(id, pitch, event)}
-              className={cn(
-                "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 transition-[border-color,background-color,transform] duration-150 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
-                active
-                  ? "border-black/[0.25] bg-background font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-                  : "border-black/[0.07] bg-background text-muted-foreground hover:border-black/[0.14] hover:text-foreground",
-              )}
             >
               <SoundIcon
                 id={id}
@@ -146,57 +147,46 @@ export function QuickStartDemo() {
                 className="size-4 shrink-0 text-foreground"
               />
               <span className="font-code text-code">{id}</span>
-            </button>
+            </Chip>
           )
         })}
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <div
-          className="inline-flex items-center rounded-full border border-black/[0.07] bg-background p-0.5"
-          role="group"
-          aria-label="Quick start pitch"
-        >
-          {pitches.map((value) => {
-            const active = pitch === value
-            return (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={active}
-                onClick={(event) => audition(soundId, value, event)}
-                className={cn(
-                  "min-h-8 cursor-pointer rounded-full px-3 tabular-nums transition-colors",
-                  active
-                    ? "bg-[#F3F3F3] font-semibold text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {value}×
-              </button>
-            )
-          })}
-        </div>
+        <SegmentedControl variant="surface" size="sm" aria-label="Quick start pitch">
+          {pitches.map((value) => (
+            <SegmentedControlItem
+              key={value}
+              variant="soft"
+              size="sm"
+              active={pitch === value}
+              className="tabular-nums"
+              onClick={(event) => audition(soundId, value, event)}
+            >
+              {value}×
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
 
-        <Button
-          type="button"
-          variant="default"
-          className="min-h-10 rounded-full px-4"
-          onClick={(event) => audition(soundId, pitch, event)}
-        >
+        <Button variant="default" size="md" onClick={(event) => audition(soundId, pitch, event)}>
           <Play className="size-3.5 fill-current" aria-hidden="true" />
           Replay
         </Button>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-black/[0.06] bg-background px-3.5 py-2.5">
+      <Surface
+        variant="default"
+        padding="xs"
+        radius="xl"
+        className="mt-3 flex flex-wrap items-center justify-between gap-2"
+      >
         <code className="min-w-0 flex-1 overflow-x-auto border-0 bg-transparent p-0 font-code text-code text-foreground">
           {playCode(soundId, pitch)}
         </code>
         <div className="docs-copy">
           <SiteCopy key={snippet} text={snippet} label="Copy" />
         </div>
-      </div>
+      </Surface>
     </DemoShell>
   )
 }
@@ -212,8 +202,9 @@ export function ReactInteractiveDemo() {
   return (
     <DemoShell title="React hook & component demo" meta={configuration.muted ? "Muted" : "Active"}>
       <div className="flex flex-wrap items-center gap-2.5">
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="md"
           onClick={(event) => {
             const next = !liked
             setLiked(next)
@@ -222,34 +213,33 @@ export function ReactInteractiveDemo() {
             setStatus(next ? "useSound('heart') → liked" : "useSound('deselect') → unliked")
             void play(next ? "heart" : "deselect", { spatial: coords }).catch(() => {})
           }}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <SoundIcon id={liked ? "heart" : "deselect"} playId={heartPulse} className="size-4" />
           <span>{liked ? "Liked" : "Like"}</span>
-        </button>
+        </Button>
 
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="md"
           onClick={(event) => {
             setSendPulse((c) => c + 1)
             const coords = spatialFromEvent(event)
             setStatus("SoundButton('send') → dispatched")
             void play("send", { spatial: coords }).catch(() => {})
           }}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <SoundIcon id="send" playId={sendPulse} className="size-4" />
           <span>Send</span>
-        </button>
+        </Button>
 
-        <button
-          type="button"
+        <Button
+          variant="secondary"
+          size="md"
           onClick={(event) => {
             const nextOn = configuration.muted
             toggleSound(nextOn, event)
             setStatus(nextOn ? "usePipiuControls → unmuted" : "usePipiuControls → muted")
           }}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-[#F3F3F3] px-4 py-1.5 text-foreground transition-[background-color,transform] duration-150 hover:bg-[#EAEAEA] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           {configuration.muted ? (
             <VolumeX className="size-4" aria-hidden="true" />
@@ -257,7 +247,7 @@ export function ReactInteractiveDemo() {
             <Volume2 className="size-4" aria-hidden="true" />
           )}
           <span>{configuration.muted ? "Unmute" : "Mute"}</span>
-        </button>
+        </Button>
       </div>
       <div
         className="mt-3 font-code text-code text-muted-foreground"
@@ -285,45 +275,41 @@ export function NextjsInteractiveDemo() {
   return (
     <DemoShell title="App Router route-safe demo" meta={`pathname: ${route}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-black/[0.07] bg-background p-1">
+        <SegmentedControl variant="surface" size="md" aria-label="Simulated routes">
           {routes.map((item) => {
             const active = route === item.path
             return (
-              <button
+              <SegmentedControlItem
                 key={item.path}
-                type="button"
+                variant="soft"
+                size="sm"
+                active={active}
                 aria-current={active ? "page" : undefined}
                 onClick={(event) => {
                   setRoute(item.path)
                   stop()
                   playUi("tap", event)
                 }}
-                className={cn(
-                  "min-h-8 cursor-pointer rounded-full px-3 transition-colors",
-                  active
-                    ? "bg-[#F3F3F3] font-semibold text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
               >
                 {item.label}
-              </button>
+              </SegmentedControlItem>
             )
           })}
-        </div>
+        </SegmentedControl>
 
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="md"
           onClick={(event) => {
             setPulse((c) => c + 1)
             void play("achievement", { spatial: spatialFromEvent(event) }).catch(() => {})
           }}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <SoundIcon id="achievement" playId={pulse} className="size-4" />
           <span>
             {isLongPlaying ? "Playing (switch tab to stop)" : "Play Achievement (460 ms)"}
           </span>
-        </button>
+        </Button>
       </div>
       <p className="mt-3 text-muted-foreground">
         Switching simulated routes calls <code className="font-code text-code">stop()</code>{" "}
@@ -347,10 +333,10 @@ export function VueInteractiveDemo() {
   return (
     <DemoShell title="Vue composable & v-sound demo" meta={`state: ${lastCue}`}>
       <div className="flex flex-wrap items-center gap-2.5">
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="md"
           onClick={(event) => trigger("click", "v-sound=\"'click'\"", event)}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <SoundIcon
             id="click"
@@ -358,21 +344,21 @@ export function VueInteractiveDemo() {
             className="size-4"
           />
           <span>v-sound=&quot;click&quot;</span>
-        </button>
+        </Button>
 
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="md"
           onClick={(event) => trigger("pop", "SoundButton('pop')", event)}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <SoundIcon id="pop" playId={pulse.id === "pop" ? pulse.count : 0} className="size-4" />
           <span>SoundButton</span>
-        </button>
+        </Button>
 
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="md"
           onClick={(event) => trigger("success", "useSound('success')", event)}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <SoundIcon
             id="success"
@@ -380,7 +366,7 @@ export function VueInteractiveDemo() {
             className="size-4"
           />
           <span>useSound()</span>
-        </button>
+        </Button>
       </div>
       <div className="mt-3 font-code text-code text-muted-foreground">
         volume: {Math.round(configuration.volume * 100)}% · muted: {String(configuration.muted)} ·
@@ -403,12 +389,13 @@ export function NuxtInteractiveDemo() {
       meta={mode === "server" ? "Server SSR" : "Client"}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center rounded-full border border-black/[0.07] bg-background p-0.5">
+        <SegmentedControl variant="surface" size="sm" aria-label="Execution environment">
           {(["server", "client"] as const).map((next) => (
-            <button
+            <SegmentedControlItem
               key={next}
-              type="button"
-              aria-pressed={mode === next}
+              variant="soft"
+              size="sm"
+              active={mode === next}
               onClick={(event) => {
                 setMode(next)
                 playUi("select", event)
@@ -418,20 +405,15 @@ export function NuxtInteractiveDemo() {
                     : "Client mounted: storage synced, Web Audio unlocks on gesture",
                 )
               }}
-              className={cn(
-                "min-h-8 cursor-pointer rounded-full px-3.5 transition-colors",
-                mode === next
-                  ? "bg-[#F3F3F3] font-semibold text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
             >
               {next === "server" ? "Server (SSR)" : "Client"}
-            </button>
+            </SegmentedControlItem>
           ))}
-        </div>
+        </SegmentedControl>
 
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="md"
           onClick={(event) => {
             if (mode === "server") {
               setStatus("Simulated SSR: skipped AudioContext → { status: 'unavailable' }")
@@ -441,11 +423,10 @@ export function NuxtInteractiveDemo() {
             setStatus("Client play('notification') → { status: 'started' }")
             void play("notification", { spatial: spatialFromEvent(event) }).catch(() => {})
           }}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background px-4 py-1.5 text-foreground transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <SoundIcon id="notification" playId={pulse} className="size-4" />
           <span>Trigger Notification</span>
-        </button>
+        </Button>
       </div>
       <div
         className="mt-3 font-code text-code text-muted-foreground"
@@ -465,29 +446,36 @@ export function JavaScriptInteractiveDemo() {
 
   return (
     <DemoShell title="Direct spatial event demo" meta="Click anywhere inside the surface">
-      <button
-        type="button"
-        onClick={(event) => {
-          const spatial = spatialFromEvent(event)
-          const next = {
-            x: spatial.x ?? 0,
-            y: spatial.y ?? 0,
-            distance: spatial.distance ?? 0.35,
-          }
-          setCoords(next)
-          setPulse((c) => c + 1)
-          void play("tap", { spatial }).catch(() => {})
-        }}
-        className="flex min-h-[112px] w-full cursor-crosshair flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-black/[0.16] bg-background p-4 text-center transition-colors hover:border-black/[0.28]"
+      <Surface
+        asChild
+        variant="dashed"
+        padding="none"
+        radius="xl"
+        className="flex min-h-[112px] w-full cursor-crosshair flex-col items-center justify-center gap-2 bg-background p-4 text-center transition-colors hover:border-black/[0.28]"
       >
-        <SoundIcon id="tap" playId={pulse} className="size-6 text-foreground" />
-        <span className="text-foreground">
-          Click left, center, or right to pan &ldquo;tap&rdquo;
-        </span>
-        <span className="font-code text-code text-muted-foreground tabular-nums">
-          {`{ x: ${coords.x}, y: ${coords.y}, distance: ${coords.distance} }`}
-        </span>
-      </button>
+        <button
+          type="button"
+          onClick={(event) => {
+            const spatial = spatialFromEvent(event)
+            const next = {
+              x: spatial.x ?? 0,
+              y: spatial.y ?? 0,
+              distance: spatial.distance ?? 0.35,
+            }
+            setCoords(next)
+            setPulse((c) => c + 1)
+            void play("tap", { spatial }).catch(() => {})
+          }}
+        >
+          <SoundIcon id="tap" playId={pulse} className="size-6 text-foreground" />
+          <span className="text-foreground">
+            Click left, center, or right to pan &ldquo;tap&rdquo;
+          </span>
+          <span className="font-code text-code text-muted-foreground tabular-nums">
+            {`{ x: ${coords.x}, y: ${coords.y}, distance: ${coords.distance} }`}
+          </span>
+        </button>
+      </Surface>
     </DemoShell>
   )
 }
@@ -509,9 +497,11 @@ export function NoBuildInteractiveDemo() {
     <DemoShell title="Declarative attribute demo" meta="bindSounds(document)">
       <div className="grid gap-2 sm:grid-cols-3">
         {items.map((item) => (
-          <button
+          <Button
             key={item.id}
-            type="button"
+            variant="outline"
+            size="lg"
+            shape="rounded"
             onClick={(event) => {
               setCounts((prev) => ({ ...prev, [item.id]: (prev[item.id] ?? 0) + 1 }))
               const coords = spatialFromEvent(event)
@@ -520,7 +510,7 @@ export function NoBuildInteractiveDemo() {
                 item.pitch === 1 ? { spatial: coords } : { pitch: item.pitch, spatial: coords },
               ).catch(() => {})
             }}
-            className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-black/[0.07] bg-background px-3 py-2.5 text-left transition-[border-color,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
+            className="justify-start px-3 py-2.5 text-left shadow-none hover:bg-background"
           >
             <SoundIcon
               id={item.id}
@@ -528,7 +518,7 @@ export function NoBuildInteractiveDemo() {
               className="size-5 shrink-0 text-foreground"
             />
             <span className="min-w-0 truncate font-code text-code text-foreground">{item.id}</span>
-          </button>
+          </Button>
         ))}
       </div>
       <p className="mt-3 text-muted-foreground">
@@ -557,9 +547,11 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
           const isSelected = selected.id === sound.id
           const isPlaying = preview?.id === sound.id && preview.state === "playing"
           return (
-            <button
+            <Button
               key={sound.id}
-              type="button"
+              variant="outline"
+              size="md"
+              shape="rounded"
               aria-pressed={isSelected}
               onPointerEnter={onIconHover}
               onClick={(event) => {
@@ -568,7 +560,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
                 void play(sound.id, { spatial: spatialFromEvent(event) }).catch(() => {})
               }}
               className={cn(
-                "flex min-h-[44px] cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border bg-background px-2 py-2.5 text-center transition-[border-color,box-shadow,transform] duration-150 hover:border-black/[0.16] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
+                "min-h-[44px] flex-col gap-1 px-2 py-2.5 shadow-none hover:bg-background",
                 isSelected || isPlaying
                   ? "border-black/[0.28] shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
                   : "border-black/[0.06]",
@@ -581,7 +573,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
                 className="size-5 text-foreground"
               />
               <span className="max-w-full truncate text-foreground">{sound.name}</span>
-            </button>
+            </Button>
           )
         })}
       </div>
@@ -694,16 +686,24 @@ export function SpatialAudioDemo() {
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1.5">
-          {presets.map((preset) => (
-            <button
-              key={preset.label}
-              type="button"
-              onClick={() => audition(preset.next)}
-              className="min-h-8 cursor-pointer rounded-full border border-black/[0.08] bg-background px-3 text-foreground transition-colors hover:border-black/[0.16] hover:bg-[#F3F3F3]"
-            >
-              {preset.label}
-            </button>
-          ))}
+          {presets.map((preset) => {
+            const active =
+              coords.x === preset.next.x &&
+              coords.y === preset.next.y &&
+              coords.distance === preset.next.distance &&
+              coords.intensity === preset.next.intensity
+            return (
+              <Chip
+                key={preset.label}
+                variant="surface"
+                size="sm"
+                active={active}
+                onClick={() => audition(preset.next)}
+              >
+                {preset.label}
+              </Chip>
+            )
+          })}
         </div>
         <div className="docs-copy">
           <SiteCopy key={snippet} text={snippet} label="Copy spatial" />
@@ -733,96 +733,69 @@ export function CustomizationDemo() {
   return (
     <DemoShell title="Live Bubble customizer" meta={`${duration} ms · ${pitch}×`}>
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="grid gap-1.5">
-          <div className="flex justify-between">
-            <div className="inline-flex items-center gap-1.5">
-              <label htmlFor="docs-cust-pitch" className="text-foreground">
-                Pitch
-              </label>
-              <InfoTooltip
-                label="About pitch"
-                content="Changes how high or low the sound feels."
-                align="start"
-              />
-            </div>
-            <span className="text-muted-foreground tabular-nums">{pitch}×</span>
-          </div>
-          <Slider
-            id="docs-cust-pitch"
-            min={0.5}
-            max={2}
-            step={0.05}
-            value={pitch}
-            onChange={(event) => setPitch(event.currentTarget.valueAsNumber)}
-          />
-        </div>
+        <SliderField
+          id="docs-cust-pitch"
+          label="Pitch"
+          valueDisplay={`${pitch}×`}
+          tooltip={{
+            label: "About pitch",
+            content: "Changes how high or low the sound feels.",
+          }}
+          min={0.5}
+          max={2}
+          step={0.05}
+          value={pitch}
+          onChange={(event) => setPitch(event.currentTarget.valueAsNumber)}
+        />
 
-        <div className="grid gap-1.5">
-          <div className="flex justify-between">
-            <div className="inline-flex items-center gap-1.5">
-              <label htmlFor="docs-cust-dur" className="text-foreground">
-                Duration
-              </label>
-              <InfoTooltip
-                label="About duration"
-                content="Controls the total length of the sound in milliseconds."
-                align="start"
-              />
-            </div>
-            <span className="text-muted-foreground tabular-nums">{duration} ms</span>
-          </div>
-          <Slider
-            id="docs-cust-dur"
-            min={60}
-            max={450}
-            step={10}
-            value={duration}
-            onChange={(event) => setDuration(event.currentTarget.valueAsNumber)}
-          />
-        </div>
+        <SliderField
+          id="docs-cust-dur"
+          label="Duration"
+          valueDisplay={`${duration} ms`}
+          tooltip={{
+            label: "About duration",
+            content: "Controls the total length of the sound in milliseconds.",
+          }}
+          min={60}
+          max={450}
+          step={10}
+          value={duration}
+          onChange={(event) => setDuration(event.currentTarget.valueAsNumber)}
+        />
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {(["sine", "triangle"] as const).map((wave) => (
-            <button
+            <Chip
               key={wave}
-              type="button"
-              aria-pressed={waveform === wave}
+              variant="surface"
+              size="sm"
+              active={waveform === wave}
               onClick={() => setWaveform(wave)}
-              className={cn(
-                "min-h-8 cursor-pointer rounded-full border px-3 transition-colors",
-                waveform === wave
-                  ? "border-black/[0.25] bg-background font-semibold text-foreground"
-                  : "border-black/[0.07] bg-background text-muted-foreground hover:text-foreground",
-              )}
             >
               {wave}
-            </button>
+            </Chip>
           ))}
           <Tooltip>
             <TooltipTrigger asChild>
-              <button
-                type="button"
-                aria-pressed={delay > 0}
+              <Chip
+                variant="surface"
+                size="sm"
+                active={delay > 0}
+                className="tabular-nums"
                 onClick={() => setDelay((prev) => (prev === 0 ? 150 : 0))}
-                className={cn(
-                  "min-h-8 cursor-pointer rounded-full border px-3 tabular-nums transition-colors",
-                  delay > 0
-                    ? "border-black/[0.25] bg-background font-semibold text-foreground"
-                    : "border-black/[0.07] bg-background text-muted-foreground hover:text-foreground",
-                )}
               >
                 Delay: {delay} ms
-              </button>
+              </Chip>
             </TooltipTrigger>
             <TooltipContent>Waits this many milliseconds before starting playback</TooltipContent>
           </Tooltip>
         </div>
 
         <Button
-          type="button"
-          className="min-h-10 rounded-full px-4"
+          variant="default"
+          size="md"
           onClick={(event) => {
             setPulse((c) => c + 1)
             void play("bubble", { ...options, spatial: spatialFromEvent(event) }).catch(() => {})
@@ -856,35 +829,29 @@ export function PlaybackControlsDemo() {
   return (
     <DemoShell title="Transport & global controls" meta={`state: ${state}`}>
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="grid gap-1.5">
-          <div className="flex justify-between">
-            <div className="inline-flex items-center gap-1.5">
-              <label htmlFor="docs-master-vol" className="text-foreground">
-                Master volume
-              </label>
-              <InfoTooltip
-                label="About master volume"
-                content="Scales playback volume globally without changing exported WAV files."
-                align="start"
-              />
-            </div>
-            <span className="text-muted-foreground tabular-nums">
-              {formatPercent(configuration.volume)}
-            </span>
-          </div>
-          <Slider
-            id="docs-master-vol"
-            min={0}
-            max={1}
-            step={0.05}
-            value={configuration.volume}
-            onChange={(event) =>
-              configure({ volume: event.currentTarget.valueAsNumber, muted: false })
-            }
-          />
-        </div>
+        <SliderField
+          id="docs-master-vol"
+          label="Master volume"
+          valueDisplay={formatPercent(configuration.volume)}
+          tooltip={{
+            label: "About master volume",
+            content: "Scales playback volume globally without changing exported WAV files.",
+          }}
+          min={0}
+          max={1}
+          step={0.05}
+          value={configuration.volume}
+          onChange={(event) =>
+            configure({ volume: event.currentTarget.valueAsNumber, muted: false })
+          }
+        />
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/[0.06] bg-background px-3.5 py-2">
+        <Surface
+          variant="default"
+          padding="xs"
+          radius="xl"
+          className="flex flex-wrap items-center justify-between gap-3 py-2"
+        >
           <span className="inline-flex items-center gap-1.5 text-foreground">
             <span>Global mute</span>
             <InfoTooltip
@@ -898,13 +865,13 @@ export function PlaybackControlsDemo() {
             checked={configuration.muted}
             onCheckedChange={(checked) => toggleSound(!checked)}
           />
-        </div>
+        </Surface>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Button
-          type="button"
-          className="min-h-10 rounded-full px-4"
+          variant="default"
+          size="md"
           onClick={(event) => {
             setPulse((c) => c + 1)
             void play("achievement", { duration: 900, spatial: spatialFromEvent(event) }).catch(
@@ -916,29 +883,22 @@ export function PlaybackControlsDemo() {
           <span>Play (900 ms)</span>
         </Button>
 
-        <Button
-          type="button"
-          variant="outline"
-          disabled={state !== "playing"}
-          className="min-h-10 rounded-full px-4"
-          onClick={pause}
-        >
+        <Button variant="outline" size="md" disabled={state !== "playing"} onClick={pause}>
           <Pause className="size-4" aria-hidden="true" />
           <span>Pause</span>
         </Button>
 
         <Button
-          type="button"
           variant="outline"
+          size="md"
           disabled={state !== "paused"}
-          className="min-h-10 rounded-full px-4"
           onClick={() => void resume()}
         >
           <Play className="size-4" aria-hidden="true" />
           <span>Resume</span>
         </Button>
 
-        <Button type="button" variant="ghost" className="min-h-10 rounded-full px-4" onClick={stop}>
+        <Button variant="ghost" size="md" onClick={stop}>
           <RotateCcw className="size-4" aria-hidden="true" />
           <span>Stop</span>
         </Button>

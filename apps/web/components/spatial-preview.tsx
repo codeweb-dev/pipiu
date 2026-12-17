@@ -3,9 +3,11 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 import {
   Button,
+  Chip,
   InfoTooltip,
   RotateCcw,
-  Slider,
+  SliderField,
+  Surface,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -219,226 +221,212 @@ export function SpatialPreview({
   const auraScale = 1.3 + spatial.intensity * 0.9
 
   return (
-    <section
-      className="spatial-settings mt-5 grid gap-4 rounded-2xl border border-black/[0.08] bg-[#FAFAFA] p-4 sm:p-5"
-      aria-labelledby="spatial-heading"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
-          <span className="inline-flex items-center gap-1.5">
-            <h2 id="spatial-heading" className="text-foreground">
-              Spatial position
-            </h2>
-            <InfoTooltip
-              label="About spatial position"
-              content="Shows where the sound is positioned relative to the listener. Drag the pad or use arrow keys to move it."
-              align="start"
-            />
-          </span>
-          <span className="text-muted-foreground">{sound.spatial.label}</span>
+    <Surface asChild variant="subtle" padding="md" className="spatial-settings mt-5 grid gap-4">
+      <section aria-labelledby="spatial-heading">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
+            <span className="inline-flex items-center gap-1.5">
+              <h2 id="spatial-heading" className="text-foreground">
+                Spatial position
+              </h2>
+              <InfoTooltip
+                label="About spatial position"
+                content="Shows where the sound is positioned relative to the listener. Drag the pad or use arrow keys to move it."
+                align="start"
+              />
+            </span>
+            <span className="text-muted-foreground">{sound.spatial.label}</span>
+          </div>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="group px-3"
+                disabled={disabled || !canReset}
+                onClick={(event) => {
+                  setResetSpin((count) => count + 1)
+                  onReset()
+                  playUi("click", event)
+                }}
+              >
+                <RotateCcw
+                  key={resetSpin}
+                  className={cn(
+                    "size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
+                    resetSpin > 0 && "playground-reset-spin",
+                  )}
+                  aria-hidden="true"
+                />{" "}
+                Reset
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              Reset spatial position, distance, and intensity to defaults
+            </TooltipContent>
+          </Tooltip>
         </div>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="group rounded-full px-3 text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
-              disabled={disabled || !canReset}
-              onClick={(event) => {
-                setResetSpin((count) => count + 1)
-                onReset()
-                playUi("click", event)
-              }}
-            >
-              <RotateCcw
-                key={resetSpin}
-                className={cn(
-                  "size-3.5 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
-                  resetSpin > 0 && "playground-reset-spin",
-                )}
-                aria-hidden="true"
-              />{" "}
-              Reset
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            Reset spatial position, distance, and intensity to defaults
-          </TooltipContent>
-        </Tooltip>
-      </div>
 
-      <div
-        ref={stageRef}
-        role="application"
-        aria-roledescription="2D spatial audio pad"
-        tabIndex={disabled ? -1 : 0}
-        aria-label={`Interactive spatial preview for ${sound.name}. Position ${formatHorizontalLabel(spatial.x)}, ${formatVerticalLabel(spatial.y)}. Drag or use arrow keys to position, press Space to play.`}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        onKeyDown={handleKeyDown}
-        className={cn(
-          "relative h-[184px] w-full overflow-hidden rounded-xl border border-black/[0.07] bg-background touch-none select-none transition-[border-color] duration-150 focus-visible:border-black/25 sm:h-[196px]",
-          disabled ? "cursor-not-allowed opacity-50" : "cursor-crosshair hover:border-black/[0.15]",
-        )}
-      >
         <div
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/[0.05]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-black/[0.05]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute top-1/2 left-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-black/[0.08]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute top-1/2 left-1/2 size-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/[0.05]"
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/25 bg-background"
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 text-muted-foreground"
-          aria-hidden="true"
+          ref={stageRef}
+          role="application"
+          aria-roledescription="2D spatial audio pad"
+          tabIndex={disabled ? -1 : 0}
+          aria-label={`Interactive spatial preview for ${sound.name}. Position ${formatHorizontalLabel(spatial.x)}, ${formatVerticalLabel(spatial.y)}. Drag or use arrow keys to position, press Space to play.`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onKeyDown={handleKeyDown}
+          className={cn(
+            "relative h-[184px] w-full overflow-hidden rounded-xl border border-black/[0.07] bg-background touch-none select-none transition-[border-color] duration-150 focus-visible:border-black/25 sm:h-[196px]",
+            disabled
+              ? "cursor-not-allowed opacity-50"
+              : "cursor-crosshair hover:border-black/[0.15]",
+          )}
         >
-          Up
-        </span>
-        <span
-          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 text-muted-foreground"
-          aria-hidden="true"
-        >
-          Down
-        </span>
-        <span
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
-          aria-hidden="true"
-        >
-          Left
-        </span>
-        <span
-          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground"
-          aria-hidden="true"
-        >
-          Right
-        </span>
-
-        {ripple.seq > 0 && (
-          <span
-            key={ripple.seq}
-            style={{ left: `${ripple.left}%`, top: `${ripple.top}%` }}
-            className="spatial-ripple pointer-events-none absolute size-8 rounded-full border border-black/45"
+          <div
+            className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/[0.05]"
             aria-hidden="true"
           />
-        )}
+          <div
+            className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-black/[0.05]"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute top-1/2 left-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-black/[0.08]"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute top-1/2 left-1/2 size-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/[0.05]"
+            aria-hidden="true"
+          />
+          <span
+            className="pointer-events-none absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/25 bg-background"
+            aria-hidden="true"
+          />
+          <span
+            className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 text-muted-foreground"
+            aria-hidden="true"
+          >
+            Up
+          </span>
+          <span
+            className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 text-muted-foreground"
+            aria-hidden="true"
+          >
+            Down
+          </span>
+          <span
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          >
+            Left
+          </span>
+          <span
+            className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          >
+            Right
+          </span>
 
-        <span
-          style={{
-            left: `${leftPercent}%`,
-            top: `${topPercent}%`,
-            opacity: 0.08 + spatial.intensity * 0.14,
-            transform: `translate(-50%, -50%) scale(${auraScale})`,
-          }}
-          className={cn(
-            "pointer-events-none absolute size-7 rounded-full border border-foreground/40 motion-reduce:transition-none",
-            isDragging
-              ? "transition-none"
-              : "transition-[left,top,transform,opacity] duration-150 ease-[var(--motion-ease-out)]",
+          {ripple.seq > 0 && (
+            <span
+              key={ripple.seq}
+              style={{ left: `${ripple.left}%`, top: `${ripple.top}%` }}
+              className="spatial-ripple pointer-events-none absolute size-8 rounded-full border border-black/45"
+              aria-hidden="true"
+            />
           )}
-          aria-hidden="true"
-        />
 
-        <span
-          data-playing={isPlaying ? "true" : undefined}
-          style={{
-            left: `${leftPercent}%`,
-            top: `${topPercent}%`,
-            transform: `translate(-50%, -50%) scale(${puckScale})`,
-          }}
-          className={cn(
-            "spatial-puck pointer-events-none absolute flex size-6 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] motion-reduce:transition-none",
-            isDragging
-              ? "transition-none"
-              : "transition-[left,top,transform] duration-150 ease-[var(--motion-ease-out)]",
-          )}
-          aria-hidden="true"
+          <span
+            style={{
+              left: `${leftPercent}%`,
+              top: `${topPercent}%`,
+              opacity: 0.08 + spatial.intensity * 0.14,
+              transform: `translate(-50%, -50%) scale(${auraScale})`,
+            }}
+            className={cn(
+              "pointer-events-none absolute size-7 rounded-full border border-foreground/40 motion-reduce:transition-none",
+              isDragging
+                ? "transition-none"
+                : "transition-[left,top,transform,opacity] duration-150 ease-[var(--motion-ease-out)]",
+            )}
+            aria-hidden="true"
+          />
+
+          <span
+            data-playing={isPlaying ? "true" : undefined}
+            style={{
+              left: `${leftPercent}%`,
+              top: `${topPercent}%`,
+              transform: `translate(-50%, -50%) scale(${puckScale})`,
+            }}
+            className={cn(
+              "spatial-puck pointer-events-none absolute flex size-6 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] motion-reduce:transition-none",
+              isDragging
+                ? "transition-none"
+                : "transition-[left,top,transform] duration-150 ease-[var(--motion-ease-out)]",
+            )}
+            aria-hidden="true"
+          >
+            <span className="size-2 rounded-full bg-primary-foreground" />
+          </span>
+        </div>
+
+        <p className="sr-only" role="status" aria-live="polite">
+          Spatial position: {formatHorizontalLabel(spatial.x)}, {formatVerticalLabel(spatial.y)},
+          distance {formatPercent(spatial.distance)}, intensity {formatPercent(spatial.intensity)}.
+        </p>
+
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label="Quick spatial presets"
         >
-          <span className="size-2 rounded-full bg-primary-foreground" />
-        </span>
-      </div>
+          {quickPositions.map((preset) => {
+            const active =
+              spatial.x === preset.coords.x &&
+              spatial.y === preset.coords.y &&
+              spatial.distance === preset.coords.distance &&
+              spatial.intensity === preset.coords.intensity
+            return (
+              <Chip
+                key={preset.label}
+                variant="surface"
+                size="sm"
+                disabled={disabled}
+                active={active}
+                onClick={() => {
+                  onChange(preset.coords)
+                  emitPreview(preset.coords)
+                }}
+              >
+                {preset.label}
+              </Chip>
+            )
+          })}
+        </div>
 
-      <p className="sr-only" role="status" aria-live="polite">
-        Spatial position: {formatHorizontalLabel(spatial.x)}, {formatVerticalLabel(spatial.y)},
-        distance {formatPercent(spatial.distance)}, intensity {formatPercent(spatial.intensity)}.
-      </p>
-
-      <div
-        className="flex flex-wrap items-center gap-1.5"
-        role="group"
-        aria-label="Quick spatial presets"
-      >
-        {quickPositions.map((preset) => {
-          const active =
-            spatial.x === preset.coords.x &&
-            spatial.y === preset.coords.y &&
-            spatial.distance === preset.coords.distance &&
-            spatial.intensity === preset.coords.intensity
-          return (
-            <button
-              key={preset.label}
-              type="button"
-              disabled={disabled}
-              aria-pressed={active}
-              onClick={() => {
-                onChange(preset.coords)
-                emitPreview(preset.coords)
-              }}
-              className={cn(
-                "min-h-8 cursor-pointer rounded-full border px-3 transition-[border-color,background-color,color,transform] duration-150 active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
-                active
-                  ? "border-black/[0.26] bg-background font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-                  : "border-black/[0.07] bg-background text-muted-foreground hover:border-black/[0.15] hover:text-foreground",
-              )}
-            >
-              {preset.label}
-            </button>
-          )
-        })}
-      </div>
-
-      <div className="grid gap-4 rounded-xl border border-black/[0.06] bg-background p-4 sm:grid-cols-2 sm:gap-x-6">
-        {spatialSliders.map(({ key, label, step, format, spoken, help }) => {
-          const [min, max] = spatialBounds[key]
-          const value = spatial[key]
-          const isModified = value !== spatialDefaults[key]
-          const id = `spatial-${key}`
-          return (
-            <div key={key} className="editor-field grid gap-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-1.5">
-                  <label htmlFor={id} className="inline-flex items-center gap-1.5 text-foreground">
-                    <span>{label}</span>
-                    {isModified && (
-                      <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
-                    )}
-                  </label>
-                  <InfoTooltip
-                    label={`About ${label.toLowerCase()}`}
-                    content={help}
-                    align="start"
-                  />
-                </div>
-                <span className="text-muted-foreground tabular-nums" aria-hidden="true">
-                  {format(value)}
-                </span>
-              </div>
-              <Slider
+        <Surface
+          variant="default"
+          padding="none"
+          radius="xl"
+          className="grid gap-4 p-4 sm:grid-cols-2 sm:gap-x-6"
+        >
+          {spatialSliders.map(({ key, label, step, format, spoken, help }) => {
+            const [min, max] = spatialBounds[key]
+            const value = spatial[key]
+            const isModified = value !== spatialDefaults[key]
+            const id = `spatial-${key}`
+            return (
+              <SliderField
+                key={key}
                 id={id}
+                label={label}
+                valueDisplay={format(value)}
+                modified={isModified}
+                tooltip={{ label: `About ${label.toLowerCase()}`, content: help }}
                 min={min}
                 max={max}
                 step={step}
@@ -449,10 +437,10 @@ export function SpatialPreview({
                   onChange({ ...spatial, [key]: event.currentTarget.valueAsNumber })
                 }
               />
-            </div>
-          )
-        })}
-      </div>
-    </section>
+            )
+          })}
+        </Surface>
+      </section>
+    </Surface>
   )
 }

@@ -1,10 +1,17 @@
 export { default as foundations } from "../../../docs/foundations/tokens.json"
 export { default as components } from "../../../docs/components/component-tokens.json"
 export { cn } from "./lib/utils"
-export { Button, buttonVariants, IconButton, CodeBlock, actionClass } from "./components/actions"
+export {
+  Button,
+  buttonVariants,
+  IconButton,
+  CodeBlock,
+  actionClass,
+  type ButtonProps,
+  type IconButtonProps,
+} from "./components/actions"
 export { CodeCopy, CodeFrame } from "./components/copy"
-export { Badge, badgeVariants } from "./components/ui/badge"
-export { Checkbox } from "./components/ui/checkbox"
+export { Badge, badgeVariants, type BadgeProps } from "./components/ui/badge"
 export {
   Card,
   CardAction,
@@ -13,7 +20,11 @@ export {
   CardFooter,
   CardHeader,
   CardTitle,
+  cardVariants,
+  type CardProps,
 } from "./components/ui/card"
+export { Checkbox } from "./components/ui/checkbox"
+export { Chip, chipVariants, type ChipProps } from "./components/ui/chip"
 export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./components/ui/collapsible"
 export {
   DropdownMenu,
@@ -25,9 +36,28 @@ export {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./components/ui/dropdown-menu"
-export { Input } from "./components/ui/input"
+export { InfoTooltip, type InfoTooltipProps } from "./components/ui/info-tooltip"
+export { Input, inputVariants, type InputProps } from "./components/ui/input"
+export {
+  PageContainer,
+  PageSection,
+  SectionHeader,
+  pageContainerVariants,
+  pageSectionVariants,
+  type PageContainerProps,
+  type PageSectionProps,
+} from "./components/ui/layout"
 export { NativeSelect, NativeSelectOption } from "./components/ui/native-select"
 export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "./components/ui/popover"
+export { ScrollableRail, type ScrollableRailHandle } from "./components/ui/scrollable-rail"
+export {
+  SegmentedControl,
+  SegmentedControlItem,
+  segmentedControlVariants,
+  segmentedItemVariants,
+  type SegmentedControlItemProps,
+  type SegmentedControlProps,
+} from "./components/ui/segmented-control"
 export {
   Select,
   SelectContent,
@@ -37,9 +67,12 @@ export {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
+  selectTriggerVariants,
 } from "./components/ui/select"
 export { Separator } from "./components/ui/separator"
 export { Slider } from "./components/ui/slider"
+export { SliderField, type SliderFieldProps } from "./components/ui/slider-field"
+export { Surface, surfaceVariants, type SurfaceProps } from "./components/ui/surface"
 export { Switch } from "./components/ui/switch"
 export {
   Table,
@@ -50,9 +83,22 @@ export {
   TableHeader,
   TableRow,
 } from "./components/ui/table"
-export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
+export {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  tabsListVariants,
+  tabsTriggerVariants,
+} from "./components/ui/tabs"
+export {
+  LinkArrow,
+  TextLink,
+  textLinkVariants,
+  type TextLinkProps,
+} from "./components/ui/text-link"
+export { Textarea, textareaVariants, type TextareaProps } from "./components/ui/textarea"
 export { Toggle, toggleVariants } from "./components/ui/toggle"
-export { InfoTooltip, type InfoTooltipProps } from "./components/ui/info-tooltip"
 export {
   Tooltip,
   TooltipContent,

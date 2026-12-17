@@ -6,9 +6,12 @@ import { useLayoutEffect, useRef, useState } from "react"
 import {
   ArrowLeft,
   ArrowRight,
+  Badge,
   Button,
   IconButton,
   InfoTooltip,
+  LinkArrow,
+  PageContainer,
   Pause,
   RotateCcw,
   Select,
@@ -17,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
   Square,
+  Surface,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -90,7 +94,7 @@ export function PlaygroundView({
   }
 
   return (
-    <div className="playground-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
+    <PageContainer className="playground-page">
       <header>
         <h1 tabIndex={-1} className="text-foreground">
           Playground
@@ -105,12 +109,12 @@ export function PlaygroundView({
           <Tooltip>
             <TooltipTrigger asChild>
               <IconButton
-                size="icon-sm"
-                variant="outline"
+                size="md"
+                variant="subtle"
                 disabled={!choose}
                 aria-label="Previous sound"
                 onClick={(event) => stepSound(-1, event)}
-                className="size-9 rounded-full border-black/[0.08] bg-[#FAFAFA] text-muted-foreground shadow-none transition-[border-color,color,transform] duration-150 hover:border-black/[0.16] hover:bg-background hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
+                className="text-muted-foreground hover:bg-background hover:text-foreground"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
               </IconButton>
@@ -140,8 +144,10 @@ export function PlaygroundView({
           >
             <SelectTrigger
               ref={soundTriggerRef}
+              size="md"
+              shape="pill"
               aria-label="Sound"
-              className="w-48 max-w-full rounded-full border-black/[0.08] bg-[#FAFAFA] pr-3 pl-3 text-foreground shadow-none transition-colors hover:border-black/[0.16] hover:bg-background"
+              className="w-48 max-w-full px-3"
             >
               <span className="flex min-w-0 items-center gap-2">
                 <SoundIcon id={sound.id} className="size-4 shrink-0 text-foreground" />
@@ -160,12 +166,12 @@ export function PlaygroundView({
           <Tooltip>
             <TooltipTrigger asChild>
               <IconButton
-                size="icon-sm"
-                variant="outline"
+                size="md"
+                variant="subtle"
                 disabled={!choose}
                 aria-label="Next sound"
                 onClick={(event) => stepSound(1, event)}
-                className="size-9 rounded-full border-black/[0.08] bg-[#FAFAFA] text-muted-foreground shadow-none transition-[border-color,color,transform] duration-150 hover:border-black/[0.16] hover:bg-background hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
+                className="text-muted-foreground hover:bg-background hover:text-foreground"
               >
                 <ArrowRight className="size-4" aria-hidden="true" />
               </IconButton>
@@ -180,31 +186,32 @@ export function PlaygroundView({
       </div>
 
       {unknown && (
-        <p
-          className="mt-3 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-2 text-secondary-text"
-          role="status"
+        <Surface
+          asChild
+          variant="subtle"
+          padding="xs"
+          radius="xl"
+          className="mt-3 text-secondary-text"
         >
-          That sound isn’t in the library. Showing {sound.name}.
-        </p>
+          <p role="status">That sound isn’t in the library. Showing {sound.name}.</p>
+        </Surface>
       )}
 
       <Editor key={sound.id} sound={sound} ready={Boolean(choose)} />
 
-      <Link
-        className="return group mt-8 -ml-3 inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1.5 text-muted-foreground no-underline transition-[color,background-color,transform] duration-150 hover:bg-[#F3F3F3] hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
-        href={`/sounds/#${sound.id}`}
-        onClick={(event) => {
-          stop()
-          playUi("back", event)
-        }}
-      >
-        <ArrowLeft
-          className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-          aria-hidden="true"
-        />{" "}
-        Back to sounds
-      </Link>
-    </div>
+      <Button asChild variant="ghost" size="sm" className="return group mt-8 -ml-3 no-underline">
+        <Link
+          href={`/sounds/#${sound.id}`}
+          onClick={(event) => {
+            stop()
+            playUi("back", event)
+          }}
+        >
+          <LinkArrow direction="left" className="size-4" />
+          Back to sounds
+        </Link>
+      </Button>
+    </PageContainer>
   )
 }
 
@@ -280,204 +287,199 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
 
   return (
     <>
-      <section
-        className="editor mt-4 overflow-hidden rounded-2xl border border-black/[0.08] bg-[#FAFAFA] transition-[border-color,box-shadow] duration-200 data-[state=playing]:border-black/[0.2] data-[state=playing]:shadow-[0_3px_14px_rgba(0,0,0,0.05)]"
-        aria-labelledby="preview"
-        data-state={state}
+      <Surface
+        asChild
+        variant="subtle"
+        padding="none"
+        className="editor mt-4 overflow-hidden transition-[border-color,box-shadow] duration-200 data-[state=playing]:border-black/[0.2] data-[state=playing]:shadow-[0_3px_14px_rgba(0,0,0,0.05)]"
       >
-        <div className="bg-background p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3.5">
-              <SoundStageButton
-                sound={sound}
-                preview={current}
-                playId={iconPlayId}
-                duration={duration}
-                disabled={!ready}
-                onPointerEnter={onIconHover}
-                onPlay={() => listen()}
-              />
-              <div key={sound.id} className="selection-reveal min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="truncate font-semibold text-foreground">{sound.name}</span>
-                  <h2 id="preview" className="sr-only">
-                    Preview
-                  </h2>
+        <section aria-labelledby="preview" data-state={state}>
+          <div className="bg-background p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3.5">
+                <SoundStageButton
+                  sound={sound}
+                  preview={current}
+                  playId={iconPlayId}
+                  duration={duration}
+                  disabled={!ready}
+                  onPointerEnter={onIconHover}
+                  onPlay={() => listen()}
+                />
+                <div key={sound.id} className="selection-reveal min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="truncate font-semibold text-foreground">{sound.name}</span>
+                    <h2 id="preview" className="sr-only">
+                      Preview
+                    </h2>
+                  </div>
+                  <p className="truncate text-muted-foreground">{sound.description}</p>
                 </div>
-                <p className="truncate text-muted-foreground">{sound.description}</p>
               </div>
-            </div>
 
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <span className="duration inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3 py-1 text-secondary-text tabular-nums">
-                  {hasAnyEdits && !showOriginal && (
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
-                  )}
-                  {showOriginal && "Original · "}
-                  {duration} ms
-                </span>
-              </TooltipTrigger>
-              <TooltipContent>
-                {showOriginal
-                  ? `Original preset duration: ${duration} ms`
-                  : hasAnyEdits
-                    ? `Customized duration: ${duration} ms`
-                    : `Sound duration: ${duration} milliseconds`}
-              </TooltipContent>
-            </Tooltip>
-          </div>
-
-          <div className="transport mt-4 flex items-center gap-2.5 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-2 sm:px-3">
-            <PlayButton
-              sound={sound}
-              preview={current}
-              describedBy="editor-status"
-              onPointerEnter={onIconHover}
-              onPlay={() => listen()}
-              disabled={!ready}
-            />
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  disabled={!ready}
-                  aria-label={`Play ${sound.name} waveform`}
-                  onClick={() => listen()}
-                  className="flex min-h-10 min-w-0 flex-1 cursor-pointer items-center rounded-lg px-1.5 text-left transition-colors hover:bg-black/[0.02] disabled:cursor-not-allowed"
-                >
-                  <PlaygroundWaveform
-                    id={sound.id}
-                    options={options}
-                    preview={current}
-                    duration={duration}
-                    original={showOriginal}
-                  />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent>
-                Waveform: a visual representation of the sound&apos;s amplitude over time. Click to
-                play.
-              </TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <IconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  className="group size-9 shrink-0 rounded-full text-muted-foreground hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
-                  aria-label="Replay from start"
-                  onClick={() => {
-                    setReplaySpin((count) => count + 1)
-                    listen(showOriginal)
-                  }}
-                  disabled={!ready}
-                >
-                  <RotateCcw
-                    key={replaySpin}
-                    className={cn(
-                      "size-4 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
-                      replaySpin > 0 && "playground-reset-spin",
-                    )}
-                    aria-hidden="true"
-                  />
-                </IconButton>
-              </TooltipTrigger>
-              <TooltipContent>Replay from start</TooltipContent>
-            </Tooltip>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#FAFAFA] px-4 py-3 sm:px-5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-full border-black/[0.08] bg-background px-3.5 shadow-none transition-[background-color,transform] duration-150 hover:bg-[#F3F3F3] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
-              disabled={state !== "paused" && !(state === "playing" && current?.canPause)}
-              onClick={() => (state === "paused" ? void resume() : pause())}
-            >
-              {state === "paused" || state === "resuming" ? (
-                <>
-                  <RotateCcw className="size-3.5" aria-hidden="true" />
-                  Resume
-                </>
-              ) : (
-                <>
-                  <Pause className="size-3.5" aria-hidden="true" />
-                  Pause
-                </>
-              )}
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-full border-black/[0.08] bg-background px-3.5 shadow-none transition-[background-color,transform] duration-150 hover:bg-[#F3F3F3] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
-              disabled={!active}
-              onClick={(event) => {
-                stop()
-                playUi("click", event)
-              }}
-            >
-              <Square className="size-3 fill-current" aria-hidden="true" />
-              Stop
-            </Button>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="rounded-full px-3.5 text-muted-foreground transition-[background-color,color,transform] duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
-                  disabled={!ready}
-                  onClick={() => listen(true)}
-                >
-                  Play original
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                Audition the unedited preset to compare against your changes
-              </TooltipContent>
-            </Tooltip>
-            {hasAnyEdits && (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="selection-reveal rounded-full px-3 text-muted-foreground transition-[background-color,color,transform] duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+                  <Badge variant="subtle" size="lg" className="duration text-secondary-text">
+                    {hasAnyEdits && !showOriginal && (
+                      <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
+                    )}
+                    {showOriginal && "Original · "}
+                    {duration} ms
+                  </Badge>
+                </TooltipTrigger>
+                <TooltipContent>
+                  {showOriginal
+                    ? `Original preset duration: ${duration} ms`
+                    : hasAnyEdits
+                      ? `Customized duration: ${duration} ms`
+                      : `Sound duration: ${duration} milliseconds`}
+                </TooltipContent>
+              </Tooltip>
+            </div>
+
+            <div className="transport mt-4 flex items-center gap-2.5 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-2 sm:px-3">
+              <PlayButton
+                sound={sound}
+                preview={current}
+                describedBy="editor-status"
+                onPointerEnter={onIconHover}
+                onPlay={() => listen()}
+                disabled={!ready}
+              />
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
                     disabled={!ready}
-                    onClick={resetAll}
+                    aria-label={`Play ${sound.name} waveform`}
+                    onClick={() => listen()}
+                    className="flex min-h-10 min-w-0 flex-1 cursor-pointer items-center rounded-lg px-1.5 text-left transition-colors hover:bg-black/[0.02] disabled:cursor-not-allowed"
                   >
-                    Reset all
+                    <PlaygroundWaveform
+                      id={sound.id}
+                      options={options}
+                      preview={current}
+                      duration={duration}
+                      original={showOriginal}
+                    />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  Waveform: a visual representation of the sound&apos;s amplitude over time. Click
+                  to play.
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <IconButton
+                    size="md"
+                    variant="ghost"
+                    className="group shrink-0"
+                    aria-label="Replay from start"
+                    onClick={() => {
+                      setReplaySpin((count) => count + 1)
+                      listen(showOriginal)
+                    }}
+                    disabled={!ready}
+                  >
+                    <RotateCcw
+                      key={replaySpin}
+                      className={cn(
+                        "size-4 transition-transform duration-150 group-hover:-rotate-45 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
+                        replaySpin > 0 && "playground-reset-spin",
+                      )}
+                      aria-hidden="true"
+                    />
+                  </IconButton>
+                </TooltipTrigger>
+                <TooltipContent>Replay from start</TooltipContent>
+              </Tooltip>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#FAFAFA] px-4 py-3 sm:px-5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={state !== "paused" && !(state === "playing" && current?.canPause)}
+                onClick={() => (state === "paused" ? void resume() : pause())}
+              >
+                {state === "paused" || state === "resuming" ? (
+                  <>
+                    <RotateCcw className="size-3.5" aria-hidden="true" />
+                    Resume
+                  </>
+                ) : (
+                  <>
+                    <Pause className="size-3.5" aria-hidden="true" />
+                    Pause
+                  </>
+                )}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={!active}
+                onClick={(event) => {
+                  stop()
+                  playUi("click", event)
+                }}
+              >
+                <Square className="size-3 fill-current" aria-hidden="true" />
+                Stop
+              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="sm" disabled={!ready} onClick={() => listen(true)}>
+                    Play original
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  Reset all sound and spatial settings back to preset defaults
+                  Audition the unedited preset to compare against your changes
                 </TooltipContent>
               </Tooltip>
-            )}
-          </div>
+              {hasAnyEdits && (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="selection-reveal"
+                      disabled={!ready}
+                      onClick={resetAll}
+                    >
+                      Reset all
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    Reset all sound and spatial settings back to preset defaults
+                  </TooltipContent>
+                </Tooltip>
+              )}
+            </div>
 
-          <div
-            className="status editor-status inline-flex items-center gap-1.5 text-muted-foreground"
-            id="editor-status"
-            role="status"
-          >
-            {state === "playing" && (
-              <span
-                aria-hidden="true"
-                className="playground-live-dot size-1.5 rounded-full bg-foreground"
+            <div
+              className="status editor-status inline-flex items-center gap-1.5 text-muted-foreground"
+              id="editor-status"
+              role="status"
+            >
+              {state === "playing" && (
+                <span
+                  aria-hidden="true"
+                  className="playground-live-dot size-1.5 rounded-full bg-foreground"
+                />
+              )}
+              <span>{playbackText(current, configuration.volume) || "Ready"}</span>
+              <InfoTooltip
+                label="About playback status"
+                content="Shows the current preview state, such as Ready, Playing, Paused, or muted."
+                align="end"
               />
-            )}
-            <span>{playbackText(current, configuration.volume) || "Ready"}</span>
-            <InfoTooltip
-              label="About playback status"
-              content="Shows the current preview state, such as Ready, Playing, Paused, or muted."
-              align="end"
-            />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Surface>
 
       <PlaygroundSettings
         sound={sound}

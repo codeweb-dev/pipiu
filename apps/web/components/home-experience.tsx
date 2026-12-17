@@ -3,10 +3,15 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { usePipiu } from "@pipiu/react"
 import {
+  Badge,
   Button,
   Checkbox,
+  IconButton,
   InfoTooltip,
   Input,
+  PageSection,
+  SectionHeader,
+  Surface,
   Switch,
   Tooltip,
   TooltipContent,
@@ -126,49 +131,49 @@ export function HomeExperience() {
   const panPercent = lastSound ? 50 + Math.max(-1, Math.min(1, lastSound.x)) * 44 : 50
 
   return (
-    <section aria-labelledby="home-experience-heading" className="mt-20 sm:mt-24">
-      <h2 id="home-experience-heading" className="text-foreground">
-        Hear it in context.
-      </h2>
-      <p className="mt-1.5 text-secondary-text">
-        Try real interface controls wired to Pipiu’s spatial audio engine. Every cue plays from
-        where you act.
-      </p>
+    <PageSection aria-labelledby="home-experience-heading">
+      <SectionHeader
+        headingId="home-experience-heading"
+        title="Hear it in context."
+        description="Try real interface controls wired to Pipiu’s spatial audio engine. Every cue plays from where you act."
+      />
 
       <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        <div className="rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-4 sm:p-5">
+        <Surface variant="muted" padding="md">
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-semibold text-foreground">Settings</h3>
             <span className="text-muted-foreground tabular-nums">{enabledCount} / 3 on</span>
           </div>
 
-          <ul className="mt-3 rounded-xl border border-black/[0.06] bg-background">
-            {settings.map((item) => {
-              const inputId = `demo-switch-${item.id}`
-              return (
-                <li
-                  key={item.id}
-                  className="flex min-h-11 items-center justify-between gap-3 px-3.5 py-2"
-                >
-                  <label htmlFor={inputId} className="cursor-pointer text-foreground select-none">
-                    {item.label}
-                  </label>
-                  <Switch
-                    ref={(node) => {
-                      switchRefs.current[item.id] = node
-                    }}
-                    id={inputId}
-                    checked={item.enabled}
-                    onPointerEnter={onIconHover}
-                    onCheckedChange={(checked) => handleSettingChange(item.id, checked)}
-                  />
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+          <Surface asChild variant="default" padding="none" radius="xl" className="mt-3">
+            <ul>
+              {settings.map((item) => {
+                const inputId = `demo-switch-${item.id}`
+                return (
+                  <li
+                    key={item.id}
+                    className="flex min-h-11 items-center justify-between gap-3 px-3.5 py-2"
+                  >
+                    <label htmlFor={inputId} className="cursor-pointer text-foreground select-none">
+                      {item.label}
+                    </label>
+                    <Switch
+                      ref={(node) => {
+                        switchRefs.current[item.id] = node
+                      }}
+                      id={inputId}
+                      checked={item.enabled}
+                      onPointerEnter={onIconHover}
+                      onCheckedChange={(checked) => handleSettingChange(item.id, checked)}
+                    />
+                  </li>
+                )
+              })}
+            </ul>
+          </Surface>
+        </Surface>
 
-        <div className="rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-4 sm:p-5">
+        <Surface variant="muted" padding="md">
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-semibold text-foreground">Checklist</h3>
             <span className="text-muted-foreground tabular-nums">
@@ -176,39 +181,41 @@ export function HomeExperience() {
             </span>
           </div>
 
-          <ul className="mt-3 rounded-xl border border-black/[0.06] bg-background">
-            {checklist.map((item) => {
-              const inputId = `demo-check-${item.id}`
-              return (
-                <li key={item.id} className="flex min-h-11 items-center gap-3 px-3.5 py-2">
-                  <Checkbox
-                    ref={(node) => {
-                      checkboxRefs.current[item.id] = node
-                    }}
-                    id={inputId}
-                    checked={item.checked}
-                    onPointerEnter={onIconHover}
-                    onCheckedChange={(value) => handleChecklistChange(item.id, value === true)}
-                  />
-                  <label
-                    htmlFor={inputId}
-                    className={cn(
-                      "cursor-pointer transition-colors duration-150 select-none motion-reduce:transition-none",
-                      item.checked
-                        ? "text-muted-foreground line-through decoration-black/25"
-                        : "text-foreground",
-                    )}
-                  >
-                    {item.label}
-                  </label>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+          <Surface asChild variant="default" padding="none" radius="xl" className="mt-3">
+            <ul>
+              {checklist.map((item) => {
+                const inputId = `demo-check-${item.id}`
+                return (
+                  <li key={item.id} className="flex min-h-11 items-center gap-3 px-3.5 py-2">
+                    <Checkbox
+                      ref={(node) => {
+                        checkboxRefs.current[item.id] = node
+                      }}
+                      id={inputId}
+                      checked={item.checked}
+                      onPointerEnter={onIconHover}
+                      onCheckedChange={(value) => handleChecklistChange(item.id, value === true)}
+                    />
+                    <label
+                      htmlFor={inputId}
+                      className={cn(
+                        "cursor-pointer transition-colors duration-150 select-none motion-reduce:transition-none",
+                        item.checked
+                          ? "text-muted-foreground line-through decoration-black/25"
+                          : "text-foreground",
+                      )}
+                    >
+                      {item.label}
+                    </label>
+                  </li>
+                )
+              })}
+            </ul>
+          </Surface>
+        </Surface>
 
-        <div className="rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-4 sm:col-span-2 sm:p-5">
-          <div className="rounded-xl border border-black/[0.06] bg-background p-4">
+        <Surface variant="muted" padding="md" className="sm:col-span-2">
+          <Surface variant="default" padding="none" radius="xl" className="p-4">
             <div className="flex items-baseline justify-between gap-3">
               <span className="font-semibold text-foreground">Studio update</span>
               <span className="text-muted-foreground">Just now</span>
@@ -219,8 +226,8 @@ export function HomeExperience() {
 
             <div className="mt-3.5 flex flex-wrap items-center gap-2">
               <Button
-                type="button"
                 variant="outline"
+                size="md"
                 aria-pressed={liked}
                 onPointerEnter={onIconHover}
                 onClick={(event) => {
@@ -230,9 +237,8 @@ export function HomeExperience() {
                   triggerCue(nextLiked ? "heart" : "deselect", event)
                 }}
                 className={cn(
-                  "min-h-10 rounded-full border-black/[0.09] bg-background px-4 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.16] hover:bg-[#F3F3F3]",
                   liked &&
-                    "border-black/[0.22] bg-[#F5F5F5] text-foreground hover:border-black/[0.26] hover:bg-[#EFEFEF]",
+                    "border-black/[0.22] bg-[#F5F5F5] hover:border-black/[0.26] hover:bg-[#EFEFEF]",
                 )}
               >
                 <span className="inline-flex items-center justify-center">
@@ -250,8 +256,8 @@ export function HomeExperience() {
               </Button>
 
               <Button
-                type="button"
                 variant="outline"
+                size="md"
                 onPointerEnter={onIconHover}
                 onClick={(event) => {
                   setBellPulse((count) => count + 1)
@@ -259,7 +265,6 @@ export function HomeExperience() {
                   setNotificationOpen(true)
                   triggerCue("notification", event)
                 }}
-                className="min-h-10 rounded-full border-black/[0.09] bg-background px-4 text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.02)] hover:border-black/[0.16] hover:bg-[#F3F3F3]"
               >
                 <span className="inline-flex items-center justify-center">
                   <SoundIcon id="notification" playId={bellPulse} className="size-[18px]" />
@@ -269,11 +274,14 @@ export function HomeExperience() {
             </div>
 
             {notificationOpen && (
-              <div
+              <Surface
                 key={notificationCount}
+                variant="subtle"
+                padding="xs"
+                radius="xl"
                 role="status"
                 aria-live="polite"
-                className="home-banner-in mt-3.5 flex items-center justify-between gap-3 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-2.5"
+                className="home-banner-in mt-3.5 flex items-center justify-between gap-3 border-black/[0.07]"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-background text-foreground shadow-[0_1px_1px_rgba(0,0,0,0.03)]">
@@ -287,9 +295,9 @@ export function HomeExperience() {
                     <div className="flex items-center gap-2 font-semibold text-foreground">
                       <span>{notificationCount > 1 ? "Notification" : "New notification"}</span>
                       {notificationCount > 1 && (
-                        <span className="rounded-full bg-[#EFEFEF] px-2 text-muted-foreground tabular-nums">
+                        <Badge variant="secondary" size="sm">
                           {notificationCount}
-                        </span>
+                        </Badge>
                       )}
                     </div>
                     <p className="mt-0.5 truncate text-muted-foreground">
@@ -299,23 +307,23 @@ export function HomeExperience() {
                 </div>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <button
-                      type="button"
+                    <IconButton
+                      size="sm"
+                      variant="ghost"
                       aria-label="Dismiss notification"
                       onClick={(event) => {
                         setNotificationOpen(false)
                         triggerCue("close", event)
                       }}
-                      className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-[#EFEFEF] hover:text-foreground active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100"
                     >
                       <X className="size-3.5" aria-hidden="true" />
-                    </button>
+                    </IconButton>
                   </TooltipTrigger>
                   <TooltipContent>Dismiss notification</TooltipContent>
                 </Tooltip>
-              </div>
+              </Surface>
             )}
-          </div>
+          </Surface>
 
           <form onSubmit={handleSend} className="mt-3 flex items-center gap-2">
             <label htmlFor="home-demo-message" className="sr-only">
@@ -323,6 +331,8 @@ export function HomeExperience() {
             </label>
             <Input
               id="home-demo-message"
+              size="md"
+              shape="pill"
               value={draft}
               onChange={(event) => {
                 setDraft(event.currentTarget.value)
@@ -330,14 +340,8 @@ export function HomeExperience() {
                 if (sendPhase !== "idle") setSendPhase("idle")
               }}
               placeholder="Write a quick note…"
-              className="min-h-10 rounded-full border-black/[0.08] bg-background px-4 shadow-none placeholder:text-muted-foreground"
             />
-            <Button
-              ref={sendBtnRef}
-              type="submit"
-              variant="default"
-              className="min-h-10 shrink-0 rounded-full px-4"
-            >
+            <Button ref={sendBtnRef} type="submit" variant="default" size="md">
               {sendPhase === "sent" && isSent ? (
                 <>
                   <SoundIcon id="success" playId={sendPulse} className="size-[18px]" />
@@ -353,7 +357,7 @@ export function HomeExperience() {
               )}
             </Button>
           </form>
-        </div>
+        </Surface>
       </div>
 
       <div
@@ -364,13 +368,14 @@ export function HomeExperience() {
         {isMuted ? (
           <>
             <span>Sound is off.</span>
-            <button
-              type="button"
+            <Button
+              variant="link"
+              size="xs"
               onClick={(event) => toggleSound(true, event)}
-              className="cursor-pointer font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+              className="min-h-0 px-0 py-0"
             >
               Turn sound on
-            </button>
+            </Button>
           </>
         ) : lastSound ? (
           <>
@@ -408,6 +413,6 @@ export function HomeExperience() {
           <span>Interact with any control above to hear its spatial cue.</span>
         )}
       </div>
-    </section>
+    </PageSection>
   )
 }

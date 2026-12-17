@@ -25,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pac
 
 ### Changed
 
+- Standardized `@pipiu/ui` primitives and shared `apps/web` composite components (`Button`, `IconButton`, `Badge`, `Chip`, `SegmentedControl`, `Surface`, `Card`, `PageContainer`, `PageSection`, `SectionHeader`, `Input`, `Textarea`, `TextLink`/`LinkArrow`, `SliderField`, `ScrollableRail`, `CodeFrame`, `FaqAccordion`, `CodeSnippetTabs`, `AiPromptCard`, `PageEndNav`, `SoundTileButton`, `SoundLink`/`ExternalLink`) with consistent `xs | sm | md | lg` sizing and monochrome variants across Home, Sound Library, Playground, Documentation, Sponsor, Legal, Error, Header, and Footer.
 - Upgraded all 24 procedural sound presets with ASMR-inspired tactile sound design, balanced perceived loudness tiers, updated durations/descriptions, synchronized waveform cache (`apps/web/lib/waveforms.json`), icon animation timings, and website UI cue levels, while archiving the previous 24 presets internally in `packages/core/src/presets/legacy/`.
 - Enhanced the core synthesizer (`pipiu`) with `white`/`pink`/`brown` noise synthesis, `bandpass` filtering (`q`), time-varying filter sweeps, smoother multi-step envelope interpolation, and per-preset spatial `room` intimacy with restrained stereo reflections.
 - Standardized UI typography on self-hosted `Geist` (`16px`, Medium `500`, Semibold `600`, `1.5` line height) and `IBM Plex Mono` for code, in a monochrome light-mode-only palette without a mascot.

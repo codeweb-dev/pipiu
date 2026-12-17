@@ -14,6 +14,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  IconButton,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -143,9 +144,6 @@ export function DocPageActions({
         ? "Prompt copied!"
         : "Copy Page"
 
-  const navButtonClass =
-    "size-7 min-h-0 rounded-lg border border-black/[0.08] bg-[#FAFAFA] p-0 text-foreground shadow-none hover:border-black/[0.14] hover:bg-[#F3F3F3] disabled:pointer-events-none disabled:opacity-35"
-
   const menuItemClass = "gap-2 px-2 py-1.5 text-[13px] leading-5"
 
   return (
@@ -156,7 +154,8 @@ export function DocPageActions({
             <Button
               ref={copyButtonRef}
               variant="ghost"
-              size="sm"
+              size="xs"
+              shape="none"
               onClick={() => void handleCopyPage()}
               onPointerEnter={onIconHover}
               data-copied={isCopied || undefined}
@@ -168,7 +167,7 @@ export function DocPageActions({
                     : `Copy ${pageTitle} page as Markdown`
               }
               className={cn(
-                "h-7 min-h-0 gap-1.5 rounded-none border-0 bg-transparent px-2 py-0 text-[13px] leading-none font-medium text-foreground shadow-none hover:bg-[#F3F3F3] active:scale-[0.98] has-[>svg]:px-2",
+                "h-7 min-h-0 px-2 py-0 text-[13px] leading-none text-foreground hover:bg-[#F3F3F3]",
                 isCopied && "bg-[#F3F3F3]",
               )}
             >
@@ -195,13 +194,14 @@ export function DocPageActions({
           <Tooltip open={!menuOpen && menuTipOpen} onOpenChange={setMenuTipOpen}>
             <TooltipTrigger asChild>
               <DropdownMenuTrigger asChild>
-                <Button
+                <IconButton
                   ref={menuTriggerRef}
                   variant="ghost"
-                  size="icon"
+                  size="xs"
+                  shape="none"
                   onPointerEnter={onIconHover}
                   aria-label="More documentation actions"
-                  className="h-7 w-6 min-h-0 rounded-none border-0 bg-transparent p-0 text-muted-foreground shadow-none hover:bg-[#F3F3F3] hover:text-foreground data-[state=open]:bg-[#EFEFEF] data-[state=open]:text-foreground"
+                  className="w-6 hover:bg-[#F3F3F3] data-[state=open]:bg-[#EFEFEF] data-[state=open]:text-foreground"
                 >
                   <ChevronDown
                     className={cn(
@@ -210,7 +210,7 @@ export function DocPageActions({
                     )}
                     aria-hidden="true"
                   />
-                </Button>
+                </IconButton>
               </DropdownMenuTrigger>
             </TooltipTrigger>
             <TooltipContent>View Markdown or open this page in ChatGPT or Claude</TooltipContent>
@@ -250,57 +250,59 @@ export function DocPageActions({
         {prevItem ? (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className={navButtonClass}
+              <IconButton
+                variant="subtle"
+                size="xs"
+                shape="square"
                 onClick={(event) => onNavigate(prevItem.id, event, "back")}
                 onPointerEnter={onIconHover}
                 aria-label={`Previous page: ${prevItem.label}`}
               >
                 <ArrowLeft className="size-3.5" aria-hidden="true" />
-              </Button>
+              </IconButton>
             </TooltipTrigger>
             <TooltipContent>Previous: {prevItem.label}</TooltipContent>
           </Tooltip>
         ) : (
-          <Button
-            variant="outline"
-            size="icon"
+          <IconButton
+            variant="subtle"
+            size="xs"
+            shape="square"
             disabled
-            className={navButtonClass}
             aria-label="No previous page"
+            className="disabled:opacity-35"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
-          </Button>
+          </IconButton>
         )}
 
         {nextItem ? (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className={navButtonClass}
+              <IconButton
+                variant="subtle"
+                size="xs"
+                shape="square"
                 onClick={(event) => onNavigate(nextItem.id, event, "tap")}
                 onPointerEnter={onIconHover}
                 aria-label={`Next page: ${nextItem.label}`}
               >
                 <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Button>
+              </IconButton>
             </TooltipTrigger>
             <TooltipContent>Next: {nextItem.label}</TooltipContent>
           </Tooltip>
         ) : (
-          <Button
-            variant="outline"
-            size="icon"
+          <IconButton
+            variant="subtle"
+            size="xs"
+            shape="square"
             disabled
-            className={navButtonClass}
             aria-label="No next page"
+            className="disabled:opacity-35"
           >
             <ArrowRight className="size-3.5" aria-hidden="true" />
-          </Button>
+          </IconButton>
         )}
       </div>
 

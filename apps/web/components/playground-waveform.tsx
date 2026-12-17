@@ -94,6 +94,7 @@ export function PlaygroundWaveform({
       {!bars && !loading && (
         <Button
           variant="ghost"
+          size="sm"
           onClick={() => {
             setResult(undefined)
             retry(attempt + 1)

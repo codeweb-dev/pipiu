@@ -8,7 +8,18 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react"
-import { ArrowUpRight, Button, Check, Copy, cn } from "@pipiu/ui"
+import {
+  Button,
+  Check,
+  Chip,
+  Copy,
+  LinkArrow,
+  PageSection,
+  SectionHeader,
+  Surface,
+  Textarea,
+  cn,
+} from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import {
   FEEDBACK_MAX_LENGTH,
@@ -19,6 +30,7 @@ import {
 } from "../lib/feedback"
 import { SITE_GITHUB_ISSUES_URL, SITE_X_HANDLE, SITE_X_URL } from "../lib/site"
 import { SoundIcon } from "./sound-icons"
+import { ExternalLink } from "./sound-link"
 
 const DEFAULT_STATUS_TEXT =
   "Nothing is sent from this page — drafts open on GitHub or copy locally."
@@ -145,42 +157,32 @@ export function HomeFeedback() {
   }
 
   return (
-    <section id="feedback" aria-labelledby="home-feedback-heading" className="mt-20 sm:mt-24">
-      <h2 id="home-feedback-heading" className="text-foreground">
-        Feedback.
-      </h2>
-      <p className="mt-1.5 text-secondary-text">
-        Have a sound idea, found a bug, or want to share a quick thought? Draft a note to open on
-        GitHub or reach out directly on X.
-      </p>
+    <PageSection id="feedback" aria-labelledby="home-feedback-heading">
+      <SectionHeader
+        headingId="home-feedback-heading"
+        title="Feedback."
+        description="Have a sound idea, found a bug, or want to share a quick thought? Draft a note to open on GitHub or reach out directly on X."
+      />
 
-      <div className="mt-7 grid gap-3 rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-4 sm:p-5">
-        <div className="rounded-xl border border-black/[0.06] bg-background p-4 sm:p-5">
+      <Surface variant="muted" padding="md" className="mt-7 grid gap-3">
+        <Surface variant="default" padding="md" radius="xl">
           <div role="group" aria-label="Feedback topic" className="flex flex-wrap gap-2">
-            {feedbackTopics.map((topic) => {
-              const isSelected = topic.id === topicId
-              return (
-                <button
-                  key={topic.id}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={(event) => handleSelectTopic(topic.id, event)}
-                  className={cn(
-                    "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
-                    isSelected
-                      ? "border-foreground bg-foreground text-primary-foreground"
-                      : "border-black/[0.08] bg-[#FAFAFA] text-foreground hover:border-black/[0.16] hover:bg-[#F3F3F3]",
-                  )}
-                >
-                  <SoundIcon
-                    id={topic.soundId}
-                    playId={topicPulses[topic.id] ?? 0}
-                    className="size-4 shrink-0"
-                  />
-                  <span>{topic.label}</span>
-                </button>
-              )
-            })}
+            {feedbackTopics.map((topic) => (
+              <Chip
+                key={topic.id}
+                variant="subtle"
+                size="lg"
+                active={topic.id === topicId}
+                onClick={(event) => handleSelectTopic(topic.id, event)}
+              >
+                <SoundIcon
+                  id={topic.soundId}
+                  playId={topicPulses[topic.id] ?? 0}
+                  className="size-4 shrink-0"
+                />
+                <span>{topic.label}</span>
+              </Chip>
+            ))}
           </div>
 
           <div className="mt-4 flex items-center justify-between gap-2">
@@ -194,50 +196,35 @@ export function HomeFeedback() {
             )}
           </div>
 
-          <textarea
+          <Textarea
             id="home-feedback-message"
             ref={textareaRef}
+            size="md"
             rows={4}
             maxLength={FEEDBACK_MAX_LENGTH}
             value={message}
             onChange={handleMessageChange}
             onKeyDown={handleMessageKeyDown}
             placeholder={activeTopic.placeholder}
-            aria-invalid={validationError || undefined}
+            invalid={validationError}
             aria-describedby="home-feedback-status"
-            className={cn(
-              "mt-2 block min-h-[112px] w-full resize-y rounded-xl border bg-[#FAFAFA] px-3.5 py-3 text-base leading-6 font-medium text-foreground placeholder:text-muted-foreground transition-[border-color,background-color] duration-150 hover:border-black/[0.18] focus:border-foreground focus:bg-background motion-reduce:transition-none",
-              validationError ? "border-foreground" : "border-black/[0.1]",
-            )}
+            className="mt-2"
           />
 
           <div className="mt-4 flex flex-wrap items-center gap-2.5">
-            <Button
-              asChild
-              variant="default"
-              className="min-h-10 rounded-full px-4 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
-            >
+            <Button asChild variant="default" size="md" className="group">
               <a
                 href={issueUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleOpenGithub}
-                className="group"
               >
                 Open on GitHub
-                <ArrowUpRight
-                  className="size-3.5 text-primary-foreground/80 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary-foreground motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-                  aria-hidden="true"
-                />
+                <LinkArrow direction="up-right" tone="on-primary" />
               </a>
             </Button>
 
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={handleCopy}
-              className="min-h-10 rounded-full border border-black/[0.06] bg-[#F3F3F3] px-4 text-foreground shadow-none hover:border-black/[0.1] hover:bg-[#EAEAEA]"
-            >
+            <Button variant="secondary" size="md" onClick={handleCopy}>
               {copied ? (
                 <Check className="size-3.5 text-foreground" aria-hidden="true" />
               ) : (
@@ -247,12 +234,7 @@ export function HomeFeedback() {
             </Button>
 
             {message.length > 0 && (
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={handleClear}
-                className="min-h-10 rounded-full px-3 text-muted-foreground hover:text-foreground"
-              >
+              <Button variant="ghost" size="md" onClick={handleClear} className="px-3">
                 Clear
               </Button>
             )}
@@ -266,38 +248,23 @@ export function HomeFeedback() {
           >
             {statusMessage || DEFAULT_STATUS_TEXT}
           </p>
-        </div>
+        </Surface>
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-black/[0.06] bg-background px-4 py-3">
-          <a
-            href={SITE_GITHUB_ISSUES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(event) => playUi("click", event)}
-            className="group inline-flex min-h-9 w-fit items-center gap-1 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
-          >
+        <Surface
+          variant="default"
+          padding="bar"
+          radius="xl"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2"
+        >
+          <ExternalLink href={SITE_GITHUB_ISSUES_URL} size="md">
             GitHub Issues
-            <ArrowUpRight
-              className="size-3.5 opacity-70 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-              aria-hidden="true"
-            />
-          </a>
+          </ExternalLink>
 
-          <a
-            href={SITE_X_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(event) => playUi("click", event)}
-            className="group inline-flex min-h-9 w-fit items-center gap-1 text-muted-foreground underline decoration-black/15 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
-          >
+          <ExternalLink href={SITE_X_URL} variant="muted" size="md">
             Message {SITE_X_HANDLE} on X
-            <ArrowUpRight
-              className="size-3.5 opacity-70 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-              aria-hidden="true"
-            />
-          </a>
-        </div>
-      </div>
-    </section>
+          </ExternalLink>
+        </Surface>
+      </Surface>
+    </PageSection>
   )
 }

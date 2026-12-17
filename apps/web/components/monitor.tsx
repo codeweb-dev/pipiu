@@ -116,13 +116,12 @@ export function SoundToggle() {
         <Toggle
           ref={toggleRef}
           variant="outline"
-          size="icon-round"
+          size="icon-md"
           pressed={soundOn}
           onPointerEnter={onIconHover}
           onPressedChange={(nextOn) => toggleSound(nextOn, toggleRef.current)}
           aria-label={soundOn ? "Sound on. Turn sound off" : "Sound off. Turn sound on"}
           className={cn(
-            "size-9 rounded-full p-0 shadow-none transition-[color,background-color,border-color,transform] duration-150",
             "border-black/[0.08] bg-muted/70 text-muted-foreground hover:border-black/[0.12] hover:bg-muted hover:text-foreground",
             "data-[state=on]:border-black/[0.08] data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:hover:border-black/[0.14] data-[state=on]:hover:bg-muted/60",
           )}
