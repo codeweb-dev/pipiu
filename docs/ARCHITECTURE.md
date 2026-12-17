@@ -30,20 +30,20 @@ The website operates exclusively in light mode (`color-scheme: only light`) with
 
 All routes use trailing slashes (`trailingSlash: true`) for static directory indexes:
 
-| Route               | Purpose                                                                                                                                      |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                 | 24-sound Studio Sampler with Play all sequence, pitch comparison, feature showcase, framework dock, AI integration prompt, Sponsors, and FAQ |
-| `/sounds/`          | Searchable, filterable Sound Library with list and grid layouts, waveforms, copyable snippets, Playground deep links, and WAV downloads      |
-| `/playground/`      | Interactive sound editor with ADSR, pitch, duration, waveform override, 2D spatial pad, live waveform rendering, code tabs, and WAV export   |
-| `/docs/`            | 26-page developer documentation with Command search (`Cmd+K` / `Ctrl+K`), package manager tabs, interactive demos, and Markdown/AI actions   |
-| `/sponsor/`         | Sponsorship tiers (`Supporter`, `Backer`, `Partner`), opt-in recognition showcase, and GitHub Sponsors links                                 |
-| `/terms/`           | Terms of Use                                                                                                                                 |
-| `/privacy/`         | Zero-tracking Privacy Policy detailing browser `localStorage` keys and client-side audio synthesis                                           |
-| `/license/`         | Licensing breakdown across MIT code, exported audio, SIL OFL 1.1 fonts, and brand assets                                                     |
-| `/agents.md`        | Public Markdown guide for external developers and AI coding agents                                                                           |
-| `/llms.txt`         | Concise AI index of Pipiu packages, routes, and `/docs/<id>.md` endpoints                                                                    |
-| `/llms-full.txt`    | Full plain-text AI reference across all 24 sounds and framework adapters                                                                     |
-| `/docs/<pageId>.md` | Deterministic raw Markdown export for each documentation page                                                                                |
+| Route               | Purpose                                                                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                 | 24-sound Studio Sampler with Play all sequence, pitch comparison, feature showcase, framework dock, AI integration prompt, Sponsors, and FAQ   |
+| `/sounds/`          | Searchable, filterable Sound Library with list and grid layouts, waveforms, copyable snippets, Playground deep links, and WAV downloads        |
+| `/playground/`      | Interactive sound editor with ADSR, pitch, duration, waveform override, 2D spatial pad, live waveform rendering, code tabs, and WAV export     |
+| `/docs/`            | 26-page developer documentation with Command search (`Cmd+K` / `Ctrl+K`), package manager tabs, interactive demos, and Markdown/AI actions     |
+| `/sponsor/`         | Sponsorship tiers (`Supporter`, `Backer`, `Partner`), opt-in recognition showcase, and GitHub Sponsors links                                   |
+| `/terms/`           | Terms of Use                                                                                                                                   |
+| `/privacy/`         | Privacy Policy detailing Vercel Web Analytics, Speed Insights, browser `localStorage` keys, local audio synthesis, and telemetry-free packages |
+| `/license/`         | Licensing breakdown across MIT code, exported audio, SIL OFL 1.1 fonts, and brand assets                                                       |
+| `/agents.md`        | Public Markdown guide for external developers and AI coding agents                                                                             |
+| `/llms.txt`         | Concise AI index of Pipiu packages, routes, and `/docs/<id>.md` endpoints                                                                      |
+| `/llms-full.txt`    | Full plain-text AI reference across all 24 sounds and framework adapters                                                                       |
+| `/docs/<pageId>.md` | Deterministic raw Markdown export for each documentation page                                                                                  |
 
 ## Audio lifecycle and preferences
 
@@ -52,3 +52,4 @@ The root layout mounts a single `PipiuProvider` (`@pipiu/react`) owning one core
 - **Preview isolation:** Navigation stops active and pending previews while retaining the context. Website UI cues (`useUiSound`) play through `playCue` with cooldowns and never interrupt Sound Library or Playground auditions.
 - **Browser-local preferences:** `localStorage` stores only three keys: `pipiu-preview` (mute and listening volume), `pipiu-playground` (per-sound validated parameter overrides), and `pipiu-package-manager` (`npm`, `pnpm`, `yarn`, or `bun`). Listening controls stay separate from recipe gain and exported WAV audio.
 - **Static waveform cache:** Default waveform peaks are precomputed in pure Node via `pnpm waveforms` (`apps/web/scripts/waveforms.ts`) and stored in `apps/web/lib/waveforms.json` so default waveforms render without allocating Web Audio contexts. Playground edits debounce silent offline renders and cache up to eight buffers in memory for instant WAV downloads.
+- **Website observability (`apps/web` only):** The root layout (`apps/web/app/layout.tsx`) mounts `@vercel/analytics/next` and `@vercel/speed-insights/next` outside `Providers` on production builds (omitted when `NODE_ENV !== "production"` or `VERCEL_ENV === "preview"`). All five published `@pipiu/*` audio packages remain strictly free of analytics and telemetry.

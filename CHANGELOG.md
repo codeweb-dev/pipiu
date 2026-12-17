@@ -8,7 +8,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Integrated Vercel Web Analytics (`@vercel/analytics/next`) and Vercel Speed Insights (`@vercel/speed-insights/next`) into `apps/web/app/layout.tsx` for production builds (omitted in local development and Vercel preview deployments), keeping all five published `v0.1.0` public sound packages untouched and completely free of analytics or telemetry.
+
 ### Changed
+
+- Updated the website Privacy Policy (`/privacy/`), `SECURITY.md`, `docs/ARCHITECTURE.md`, and `docs/DEPLOYMENT.md` to accurately disclose cookie-free Vercel Web Analytics and Speed Insights on production pages while clarifying that published `@pipiu/*` packages contain zero telemetry.
 
 - Completed a production performance optimization pass across `apps/web`, `packages/ui`, and brand assets (keeping all five published `v0.1.0` public packages untouched):
   - Removed the `motion` (`framer-motion` / `motion-dom` / `motion-utils`) dependency from `@pipiu/ui`, replacing `FrameworkDock` spring drag with a lightweight native Pointer Events + damped spring controller writing `translate3d(...)` directly.

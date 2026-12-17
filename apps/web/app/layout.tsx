@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Header } from "../components/header"
 import { JsonLd } from "../components/json-ld"
 import { Providers } from "../components/providers"
@@ -27,6 +29,8 @@ import "../styles/site.css"
 const siteUrl = getSiteUrl()
 const indexingEnabled = isIndexingEnabled()
 const verification = getVerificationMetadata()
+const telemetryEnabled =
+  process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview"
 
 export const viewport: Viewport = {
   themeColor: SITE_THEME_COLOR,
@@ -130,6 +134,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SiteFooter />
         </Providers>
         <ScrollBlur />
+        {telemetryEnabled ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   )

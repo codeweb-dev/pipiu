@@ -27,7 +27,7 @@ Configure these variables in the Vercel project dashboard before enabling public
 
 `vercel.json` configures:
 
-- Strict `Content-Security-Policy` (`default-src 'self'`, `font-src 'self'`, `media-src 'self' blob:`, `img-src 'self' data: blob:`, `frame-ancestors 'none'`, `upgrade-insecure-requests`) compatible with Web Audio, Blob WAV downloads, and Next.js static inline scripts/styles.
+- Strict `Content-Security-Policy` (`default-src 'self'`, `script-src 'self' 'unsafe-inline'`, `connect-src 'self'`, `font-src 'self'`, `media-src 'self' blob:`, `img-src 'self' data: blob:`, `frame-ancestors 'none'`, `upgrade-insecure-requests`) compatible with Web Audio, Blob WAV downloads, Next.js static inline scripts/styles, and first-party Vercel Web Analytics (`/_vercel/insights/*`) and Speed Insights (`/_vercel/speed-insights/*`) endpoints.
 - `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
 - Immutable caching (`max-age=31536000, immutable`) for `/fonts/*` and `/_next/static/*`.
 
@@ -35,5 +35,6 @@ Configure these variables in the Vercel project dashboard before enabling public
 
 1. Attach your verified production domain in Vercel, enable automatic HTTPS/TLS, and redirect `www`/apex consistently so canonical URLs match `NEXT_PUBLIC_SITE_URL`.
 2. Set `NEXT_PUBLIC_SITE_URL` to the exact canonical origin and trigger a clean production build.
-3. Verify `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/llms.txt`, `/og-image.png`, `/favicon.ico`, and `/404.html` on the live domain.
-4. **Rollback:** In the Vercel Deployments dashboard, select the last verified production deployment and click **Promote to Production** (or `git revert` the commit and redeploy).
+3. Enable **Web Analytics** and **Speed Insights** in the Vercel project dashboard so Vercel serves `/_vercel/insights/script.js` and `/_vercel/speed-insights/script.js` for production deployments (`apps/web/app/layout.tsx` omits both components in local development and preview deployments).
+4. Verify `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/llms.txt`, `/og-image.png`, `/favicon.ico`, and `/404.html` on the live domain.
+5. **Rollback:** In the Vercel Deployments dashboard, select the last verified production deployment and click **Promote to Production** (or `git revert` the commit and redeploy).
