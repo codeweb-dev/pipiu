@@ -1,4 +1,4 @@
-# Pipiu — Public AI Coding Agent Integration Guide
+# Pipiu: Public AI Coding Agent Integration Guide
 
 > **Product:** Pipiu ("Little sounds. Big feelings.")  
 > **Repository:** https://github.com/codeweb-dev/pipiu  
@@ -17,7 +17,7 @@ This guide is for external developers and AI coding agents integrating **Pipiu**
 3. **Native Spatial Audio by Default:** Spatialization is enabled natively (`spatial: true`). Pass `spatialFromInteraction(event)` (or `spatialFromScreen` / `spatialFromElement`) so cues pan naturally from the interacted control, or pass `spatial: false` to opt out.
 4. **SSR, Autoplay & Accessibility:**
    - Never initialize `AudioContext` or read `window`, `document`, or `localStorage` on module import, SSR, or initial render.
-   - Call `play()` directly inside active user gesture handlers (`click`, `keydown`, `pointerdown`). `play()` never throws on autoplay blocks—inspect `result.status`.
+   - Call `play()` directly inside active user gesture handlers (`click`, `keydown`, `pointerdown`). `play()` never throws on autoplay blocks; inspect `result.status`.
    - Always pair sound cues with visible UI feedback and provide a persistent mute / Sound on/off control.
    - Respect `prefers-reduced-motion` and keep `getAudioSupport()` checks before exposing `OfflineAudioContext` features like WAV export.
 
@@ -142,7 +142,7 @@ All five public sound packages below are published on npm at version `0.1.0` und
 - **`@pipiu/react`:** `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger`
 - **`@pipiu/next`:** `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, `isServer`, `isBrowser`, plus React re-exports
 - **`@pipiu/vue`:** `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`
-- **`@pipiu/nuxt`:** `createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`, `isServer`, `isClient`, `pipiuNuxtModule` (metadata/helper — in `v0.1.0`, register Pipiu via Nuxt `plugins`, not `modules`)
+- **`@pipiu/nuxt`:** `createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`, `isServer`, `isClient`, `pipiuNuxtModule` (metadata/helper; in `v0.1.0`, register Pipiu via Nuxt `plugins`, not `modules`)
 
 ---
 

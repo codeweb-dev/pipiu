@@ -1,4 +1,4 @@
-# Pipiu — Production Readiness Report
+# Pipiu: Production Readiness Report
 
 **Date:** 2026-12-17  
 **Project:** Pipiu (`Little sounds. Big feelings.`)  
@@ -10,12 +10,12 @@
 
 ## Status Classification Key
 
-- **Published & verified** — Live on npm / CDN and confirmed directly via registry and HTTP headers.
-- **Implemented** — Created or updated in the repository and checked via static verification.
-- **Already existing** — Present in the repository prior to launch preparation and preserved intact.
-- **Requires configuration** — Behavior depends on environment variables or external platform setup at deploy time.
-- **Requires owner approval** — Blocked on explicit owner sign-off (deployment, git tagging/pushing, optional legal wording confirmation).
-- **Not verified** — Runtime, browser, audio, visual, accessibility, or Lighthouse testing intentionally not executed per owner instruction.
+- **Published & verified:** Live on npm / CDN and confirmed directly via registry and HTTP headers.
+- **Implemented:** Created or updated in the repository and checked via static verification.
+- **Already existing:** Present in the repository prior to launch preparation and preserved intact.
+- **Requires configuration:** Behavior depends on environment variables or external platform setup at deploy time.
+- **Requires owner approval:** Blocked on explicit owner sign-off (deployment, git tagging/pushing, optional legal wording confirmation).
+- **Not verified:** Runtime, browser, audio, visual, accessibility, or Lighthouse testing intentionally not executed per owner instruction.
 
 ---
 
@@ -80,9 +80,9 @@ Per owner instructions, no automated tests, browser checks, screenshots, or visu
 
 ### Required for Website Launch (Owner Action)
 
-1. **Production Domain (`NEXT_PUBLIC_SITE_URL`)** — **Requires configuration:** Set `NEXT_PUBLIC_SITE_URL` in Vercel production environment variables before deploying so canonical URLs, `sitemap.xml`, `og:url`, `BreadcrumbList`, `/agents.md` prompts, and `index, follow` activate cleanly.
-2. **Optional Search Verification Codes** — **Requires configuration:** Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` if using Google Search Console or Bing Webmaster Tools.
-3. **Git Tag, GitHub Release & Production Deploy** — **Requires owner approval:** Commit launch updates on `main`, push tag `v0.1.0`, publish the GitHub Release using the copy-ready notes in [`NPM_RELEASE.md`](NPM_RELEASE.md), and deploy `apps/web` to Vercel.
+1. **Production Domain (`NEXT_PUBLIC_SITE_URL`)** (**Requires configuration**): Set `NEXT_PUBLIC_SITE_URL` in Vercel production environment variables before deploying so canonical URLs, `sitemap.xml`, `og:url`, `BreadcrumbList`, `/agents.md` prompts, and `index, follow` activate cleanly.
+2. **Optional Search Verification Codes** (**Requires configuration**): Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` if using Google Search Console or Bing Webmaster Tools.
+3. **Git Tag, GitHub Release & Production Deploy** (**Requires owner approval**): Commit launch updates on `main`, push tag `v0.1.0`, publish the GitHub Release using the copy-ready notes in [`NPM_RELEASE.md`](NPM_RELEASE.md), and deploy `apps/web` to Vercel.
 
 ### Optional Legal / Repo Decisions (Owner Approval)
 

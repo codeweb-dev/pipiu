@@ -59,7 +59,7 @@ The [approved SVGs](../BRANDING.md) supply all brand artwork. The sheet includes
 
 The Starter MCP limit blocked library discovery in the [existing file](https://www.figma.com/design/ZoZOWhLNszahLpGH6pvqYC). No Phase 3 canvas writes or verification occurred. Keep the local review authoritative until access returns.
 
-On 03 — Components, reuse existing variables and styles after inspection. Use one vertical Auto Layout section per group, horizontal wrapping specimen rows and light surfaces. Bind fills, strokes, corners, gaps, text styles and padding. Use nested button and player instances. Name layers by function, for example Audio / Sound card → Identity, Transport, Metadata, Actions, Result. Use component sets for button emphasis and state, card layout, player state, field state and mascot pose. Expose label and description as text properties, optional content as booleans and icons by instance swap. Keep playback state on the nested player. Check overrides, target sizes, clipping and contrast before claiming parity.
+On 03 - Components, reuse existing variables and styles after inspection. Use one vertical Auto Layout section per group, horizontal wrapping specimen rows and light surfaces. Bind fills, strokes, corners, gaps, text styles and padding. Use nested button and player instances. Name layers by function, for example Audio / Sound card → Identity, Transport, Metadata, Actions, Result. Use component sets for button emphasis and state, card layout, player state, field state and mascot pose. Expose label and description as text properties, optional content as booleans and icons by instance swap. Keep playback state on the nested player. Check overrides, target sizes, clipping and contrast before claiming parity.
 
 ## Verification
 

@@ -10,7 +10,7 @@ export const metadata = createPageMetadata({
     "Browse and audition all 24 open-source UI sounds across Interaction, Feedback, Navigation, Controls, Delight, and Communication with native spatial audio and WAV export.",
   path: "/sounds/",
   ogImage: "/og-sounds.png",
-  ogAlt: "Pipiu Sound Library — 24 procedural UI sounds with native spatial audio.",
+  ogAlt: "Pipiu Sound Library: 24 procedural UI sounds with native spatial audio.",
 })
 
 export default function Page() {

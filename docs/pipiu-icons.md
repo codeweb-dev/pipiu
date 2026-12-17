@@ -8,7 +8,7 @@ Complete reference for Pipiu’s 24 bold, rounded, monochrome animated SVG icons
 
 - **Grid & Viewport:** Every icon is authored on a `32×32` `viewBox="0 0 32 32"` with `overflow="visible"` so spring overshoots never clip.
 - **Geometry:** Bold, rounded, filled silhouettes using `currentColor`. Negative-space cutouts use `fillRule="evenodd"` or scoped SVG `<mask>` elements (`toggle-on` and `message`).
-- **Monochrome Surface Rule:** Animate the icon geometry itself—never invert or flash the tile/button background during playback.
+- **Monochrome Surface Rule:** Animate the icon geometry itself; never invert or flash the tile/button background during playback.
 - **Compositor-Only Motion:** Keyframes animate exclusively `transform` and `opacity` with `transform-box: view-box` and explicit `transform-origin` coordinates.
 - **Reduced Motion:** All animations and transitions yield automatically under `@media (prefers-reduced-motion: reduce)`.
 
@@ -146,7 +146,7 @@ export function StaticIcon() {
 
 ### Interaction
 
-#### `click` — Click
+#### `click`: Click
 
 - **Category:** Interaction
 - **Default audio duration:** 65 ms
@@ -157,7 +157,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="click" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:260ms"><g class="pi-click-body" style="transform-origin:11px 10px"><path d="M 8.4 6.2 C 8.4 4.8 9.9 4.1 11.1 4.9 L 25.1 14.3 C 26.5 15.2 26.2 17.4 24.5 17.8 L 18.6 19.3 L 21.7 24.7 C 22.3 25.8 21.9 27.1 20.8 27.6 C 19.7 28.2 18.4 27.8 17.8 26.7 L 14.7 21.2 L 10.8 25.3 C 9.7 26.4 7.8 25.7 7.8 24.1 Z" /></g><g class="pi-click-burst" style="transform-origin:8.5px 6px"><rect x="4" y="3.5" width="3.6" height="2" rx="1" transform="rotate(-140 5.8 4.5)" /><rect x="7" y="1" width="3.6" height="2" rx="1" transform="rotate(-92 8.8 2)" /><rect x="1" y="7.5" width="3.6" height="2" rx="1" transform="rotate(174 2.8 8.5)" /></g></svg>
 ```
 
-#### `tap` — Tap
+#### `tap`: Tap
 
 - **Category:** Interaction
 - **Default audio duration:** 85 ms
@@ -168,7 +168,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="tap" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:280ms"><g transform="translate(0.7 0.2)"><g class="pi-tap-ring" style="transform-origin:13px 10.4px"><path d="M 8.09 13.84 A 6 6 0 1 1 17.91 13.84 A 1 1 0 0 1 16.28 12.7 A 4 4 0 1 0 9.72 12.7 A 1 1 0 0 1 8.09 13.84 Z" /></g><g class="pi-tap-hand" style="transform-origin:16px 20px"><path d="M 10.9 19 L 10.9 10.4 A 2.1 2.1 0 0 1 15.1 10.4 L 15.1 15.6 C 15.6 14.5 17.8 14.5 18.3 15.8 C 18.9 14.9 21 15.1 21.4 16.5 C 22.1 15.8 24.4 16.5 24.4 18.4 L 24.4 21.4 C 24.4 24.9 21.6 27.4 17.6 27.4 L 15 27.4 C 12.2 27.4 10.2 26 8.7 23.9 L 6.6 21 C 5.7 19.7 6.2 18 7.6 17.4 C 8.8 16.9 10.1 17.5 10.9 19 Z" /></g></g></svg>
 ```
 
-#### `hover` — Hover
+#### `hover`: Hover
 
 - **Category:** Interaction
 - **Default audio duration:** 50 ms
@@ -179,7 +179,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="hover" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:250ms"><g transform="translate(0.7 0.4) rotate(-28 16 16)"><g class="pi-hover-rays" style="transform-origin:13px 10.6px"><rect x="5.8" y="9.75" width="3.2" height="1.7" rx="0.85" /><rect x="7.44" y="5.79" width="3.2" height="1.7" rx="0.85" transform="rotate(45 9.04 6.64)" /><rect x="11.4" y="4.15" width="3.2" height="1.7" rx="0.85" transform="rotate(90 13 5)" /><rect x="15.36" y="5.79" width="3.2" height="1.7" rx="0.85" transform="rotate(135 16.96 6.64)" /><rect x="17" y="9.75" width="3.2" height="1.7" rx="0.85" /></g><g class="pi-hover-hand" style="transform-origin:16px 20px"><path d="M 10.9 18.2 L 10.9 10.6 A 2.1 2.1 0 0 1 15.1 10.6 L 15.1 14.4 C 15.6 13.1 17.8 13.1 18.3 14.6 C 18.9 13.6 21 13.8 21.4 15.4 C 22.1 14.6 24.4 15.4 24.4 17.5 L 24.4 21 C 24.4 24.6 21.6 27.2 17.6 27.2 L 15 27.2 C 12.2 27.2 10.2 25.8 8.7 23.6 L 6.6 20.6 C 5.7 19.3 6.2 17.5 7.6 16.9 C 8.8 16.4 10.1 16.9 10.9 18.2 Z" /></g></g></svg>
 ```
 
-#### `pop` — Pop
+#### `pop`: Pop
 
 - **Category:** Interaction
 - **Default audio duration:** 110 ms
@@ -192,7 +192,7 @@ export function StaticIcon() {
 
 ### Feedback
 
-#### `success` — Success
+#### `success`: Success
 
 - **Category:** Feedback
 - **Default audio duration:** 260 ms
@@ -203,7 +203,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="success" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:420ms"><g class="pi-success-badge" style="transform-origin:16px 16px"><path fill-rule="evenodd" d="M 16 4 C 22.6 4 28 9.4 28 16 C 28 22.6 22.6 28 16 28 C 9.4 28 4 22.6 4 16 C 4 9.4 9.4 4 16 4 Z M 22.2 12.1 C 21.6 11.5 20.6 11.5 20 12.1 L 14.5 17.6 L 12 15.1 C 11.4 14.5 10.4 14.5 9.8 15.1 C 9.2 15.7 9.2 16.7 9.8 17.3 L 13.4 20.9 C 14 21.5 15 21.5 15.6 20.9 L 22.2 14.3 C 22.8 13.7 22.8 12.7 22.2 12.1 Z" /></g><path class="pi-sparkle pi-success-s1" d="M 26.5 2.1 Q 26.5 5.5 29.9 5.5 Q 26.5 5.5 26.5 8.9 Q 26.5 5.5 23.1 5.5 Q 26.5 5.5 26.5 2.1 Z" style="transform-origin:26.5px 5.5px" /><path class="pi-sparkle pi-success-s2" d="M 5.5 22.9 Q 5.5 25.5 8.1 25.5 Q 5.5 25.5 5.5 28.1 Q 5.5 25.5 2.9 25.5 Q 5.5 25.5 5.5 22.9 Z" style="transform-origin:5.5px 25.5px" /></svg>
 ```
 
-#### `error` — Error
+#### `error`: Error
 
 - **Category:** Feedback
 - **Default audio duration:** 190 ms
@@ -214,7 +214,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="error" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:340ms"><g class="pi-error-body" style="transform-origin:16px 16px"><path fill-rule="evenodd" d="M 16 4 C 22.6 4 28 9.4 28 16 C 28 22.6 22.6 28 16 28 C 9.4 28 4 22.6 4 16 C 4 9.4 9.4 4 16 4 Z M 18.9 11.1 L 16 14 L 13.1 11.1 C 12.5 10.5 11.5 10.5 10.9 11.1 C 10.3 11.7 10.3 12.7 10.9 13.3 L 13.8 16.2 L 10.9 19.1 C 10.3 19.7 10.3 20.7 10.9 21.3 C 11.5 21.9 12.5 21.9 13.1 21.3 L 16 18.4 L 18.9 21.3 C 19.5 21.9 20.5 21.9 21.1 21.3 C 21.7 20.7 21.7 19.7 21.1 19.1 L 18.2 16.2 L 21.1 13.3 C 21.7 12.7 21.7 11.7 21.1 11.1 C 20.5 10.5 19.5 10.5 18.9 11.1 Z" /></g></svg>
 ```
 
-#### `warning` — Warning
+#### `warning`: Warning
 
 - **Category:** Feedback
 - **Default audio duration:** 210 ms
@@ -225,7 +225,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="warning" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:380ms"><g class="pi-warning-body" style="transform-origin:16px 25px"><path fill-rule="evenodd" d="M 13.4 6.2 C 14.6 4.1 17.4 4.1 18.6 6.2 L 27.6 22.2 C 28.8 24.3 27.3 26.8 24.9 26.8 L 7.1 26.8 C 4.7 26.8 3.2 24.3 4.4 22.2 Z M 16 10.8 C 15.1 10.8 14.4 11.5 14.4 12.4 L 14.6 17.4 C 14.6 18.2 15.2 18.8 16 18.8 C 16.8 18.8 17.4 18.2 17.4 17.4 L 17.6 12.4 C 17.6 11.5 16.9 10.8 16 10.8 Z M 16 20.5 C 15.1 20.5 14.4 21.2 14.4 22.1 C 14.4 23 15.1 23.7 16 23.7 C 16.9 23.7 17.6 23 17.6 22.1 C 17.6 21.2 16.9 20.5 16 20.5 Z" /></g></svg>
 ```
 
-#### `complete` — Complete
+#### `complete`: Complete
 
 - **Category:** Feedback
 - **Default audio duration:** 340 ms
@@ -238,7 +238,7 @@ export function StaticIcon() {
 
 ### Navigation
 
-#### `open` — Open
+#### `open`: Open
 
 - **Category:** Navigation
 - **Default audio duration:** 155 ms
@@ -249,7 +249,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="open" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:360ms"><g class="pi-open-back" style="transform-origin:16px 22px"><path d="M 4 9.5 C 4 7.6 5.6 6 7.5 6 L 12.4 6 C 13.4 6 14.3 6.5 14.9 7.3 L 16.1 9 L 24.5 9 C 26.4 9 28 10.6 28 12.5 L 28 14 L 4 14 Z" /></g><g class="pi-open-sheet" style="transform-origin:16px 14px"><rect x="7" y="10.2" width="18" height="7" rx="2.5" /></g><g class="pi-open-flap" style="transform-origin:6px 24px"><path d="M 4.4 15.2 C 4.6 13.6 6 12.5 7.6 12.5 L 26.6 12.5 C 28.4 12.5 29.8 14.1 29.5 15.9 L 28 23.8 C 27.7 25.4 26.3 26.5 24.7 26.5 L 6.8 26.5 C 4.9 26.5 3.4 24.8 3.7 22.9 Z" /></g></svg>
 ```
 
-#### `close` — Close
+#### `close`: Close
 
 - **Category:** Navigation
 - **Default audio duration:** 135 ms
@@ -260,7 +260,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="close" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:320ms"><g class="pi-close-back" style="transform-origin:16px 20px"><path d="M 4 9.5 C 4 7.6 5.6 6 7.5 6 L 12.4 6 C 13.4 6 14.3 6.5 14.9 7.3 L 16.1 9 L 24.5 9 C 26.4 9 28 10.6 28 12.5 L 28 13.5 L 4 13.5 Z" /></g><g class="pi-close-flap" style="transform-origin:16px 24px"><path fill-rule="evenodd" d="M 4 13.5 C 4 11.8 5.4 10.5 7.1 10.5 L 24.9 10.5 C 26.6 10.5 28 11.8 28 13.5 L 28 23 C 28 24.9 26.4 26.5 24.5 26.5 L 7.5 26.5 C 5.6 26.5 4 24.9 4 23 Z M 13.2 15.5 C 12.4 15.5 11.7 16.2 11.7 17 C 11.7 17.8 12.4 18.5 13.2 18.5 L 18.8 18.5 C 19.6 18.5 20.3 17.8 20.3 17 C 20.3 16.2 19.6 15.5 18.8 15.5 Z" /></g></svg>
 ```
 
-#### `back` — Back
+#### `back`: Back
 
 - **Category:** Navigation
 - **Default audio duration:** 125 ms
@@ -271,7 +271,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="back" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:310ms"><g class="pi-back-body" style="transform-origin:16px 16px"><path d="M 4.9 14.1 L 12.6 7.3 C 14.1 6 16.4 7.1 16.4 9.1 L 16.4 12.5 L 24.8 12.5 C 26.6 12.5 28 13.9 28 15.7 L 28 16.3 C 28 18.1 26.6 19.5 24.8 19.5 L 16.4 19.5 L 16.4 22.9 C 16.4 24.9 14.1 26 12.6 24.7 L 4.9 17.9 C 3.8 16.9 3.8 15.1 4.9 14.1 Z" /></g></svg>
 ```
 
-#### `swipe` — Swipe
+#### `swipe`: Swipe
 
 - **Category:** Navigation
 - **Default audio duration:** 145 ms
@@ -284,7 +284,7 @@ export function StaticIcon() {
 
 ### Controls
 
-#### `toggle-on` — Toggle On
+#### `toggle-on`: Toggle On
 
 - **Category:** Controls
 - **Default audio duration:** 105 ms
@@ -295,7 +295,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="toggle-on" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:300ms"><g class="pi-toggle-on-body" style="transform-origin:16px 16px"><defs><mask id="pipiu-toggle-on-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect x="0" y="0" width="32" height="32" fill="white" /><circle class="pi-toggle-on-thumb" cx="20.5" cy="16" r="4.8" fill="black" style="transform-origin:20.5px 16px" /></mask></defs><rect x="3" y="7.5" width="26" height="17" rx="8.5" mask="url(#pipiu-toggle-on-mask)" /></g></svg>
 ```
 
-#### `toggle-off` — Toggle Off
+#### `toggle-off`: Toggle Off
 
 - **Category:** Controls
 - **Default audio duration:** 100 ms
@@ -306,7 +306,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="toggle-off" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:290ms"><g class="pi-toggle-off-body" style="transform-origin:16px 16px"><path fill-rule="evenodd" d="M 11.5 7.5 L 20.5 7.5 C 25.2 7.5 29 11.3 29 16 C 29 20.7 25.2 24.5 20.5 24.5 L 11.5 24.5 C 6.8 24.5 3 20.7 3 16 C 3 11.3 6.8 7.5 11.5 7.5 Z M 11.5 10.9 C 8.7 10.9 6.4 13.2 6.4 16 C 6.4 18.8 8.7 21.1 11.5 21.1 L 20.5 21.1 C 23.3 21.1 25.6 18.8 25.6 16 C 25.6 13.2 23.3 10.9 20.5 10.9 Z" /><circle class="pi-toggle-off-thumb" cx="11.5" cy="16" r="3.4" style="transform-origin:11.5px 16px" /></g></svg>
 ```
 
-#### `select` — Select
+#### `select`: Select
 
 - **Category:** Controls
 - **Default audio duration:** 90 ms
@@ -317,7 +317,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="select" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:300ms"><g class="pi-select-body" style="transform-origin:16px 16px"><path fill-rule="evenodd" d="M 10 4.5 L 22 4.5 C 25 4.5 27.5 7 27.5 10 L 27.5 22 C 27.5 25 25 27.5 22 27.5 L 10 27.5 C 7 27.5 4.5 25 4.5 22 L 4.5 10 C 4.5 7 7 4.5 10 4.5 Z M 22.1 12.1 C 21.5 11.5 20.5 11.5 19.9 12.1 L 14.5 17.5 L 12.1 15.1 C 11.5 14.5 10.5 14.5 9.9 15.1 C 9.3 15.7 9.3 16.7 9.9 17.3 L 13.4 20.8 C 14 21.4 15 21.4 15.6 20.8 L 22.1 14.3 C 22.7 13.7 22.7 12.7 22.1 12.1 Z" /></g><path class="pi-sparkle pi-select-s1" d="M 26.2 2.8 Q 26.2 5.8 29.2 5.8 Q 26.2 5.8 26.2 8.8 Q 26.2 5.8 23.2 5.8 Q 26.2 5.8 26.2 2.8 Z" style="transform-origin:26.2px 5.8px" /></svg>
 ```
 
-#### `deselect` — Deselect
+#### `deselect`: Deselect
 
 - **Category:** Controls
 - **Default audio duration:** 80 ms
@@ -330,7 +330,7 @@ export function StaticIcon() {
 
 ### Delight
 
-#### `sparkle` — Sparkle
+#### `sparkle`: Sparkle
 
 - **Category:** Delight
 - **Default audio duration:** 310 ms
@@ -341,7 +341,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="sparkle" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:460ms"><g class="pi-sparkle-1" style="transform-origin:12.2px 17.2px"><path d="M 10.93 8.51 Q 12.2 4.69 13.47 8.51 C 15.27 13.91 15.49 14.13 20.89 15.93 Q 24.71 17.2 20.89 18.47 C 15.49 20.27 15.27 20.49 13.47 25.89 Q 12.2 29.71 10.93 25.89 C 9.13 20.49 8.91 20.27 3.51 18.47 Q -0.31 17.2 3.51 15.93 C 8.91 14.13 9.13 13.91 10.93 8.51 Z" /></g><g class="pi-sparkle-2" style="transform-origin:23.6px 8.4px"><path d="M 22.88 3.48 Q 23.6 1.32 24.32 3.48 C 25.34 6.54 25.46 6.66 28.52 7.68 Q 30.68 8.4 28.52 9.12 C 25.46 10.14 25.34 10.26 24.32 13.32 Q 23.6 15.48 22.88 13.32 C 21.86 10.26 21.74 10.14 18.68 9.12 Q 16.52 8.4 18.68 7.68 C 21.74 6.66 21.86 6.54 22.88 3.48 Z" /></g><g class="pi-sparkle-3" style="transform-origin:23.8px 22.8px"><path d="M 23.27 19.19 Q 23.8 17.61 24.33 19.19 C 25.08 21.44 25.16 21.52 27.41 22.27 Q 28.99 22.8 27.41 23.33 C 25.16 24.08 25.08 24.16 24.33 26.41 Q 23.8 27.99 23.27 26.41 C 22.52 24.16 22.44 24.08 20.19 23.33 Q 18.61 22.8 20.19 22.27 C 22.44 21.52 22.52 21.44 23.27 19.19 Z" /></g></svg>
 ```
 
-#### `bubble` — Bubble
+#### `bubble`: Bubble
 
 - **Category:** Delight
 - **Default audio duration:** 150 ms
@@ -352,7 +352,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="bubble" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:380ms"><g class="pi-bubble-main" style="transform-origin:14px 18px"><path fill-rule="evenodd" d="M 14 9 C 19 9 23 13 23 18 C 23 23 19 27 14 27 C 9 27 5 23 5 18 C 5 13 9 9 14 9 Z M 10.4 13.4 C 9.2 14.3 8.6 15.6 8.7 16.9 C 8.8 17.6 9.5 18.1 10.2 17.8 C 10.9 17.5 11.1 16.7 11.3 16.1 C 11.6 15.2 12.2 14.6 13 14.2 C 13.6 13.9 13.9 13.1 13.5 12.5 C 13 11.8 11.6 12.4 10.4 13.4 Z" /></g><g class="pi-bubble-s1" style="transform-origin:24.2px 9.6px"><circle cx="24.2" cy="9.6" r="4.2" /></g><g class="pi-bubble-s2" style="transform-origin:14.2px 6px"><circle cx="14.2" cy="6" r="2.6" /></g></svg>
 ```
 
-#### `heart` — Heart
+#### `heart`: Heart
 
 - **Category:** Delight
 - **Default audio duration:** 245 ms
@@ -363,7 +363,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="heart" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:400ms"><g class="pi-heart-body" style="transform-origin:16px 17px"><path d="M 16 26.8 C 15.2 26.8 14.4 26.5 13.7 26 C 8.2 21.8 4.2 18 4.2 12.5 C 4.2 8.7 7.2 5.8 10.8 5.8 C 13.1 5.8 14.9 6.9 16 8.6 C 17.1 6.9 18.9 5.8 21.2 5.8 C 24.8 5.8 27.8 8.7 27.8 12.5 C 27.8 18 23.8 21.8 18.3 26 C 17.6 26.5 16.8 26.8 16 26.8 Z" /></g><path class="pi-sparkle pi-heart-s1" d="M 6.2 3.4000000000000004 Q 6.2 6.2 9 6.2 Q 6.2 6.2 6.2 9 Q 6.2 6.2 3.4000000000000004 6.2 Q 6.2 6.2 6.2 3.4000000000000004 Z" style="transform-origin:6.2px 6.2px" /><path class="pi-sparkle pi-heart-s2" d="M 26 3.6000000000000005 Q 26 6.4 28.8 6.4 Q 26 6.4 26 9.2 Q 26 6.4 23.2 6.4 Q 26 6.4 26 3.6000000000000005 Z" style="transform-origin:26px 6.4px" /></svg>
 ```
 
-#### `achievement` — Achievement
+#### `achievement`: Achievement
 
 - **Category:** Delight
 - **Default audio duration:** 460 ms
@@ -376,7 +376,7 @@ export function StaticIcon() {
 
 ### Communication
 
-#### `notification` — Notification
+#### `notification`: Notification
 
 - **Category:** Communication
 - **Default audio duration:** 275 ms
@@ -387,7 +387,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="notification" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:460ms"><g class="pi-bell-clapper" style="transform-origin:16px 24.5px"><path d="M 12.6 24 C 13 26.2 14.4 27.6 16 27.6 C 17.6 27.6 19 26.2 19.4 24 Z" /></g><g class="pi-bell-dome" style="transform-origin:16px 6px"><path d="M 16 3.5 C 17.1 3.5 18 4.4 18 5.5 L 18 6 C 22 6.8 24.8 10.3 24.8 14.5 L 24.8 18.2 L 26.8 20.4 C 27.8 21.5 27 23.2 25.5 23.2 L 6.5 23.2 C 5 23.2 4.2 21.5 5.2 20.4 L 7.2 18.2 L 7.2 14.5 C 7.2 10.3 10 6.8 14 6 L 14 5.5 C 14 4.4 14.9 3.5 16 3.5 Z" /></g><path class="pi-sparkle pi-bell-s1" d="M 5.2 6.199999999999999 Q 5.2 8.6 7.6 8.6 Q 5.2 8.6 5.2 11 Q 5.2 8.6 2.8000000000000003 8.6 Q 5.2 8.6 5.2 6.199999999999999 Z" style="transform-origin:5.2px 8.6px" /><path class="pi-sparkle pi-bell-s2" d="M 26.8 6.199999999999999 Q 26.8 8.6 29.2 8.6 Q 26.8 8.6 26.8 11 Q 26.8 8.6 24.400000000000002 8.6 Q 26.8 8.6 26.8 6.199999999999999 Z" style="transform-origin:26.8px 8.6px" /></svg>
 ```
 
-#### `send` — Send
+#### `send`: Send
 
 - **Category:** Communication
 - **Default audio duration:** 165 ms
@@ -398,7 +398,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="send" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:380ms"><g class="pi-send-trail" style="transform-origin:7px 25px"><rect x="2.6" y="21.5" width="5.5" height="2.4" rx="1.2" transform="rotate(-45 5.35 22.7)" /><rect x="6.6" y="25.5" width="5.5" height="2.4" rx="1.2" transform="rotate(-45 9.35 26.7)" /></g><g class="pi-send-plane" style="transform-origin:16px 16px"><path fill-rule="evenodd" d="M 27.2 4.8 C 28.2 5.4 28.6 6.6 28.2 7.8 L 21.6 26.4 C 21 28.1 18.7 28.2 17.9 26.6 L 14.6 19.8 L 19.8 13.6 C 20.3 13 20.2 12.1 19.6 11.7 C 19 11.2 18.2 11.3 17.7 11.9 L 12.1 17.4 L 5.4 14.1 C 3.8 13.3 3.9 11 5.6 10.4 L 24.2 3.8 C 25.4 3.4 26.4 4.2 27.2 4.8 Z" /></g></svg>
 ```
 
-#### `receive` — Receive
+#### `receive`: Receive
 
 - **Category:** Communication
 - **Default audio duration:** 180 ms
@@ -409,7 +409,7 @@ export function StaticIcon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" overflow="visible" focusable="false" data-icon="receive" aria-hidden="true" class="pipiu-sound-icon" style="--pi-dur:380ms"><g class="pi-receive-tray" style="transform-origin:16px 24px"><path d="M 5.6 17.5 C 6.6 17.5 7.4 18.3 7.4 19.3 L 7.4 21.4 C 7.4 22.1 8 22.6 8.7 22.6 L 23.3 22.6 C 24 22.6 24.6 22.1 24.6 21.4 L 24.6 19.3 C 24.6 18.3 25.4 17.5 26.4 17.5 C 27.4 17.5 28.2 18.3 28.2 19.3 L 28.2 22.4 C 28.2 25.2 26 27.4 23.2 27.4 L 8.8 27.4 C 6 27.4 3.8 25.2 3.8 22.4 L 3.8 19.3 C 3.8 18.3 4.6 17.5 5.6 17.5 Z" /></g><g class="pi-receive-drop" style="transform-origin:16px 14px"><path d="M 16 4 C 17.5 4 18.7 5.2 18.7 6.7 L 18.7 12.5 L 21.3 12.5 C 23 12.5 23.9 14.5 22.7 15.8 L 17.4 21.2 C 16.6 22 15.4 22 14.6 21.2 L 9.3 15.8 C 8.1 14.5 9 12.5 10.7 12.5 L 13.3 12.5 L 13.3 6.7 C 13.3 5.2 14.5 4 16 4 Z" /></g></svg>
 ```
 
-#### `message` — Message
+#### `message`: Message
 
 - **Category:** Communication
 - **Default audio duration:** 220 ms
@@ -461,7 +461,7 @@ export function StaticIcon() {
     animation-timing-function: var(--motion-ease-out);
   }
 
-  /* 1. Click — quick compression and spring rebound + radial burst */
+  /* 1. Click: quick compression and spring rebound + radial burst */
   .pipiu-sound-icon[data-animate="true"][data-icon="click"] .pi-click-body {
     animation-name: pi-click-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -506,7 +506,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 2. Tap — gentle downward press and soft upward bounce */
+  /* 2. Tap: gentle downward press and soft upward bounce */
   .pipiu-sound-icon[data-animate="true"][data-icon="tap"] .pi-tap-hand {
     animation-name: pi-tap-hand;
     animation-timing-function: var(--motion-spring-ease);
@@ -550,7 +550,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 3. Hover — tilted pointing hand nudge with radial touch rays */
+  /* 3. Hover: tilted pointing hand nudge with radial touch rays */
   .pipiu-sound-icon[data-animate="true"][data-icon="hover"] .pi-hover-hand {
     animation-name: pi-hover-hand;
     animation-timing-function: var(--motion-spring-ease);
@@ -587,7 +587,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 4. Pop — anticipation squash, elastic expansion, rubbery rebound + confetti & sparkles */
+  /* 4. Pop: anticipation squash, elastic expansion, rubbery rebound + confetti & sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="pop"] .pi-pop-cone {
     animation-name: pi-pop-cone;
     animation-timing-function: var(--motion-spring-ease);
@@ -641,7 +641,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 5. Success — two-note checkmark bounce with staggered sparkles */
+  /* 5. Success: two-note checkmark bounce with staggered sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="success"] .pi-success-badge {
     animation-name: pi-success-badge;
     animation-timing-function: var(--motion-spring-ease);
@@ -677,7 +677,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 6. Error — crisp horizontal shake locked to the two falling knocks */
+  /* 6. Error: crisp horizontal shake locked to the two falling knocks */
   .pipiu-sound-icon[data-animate="true"][data-icon="error"] .pi-error-body {
     animation-name: pi-error-body;
     animation-timing-function: cubic-bezier(0.36, 0.07, 0.19, 0.97);
@@ -706,7 +706,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 7. Warning — two gentle even pendulum wobbles */
+  /* 7. Warning: two gentle even pendulum wobbles */
   .pipiu-sound-icon[data-animate="true"][data-icon="warning"] .pi-warning-body {
     animation-name: pi-warning-body;
   }
@@ -731,7 +731,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 8. Complete — three-beat cascading checkmarks + sparkles */
+  /* 8. Complete: three-beat cascading checkmarks + sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="complete"] .pi-complete-1 {
     animation-name: pi-complete-1;
     animation-timing-function: var(--motion-spring-ease);
@@ -780,7 +780,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 9. Open — animated folder flap hinging open with peeking inner sheet */
+  /* 9. Open: animated folder flap hinging open with peeking inner sheet */
   .pipiu-sound-icon[data-animate="true"][data-icon="open"] .pi-open-back {
     animation-name: pi-open-back;
   }
@@ -832,7 +832,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 10. Close — folder flap tucks shut with a cozy cushioned squash */
+  /* 10. Close: folder flap tucks shut with a cozy cushioned squash */
   .pipiu-sound-icon[data-animate="true"][data-icon="close"] .pi-close-back {
     animation-name: pi-close-back;
   }
@@ -872,7 +872,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 11. Back — quick lead-in nudge then decisive leftward pull */
+  /* 11. Back: quick lead-in nudge then decisive leftward pull */
   .pipiu-sound-icon[data-animate="true"][data-icon="back"] .pi-back-body {
     animation-name: pi-back-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -895,7 +895,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 12. Swipe — horizontal kinetic sweep */
+  /* 12. Swipe: horizontal kinetic sweep */
   .pipiu-sound-icon[data-animate="true"][data-icon="swipe"] .pi-swipe-body {
     animation-name: pi-swipe-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -918,7 +918,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 13. Toggle On — brisk rightward thumb slide with elastic pill tilt */
+  /* 13. Toggle On: brisk rightward thumb slide with elastic pill tilt */
   .pipiu-sound-icon[data-animate="true"][data-icon="toggle-on"] .pi-toggle-on-body {
     animation-name: pi-toggle-on-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -956,7 +956,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 14. Toggle Off — brisk leftward thumb slide with soft drop */
+  /* 14. Toggle Off: brisk leftward thumb slide with soft drop */
   .pipiu-sound-icon[data-animate="true"][data-icon="toggle-off"] .pi-toggle-off-body {
     animation-name: pi-toggle-off-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -994,7 +994,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 15. Select — crisp press, upward lift, and subtle sparkle */
+  /* 15. Select: crisp press, upward lift, and subtle sparkle */
   .pipiu-sound-icon[data-animate="true"][data-icon="select"] .pi-select-body {
     animation-name: pi-select-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -1022,7 +1022,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 16. Deselect — gentle receding step-back and calm settle */
+  /* 16. Deselect: gentle receding step-back and calm settle */
   .pipiu-sound-icon[data-animate="true"][data-icon="deselect"] .pi-deselect-body {
     animation-name: pi-deselect-body;
   }
@@ -1041,7 +1041,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 17. Sparkle — three-star staggered chime twinkle */
+  /* 17. Sparkle: three-star staggered chime twinkle */
   .pipiu-sound-icon[data-animate="true"][data-icon="sparkle"] .pi-sparkle-1 {
     animation-name: pi-sparkle-twinkle-a;
     animation-timing-function: var(--motion-spring-ease);
@@ -1087,7 +1087,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 18. Bubble — soft wobbly expansion and buoyant floating companions */
+  /* 18. Bubble: soft wobbly expansion and buoyant floating companions */
   .pipiu-sound-icon[data-animate="true"][data-icon="bubble"] .pi-bubble-main {
     animation-name: pi-bubble-main;
     animation-timing-function: var(--motion-spring-ease);
@@ -1147,7 +1147,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 19. Heart — two-beat lub-dub heartbeat synced to 0% and 36% */
+  /* 19. Heart: two-beat lub-dub heartbeat synced to 0% and 36% */
   .pipiu-sound-icon[data-animate="true"][data-icon="heart"] .pi-heart-body {
     animation-name: pi-heart-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -1183,7 +1183,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 20. Achievement — rising trophy bounce with celebratory sparkles */
+  /* 20. Achievement: rising trophy bounce with celebratory sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="achievement"] .pi-trophy-body {
     animation-name: pi-trophy-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -1224,7 +1224,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 21. Notification — swinging bell dome, lagging clapper, and chime sparkles */
+  /* 21. Notification: swinging bell dome, lagging clapper, and chime sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="notification"] .pi-bell-dome {
     animation-name: pi-bell-dome;
   }
@@ -1285,7 +1285,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 22. Send — paper plane launch up-right with trailing air pills */
+  /* 22. Send: paper plane launch up-right with trailing air pills */
   .pipiu-sound-icon[data-animate="true"][data-icon="send"] .pi-send-plane {
     animation-name: pi-send-plane;
     animation-timing-function: var(--motion-spring-ease);
@@ -1329,7 +1329,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 23. Receive — falling drop landing softly in the tray */
+  /* 23. Receive: falling drop landing softly in the tray */
   .pipiu-sound-icon[data-animate="true"][data-icon="receive"] .pi-receive-drop {
     animation-name: pi-receive-drop;
     animation-timing-function: var(--motion-spring-ease);
@@ -1371,7 +1371,7 @@ export function StaticIcon() {
     }
   }
 
-  /* 24. Message — playful two-step bubble bounce with waving typing dots */
+  /* 24. Message: playful two-step bubble bounce with waving typing dots */
   .pipiu-sound-icon[data-animate="true"][data-icon="message"] .pi-msg-body {
     animation-name: pi-msg-body;
     animation-timing-function: var(--motion-spring-ease);

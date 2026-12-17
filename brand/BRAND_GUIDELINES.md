@@ -98,7 +98,7 @@ Pipiu operates exclusively in light mode (`color-scheme: only light`) using neut
 
 ## 7. Animation Principles
 
-- **Purposeful motion**: Motion mirrors physical tactile sound feedback—fast press (`100ms`), smooth settle (`180ms–200ms`), and subtle spring overshoot (`cubic-bezier(0.34, 1.56, 0.64, 1)`).
+- **Purposeful motion**: Motion mirrors physical tactile sound feedback with fast press (`100ms`), smooth settle (`180ms-200ms`), and subtle spring overshoot (`cubic-bezier(0.34, 1.56, 0.64, 1)`).
 - **Compositor-only**: Animate only `transform` and `opacity` so frame timing stays smooth during audio playback.
 - **Audio synchronization**: Each sound icon maps audio duration + visual settling tail to `--pi-dur` via `getSoundIconDuration()`.
 - **Reduced motion**: Every transition and `@keyframes` rule yields immediately when `@media (prefers-reduced-motion: reduce)` is active.

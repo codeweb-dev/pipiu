@@ -25,7 +25,7 @@ Reserve solid silhouettes for Play and a selected state with a visible label and
 
 The [Figma file](https://www.figma.com/design/ZoZOWhLNszahLpGH6pvqYC) contains an unverified generated draft. MCP quota blocked canvas access. The following is a transfer specification.
 
-1. Create 00 — Cover, 01 — Branding, 02 — Foundations, 03 — Components, 04 — Patterns, 05 — Website, 06 — Playground, 07 — Assets and 99 — Archive in order. Reserve 03 for the component handoff. Leave later phases empty.
+1. Create 00 - Cover, 01 - Branding, 02 - Foundations, 03 - Components, 04 - Patterns, 05 - Website, 06 - Playground, 07 - Assets and 99 - Archive in order. Reserve 03 for the component handoff. Leave later phases empty.
 2. On Cover place the lockup and tagline. On Branding import the local SVG masters as editable layers. Show clear space, minimum sizes, white backgrounds and all three poses. Use these masters in place of the generated draft.
 3. On Foundations use vertical Auto Layout with 48px padding and 64px section gaps. Name frames Colors, Typography, Spacing, Radius, Borders, Elevation, Layout, Iconography, Motion and Accessibility. Use horizontal specimen rows with 16px gaps and name layers by role.
 4. Create a neutral Color collection and alias semantic colors in one light collection. Scope by text, fill and stroke use. Bind spacing to gaps and padding, radius to corners and border widths to strokes. Create text styles from type and grid styles from layout. Include still motion endpoints, durations and contrast minima.

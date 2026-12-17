@@ -2,7 +2,7 @@
 
 **Little sounds. Big feelings.**
 
-`@pipiu/core` is a zero-dependency, framework-independent UI sound library with **24 procedurally synthesized cues**, **native Web Audio spatial audio** (HRTF with automatic stereo fallback), tree-shakeable sound modules, DOM event helpers, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
+`@pipiu/core` is a zero-dependency, framework-independent UI sound library with **24 procedurally synthesized cues**, **native Web Audio spatial audio** (HRTF with automatic stereo fallback), tree-shakeable sound modules, DOM event helpers, and offline **16-bit PCM WAV export**, created by [Allen Labrague](https://www.madebyallen.fun/).
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with any icon library, button, or custom UI component.
 
@@ -26,7 +26,7 @@ bun add @pipiu/core
 
 ## Features
 
-- **24 procedural UI sounds** across Interaction, Feedback, Navigation, Controls, Delight, and Communication—synthesized mathematically with zero external audio files.
+- **24 procedural UI sounds** across Interaction, Feedback, Navigation, Controls, Delight, and Communication, synthesized mathematically with zero external audio files.
 - **Native spatial audio** enabled by default with HRTF `PannerNode`, distance air filtering, and automatic `StereoPannerNode` / equal-power matrix fallbacks.
 - **Tree-shakeable imports** via `@pipiu/core/sounds/<id>` so bundlers keep only the sounds you import.
 - **SSR-safe by construction**: importing `@pipiu/core` or any sound module never accesses `window`, `document`, or `AudioContext`.
@@ -159,4 +159,4 @@ const blob = new Blob([buffer], { type: "audio/wav" })
 
 ## License
 
-MIT — see [`LICENSE`](./LICENSE). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.
+MIT (see [`LICENSE`](./LICENSE)). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.

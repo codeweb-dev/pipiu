@@ -1,4 +1,4 @@
-# Pipiu — Complete Technical Reference for AI Assistants
+# Pipiu: Complete Technical Reference for AI Assistants
 
 > **Product:** Pipiu ("Little sounds. Big feelings.")  
 > **Creator:** Allen Labrague (https://www.madebyallen.fun/, https://x.com/a11endev)  
@@ -8,7 +8,7 @@
 > **Per-Page Markdown Docs:** `/docs/<id>.md` (e.g., `/docs/introduction.md`, `/docs/examples.md`, `/docs/react.md`, `/docs/api-reference.md`)  
 > **Status:** Version `0.1.0` published on npm (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`); website, `@pipiu/ui`, and internal animated icons remain private
 
-Pipiu is a framework-independent UI sound library of 24 procedurally synthesized Web Audio cues with native spatial audio, interactive sound shaping, and offline 16-bit PCM WAV export. Pipiu provides UI sounds (not an animated icon library)—developers can pair Pipiu with any icon library or custom UI, while the Pipiu website uses internal animated icons solely to visually demonstrate each sound.
+Pipiu is a framework-independent UI sound library of 24 procedurally synthesized Web Audio cues with native spatial audio, interactive sound shaping, and offline 16-bit PCM WAV export. Pipiu provides UI sounds (not an animated icon library). Developers can pair Pipiu with any icon library or custom UI, while the Pipiu website uses internal animated icons solely to visually demonstrate each sound.
 
 ---
 
@@ -47,11 +47,11 @@ Pipiu is a framework-independent UI sound library of 24 procedurally synthesized
 
 All five public sound packages below are published on npm at version `0.1.0`:
 
-- `@pipiu/core` (https://www.npmjs.com/package/@pipiu/core) — Zero-dependency core audio engine, 24 presets, spatializer, DOM helpers, WAV export, individual `@pipiu/core/sounds/<id>` modules, and standalone browser ESM/IIFE bundles (`dist/browser/pipiu.mjs` and `dist/browser/pipiu.global.js`, served on jsDelivr and unpkg).
-- `@pipiu/react` (https://www.npmjs.com/package/@pipiu/react) — `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger` (peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 || ^19.0.0`).
-- `@pipiu/next` (https://www.npmjs.com/package/@pipiu/next) — SSR-safe `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, and React re-exports (depends on `@pipiu/react@^0.1.0`; peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 || ^19.0.0`, optional `next@>=14.0.0`).
-- `@pipiu/vue` (https://www.npmjs.com/package/@pipiu/vue) — Vue 3 `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound` (peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`).
-- `@pipiu/nuxt` (https://www.npmjs.com/package/@pipiu/nuxt) — SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`, composables, `SoundButton`, `vSound`, plus `pipiuNuxtModule` metadata helper (register via Nuxt `plugins`, not `modules`, in `v0.1.0`; peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 || ^4.0.0`).
+- `@pipiu/core` (https://www.npmjs.com/package/@pipiu/core): Zero-dependency core audio engine, 24 presets, spatializer, DOM helpers, WAV export, individual `@pipiu/core/sounds/<id>` modules, and standalone browser ESM/IIFE bundles (`dist/browser/pipiu.mjs` and `dist/browser/pipiu.global.js`, served on jsDelivr and unpkg).
+- `@pipiu/react` (https://www.npmjs.com/package/@pipiu/react): `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger` (peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 || ^19.0.0`).
+- `@pipiu/next` (https://www.npmjs.com/package/@pipiu/next): SSR-safe `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, and React re-exports (depends on `@pipiu/react@^0.1.0`; peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 || ^19.0.0`, optional `next@>=14.0.0`).
+- `@pipiu/vue` (https://www.npmjs.com/package/@pipiu/vue): Vue 3 `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound` (peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`).
+- `@pipiu/nuxt` (https://www.npmjs.com/package/@pipiu/nuxt): SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`, composables, `SoundButton`, `vSound`, plus `pipiuNuxtModule` metadata helper (register via Nuxt `plugins`, not `modules`, in `v0.1.0`; peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 || ^4.0.0`).
 
 ### npm Installation Commands
 

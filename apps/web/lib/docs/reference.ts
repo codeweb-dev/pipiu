@@ -29,7 +29,7 @@ export const referencePages: Record<
       "vSound",
     ],
     description: [
-      "Complete, verified API reference for all five published ",
+      "Verified API reference for all five published ",
       code("0.1.0"),
       " packages: ",
       code("@pipiu/core"),
@@ -46,12 +46,12 @@ export const referencePages: Record<
     blocks: [
       {
         type: "section",
-        heading: "@pipiu/core — Engines, catalog & playback",
+        heading: "@pipiu/core: Engines, catalog & playback",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Zero runtime dependencies. Safe to import in Node.js, SSR, and browsers without creating an ",
+              "Zero runtime dependencies. Safe to import in SSR and browsers without touching ",
               code("AudioContext"),
               ".",
             ],
@@ -66,21 +66,21 @@ export const referencePages: Record<
                 cells: [
                   "pipiu",
                   "PipiuEngine<SoundId>",
-                  'Default shared engine backed by Symbol.for("pipiu.core.sharedRuntime").',
+                  'Shared engine backed by Symbol.for("pipiu.core.sharedRuntime").',
                 ],
               },
               {
                 cells: [
                   "createPipiu",
                   "(initialConfig?: Partial<Configuration>) => PipiuEngine<SoundId>",
-                  "Creates an isolated engine with its own AudioContext and configuration.",
+                  "Creates an isolated engine with its own AudioContext and settings.",
                 ],
               },
               {
                 cells: [
                   "createSoundPlayer",
-                  '<T extends readonly SoundModule[]>(sounds: T, initialConfig?: Partial<Configuration>) => PipiuEngine<T[number]["id"]>',
-                  "Creates a tree-shakeable isolated engine bundling only the passed sound modules.",
+                  '<T extends readonly SoundModule[]>(sounds: T, config?: Partial<Configuration>) => PipiuEngine<T[number]["id"]>',
+                  "Creates a tree-shakeable isolated engine for only the passed sound modules.",
                 ],
               },
               {
@@ -91,24 +91,20 @@ export const referencePages: Record<
                 ],
               },
               {
-                cells: [
-                  "catalog",
-                  "readonly Preset[]",
-                  "Frozen array of all 24 sound presets and metadata.",
-                ],
+                cells: ["catalog", "readonly Preset[]", "Frozen array of all 24 sound presets."],
               },
               {
                 cells: [
                   "getSound",
                   "(id: SoundId) => Preset | undefined",
-                  "Returns frozen metadata for a single sound ID without initializing audio.",
+                  "Returns preset metadata without initializing audio.",
                 ],
               },
               {
                 cells: [
                   "@pipiu/core/sounds/<id>",
                   "SoundModule<Id>",
-                  "Tree-shakeable single-sound entry point exposing metadata plus .play(), .render(), and .exportWav().",
+                  "Single-sound module with metadata plus .play(), .render(), and .exportWav().",
                 ],
               },
             ],
@@ -116,71 +112,61 @@ export const referencePages: Record<
           {
             type: "table",
             caption: "PipiuEngine<Id> instance members",
-            columns: ["Member", "Signature / Type", "Returns / Behavior"],
+            columns: ["Member", "Signature / Type", "Behavior"],
             codeColumns: [0, 1],
             rows: [
               {
                 cells: [
                   "play",
                   "(id: Id, options?: SoundOptions) => Promise<PlayResult>",
-                  "Synthesizes and plays a cue inside a user gesture. Never throws for autoplay or mute.",
+                  "Synthesizes and plays a cue. Never throws for mute or autoplay.",
                 ],
               },
               {
                 cells: [
                   "initialize",
                   "() => Promise<Initialization>",
-                  'Explicitly unlocks AudioContext ("ready" | "unavailable" | "blocked" | "failed" | "disposed").',
+                  'Unlocks AudioContext ("ready" | "unavailable" | "blocked" | "failed" | "disposed").',
                 ],
               },
               {
                 cells: [
                   "available",
                   "() => boolean",
-                  "Returns true when AudioContext or webkitAudioContext is present.",
+                  "True when Web Audio exists in this runtime.",
                 ],
               },
               {
                 cells: [
                   "configuration",
                   "Readonly<Configuration>",
-                  "Current { volume, muted, maxPolyphony, overlap, spatial } snapshot.",
+                  "Current { volume, muted, maxPolyphony, overlap, spatial }.",
                 ],
               },
-              { cells: ["activeCount", "number", "Count of currently active voices."] },
-              {
-                cells: [
-                  "isMuted",
-                  "() => boolean",
-                  "Returns true if muted is true or volume is 0.",
-                ],
-              },
+              { cells: ["activeCount", "number", "Count of active voices."] },
+              { cells: ["isMuted", "() => boolean", "True when muted or volume is 0."] },
               {
                 cells: [
                   "configure",
                   "(patch: Partial<Configuration>) => void",
-                  "Updates volume (0–1), muted, maxPolyphony (1–8), overlap, or spatial.",
+                  "Updates volume (0..1), muted, maxPolyphony (1..8), overlap, or spatial.",
                 ],
               },
               {
                 cells: [
                   "setMuted",
                   "(muted: boolean) => void",
-                  "Sets muted state; muting stops currently active voices.",
+                  "Sets mute state and stops active voices when muting.",
                 ],
               },
               {
-                cells: [
-                  "toggleMute",
-                  "() => boolean",
-                  "Toggles muted state and returns the new muted boolean.",
-                ],
+                cells: ["toggleMute", "() => boolean", "Toggles mute and returns the new state."],
               },
               {
                 cells: [
                   "setVolume",
                   "(volume: number) => void",
-                  "Sets master gain clamped to 0–1 (default 0.4).",
+                  "Sets master gain clamped to 0..1 (default 0.4).",
                 ],
               },
               {
@@ -194,7 +180,7 @@ export const referencePages: Record<
                 cells: [
                   "subscribe",
                   "(listener: ConfigurationListener) => () => void",
-                  "Subscribes to configuration changes; returns an unsubscribe function.",
+                  "Subscribes to config updates; returns an unsubscribe function.",
                 ],
               },
               {
@@ -208,7 +194,7 @@ export const referencePages: Record<
                 cells: [
                   "dispose",
                   '() => Promise<"disposed" | "failed">',
-                  "Permanently stops voices, disconnects nodes, and closes AudioContext.",
+                  "Permanently stops voices and closes AudioContext.",
                 ],
               },
             ],
@@ -217,7 +203,7 @@ export const referencePages: Record<
       },
       {
         type: "section",
-        heading: "@pipiu/core — Global controls, spatial, DOM & WAV",
+        heading: "@pipiu/core: Global controls, spatial, DOM & WAV",
         blocks: [
           {
             type: "table",
@@ -229,7 +215,7 @@ export const referencePages: Record<
                 cells: [
                   "configurePipiu",
                   "(patch: Partial<Configuration>) => void",
-                  "Updates the shared global runtime used by pipiu and single-sound imports.",
+                  "Updates the shared global runtime.",
                 ],
               },
               {
@@ -243,28 +229,28 @@ export const referencePages: Record<
                 cells: [
                   "setVolume / setSpatial",
                   "(volume: number) => void / (spatial: boolean) => void",
-                  "Controls global master volume (0–1) and spatial audio toggle.",
+                  "Controls global master volume (0..1) and spatial toggle.",
                 ],
               },
               {
                 cells: [
                   "stopAllSounds",
                   "() => void",
-                  "Stops all currently active voices on the shared runtime.",
+                  "Stops all active voices on the shared runtime.",
                 ],
               },
               {
                 cells: [
                   "subscribePipiu",
                   "(listener: ConfigurationListener) => () => void",
-                  "Subscribes to shared runtime configuration updates.",
+                  "Subscribes to shared runtime config updates.",
                 ],
               },
               {
                 cells: [
                   "available / getAudioSupport",
                   "() => boolean / () => AudioSupport",
-                  "SSR-safe capability checks for webAudio, offlineAudio, hrtf, and stereoPanner.",
+                  "SSR-safe checks for webAudio, offlineAudio, hrtf, stereoPanner.",
                 ],
               },
               {
@@ -278,63 +264,63 @@ export const referencePages: Record<
                 cells: [
                   "spatialFromScreen",
                   "(point: ScreenPoint, opts?) => SpatialOptions",
-                  "Maps viewport clientX/clientY to normalized spatial coordinates.",
+                  "Maps clientX/clientY to normalized spatial coordinates.",
                 ],
               },
               {
                 cells: [
                   "spatialFromElement",
                   "(element: Element, opts?) => SpatialOptions",
-                  "Maps an element's getBoundingClientRect() center to spatial coordinates.",
+                  "Maps an element's center to spatial coordinates.",
                 ],
               },
               {
                 cells: [
                   "spatialFromInteraction",
                   "(source?: SpatialInteractionSource, opts?) => SpatialOptions | undefined",
-                  "Extracts spatial coordinates from a pointer Event or target Element.",
+                  "Extracts coordinates from a pointer Event or Element.",
                 ],
               },
               {
                 cells: [
                   "attachSound",
                   "(target: EventTarget, sound: SoundId | SoundModule, config?: AttachSoundOptions) => () => void",
-                  "Attaches a DOM event listener with optional spatial positioning; returns cleanup function.",
+                  "Attaches a DOM listener with spatial support; returns cleanup.",
                 ],
               },
               {
                 cells: [
                   "bindSounds",
                   "(root?: Document | Element | null, config?: BindSoundsOptions) => () => void",
-                  "Delegates data-pipiu-sound attributes across a DOM subtree; returns cleanup function.",
+                  "Delegates data-pipiu-sound attributes across a DOM subtree.",
                 ],
               },
               {
                 cells: [
                   "validateSoundOptions",
                   "(id: SoundId, options?: SoundOptions) => SoundOptions",
-                  "Validates and clamps per-sound options against preset bounds.",
+                  "Validates and clamps options against preset bounds.",
                 ],
               },
               {
                 cells: [
                   "renderSound",
                   "(id: SoundId, options?: SoundOptions, sampleRate?: SampleRate) => Promise<AudioBuffer>",
-                  "Renders a sound offline via OfflineAudioContext at 44100 or 48000 Hz.",
+                  "Renders offline via OfflineAudioContext at 44100 or 48000 Hz.",
                 ],
               },
               {
                 cells: [
                   "encodeWav",
                   "(buffer: Pick<AudioBuffer, ...>) => ArrayBuffer",
-                  "Encodes an AudioBuffer into a 16-bit signed PCM WAV ArrayBuffer.",
+                  "Encodes an AudioBuffer into a 16-bit PCM WAV ArrayBuffer.",
                 ],
               },
               {
                 cells: [
                   "exportWav",
                   "(id: SoundId, options?: SoundOptions, sampleRate?: SampleRate) => Promise<ArrayBuffer>",
-                  "Renders offline and encodes a ready-to-download 16-bit PCM WAV ArrayBuffer.",
+                  "Renders offline and encodes a ready-to-download 16-bit PCM WAV.",
                 ],
               },
             ],
@@ -343,12 +329,12 @@ export const referencePages: Record<
       },
       {
         type: "section",
-        heading: "@pipiu/react — Hooks & components",
+        heading: "@pipiu/react: Hooks & components",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Peer dependencies: ",
+              "Peers: ",
               code("@pipiu/core@^0.1.0"),
               " and ",
               code("react@^18.0.0 || ^19.0.0"),
@@ -358,14 +344,14 @@ export const referencePages: Record<
           {
             type: "table",
             caption: "@pipiu/react hooks, providers, and components",
-            columns: ["Export", "Props / Parameters", "Return Value / Behavior"],
+            columns: ["Export", "Props / Parameters", "Behavior"],
             codeColumns: [0, 1],
             rows: [
               {
                 cells: [
                   "PipiuProvider",
                   "{ children: ReactNode; defaults?: Partial<PreviewSettings> }",
-                  "Provides a React-scoped store via useSyncExternalStore. Optional for useSound and usePipiuControls; required for usePipiu.",
+                  "Provides a React-scoped store. Required for usePipiu; optional for useSound and usePipiuControls.",
                 ],
               },
               {
@@ -393,21 +379,21 @@ export const referencePages: Record<
                 cells: [
                   "SoundButton",
                   'sound, soundOptions?, spatialFromPointer? (true), trigger? ("click" | "pointerDown"), ...ButtonHTMLAttributes',
-                  'Accessible native <button> (defaults to type="button") that plays a spatially positioned cue on interaction.',
+                  'Native <button type="button"> trigger with automatic spatial placement.',
                 ],
               },
               {
                 cells: [
                   "SoundTrigger",
                   'as? ("span" | "div"), sound, soundOptions?, trigger? ("click" | "pointerEnter" | "focus"), spatialFromPointer? (true), children',
-                  "Lightweight wrapper that triggers a sound on click, pointerEnter, or focus.",
+                  "Wrapper that plays a sound on click, pointerEnter, or focus.",
                 ],
               },
               {
                 cells: [
                   "createStore",
                   "(defaults?: Partial<PreviewSettings>) => PipiuStore",
-                  "Creates an external React-compatible store (getSnapshot, getServerSnapshot, subscribe, play, configure, dispose).",
+                  "Creates a React-compatible external store.",
                 ],
               },
             ],
@@ -416,56 +402,54 @@ export const referencePages: Record<
       },
       {
         type: "section",
-        heading: "@pipiu/next — Next.js App & Pages Router",
+        heading: "@pipiu/next: App & Pages Router",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Depends on ",
-              code("@pipiu/react@^0.1.0"),
-              " and re-exports all ",
+              "Includes and re-exports ",
               code("@pipiu/react"),
-              " hooks and components. Peer dependencies: ",
+              ". Peers: ",
               code("@pipiu/core@^0.1.0"),
               ", ",
-              code("react@^18.0.0 || ^19.0.0"),
+              code("react@^18 || ^19"),
               ", optional ",
-              code("next@>=14.0.0"),
+              code("next@>=14"),
               ".",
             ],
           },
           {
             type: "table",
             caption: "@pipiu/next and @pipiu/next/navigation exports",
-            columns: ["Export", "Import Path", "Props / Signature & Behavior"],
+            columns: ["Export", "Import Path", "Behavior"],
             codeColumns: [0, 1],
             rows: [
               {
                 cells: [
                   "PipiuAppProvider",
                   "@pipiu/next/navigation",
-                  "Props: { children, defaults?, storageKey?, stopOnRouteChange? (true) }. Uses Next.js App Router usePathname() to stop audio on navigation and restores localStorage post-hydration.",
+                  "Props: { children, defaults?, storageKey?, stopOnRouteChange? (true) }. Uses usePathname() for route cleanup and post-hydration storage sync.",
                 ],
               },
               {
                 cells: [
                   "PipiuNextProvider",
                   "@pipiu/next",
-                  "Props: { children, defaults?, storageKey?, pathname?, stopOnRouteChange? (true) }. Works with Pages Router (pass router.asPath) or custom routing.",
+                  "Props: { children, defaults?, storageKey?, pathname?, stopOnRouteChange? (true) }. Works with Pages Router or custom routing.",
                 ],
               },
               {
                 cells: [
                   "createNextSoundHandler",
                   "@pipiu/next",
-                  "(sound, options?, spatialFromEvent = true) => (event?) => void. SSR-safe event handler factory.",
+                  "(sound, options?, spatialFromEvent = true) => (event?) => void. SSR-safe click handler factory.",
                 ],
               },
               {
                 cells: [
                   "isServer / isBrowser",
                   "@pipiu/next",
-                  "() => boolean. Environment detection helpers.",
+                  "() => boolean environment helpers.",
                 ],
               },
             ],
@@ -474,38 +458,38 @@ export const referencePages: Record<
       },
       {
         type: "section",
-        heading: "@pipiu/vue — Vue 3 plugin, composables & directive",
+        heading: "@pipiu/vue: Plugin, composables & directive",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Peer dependencies: ",
+              "Peers: ",
               code("@pipiu/core@^0.1.0"),
               " and ",
               code("vue@^3.3.0"),
-              ". Reactive properties returned by composables are Vue ",
+              ". Reactive values returned by composables are Vue ",
               code("ComputedRef"),
-              " values.",
+              "s.",
             ],
           },
           {
             type: "table",
             caption: "@pipiu/vue exports",
-            columns: ["Export", "Options / Signature", "Return Value / Behavior"],
+            columns: ["Export", "Options / Signature", "Behavior"],
             codeColumns: [0, 1],
             rows: [
               {
                 cells: [
                   "PipiuPlugin / createPipiuPlugin",
                   "{ defaults?, registerComponents? (false), registerDirective? (true) }",
-                  "Installs PIPIU_KEY store on app.use() and registers v-sound (and optionally SoundButton).",
+                  "Installs PIPIU_KEY store on app.use() and registers v-sound.",
                 ],
               },
               {
                 cells: [
                   "useSound",
                   "(sound: SoundId | SoundModule, defaultOptions?: SoundOptions)",
-                  "Returns { play, stop, pause, resume, isPlaying, state, playback, lastResult } (refs are ComputedRef).",
+                  "Returns { play, stop, pause, resume, isPlaying, state, playback, lastResult }.",
                 ],
               },
               {
@@ -516,11 +500,7 @@ export const referencePages: Record<
                 ],
               },
               {
-                cells: [
-                  "usePipiu",
-                  "()",
-                  "Returns the injected PipiuVueStore (or shared Vue store fallback).",
-                ],
+                cells: ["usePipiu", "()", "Returns the injected PipiuVueStore or shared fallback."],
               },
               {
                 cells: [
@@ -532,15 +512,15 @@ export const referencePages: Record<
               {
                 cells: [
                   "vSound",
-                  'v-sound="\'click\'" | v-sound="{ id, pitch, ... }" | v-sound:pointerenter="\'hover\'"',
-                  "SSR-safe directive (implements getSSRProps) supporting string ID, SoundModule, or option objects.",
+                  'v-sound="\'click\'" | v-sound="{ id, pitch }" | v-sound:pointerenter="\'hover\'"',
+                  "SSR-safe directive with getSSRProps support.",
                 ],
               },
               {
                 cells: [
                   "createVueStore / getSharedVueStore / PIPIU_KEY",
                   "Store utilities",
-                  "Creates or accesses reactive Vue stores and the provide/inject key.",
+                  "Creates or reads reactive Vue stores and the injection key.",
                 ],
               },
             ],
@@ -549,63 +529,51 @@ export const referencePages: Record<
       },
       {
         type: "section",
-        heading: "@pipiu/nuxt — Nuxt 3 / 4 plugin & composables",
+        heading: "@pipiu/nuxt: Nuxt 3 / 4 plugin & composables",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Peer dependencies: ",
+              "Peers: ",
               code("@pipiu/core@^0.1.0"),
               ", ",
-              code("vue@^3.3.0"),
+              code("vue@^3.3"),
               ", optional ",
-              code("nuxt@^3.0.0 || ^4.0.0"),
+              code("nuxt@^3 || ^4"),
               ". In ",
               code("v0.1.0"),
-              ", register Pipiu through Nuxt ",
+              ", register via Nuxt ",
               strong("plugins"),
-              " (either a custom plugin calling ",
-              code("createPipiuNuxtPlugin"),
-              " or ",
-              code('plugins: ["@pipiu/nuxt/plugin"]'),
-              ") rather than ",
+              " (not ",
               code("modules"),
-              ".",
+              ").",
             ],
           },
           {
             type: "table",
             caption: "@pipiu/nuxt and @pipiu/nuxt/plugin exports",
-            columns: ["Export", "Import Path", "Options / Behavior"],
+            columns: ["Export", "Import Path", "Behavior"],
             codeColumns: [0, 1],
             rows: [
               {
                 cells: [
                   "createPipiuNuxtPlugin",
                   "@pipiu/nuxt",
-                  "Options: { defaults?, storageKey?, stopOnRouteChange? (true), registerDirective? (true), registerComponents? (false) }. Returns a Nuxt plugin function hooking app:mounted and page:start.",
+                  "Options: { defaults?, storageKey?, stopOnRouteChange? (true), registerDirective? (true), registerComponents? (false) }. Hooks app:mounted and page:start.",
                 ],
               },
               {
-                cells: [
-                  "default export",
-                  "@pipiu/nuxt/plugin",
-                  "Ready-to-register default Nuxt plugin created with default options.",
-                ],
+                cells: ["default export", "@pipiu/nuxt/plugin", "Zero-config default Nuxt plugin."],
               },
               {
                 cells: [
                   "useSound / usePipiuControls / usePipiu",
                   "@pipiu/nuxt",
-                  "SSR-safe composables matching @pipiu/vue with ComputedRef reactivity.",
+                  "SSR-safe composables matching @pipiu/vue.",
                 ],
               },
               {
-                cells: [
-                  "SoundButton / vSound",
-                  "@pipiu/nuxt",
-                  "SSR-safe component and v-sound directive.",
-                ],
+                cells: ["SoundButton / vSound", "@pipiu/nuxt", "SSR-safe component and directive."],
               },
               {
                 cells: ["isServer / isClient", "@pipiu/nuxt", "() => boolean environment helpers."],
@@ -614,14 +582,14 @@ export const referencePages: Record<
                 cells: [
                   "createNuxtStore / getSharedNuxtStore / PIPIU_KEY",
                   "@pipiu/nuxt",
-                  "Store factory, shared store getter, and Vue InjectionKey.",
+                  "Store utilities and Vue InjectionKey.",
                 ],
               },
               {
                 cells: [
                   "pipiuNuxtModule",
                   "@pipiu/nuxt",
-                  "Metadata and createPlugin() helper object (not a Nuxt Kit modules[] entry in v0.1.0).",
+                  "Metadata/helper object (not a Nuxt modules[] entry in v0.1.0).",
                 ],
               },
             ],
@@ -630,7 +598,7 @@ export const referencePages: Record<
       },
       {
         type: "section",
-        heading: "Browser bundles & limitations",
+        heading: "Browser bundles & limits",
         blocks: [
           {
             type: "list",
@@ -639,17 +607,17 @@ export const referencePages: Record<
                 strong("Browser bundles:"),
                 " ",
                 code("@pipiu/core@0.1.0"),
-                " publishes ",
+                " ships ",
                 code("dist/browser/pipiu.mjs"),
-                " (ES module) and ",
+                " (ESM) and ",
                 code("dist/browser/pipiu.global.js"),
-                " (IIFE exposing ",
+                " (",
                 code("window.Pipiu"),
                 ").",
               ],
               [
-                strong("Autoplay & OfflineAudioContext:"),
-                " Live playback requires a user gesture on browsers with autoplay restrictions; WAV export and pause/resume require ",
+                strong("Browser limits:"),
+                " Playback needs a user gesture; WAV export and pause/resume need ",
                 code("OfflineAudioContext"),
                 ". See ",
                 docLink("Browser Compatibility", "browser-compatibility"),
@@ -826,7 +794,7 @@ import type {
             topPadding: true,
             items: [
               {
-                label: "TypeScript Usage Guide",
+                label: "TypeScript Guide",
                 href: "/docs/#typescript",
                 docId: "typescript",
                 arrow: "right",
@@ -863,50 +831,40 @@ import type {
       "memory",
     ],
     description: [
-      "Pipiu builds on standard Web Audio APIs with automatic fallbacks for Safari, mobile browsers, constrained environments, and SSR—while keeping bundle weight and CPU overhead minimal.",
+      "Standard Web Audio support with automatic fallbacks for Safari, mobile browsers, and SSR.",
     ],
     blocks: [
       {
         type: "section",
-        heading: "Browser support matrix",
+        heading: "Support matrix",
         blocks: [
           {
             type: "table",
             caption: "Browser feature support for Pipiu",
-            columns: ["Environment", "Live Playback", "Spatial Audio", "WAV Export & Pause/Resume"],
+            columns: ["Environment", "Playback", "Spatial", "WAV & Pause"],
             codeColumns: [],
             rows: [
               {
                 cells: [
-                  "Chrome / Edge / Brave (desktop & Android)",
-                  "Full support (AudioContext)",
+                  "Chrome / Edge / Brave",
+                  "AudioContext",
                   "HRTF PannerNode",
-                  "Full support (OfflineAudioContext)",
+                  "OfflineAudioContext",
                 ],
               },
               {
                 cells: [
                   "Safari (macOS & iOS)",
-                  "Full support (AudioContext / webkitAudioContext)",
-                  "HRTF PannerNode or StereoPanner fallback",
-                  "Full support; unlocks on first tap",
+                  "AudioContext / webkit",
+                  "HRTF or StereoPanner",
+                  "Supported (tap to unlock)",
                 ],
               },
               {
-                cells: [
-                  "Firefox (desktop & Android)",
-                  "Full support (AudioContext)",
-                  "HRTF PannerNode",
-                  "Full support (OfflineAudioContext)",
-                ],
+                cells: ["Firefox", "AudioContext", "HRTF PannerNode", "OfflineAudioContext"],
               },
               {
-                cells: [
-                  "Node.js / SSR / Edge workers",
-                  'Safe no-op (returns "unavailable")',
-                  "Safe no-op",
-                  "Requires browser OfflineAudioContext",
-                ],
+                cells: ["Node.js / SSR / Edge", 'No-op ("unavailable")', "No-op", "Browser only"],
               },
             ],
           },
@@ -914,18 +872,18 @@ import type {
       },
       {
         type: "section",
-        heading: "Feature detection with getAudioSupport()",
+        heading: "Feature detection",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Call ",
+              "Use ",
               code("getAudioSupport()"),
-              " to inspect browser capabilities without creating an ",
+              " to check support without creating an ",
               code("AudioContext"),
-              ". It is safe to call on the server (all booleans return ",
+              " (returns all ",
               code("false"),
-              ").",
+              " on the server):",
             ],
           },
           {
@@ -936,106 +894,50 @@ import type {
             code: `import { getAudioSupport } from "@pipiu/core"
 
 const support = getAudioSupport()
-// {
-//   webAudio: boolean,
-//   offlineAudio: boolean,
-//   hrtf: boolean,
-//   stereoPanner: boolean,
-// }
+// { webAudio, offlineAudio, hrtf, stereoPanner }
 
 if (support.offlineAudio) {
-  // Show "Export WAV" button in your UI
+  // Show "Export WAV" button
 }`,
           },
         ],
       },
       {
         type: "section",
-        heading: "Mobile & iOS Safari notes",
+        heading: "Mobile & performance",
         blocks: [
           {
             type: "list",
             items: [
               [
-                strong("First-tap unlock:"),
-                " iOS Safari strictly suspends Web Audio until a user taps a button or control. Calling ",
-                code("play()"),
-                " inside ",
-                code("click"),
-                " or ",
-                code("pointerdown"),
-                " automatically resumes the context.",
-              ],
-              [
-                strong("Hardware silent switch:"),
-                " On iOS devices, Web Audio output follows the physical silent/ringer switch and system media volume.",
+                strong("iOS Safari unlock:"),
+                " Audio stays suspended until the first tap and follows the hardware silent switch.",
               ],
               [
                 strong("Background tabs:"),
-                " Mobile browsers may suspend ",
+                " Pipiu resumes suspended contexts automatically on the next user gesture.",
+              ],
+              [
+                strong("Zero network requests:"),
+                " No MP3 or WAV fetches, and zero ",
                 code("AudioContext"),
-                " when switching apps; Pipiu automatically resumes on the next user interaction.",
-              ],
-            ],
-          },
-        ],
-      },
-      {
-        type: "section",
-        heading: "Performance considerations",
-        blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "Procedural UI audio is designed to stay invisible to your Core Web Vitals and memory budget:",
-            ],
-          },
-          {
-            type: "list",
-            items: [
-              [
-                strong("Zero audio network requests:"),
-                " No MP3/WAV fetches, preload waterfalls, or audio decoding spikes on page load.",
+                " allocation until a non-muted cue plays.",
               ],
               [
-                strong("Tree-shakeable imports:"),
+                strong("Tree-shaking & cleanup:"),
                 " Import individual sounds from ",
                 code("@pipiu/core/sounds/<id>"),
-                " or pass a subset to ",
-                code("createSoundPlayer()"),
-                " when you only need a few cues.",
+                ". All audio nodes disconnect automatically when each sound ends.",
               ],
               [
-                strong("Lazy initialization:"),
-                " Zero ",
-                code("AudioContext"),
-                " allocation until a non-muted sound is actually played.",
-              ],
-              [
-                strong("Bounded polyphony & automatic node cleanup:"),
-                " ",
-                code("maxPolyphony"),
-                " is capped between ",
-                code("1"),
-                " and ",
-                code("8"),
-                " (default ",
-                code("4"),
-                "), ",
-                code("overlap"),
-                " defaults to ",
-                code("false"),
-                ", and every oscillator, noise buffer, filter, gain, and panner node disconnects automatically on completion.",
-              ],
-              [
-                strong("Avoid high-frequency triggers:"),
-                " Never trigger audio inside ",
+                strong("Skip high-frequency events:"),
+                " Never trigger sounds in ",
                 code("scroll"),
                 ", ",
                 code("mousemove"),
                 ", ",
                 code("requestAnimationFrame"),
-                ", or streaming text loops.",
+                ", or streaming loops.",
               ],
             ],
           },
@@ -1065,20 +967,16 @@ if (support.offlineAudio) {
       "nuxt",
     ],
     description: [
-      "Practical fixes for the most common issues when integrating Pipiu across browsers, TypeScript, SSR frameworks, and CDNs.",
+      "Quick fixes for common issues with playback, autoplay, SSR, imports, TypeScript, spatial audio, and CDNs.",
     ],
     blocks: [
       {
         type: "section",
-        heading: "1. Sound is not playing at all",
+        heading: "1. Sound is not playing",
         blocks: [
           {
             type: "paragraph",
-            content: [
-              "Log the resolved ",
-              code("PlayResult"),
-              " first—it tells you immediately why no audio was produced:",
-            ],
+            content: ["Log ", code("PlayResult"), " first to see the exact reason:"],
           },
           {
             type: "code",
@@ -1094,31 +992,19 @@ console.log(result.status, pipiu.configuration)`,
             items: [
               [
                 code('status: "muted"'),
-                " — ",
-                code("pipiu.configuration.muted"),
-                " is ",
-                code("true"),
-                " or ",
-                code("volume"),
-                " is ",
-                code("0"),
+                ": Muted or ",
+                code("volume === 0"),
                 ". Call ",
                 code("setMuted(false)"),
                 " and ",
                 code("setVolume(0.4)"),
                 ".",
               ],
-              [
-                code('status: "blocked"'),
-                " — Triggered outside a user gesture (see autoplay below).",
-              ],
-              [
-                code('status: "unavailable"'),
-                " — Running on the server (SSR) or an environment without Web Audio.",
-              ],
+              [code('status: "blocked"'), ": Triggered outside a user gesture."],
+              [code('status: "unavailable"'), ": Running in SSR or without Web Audio."],
               [
                 code('status: "started"'),
-                " but still silent — Check OS/tab mute, headphone output device, or iOS physical silent switch.",
+                " but silent: Check OS/tab mute, output device, or iOS silent switch.",
               ],
             ],
           },
@@ -1126,25 +1012,15 @@ console.log(result.status, pipiu.configuration)`,
       },
       {
         type: "section",
-        heading: "2. Browser autoplay restrictions",
+        heading: "2. Browser autoplay blocks",
         blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "Browsers block audio played on page load, inside ",
-              code("useEffect"),
-              ", inside ",
-              code("setTimeout"),
-              ", or on incoming WebSocket messages before the user has interacted with the document.",
-            ],
-          },
           {
             type: "list",
             items: [
               [
                 "Call ",
                 code("play()"),
-                " directly inside ",
+                " inside ",
                 code("click"),
                 ", ",
                 code("pointerdown"),
@@ -1152,14 +1028,14 @@ console.log(result.status, pipiu.configuration)`,
                 code("change"),
                 ", or ",
                 code("keydown"),
-                " event handlers.",
+                " handlers (never on page load or in timers).",
               ],
               [
-                "For async actions (like saving a form), call ",
+                "For async work, call ",
                 code("await pipiu.initialize()"),
-                " or play a ",
-                code('"click"'),
-                " cue synchronously inside the submit handler before ",
+                " or play ",
+                code('"tap"'),
+                " inside the click handler before ",
                 code("await fetch(...)"),
                 ".",
               ],
@@ -1169,27 +1045,19 @@ console.log(result.status, pipiu.configuration)`,
       },
       {
         type: "section",
-        heading: "3. AudioContext stays suspended",
+        heading: "3. AudioContext stays suspended or disposed",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "If a user switches tabs or locks their phone, browsers can suspend the underlying ",
-              code("AudioContext"),
-              ". Pipiu automatically attempts ",
+              "Pipiu automatically calls ",
               code("ctx.resume()"),
-              " on the next ",
-              code("play()"),
-              " or ",
-              code("initialize()"),
-              " inside a user gesture. If you ever get ",
+              " on the next user gesture after tab switches. If you see ",
               code('status: "disposed"'),
-              ", you previously called ",
+              ", replace ",
               code("dispose()"),
-              " on that engine—use ",
+              " with ",
               code("stopAll()"),
-              " instead of ",
-              code("dispose()"),
               " for route cleanup.",
             ],
           },
@@ -1197,51 +1065,37 @@ console.log(result.status, pipiu.configuration)`,
       },
       {
         type: "section",
-        heading: "4. SSR and hydration errors",
+        heading: "4. SSR & hydration errors",
         blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "Pipiu never touches ",
-              code("window"),
-              " or ",
-              code("localStorage"),
-              " on module import, so SSR crashes or hydration warnings usually come from user code reading ",
-              code("localStorage"),
-              " during initial render.",
-            ],
-          },
           {
             type: "list",
             items: [
               [
-                "In Next.js App Router, add ",
+                "Next.js: Add ",
                 code('"use client"'),
-                " to components that use hooks or ",
-                code("SoundButton"),
-                ", and wrap your layout with ",
+                " to interactive components and wrap your layout in ",
                 code("PipiuAppProvider"),
                 " from ",
                 code("@pipiu/next/navigation"),
                 ".",
               ],
               [
-                "In Nuxt, register Pipiu via a Nuxt plugin (",
+                "Nuxt: Register via ",
                 code("createPipiuNuxtPlugin"),
                 " or ",
                 code("@pipiu/nuxt/plugin"),
-                ") so preferences hydrate inside ",
+                " so preferences load in ",
                 code("app:mounted"),
                 ".",
               ],
               [
-                "If managing preferences manually, always read ",
+                "Manual storage: Read ",
                 code("localStorage"),
                 " inside ",
                 code("useEffect"),
-                " (React) or ",
+                " or ",
                 code("onMounted"),
-                " (Vue).",
+                ", never during render.",
               ],
             ],
           },
@@ -1249,44 +1103,32 @@ console.log(result.status, pipiu.configuration)`,
       },
       {
         type: "section",
-        heading: "5. Incorrect package imports",
+        heading: "5. Wrong package imports",
         blocks: [
           {
             type: "list",
             items: [
               [
-                strong("Next.js App Router provider:"),
-                " import ",
+                strong("Next.js App Router:"),
+                " Import ",
                 code("PipiuAppProvider"),
                 " from ",
                 code("@pipiu/next/navigation"),
-                " (not ",
+                " (hooks come from ",
                 code("@pipiu/next"),
-                "). Import hooks like ",
-                code("useSound"),
-                " and ",
-                code("SoundButton"),
-                " from ",
-                code("@pipiu/next"),
-                " (or ",
-                code("@pipiu/react"),
                 ").",
               ],
               [
-                strong("Single-sound camelCase names:"),
-                " kebab-case IDs use camelCase named exports—for example ",
+                strong("Single sounds:"),
+                " Use camelCase names for kebab-case files, such as ",
                 code('import { toggleOn } from "@pipiu/core/sounds/toggle-on"'),
-                " and ",
-                code('import { toggleOff } from "@pipiu/core/sounds/toggle-off"'),
                 ".",
               ],
               [
-                strong("No default exports on core:"),
-                " use named imports (",
+                strong("Named exports only:"),
+                " Use ",
                 code('import { pipiu } from "@pipiu/core"'),
-                "), never ",
-                code('import pipiu from "@pipiu/core"'),
-                ".",
+                ", not a default import.",
               ],
             ],
           },
@@ -1299,13 +1141,9 @@ console.log(result.status, pipiu.configuration)`,
           {
             type: "paragraph",
             content: [
-              "All four framework adapters declare ",
+              "All framework adapters require ",
               code("@pipiu/core@^0.1.0"),
-              " as a peer dependency so there is only ever one shared core runtime in your bundle. If your bundler reports ",
-              code("Cannot resolve '@pipiu/core'"),
-              ", install ",
-              code("@pipiu/core"),
-              " alongside your framework adapter:",
+              " as a peer dependency. Install both packages together:",
             ],
           },
           {
@@ -1323,53 +1161,39 @@ console.log(result.status, pipiu.configuration)`,
             type: "list",
             items: [
               [
-                strong("Subpath exports not resolving:"),
-                " ensure ",
-                code("tsconfig.json"),
-                " sets ",
-                code('"moduleResolution": "bundler"'),
+                strong("Subpath exports:"),
+                " Set ",
+                code('"moduleResolution"'),
+                " to ",
+                code('"bundler"'),
                 ", ",
                 code('"node16"'),
                 ", or ",
                 code('"nodenext"'),
-                ". Legacy ",
-                code('"node"'),
-                " resolution ignores ",
-                code("package.json"),
-                " ",
-                code("exports"),
-                " subpaths such as ",
-                code("@pipiu/core/sounds/bubble"),
-                " and ",
-                code("@pipiu/next/navigation"),
+                " in ",
+                code("tsconfig.json"),
                 ".",
               ],
               [
-                strong("React SyntheticEvent vs. DOM Event:"),
-                " pass ",
+                strong("React events:"),
+                " Pass ",
                 code("event.nativeEvent"),
-                " when calling ",
-                code("spatialFromInteraction(event.nativeEvent)"),
                 " or ",
-                code("play(undefined, event.nativeEvent)"),
+                code("event.currentTarget"),
+                " to ",
+                code("play()"),
+                " and ",
+                code("spatialFromInteraction()"),
                 ".",
               ],
               [
-                strong("Vue / Nuxt reactive refs:"),
-                " ",
-                code("muted"),
-                ", ",
-                code("volume"),
-                ", and ",
-                code("isPlaying"),
-                " returned by ",
-                code("@pipiu/vue"),
-                " and ",
-                code("@pipiu/nuxt"),
-                " composables are ",
-                code("ComputedRef"),
-                "s—read ",
+                strong("Vue / Nuxt refs:"),
+                " Read ",
                 code("muted.value"),
+                ", ",
+                code("volume.value"),
+                ", and ",
+                code("isPlaying.value"),
                 " inside ",
                 code("<script setup>"),
                 ".",
@@ -1380,48 +1204,40 @@ console.log(result.status, pipiu.configuration)`,
       },
       {
         type: "section",
-        heading: "8. Framework initialization problems",
+        heading: "8. Framework setup issues",
         blocks: [
           {
             type: "list",
             items: [
               [
-                strong("React: usePipiu() throws outside provider:"),
-                " wrap your app root in ",
+                strong("React:"),
+                " Wrap your root in ",
                 code("<PipiuProvider>"),
-                " (or ",
-                code("<PipiuAppProvider>"),
-                " in Next.js), or use ",
+                " for ",
+                code("usePipiu()"),
+                ", or use ",
                 code("useSound()"),
-                " and ",
-                code("usePipiuControls()"),
-                " which also work standalone.",
+                " standalone.",
               ],
               [
-                strong("Vue: v-sound directive warning:"),
-                " register ",
+                strong("Vue:"),
+                " Register ",
                 code("app.use(PipiuPlugin)"),
                 " in ",
                 code("src/main.ts"),
-                ", or register ",
+                ", or import ",
                 code("vSound"),
-                " locally in the component.",
+                " locally.",
               ],
               [
-                strong("Nuxt: do not add @pipiu/nuxt to modules in v0.1.0:"),
-                " direct ",
-                code('modules: ["@pipiu/nuxt"]'),
-                " registration is not supported in ",
-                code("0.1.0"),
-                ". Use ",
+                strong("Nuxt:"),
+                " Register via ",
                 code("plugins/pipiu.ts"),
-                " with ",
-                code("createPipiuNuxtPlugin()"),
                 " or ",
                 code('plugins: ["@pipiu/nuxt/plugin"]'),
-                " in ",
-                code("nuxt.config.ts"),
-                ". See the ",
+                " (not ",
+                code("modules"),
+                " in v0.1.0). See ",
                 docLink("Nuxt guide", "nuxt"),
                 ".",
               ],
@@ -1431,7 +1247,7 @@ console.log(result.status, pipiu.configuration)`,
       },
       {
         type: "section",
-        heading: "9. Duplicate or double-firing sounds",
+        heading: "9. Duplicate sounds",
         blocks: [
           {
             type: "list",
@@ -1439,37 +1255,20 @@ console.log(result.status, pipiu.configuration)`,
               [
                 "Do not combine ",
                 code("data-pipiu-sound"),
-                " (via ",
-                code("bindSounds"),
-                ") and an explicit ",
-                code("onClick"),
-                " ",
+                " (or ",
+                code("<SoundButton>"),
+                ") with another ",
                 code("play()"),
-                " call on the same button.",
+                " call in the same ",
+                code("onClick"),
+                ".",
               ],
               [
-                "Always return and run the cleanup function from ",
+                "Call the cleanup function returned by ",
                 code("bindSounds()"),
                 " and ",
                 code("attachSound()"),
-                " inside ",
-                code("useEffect"),
-                " / ",
-                code("onUnmounted"),
-                " so React Strict Mode or hot module reload never leaves duplicate listeners attached.",
-              ],
-              [
-                "On ",
-                code("<SoundButton>"),
-                ", pick either ",
-                code('trigger="click"'),
-                " (default) or ",
-                code('trigger="pointerDown"'),
-                "—never attach a second ",
-                code("play()"),
-                " inside the button's ",
-                code("onClick"),
-                ".",
+                " on unmount.",
               ],
             ],
           },
@@ -1477,37 +1276,29 @@ console.log(result.status, pipiu.configuration)`,
       },
       {
         type: "section",
-        heading: "10. Spatial audio sounds centered or subtle",
+        heading: "10. Spatial audio feels centered",
         blocks: [
           {
             type: "list",
             items: [
+              ["Test with headphones (laptop speakers have narrow stereo separation)."],
               [
-                "Laptop speakers and mono Bluetooth devices have narrow stereo separation—test with headphones to hear the full HRTF 3D stage.",
-              ],
-              [
-                "Make sure you pass ",
+                "Pass ",
                 code("spatial: spatialFromInteraction(event)"),
-                " (or use ",
-                code("SoundButton"),
-                " / ",
-                code("v-sound"),
-                " / ",
-                code("bindSounds"),
-                "). Calling ",
+                ". Calling ",
                 code('pipiu.play("pop")'),
-                " with no coordinates plays at the default center (",
+                " with no coordinates plays at center (",
                 code("x: 0, y: 0"),
                 ").",
               ],
               [
-                "Verify ",
+                "Check that ",
                 code("pipiu.configuration.spatial"),
                 " is ",
                 code("true"),
-                " and you did not pass ",
+                " and ",
                 code("spatial: false"),
-                ".",
+                " is not set.",
               ],
             ],
           },
@@ -1515,44 +1306,35 @@ console.log(result.status, pipiu.configuration)`,
       },
       {
         type: "section",
-        heading: "11. CDN / No Build Step integration issues",
+        heading: "11. CDN & HTML issues",
         blocks: [
           {
             type: "list",
             items: [
               [
-                strong("Match the bundle to your script tag:"),
-                " use ",
+                "Use ",
                 code("dist/browser/pipiu.mjs"),
-                " only inside ",
+                " in ",
                 code('<script type="module">'),
-                " with ES ",
-                code("import"),
-                "; use ",
+                " and ",
                 code("dist/browser/pipiu.global.js"),
-                " inside a classic ",
+                " in classic ",
                 code("<script>"),
-                " tag and read ",
+                " tags (",
                 code("window.Pipiu"),
-                ".",
+                ").",
               ],
               [
-                strong("Opening HTML via file:// URL:"),
-                " some browsers restrict CORS on ",
-                code('<script type="module">'),
-                " from ",
-                code("file://"),
-                ". Serve locally (e.g. ",
+                "Serve local HTML over HTTP (for example ",
                 code("python3 -m http.server"),
-                ") or use the classic ",
-                code("pipiu.global.js"),
-                " script tag.",
+                ") to avoid ",
+                code("file://"),
+                " CORS errors.",
               ],
               [
-                strong("Pin version 0.1.0:"),
-                " use explicit versioned URLs (",
-                code("@pipiu/core@0.1.0/dist/browser/pipiu.mjs"),
-                ") on jsDelivr or unpkg so builds stay deterministic. See ",
+                "Pin ",
+                code("@pipiu/core@0.1.0"),
+                " in production CDN URLs. See ",
                 docLink("No Build Step", "no-build-step"),
                 ".",
               ],

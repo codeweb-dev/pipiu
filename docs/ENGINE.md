@@ -119,9 +119,9 @@ const file = new Blob([await exportWav("bubble", options)], { type: "audio/wav" 
 
 `@pipiu/core` enables native spatial audio by default via [spatial.ts](../packages/core/src/engine/spatial.ts). Each of the 24 presets pairs exponential pitch modulation and convex envelope shaping in [schedule.ts](../packages/core/src/engine/schedule.ts) with a tailored 3D trajectory and depth bias while preserving its original identity.
 
-- **HRTF, elevation & reflections** — Live and offline schedules prefer `PannerNode` with `panningModel = "HRTF"` and inverse distance attenuation, paired with distance-coupled air absorption, psychoacoustic vertical elevation shelving, and duration-neutral zero-click stereo early reflections. When `PannerNode` is unavailable or throws, the stage falls back to `StereoPannerNode` (and to a `ChannelMergerNode` equal-power stereo matrix or mono distance gain if needed).
-- **Screen coordinates** — Call `spatialFromScreen({ clientX, clientY })` to map pointer or element coordinates to `{ x, y, distance }` options for `pipiu.play()`.
-- **Stereo offline export** — `renderSound()` and `exportWav()` render a 2-channel stereo `AudioBuffer` and encode a stereo 16-bit PCM WAV by default (pass `spatial: false` to render mono).
+- **HRTF, elevation & reflections:** Live and offline schedules prefer `PannerNode` with `panningModel = "HRTF"` and inverse distance attenuation, paired with distance-coupled air absorption, psychoacoustic vertical elevation shelving, and duration-neutral zero-click stereo early reflections. When `PannerNode` is unavailable or throws, the stage falls back to `StereoPannerNode` (and to a `ChannelMergerNode` equal-power stereo matrix or mono distance gain if needed).
+- **Screen coordinates:** Call `spatialFromScreen({ clientX, clientY })` to map pointer or element coordinates to `{ x, y, distance }` options for `pipiu.play()`.
+- **Stereo offline export:** `renderSound()` and `exportWav()` render a 2-channel stereo `AudioBuffer` and encode a stereo 16-bit PCM WAV by default (pass `spatial: false` to render mono).
 
 ## Production verification · 2026-12-14
 

@@ -34,7 +34,7 @@
     animation-timing-function: var(--motion-ease-out);
   }
 
-  /* 1. Click — quick compression and spring rebound + radial burst */
+  /* 1. Click: quick compression and spring rebound + radial burst */
   .pipiu-sound-icon[data-animate="true"][data-icon="click"] .pi-click-body {
     animation-name: pi-click-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -79,7 +79,7 @@
     }
   }
 
-  /* 2. Tap — gentle downward press and soft upward bounce */
+  /* 2. Tap: gentle downward press and soft upward bounce */
   .pipiu-sound-icon[data-animate="true"][data-icon="tap"] .pi-tap-hand {
     animation-name: pi-tap-hand;
     animation-timing-function: var(--motion-spring-ease);
@@ -123,7 +123,7 @@
     }
   }
 
-  /* 3. Hover — tilted pointing hand nudge with radial touch rays */
+  /* 3. Hover: tilted pointing hand nudge with radial touch rays */
   .pipiu-sound-icon[data-animate="true"][data-icon="hover"] .pi-hover-hand {
     animation-name: pi-hover-hand;
     animation-timing-function: var(--motion-spring-ease);
@@ -160,7 +160,7 @@
     }
   }
 
-  /* 4. Pop — anticipation squash, elastic expansion, rubbery rebound + confetti & sparkles */
+  /* 4. Pop: anticipation squash, elastic expansion, rubbery rebound + confetti & sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="pop"] .pi-pop-cone {
     animation-name: pi-pop-cone;
     animation-timing-function: var(--motion-spring-ease);
@@ -214,7 +214,7 @@
     }
   }
 
-  /* 5. Success — two-note checkmark bounce with staggered sparkles */
+  /* 5. Success: two-note checkmark bounce with staggered sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="success"] .pi-success-badge {
     animation-name: pi-success-badge;
     animation-timing-function: var(--motion-spring-ease);
@@ -250,7 +250,7 @@
     }
   }
 
-  /* 6. Error — crisp horizontal shake locked to the two falling knocks */
+  /* 6. Error: crisp horizontal shake locked to the two falling knocks */
   .pipiu-sound-icon[data-animate="true"][data-icon="error"] .pi-error-body {
     animation-name: pi-error-body;
     animation-timing-function: cubic-bezier(0.36, 0.07, 0.19, 0.97);
@@ -279,7 +279,7 @@
     }
   }
 
-  /* 7. Warning — two gentle even pendulum wobbles */
+  /* 7. Warning: two gentle even pendulum wobbles */
   .pipiu-sound-icon[data-animate="true"][data-icon="warning"] .pi-warning-body {
     animation-name: pi-warning-body;
   }
@@ -304,7 +304,7 @@
     }
   }
 
-  /* 8. Complete — three-beat cascading checkmarks + sparkles */
+  /* 8. Complete: three-beat cascading checkmarks + sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="complete"] .pi-complete-1 {
     animation-name: pi-complete-1;
     animation-timing-function: var(--motion-spring-ease);
@@ -353,7 +353,7 @@
     }
   }
 
-  /* 9. Open — animated folder flap hinging open with peeking inner sheet */
+  /* 9. Open: animated folder flap hinging open with peeking inner sheet */
   .pipiu-sound-icon[data-animate="true"][data-icon="open"] .pi-open-back {
     animation-name: pi-open-back;
   }
@@ -405,7 +405,7 @@
     }
   }
 
-  /* 10. Close — folder flap tucks shut with a cozy cushioned squash */
+  /* 10. Close: folder flap tucks shut with a cozy cushioned squash */
   .pipiu-sound-icon[data-animate="true"][data-icon="close"] .pi-close-back {
     animation-name: pi-close-back;
   }
@@ -445,7 +445,7 @@
     }
   }
 
-  /* 11. Back — quick lead-in nudge then decisive leftward pull */
+  /* 11. Back: quick lead-in nudge then decisive leftward pull */
   .pipiu-sound-icon[data-animate="true"][data-icon="back"] .pi-back-body {
     animation-name: pi-back-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -468,7 +468,7 @@
     }
   }
 
-  /* 12. Swipe — horizontal kinetic sweep */
+  /* 12. Swipe: horizontal kinetic sweep */
   .pipiu-sound-icon[data-animate="true"][data-icon="swipe"] .pi-swipe-body {
     animation-name: pi-swipe-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -491,7 +491,7 @@
     }
   }
 
-  /* 13. Toggle On — brisk rightward thumb slide with elastic pill tilt */
+  /* 13. Toggle On: brisk rightward thumb slide with elastic pill tilt */
   .pipiu-sound-icon[data-animate="true"][data-icon="toggle-on"] .pi-toggle-on-body {
     animation-name: pi-toggle-on-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -529,7 +529,7 @@
     }
   }
 
-  /* 14. Toggle Off — brisk leftward thumb slide with soft drop */
+  /* 14. Toggle Off: brisk leftward thumb slide with soft drop */
   .pipiu-sound-icon[data-animate="true"][data-icon="toggle-off"] .pi-toggle-off-body {
     animation-name: pi-toggle-off-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -567,7 +567,7 @@
     }
   }
 
-  /* 15. Select — crisp press, upward lift, and subtle sparkle */
+  /* 15. Select: crisp press, upward lift, and subtle sparkle */
   .pipiu-sound-icon[data-animate="true"][data-icon="select"] .pi-select-body {
     animation-name: pi-select-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -595,7 +595,7 @@
     }
   }
 
-  /* 16. Deselect — gentle receding step-back and calm settle */
+  /* 16. Deselect: gentle receding step-back and calm settle */
   .pipiu-sound-icon[data-animate="true"][data-icon="deselect"] .pi-deselect-body {
     animation-name: pi-deselect-body;
   }
@@ -614,7 +614,7 @@
     }
   }
 
-  /* 17. Sparkle — three-star staggered chime twinkle */
+  /* 17. Sparkle: three-star staggered chime twinkle */
   .pipiu-sound-icon[data-animate="true"][data-icon="sparkle"] .pi-sparkle-1 {
     animation-name: pi-sparkle-twinkle-a;
     animation-timing-function: var(--motion-spring-ease);
@@ -660,7 +660,7 @@
     }
   }
 
-  /* 18. Bubble — soft wobbly expansion and buoyant floating companions */
+  /* 18. Bubble: soft wobbly expansion and buoyant floating companions */
   .pipiu-sound-icon[data-animate="true"][data-icon="bubble"] .pi-bubble-main {
     animation-name: pi-bubble-main;
     animation-timing-function: var(--motion-spring-ease);
@@ -720,7 +720,7 @@
     }
   }
 
-  /* 19. Heart — two-beat lub-dub heartbeat synced to 0% and 36% */
+  /* 19. Heart: two-beat lub-dub heartbeat synced to 0% and 36% */
   .pipiu-sound-icon[data-animate="true"][data-icon="heart"] .pi-heart-body {
     animation-name: pi-heart-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -756,7 +756,7 @@
     }
   }
 
-  /* 20. Achievement — rising trophy bounce with celebratory sparkles */
+  /* 20. Achievement: rising trophy bounce with celebratory sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="achievement"] .pi-trophy-body {
     animation-name: pi-trophy-body;
     animation-timing-function: var(--motion-spring-ease);
@@ -797,7 +797,7 @@
     }
   }
 
-  /* 21. Notification — swinging bell dome, lagging clapper, and chime sparkles */
+  /* 21. Notification: swinging bell dome, lagging clapper, and chime sparkles */
   .pipiu-sound-icon[data-animate="true"][data-icon="notification"] .pi-bell-dome {
     animation-name: pi-bell-dome;
   }
@@ -858,7 +858,7 @@
     }
   }
 
-  /* 22. Send — paper plane launch up-right with trailing air pills */
+  /* 22. Send: paper plane launch up-right with trailing air pills */
   .pipiu-sound-icon[data-animate="true"][data-icon="send"] .pi-send-plane {
     animation-name: pi-send-plane;
     animation-timing-function: var(--motion-spring-ease);
@@ -902,7 +902,7 @@
     }
   }
 
-  /* 23. Receive — falling drop landing softly in the tray */
+  /* 23. Receive: falling drop landing softly in the tray */
   .pipiu-sound-icon[data-animate="true"][data-icon="receive"] .pi-receive-drop {
     animation-name: pi-receive-drop;
     animation-timing-function: var(--motion-spring-ease);
@@ -944,7 +944,7 @@
     }
   }
 
-  /* 24. Message — playful two-step bubble bounce with waving typing dots */
+  /* 24. Message: playful two-step bubble bounce with waving typing dots */
   .pipiu-sound-icon[data-animate="true"][data-icon="message"] .pi-msg-body {
     animation-name: pi-msg-body;
     animation-timing-function: var(--motion-spring-ease);

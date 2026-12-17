@@ -7,7 +7,7 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "../../lib/structured-data
 export const metadata = createPageMetadata({
   title: "Sponsor",
   description:
-    "Support Pipiu — help keep 24 procedural UI sounds, native spatial audio, framework adapters, and WAV export free and open source.",
+    "Support Pipiu and help keep 24 procedural UI sounds, native spatial audio, framework adapters, and WAV export free and open source.",
   path: "/sponsor/",
 })
 

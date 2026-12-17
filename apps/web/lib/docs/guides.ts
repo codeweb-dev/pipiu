@@ -27,34 +27,28 @@ export const guidePages: Record<"examples", DocPageDefinition> = {
       "async",
     ],
     description: [
-      "Practical patterns for adding Pipiu to everyday product interfaces—with recommended sound mappings, spatial positioning, and guidance on keeping audio calm and purposeful.",
+      "Practical patterns for buttons, forms, switches, dialogs, toasts, chat, dashboards, commerce, and AI apps.",
     ],
     blocks: [
       { type: "demo", id: "real-world-examples" },
       {
         type: "section",
-        heading: "Principles of thoughtful UI sound design",
+        heading: "Principles of calm UI audio",
         blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "Great interface audio feels tactile and reassuring—never noisy or gimmicky. Follow four simple guidelines before wiring sounds across an app:",
-            ],
-          },
           {
             type: "list",
             items: [
               [
-                strong("Reward intent, not ambient motion:"),
-                " attach cues to clear user actions (clicking a primary CTA, flipping a switch, submitting a form) and meaningful outcomes (saved, failed, message received).",
+                strong("Reward clear intent:"),
+                " Play sounds on deliberate actions (clicks, toggles, submits) and real outcomes (saved, failed, received).",
               ],
               [
-                strong("Know when to stay silent:"),
-                " keep continuous scrolling, mouseover on every table row, passive page mounts, background polling, and per-token AI streaming completely silent.",
+                strong("Keep ambient motion silent:"),
+                " Never play sounds on scrolling, table row hover, page mounts, polling, or per-token AI streaming.",
               ],
               [
-                strong("Pair complementary states:"),
-                " use matched pairs like ",
+                strong("Use matched pairs:"),
+                " Pair ",
                 code("toggle-on"),
                 " / ",
                 code("toggle-off"),
@@ -70,11 +64,11 @@ export const guidePages: Record<"examples", DocPageDefinition> = {
                 code("send"),
                 " / ",
                 code("receive"),
-                " so users build effortless muscle memory.",
+                ".",
               ],
               [
-                strong("Never convey meaning by sound alone:"),
-                " always pair audio with visible UI state, inline text, or an ARIA live region, and expose a global mute toggle.",
+                strong("Always pair with visuals:"),
+                " Show visible state changes and offer a global mute toggle.",
               ],
             ],
           },
@@ -82,20 +76,20 @@ export const guidePages: Record<"examples", DocPageDefinition> = {
       },
       {
         type: "section",
-        heading: "Buttons and navigation",
+        heading: "Buttons & navigation",
         blocks: [
           {
             type: "paragraph",
             content: [
               "Use ",
               code("click"),
-              " for crisp desktop button presses, ",
+              " for primary buttons, ",
               code("tap"),
-              " for softer touch/card presses, ",
+              " for softer touch targets, ",
               code("back"),
-              " for reverse navigation or undo, and ",
+              " for undo or back navigation, and ",
               code("swipe"),
-              " when switching tabs or carousel slides.",
+              " for tabs or carousels:",
             ],
           },
           {
@@ -136,18 +130,18 @@ export function NavigationBar({ onBack, onSelectTab }: { onBack: () => void; onS
       },
       {
         type: "section",
-        heading: "Forms and validation",
+        heading: "Forms & validation",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Keep typing silent—never trigger audio on every keystroke. Play ",
+              "Keep typing silent. Play ",
               code("error"),
-              " (soft muted wood knock) when client or server validation fails, ",
+              " when validation fails, ",
               code("warning"),
-              " for cautionary states (like weak passwords or unsaved changes), and ",
+              " for caution notices, and ",
               code("success"),
-              " once the form saves cleanly.",
+              " on save:",
             ],
           },
           {
@@ -191,20 +185,20 @@ export function ProfileForm() {
       },
       {
         type: "section",
-        heading: "Checkboxes and switches",
+        heading: "Checkboxes & switches",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Switches feel mechanical and directional, so pair ",
+              "Pair ",
               code("toggle-on"),
-              " (rightward snap) with ",
+              " / ",
               code("toggle-off"),
-              " (leftward release). Checkboxes and multi-select filters feel lighter with ",
+              " for switches and ",
               code("select"),
-              " and ",
+              " / ",
               code("deselect"),
-              ".",
+              " for checkboxes:",
             ],
           },
           {
@@ -267,20 +261,18 @@ export function PreferenceControls({
       },
       {
         type: "section",
-        heading: "Dropdowns and dialogs",
+        heading: "Dropdowns & dialogs",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Use ",
+              "Play ",
               code("open"),
-              " when a menu, command palette, or modal reveals itself, ",
+              " when opening a menu or modal, ",
               code("select"),
-              " when choosing an option inside it, and ",
+              " when picking an option, and ",
               code("close"),
-              " when dismissing without confirming. Passing ",
-              code("spatialFromElement"),
-              " anchors the cue right where the dialog appears.",
+              " when dismissing:",
             ],
           },
           {
@@ -340,22 +332,20 @@ export function ActionMenu({ onAction }: { onAction: (action: string) => void })
       },
       {
         type: "section",
-        heading: "Notifications and toast messages",
+        heading: "Notifications & toasts",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Map each toast severity to its matching cue—",
+              "Map toast severity to ",
               code("notification"),
-              " for general alerts, ",
+              ", ",
               code("success"),
-              " for completed saves, ",
+              ", ",
               code("warning"),
-              " for cautionary notices, and ",
+              ", or ",
               code("error"),
-              " for failures—and pan the cue toward the corner where your toast stack appears (for example, ",
-              code("{ x: 0.72, y: -0.65 }"),
-              " for a bottom-right toaster).",
+              ", and pan toward the corner where toasts appear:",
             ],
           },
           {
@@ -373,7 +363,7 @@ const TOAST_SOUNDS: Record<"info" | "success" | "warning" | "error", SoundId> = 
 }
 
 export function playToastSound(kind: keyof typeof TOAST_SOUNDS) {
-  // Position gently in the bottom-right corner where toasts appear
+  // Position gently in the bottom-right corner
   void pipiu.play(TOAST_SOUNDS[kind], {
     spatial: { x: 0.7, y: -0.6, distance: 0.35, intensity: 0.75 },
   })
@@ -383,20 +373,20 @@ export function playToastSound(kind: keyof typeof TOAST_SOUNDS) {
       },
       {
         type: "section",
-        heading: "Messaging interfaces",
+        heading: "Messaging",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Chat and comment UIs benefit from clear directional separation: ",
+              "Separate outgoing and incoming messages spatially: ",
               code("send"),
-              " rises softly on the right when you post, ",
+              " on the right, ",
               code("receive"),
-              " lands softly on the left when a reply arrives, ",
+              " on the left, ",
               code("message"),
-              " highlights a new conversation thread, and ",
+              " for new threads, and ",
               code("heart"),
-              " rewards reactions.",
+              " for reactions:",
             ],
           },
           {
@@ -411,11 +401,11 @@ export function onSendMessage() {
 }
 
 export function onReceiveMessage() {
-  // Note: incoming socket messages play only after the user has interacted with the page
+  // Incoming socket messages play once the user has interacted with the page
   void pipiu.play("receive", { spatial: { x: -0.45, y: 0.1, distance: 0.35, intensity: 0.8 } })
 }
 
-export function onReactHeart(event: MouseEvent) {
+export function onReactHeart() {
   void pipiu.play("heart", { spatial: { x: 0.1, y: 0, distance: 0.2, intensity: 0.7 } })
 }`,
           },
@@ -428,17 +418,15 @@ export function onReactHeart(event: MouseEvent) {
           {
             type: "paragraph",
             content: [
-              "Analytics and admin dashboards are high-frequency work surfaces—keep audio crisp and low-volume so power users are never distracted. Use ",
+              "Keep dashboard audio subtle and crisp: ",
               code("select"),
-              " for date-range or chart filter switches, ",
+              " for date filters, ",
               code("toggle-on"),
               " / ",
               code("toggle-off"),
-              " for visibility toggles, ",
+              " for panels, and ",
               code("complete"),
-              " when a CSV/report export finishes, and ",
-              code("warning"),
-              " for threshold alerts.",
+              " when exports finish:",
             ],
           },
           {
@@ -481,24 +469,22 @@ export function DateRangeTabs({ range, onChange }: { range: string; onChange: (r
       },
       {
         type: "section",
-        heading: "E-commerce interactions",
+        heading: "E-commerce",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Give shopping actions tactile warmth: ",
+              "Use ",
               code("pop"),
               " for Add to Cart, ",
               code("tap"),
-              " for quantity increment/decrement, ",
+              " for quantity steppers, ",
               code("heart"),
-              " for saving to wishlist, ",
+              " / ",
               code("deselect"),
-              " for removing an item, and ",
+              " for wishlist toggles, and ",
               code("complete"),
-              " (or ",
-              code("achievement"),
-              ") on order confirmation.",
+              " on checkout:",
             ],
           },
           {
@@ -553,20 +539,20 @@ export function ProductActions({
       },
       {
         type: "section",
-        heading: "AI application interactions",
+        heading: "AI applications",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "AI interfaces involve async generation and streaming responses. Play ",
+              "Play ",
               code("send"),
-              " when submitting a prompt, ",
+              " on prompt submit, ",
               code("sparkle"),
-              " when kicking off a generative action (such as drafting or enhancing), ",
+              " when starting a generative tool, ",
               code("complete"),
-              " when the full response finishes, and ",
+              " when a response finishes, and ",
               code("error"),
-              " if generation fails.",
+              " on failure:",
             ],
           },
           {
@@ -574,7 +560,7 @@ export function ProductActions({
             tone: "warning",
             title: "Never play audio per streamed token",
             content: [
-              "Streaming LLMs emit dozens of chunks per second. Trigger cues only at lifecycle boundaries (submit, generation start, stream finish, copy answer, or error)—never inside a token chunk callback.",
+              "Trigger cues only at lifecycle boundaries (submit, start, finish, copy, or error), never inside a streaming chunk callback.",
             ],
           },
           {
@@ -585,12 +571,11 @@ export function ProductActions({
             code: `import { pipiu } from "@pipiu/core"
 
 export async function runPrompt(prompt: string, streamAnswer: (p: string) => Promise<void>) {
-  // Triggered inside the submit button click — also unlocks AudioContext
+  // Runs inside the submit click and unlocks AudioContext
   await pipiu.play("send")
 
   try {
     await streamAnswer(prompt)
-    // Play a clean resolving chime once the whole stream finishes
     await pipiu.play("complete", { volume: 0.75 })
   } catch (err) {
     await pipiu.play("error")
@@ -602,22 +587,22 @@ export async function runPrompt(prompt: string, streamAnswer: (p: string) => Pro
       },
       {
         type: "section",
-        heading: "Successful and failed asynchronous operations",
+        heading: "Async operations",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Because browsers require a user gesture to unlock Web Audio, always call ",
+              "Call ",
               code("pipiu.play(...)"),
               " or ",
               code("pipiu.initialize()"),
-              " inside the button click that kicks off the async request. Once unlocked, the follow-up ",
-              code("success"),
-              ", ",
+              " inside the button click that starts the request. Once unlocked, the follow-up ",
               code("complete"),
+              ", ",
+              code("warning"),
               ", or ",
               code("error"),
-              " cue will play cleanly even seconds later when the promise settles.",
+              " cue plays cleanly when the promise settles:",
             ],
           },
           {
@@ -630,7 +615,7 @@ export async function runPrompt(prompt: string, streamAnswer: (p: string) => Pro
 export async function deployProject(event: MouseEvent) {
   const spatial = spatialFromInteraction(event)
 
-  // Immediate tactile confirmation + unlocks AudioContext on the gesture
+  // Immediate feedback + unlocks AudioContext on the gesture
   await pipiu.play("click", { spatial })
 
   try {
@@ -652,7 +637,7 @@ export async function deployProject(event: MouseEvent) {
             topPadding: true,
             items: [
               {
-                label: "Explore all 24 Sounds",
+                label: "All 24 Sounds",
                 href: "/docs/#sound-library",
                 docId: "sound-library",
                 arrow: "right",

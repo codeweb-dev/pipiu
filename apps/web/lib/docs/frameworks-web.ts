@@ -21,45 +21,27 @@ export const webFrameworkPages: Record<
     description: [
       "Use ",
       code("@pipiu/core"),
-      " directly in vanilla JavaScript or any frontend framework with zero runtime dependencies. Play cues imperatively, attach listeners to elements with ",
+      " in vanilla JavaScript or any frontend framework with zero dependencies. Call ",
+      code("pipiu.play()"),
+      ", bind elements with ",
       code("attachSound"),
-      ", or wire an entire document declaratively with ",
+      ", or wire HTML attributes with ",
       code("bindSounds"),
       ".",
     ],
     blocks: [
       {
         type: "section",
-        heading: "Overview & requirements",
+        heading: "Installation",
         blocks: [
           {
             type: "paragraph",
             content: [
-              code("@pipiu/core"),
-              " works anywhere ES modules run: Vite, Astro, Svelte, Solid, Web Components, Electron, or plain bundled scripts. Importing it never initializes audio until ",
-              code("play()"),
-              " is called.",
+              "Works anywhere ES modules run (Vite, Astro, Svelte, Solid, Web Components, Electron). Requires Node.js ",
+              code("18+"),
+              " and zero runtime dependencies.",
             ],
           },
-          {
-            type: "list",
-            items: [
-              [
-                strong("Runtime:"),
-                " Node.js ",
-                code("18+"),
-                " (ESM) and modern Web Audio browsers",
-              ],
-              [strong("Dependencies:"), " Zero runtime dependencies"],
-              [strong("Package on npm:"), " ", code("@pipiu/core@0.1.0")],
-            ],
-          },
-        ],
-      },
-      {
-        type: "section",
-        heading: "Installation",
-        blocks: [
           {
             type: "install",
             packages: ["@pipiu/core"],
@@ -81,14 +63,12 @@ export const webFrameworkPages: Record<
       { type: "demo", id: "javascript" },
       {
         type: "section",
-        heading: "Direct API, DOM helpers & tree-shaking",
+        heading: "Usage patterns",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Choose the style that matches your app: direct ",
-              code("pipiu.play()"),
-              " calls, element bindings with cleanup functions, declarative HTML attributes, or tree-shaken single-sound modules:",
+              "Pick direct calls, DOM element bindings with cleanup functions, or a tree-shaken subset player:",
             ],
           },
           {
@@ -116,19 +96,19 @@ saveButton?.addEventListener("click", async (event) => {
               },
               {
                 id: "dom",
-                label: "attachSound & bindSounds",
+                label: "DOM helpers",
                 language: "js",
                 filename: "src/bindings.js",
                 highlightLines: [4, 10, 16],
                 code: `import { attachSound, bindSounds } from "@pipiu/core"
 
-// 1. Bind a single element (returns a cleanup function)
+// Bind a single element (returns a cleanup function)
 const detach = attachSound(document.querySelector("#cta"), "click", {
   event: "click",
   options: { pitch: 1.05 },
 })
 
-// 2. Delegate across any [data-pipiu-sound] element inside a container
+// Delegate across any [data-pipiu-sound] element
 const unbind = bindSounds(document, {
   events: ["click", "pointerenter"],
 })
@@ -139,7 +119,7 @@ unbind()`,
               },
               {
                 id: "treeshake",
-                label: "Tree-shaken player",
+                label: "Subset player",
                 language: "js",
                 filename: "src/minimal-audio.js",
                 highlightLines: [1, 2, 3, 6],
@@ -147,7 +127,7 @@ unbind()`,
 import { click } from "@pipiu/core/sounds/click"
 import { success } from "@pipiu/core/sounds/success"
 
-// Bundles ONLY click and success—excludes the other 22 presets
+// Bundles only click and success, excluding the other 22 presets
 const player = createSoundPlayer([click, success], { volume: 0.45 })
 await player.play("click")`,
               },
@@ -164,9 +144,9 @@ await player.play("click")`,
             content: [
               "When ",
               code("bindSounds(document)"),
-              " is active, any element with ",
+              " is active, elements with ",
               code("data-pipiu-sound"),
-              " automatically plays its cue with pointer/element spatial positioning:",
+              " play automatically with spatial positioning:",
             ],
           },
           {
@@ -182,28 +162,32 @@ await player.play("click")`,
                 cells: [
                   "data-pipiu-event",
                   'data-pipiu-event="pointerenter"',
-                  "Comma-separated DOM event types (defaults to click)",
+                  "Comma-separated events (defaults to click)",
                 ],
               },
               {
-                cells: ["data-pipiu-pitch", 'data-pipiu-pitch="1.15"', "Pitch multiplier (0.5–2)"],
+                cells: [
+                  "data-pipiu-pitch",
+                  'data-pipiu-pitch="1.15"',
+                  "Pitch multiplier (0.5 to 2)",
+                ],
               },
-              { cells: ["data-pipiu-volume", 'data-pipiu-volume="0.6"', "Per-cue volume (0–1)"] },
+              {
+                cells: ["data-pipiu-volume", 'data-pipiu-volume="0.6"', "Per-cue volume (0 to 1)"],
+              },
               {
                 cells: [
                   "data-pipiu-duration",
                   'data-pipiu-duration="180"',
-                  "Total cue duration in ms (40–1000)",
+                  "Duration in ms (40 to 1000)",
                 ],
               },
-              {
-                cells: ["data-pipiu-delay", 'data-pipiu-delay="100"', "Start delay in ms (0–5000)"],
-              },
+              { cells: ["data-pipiu-delay", 'data-pipiu-delay="100"', "Delay in ms (0 to 5000)"] },
               {
                 cells: [
                   "data-pipiu-spatial",
                   'data-pipiu-spatial="false"',
-                  "Set to false to disable spatial audio on this element",
+                  "Disable spatial audio for this element",
                 ],
               },
             ],
@@ -212,7 +196,7 @@ await player.play("click")`,
       },
       {
         type: "section",
-        heading: "Global preferences, async feedback & cleanup",
+        heading: "Global controls, async feedback & cleanup",
         blocks: [
           {
             type: "code",
@@ -221,7 +205,7 @@ await player.play("click")`,
             highlightLines: [1, 4, 10, 15, 18],
             code: `import { pipiu, setMuted, setVolume, spatialFromElement, stopAllSounds } from "@pipiu/core"
 
-// Adjust shared master settings anywhere in your app
+// Update shared master settings anywhere
 setVolume(0.5)
 setMuted(false)
 
@@ -240,48 +224,43 @@ form?.addEventListener("submit", async (event) => {
   }
 })
 
-// Stop active cues when navigating in a single-page app
+// Stop active sounds on navigation
 window.addEventListener("popstate", () => stopAllSounds())`,
           },
         ],
       },
       {
         type: "section",
-        heading: "Common JavaScript mistakes",
+        heading: "Common mistakes",
         blocks: [
           {
             type: "list",
-            gap: "relaxed",
             items: [
               [
-                strong("Forgetting to include non-click events in bindSounds:"),
-                " If an element uses ",
+                strong("Missing custom events in bindSounds:"),
+                " If you use ",
                 code('data-pipiu-event="pointerenter"'),
-                ", make sure ",
-                code("pointerenter"),
-                " is included in ",
+                ", include ",
+                code('"pointerenter"'),
+                " in ",
                 code('bindSounds(document, { events: ["click", "pointerenter"] })'),
                 ".",
               ],
               [
-                strong("Not storing cleanup functions:"),
-                " Both ",
+                strong("Not calling cleanup:"),
+                " Call the unsubscribe function returned by ",
                 code("attachSound()"),
-                " and ",
+                " or ",
                 code("bindSounds()"),
-                " return unsubscribe functions. Call them when removing dynamic views to prevent duplicate listeners.",
+                " when removing dynamic views.",
               ],
               [
-                strong("Using createPipiu() when you want shared mute:"),
+                strong("createPipiu() vs shared pipiu:"),
                 " ",
                 code("createPipiu()"),
-                " creates an isolated engine with its own mute/volume state. Use the shared ",
+                " has isolated mute and volume state. Use ",
                 code("pipiu"),
-                " singleton if you want global controls (",
-                code("setMuted"),
-                ", ",
-                code("setVolume"),
-                ") to affect everything.",
+                " when you want global controls to apply everywhere.",
               ],
             ],
           },
@@ -303,23 +282,23 @@ window.addEventListener("popstate", () => stopAllSounds())`,
       "strict",
     ],
     description: [
-      "Every published Pipiu package ships self-contained strict TypeScript declarations with zero ",
+      "All Pipiu packages ship strict TypeScript declarations with zero ",
       code("any"),
-      " types. Sound IDs, option bounds, spatial coordinates, and playback results narrow automatically at compile time.",
+      " types. Sound IDs, option bounds, and playback results narrow at compile time.",
     ],
     blocks: [
       {
         type: "section",
-        heading: "Requirements & installation",
+        heading: "Installation",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Works cleanly with TypeScript 5+ under ",
+              "Works with TypeScript 5+ using ",
               code('"moduleResolution": "bundler"'),
               " or ",
               code('"NodeNext"'),
-              " with ",
+              " and ",
               code('"strict": true'),
               ":",
             ],
@@ -344,17 +323,13 @@ window.addEventListener("popstate", () => stopAllSounds())`,
       },
       {
         type: "section",
-        heading: "Typed playback & discriminated results",
+        heading: "Typed playback & narrowing",
         blocks: [
           {
             type: "paragraph",
             content: [
               code("SoundId"),
-              " is a strict union of all 24 sound identifiers, so typos fail at compile time. ",
-              code("PlayResult"),
-              " is a discriminated union on ",
-              code("status"),
-              ": checking ",
+              " catches invalid sound names at compile time, and checking ",
               code('result.status === "started"'),
               " narrows ",
               code("result.playback"),
@@ -398,7 +373,7 @@ export async function triggerCue(event: PointerEvent): Promise<PlayResult> {
     const completion: Completion = await result.playback.finished
     console.info("Completed:", completion)
   } else {
-    // Narrowed to: "muted" | "blocked" | "unavailable" | "cancelled" | "failed" | "disposed"
+    // "muted" | "blocked" | "unavailable" | "cancelled" | "failed" | "disposed"
     console.info("Did not start:", result.status)
   }
 
@@ -415,11 +390,11 @@ export async function triggerCue(event: PointerEvent): Promise<PlayResult> {
 import { click } from "@pipiu/core/sounds/click"
 import { success } from "@pipiu/core/sounds/success"
 
-// createSoundPlayer preserves the literal tuple type of passed modules!
+// Preserves the literal union of passed sound modules
 const player = createSoundPlayer([click, success], { volume: 0.45, spatial: true })
 
 await player.play("success", { pitch: 1.05 }) // Valid: "click" | "success"
-// await player.play("bubble")                // Compile-time TypeScript error`,
+// await player.play("bubble")                // Compile-time error`,
               },
               {
                 id: "dom-types",
@@ -455,41 +430,34 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
       },
       {
         type: "section",
-        heading: "Common TypeScript mistakes",
+        heading: "Common mistakes",
         blocks: [
           {
             type: "list",
-            gap: "relaxed",
             items: [
               [
-                strong("Passing plain string where SoundId is required:"),
+                strong("Plain string where SoundId is expected:"),
                 " Type sound maps as ",
                 code("Record<string, SoundId>"),
                 " or use ",
                 code("as const"),
-                " so TypeScript keeps literal sound IDs.",
+                ".",
               ],
               [
-                strong("Widening module arrays with SoundModule[]:"),
+                strong("Widening module tuples:"),
                 " Let TypeScript infer ",
                 code("createSoundPlayer([click, success])"),
-                " directly instead of annotating ",
-                code("const mods: SoundModule[]"),
-                " if you want ",
-                code("player.play(...)"),
-                " restricted to only those two IDs.",
+                " instead of annotating ",
+                code("SoundModule[]"),
+                ".",
               ],
               [
-                strong("React SyntheticEvent mismatch:"),
-                " In React, pass ",
+                strong("React SyntheticEvent:"),
+                " Pass ",
                 code("event.nativeEvent"),
                 " or ",
                 code("event.currentTarget"),
-                " to ",
-                code("spatialFromInteraction()"),
-                " or ",
-                code("useSound().play(overrides, source)"),
-                ".",
+                " into spatial helpers.",
               ],
             ],
           },
@@ -498,17 +466,13 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
             topPadding: true,
             items: [
               {
-                label: "Browse all TypeScript Types",
+                label: "TypeScript Types",
                 href: "/docs/#typescript-types",
                 docId: "typescript-types",
                 emphasized: true,
                 arrow: "right",
               },
-              {
-                label: "Full API Reference",
-                href: "/docs/#api-reference",
-                docId: "api-reference",
-              },
+              { label: "API Reference", href: "/docs/#api-reference", docId: "api-reference" },
             ],
           },
         ],
@@ -531,20 +495,14 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
       "no bundler",
     ],
     description: [
-      "Use Pipiu in plain HTML files, CMS embeds, or prototypes without Node.js, npm, or a bundler. Load ",
+      "Use Pipiu in plain HTML without npm or a bundler. Load ",
       code("@pipiu/core@0.1.0"),
-      " directly from jsDelivr or unpkg as a native browser ",
-      term(
-        "ES module",
-        'A standard JavaScript module loaded with <script type="module"> that supports import statements directly in modern browsers.',
-      ),
+      " as a browser ",
+      term("ES module", 'Loaded with <script type="module"> using standard import syntax.'),
       " (",
       code("pipiu.mjs"),
-      ") or a classic ",
-      term(
-        "global script",
-        "An IIFE bundle loaded via a standard <script> tag that exposes all Pipiu exports on window.Pipiu.",
-      ),
+      ") or ",
+      term("global script", "Loaded with a classic <script> tag and exposed on window.Pipiu."),
       " (",
       code("pipiu.global.js"),
       ").",
@@ -552,28 +510,18 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
     blocks: [
       {
         type: "section",
-        heading: "Verified CDN bundles",
+        heading: "CDN bundles",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Both standalone minified browser bundles are published inside ",
-              code("@pipiu/core@0.1.0"),
-              " under ",
-              code("dist/browser/"),
-              " (~44 KB raw, zero external imports). They export the entire core API plus all 24 individual sound objects (",
-              code("click"),
-              ", ",
-              code("bubble"),
-              ", ",
-              code("sparkle"),
-              ", etc.):",
+              "Both minified bundles (~44 KB raw, zero external imports) export the full core API and all 24 sound modules:",
             ],
           },
           {
             type: "table",
             caption: "Verified CDN URLs for @pipiu/core@0.1.0",
-            columns: ["Bundle", "Provider", "URL"],
+            columns: ["Bundle", "CDN", "URL"],
             codeColumns: [2],
             rows: [
               {
@@ -622,20 +570,18 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
       { type: "demo", id: "no-build-step" },
       {
         type: "section",
-        heading: "Complete HTML examples",
+        heading: "HTML examples",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Paste either example into an ",
+              "Drop any example below into ",
               code("index.html"),
-              " file. Notice how ",
+              ". ",
               code("bindSounds(document)"),
-              " activates every ",
+              " wires every ",
               code("data-pipiu-sound"),
-              " attribute automatically while ",
-              code("toggleMute()"),
-              " provides a global sound switch:",
+              " button automatically:",
             ],
           },
           {
@@ -730,59 +676,34 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
       },
       {
         type: "section",
-        heading: "Self-hosting browser bundles",
-        blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "If your site uses a strict Content Security Policy (",
-              code("script-src 'self'"),
-              ") and cannot load external CDN scripts, copy ",
-              code("node_modules/@pipiu/core/dist/browser/pipiu.mjs"),
-              " (or ",
-              code("pipiu.global.js"),
-              ") into your static assets folder and import it from ",
-              code("/assets/pipiu.mjs"),
-              ".",
-            ],
-          },
-        ],
-      },
-      {
-        type: "section",
-        heading: "Common CDN & HTML mistakes",
+        heading: "Self-hosting & common mistakes",
         blocks: [
           {
             type: "list",
-            gap: "relaxed",
             items: [
               [
-                strong('Opening file:// directly with <script type="module">:'),
-                " Browsers enforce strict CORS on module scripts loaded from local ",
-                code("file://"),
-                " URLs. Serve the folder over HTTP (for example ",
-                code("python3 -m http.server"),
-                ") or use the classic ",
-                code("pipiu.global.js"),
-                " script tag.",
-              ],
-              [
-                strong("Content-Security-Policy blocking the CDN:"),
-                " Allow ",
-                code("https://cdn.jsdelivr.net"),
-                " or ",
-                code("https://unpkg.com"),
-                " in ",
+                strong("Strict CSP:"),
+                " Copy ",
+                code("node_modules/@pipiu/core/dist/browser/pipiu.mjs"),
+                " into your static assets and import it locally, or allow jsDelivr/unpkg in ",
                 code("script-src"),
-                ", or self-host ",
-                code("dist/browser/pipiu.mjs"),
                 ".",
               ],
               [
-                strong("Pinning a version:"),
+                strong("Local file:// URLs:"),
+                " Serve over HTTP (for example ",
+                code("python3 -m http.server"),
+                ") when using ",
+                code('<script type="module">'),
+                ", or use ",
+                code("pipiu.global.js"),
+                ".",
+              ],
+              [
+                strong("Pin version 0.1.0:"),
                 " Always pin ",
                 code("@pipiu/core@0.1.0"),
-                " in production CDN URLs so unexpected major changes never break a static HTML page.",
+                " in production CDN URLs.",
               ],
             ],
           },

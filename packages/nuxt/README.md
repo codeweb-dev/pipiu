@@ -85,4 +85,4 @@ const { muted, toggleMute } = usePipiuControls()
 
 ## License
 
-MIT — see [`LICENSE`](./LICENSE). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.
+MIT (see [`LICENSE`](./LICENSE)). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.

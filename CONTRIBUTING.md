@@ -18,14 +18,14 @@ pnpm dev
 
 ## Workspace structure
 
-- `packages/core` (`@pipiu/core`) — Framework-independent audio engine, 24 sound presets, spatializer, DOM helpers, WAV export, and browser bundles. Keep free of React or UI dependencies.
-- `packages/react` (`@pipiu/react`) — React 18/19 hooks, provider, and components.
-- `packages/next` (`@pipiu/next`) — SSR-safe Next.js providers and route cleanup.
-- `packages/vue` (`@pipiu/vue`) — Vue 3 plugin, composables, directive, and components.
-- `packages/nuxt` (`@pipiu/nuxt`) — SSR-safe Nuxt 3/4 plugin, module, and composables.
-- `packages/ui` (`@pipiu/ui`) — Internal UI primitives and generated design token CSS.
-- `apps/web` (`@pipiu/web`) — Statically exported Next.js website (`output: "export"`), including internal animated sound icons used to demonstrate each cue.
-- `brand/` — Canonical no-mascot brand SVGs, raster favicons, social cards, and [brand guidelines](brand/BRAND_GUIDELINES.md).
+- `packages/core` (`@pipiu/core`): Framework-independent audio engine, 24 sound presets, spatializer, DOM helpers, WAV export, and browser bundles. Keep free of React or UI dependencies.
+- `packages/react` (`@pipiu/react`): React 18/19 hooks, provider, and components.
+- `packages/next` (`@pipiu/next`): SSR-safe Next.js providers and route cleanup.
+- `packages/vue` (`@pipiu/vue`): Vue 3 plugin, composables, directive, and components.
+- `packages/nuxt` (`@pipiu/nuxt`): SSR-safe Nuxt 3/4 plugin, module, and composables.
+- `packages/ui` (`@pipiu/ui`): Internal UI primitives and generated design token CSS.
+- `apps/web` (`@pipiu/web`): Statically exported Next.js website (`output: "export"`), including internal animated sound icons used to demonstrate each cue.
+- `brand/`: Canonical no-mascot brand SVGs, raster favicons, social cards, and [brand guidelines](brand/BRAND_GUIDELINES.md).
 
 ## Conventions and rules
 

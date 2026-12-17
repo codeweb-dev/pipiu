@@ -180,7 +180,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                 <Grid2X2 className="size-4" aria-hidden="true" />
               </Toggle>
             </TooltipTrigger>
-            <TooltipContent>Grid view — compare waveforms in cards</TooltipContent>
+            <TooltipContent>Grid view: compare waveforms in cards</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -207,7 +207,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                 <List className="size-4" aria-hidden="true" />
               </Toggle>
             </TooltipTrigger>
-            <TooltipContent>List view — compact rows for fast scanning</TooltipContent>
+            <TooltipContent>List view: compact rows for fast scanning</TooltipContent>
           </Tooltip>
         </div>
       </div>

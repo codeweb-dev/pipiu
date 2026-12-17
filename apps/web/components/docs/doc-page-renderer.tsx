@@ -273,7 +273,7 @@ function renderSectionBlock(
           key={key}
           className={cn(
             "grid list-disc pl-5 text-secondary-text",
-            block.gap === "relaxed" ? "gap-3" : "gap-2",
+            block.gap === "relaxed" ? "gap-3" : "gap-2.5",
           )}
         >
           {block.items.map((item, index) => (
@@ -303,7 +303,7 @@ function renderSectionBlock(
           key={key}
           aria-label={block.title}
           className={cn(
-            "flex items-start gap-3 rounded-xl border bg-[#FAFAFA] px-4 py-3.5",
+            "flex items-start gap-3 rounded-xl border bg-[#FAFAFA] px-4 py-4",
             block.tone === "warning" ? "border-black/[0.16]" : "border-black/[0.08]",
           )}
         >
@@ -353,7 +353,7 @@ function renderSectionBlock(
                     <th
                       scope="row"
                       className={cn(
-                        "py-2.5 pr-3 pl-0 text-left align-top text-foreground",
+                        "py-3 pr-4 pl-0 text-left align-top text-foreground",
                         codeCols.has(0) ? "font-code text-code whitespace-nowrap" : "font-semibold",
                       )}
                     >
@@ -376,7 +376,7 @@ function renderSectionBlock(
                         <TableCell
                           key={colIndex}
                           className={cn(
-                            "py-2.5 align-top",
+                            "py-3 align-top",
                             colIndex === columnCount - 1 && "pr-0",
                             codeCols.has(colIndex) && "font-code text-code text-foreground",
                           )}
@@ -423,8 +423,8 @@ export function DocPageRenderer({
   let sectionIndex = 0
 
   return (
-    <div key={page.id} className="grid min-w-0 gap-8">
-      <header className="grid gap-2">
+    <div key={page.id} className="grid min-w-0 gap-10">
+      <header className="grid gap-2.5 pb-1">
         <p className="text-muted-foreground">{groupLabel}</p>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
           <h1 tabIndex={-1} className="min-w-0 text-foreground">
@@ -453,7 +453,7 @@ export function DocPageRenderer({
             key={key}
             id={`section-${slug}`}
             data-doc-section={slug}
-            className="grid scroll-mt-8 gap-3.5"
+            className="grid scroll-mt-8 gap-4"
           >
             <div className="group/heading flex flex-wrap items-center gap-1.5">
               <h2 className="text-foreground">{block.heading}</h2>

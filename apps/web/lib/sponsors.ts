@@ -241,7 +241,7 @@ export const sponsorFaqItems: readonly FaqItem[] = [
     id: "recognition-and-anonymity",
     question: "Can I sponsor privately?",
     answer:
-      "Yes. Public credit on Home, Sponsor, Docs, and README is strictly opt-in—you can sponsor privately on GitHub anytime.",
+      "Yes. Public credit on Home, Sponsor, Docs, and README is strictly opt-in. You can sponsor privately on GitHub anytime.",
   },
   {
     id: "scope-and-terms",

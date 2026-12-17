@@ -10,7 +10,7 @@ export const metadata = createPageMetadata({
     "Developer documentation for Pipiu: React, Next.js, Vue, Nuxt, JavaScript, TypeScript, and plain HTML integrations, native spatial audio, and WAV export.",
   path: "/docs/",
   ogImage: "/og-docs.png",
-  ogAlt: "Pipiu Documentation — React, Next.js, Vue, Nuxt, JavaScript, TypeScript & HTML.",
+  ogAlt: "Pipiu Documentation: React, Next.js, Vue, Nuxt, JavaScript, TypeScript & HTML.",
 })
 
 export default function Page() {

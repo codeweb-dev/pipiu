@@ -20,7 +20,7 @@ export const metadata = createPageMetadata({
   path: "/",
   ogImage: "/og-image.png",
   twitterImage: "/twitter-image.png",
-  ogAlt: "Pipiu — Little sounds. Big feelings. Free and open-source UI sounds.",
+  ogAlt: "Pipiu: Little sounds. Big feelings. Free and open-source UI sounds.",
 })
 
 export default function Home() {

@@ -11,7 +11,7 @@
 [![MIT License](https://img.shields.io/npm/l/@pipiu/core?color=111111)](LICENSE)
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-111111)](https://github.com/sponsors/codeweb-dev)
 
-Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized, ASMR-inspired sounds**, **native Web Audio spatial audio**, real-time customization, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
+Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized, ASMR-inspired sounds**, **native Web Audio spatial audio**, real-time customization, and offline **16-bit PCM WAV export**, created by [Allen Labrague](https://www.madebyallen.fun/).
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with any icon library, button, or custom interface component. The animated sound icons on the Pipiu website are internal visual assets used solely to demonstrate each sound and are never published or distributed as a package.
 
@@ -19,7 +19,7 @@ Pipiu is a free, open-source UI sound library featuring **24 procedurally synthe
 
 ## Features
 
-- **24 procedural UI sounds** across 6 categories (`Interaction`, `Feedback`, `Navigation`, `Controls`, `Delight`, `Communication`)—synthesized mathematically with zero external audio files.
+- **24 procedural UI sounds** across 6 categories (`Interaction`, `Feedback`, `Navigation`, `Controls`, `Delight`, `Communication`), synthesized mathematically with zero external audio files.
 - **Native spatial audio** enabled by default using Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks.
 - **Pair with any UI or icon library:** Framework-independent hooks, components, directives, and DOM helpers attach sounds to your existing buttons, custom SVGs, or third-party icon libraries.
 - **Framework-independent core** (`@pipiu/core`) with SSR-safe integrations for **React**, **Next.js**, **Vue**, **Nuxt**, **JavaScript**, **TypeScript**, and **no-build HTML** (`dist/browser/pipiu.mjs` & `dist/browser/pipiu.global.js`).
@@ -233,11 +233,11 @@ Pipiu is free and open source under the MIT License. If Pipiu improves your prod
 - **Backer (`$25 / mo`):** Compact studio/team card on the Home screen and `/sponsor/`, recognition here, and early listening previews.
 - **Supporter (`$5 one-time`):** GitHub profile listed in the Supporters strip on the Home screen and `/sponsor/`.
 
-> Recognition is strictly opt-in—names, logos, and links are added manually only with each sponsor's permission in [`apps/web/lib/sponsors.ts`](apps/web/lib/sponsors.ts) and below.
+> Recognition is strictly opt-in. Names, logos, and links are added manually only with each sponsor's permission in [`apps/web/lib/sponsors.ts`](apps/web/lib/sponsors.ts) and below.
 
 <!-- Approved Partners and Backers (add manually with permission):
 ### Partners
-- [Sponsor Name](https://example.com) — Short description
+- [Sponsor Name](https://example.com): Short description
 
 ### Backers
 - [Studio Name](https://example.com)

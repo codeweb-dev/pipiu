@@ -1160,10 +1160,10 @@ export function RealWorldPatternsDemo() {
         aria-live="polite"
       >
         {configuration.muted
-          ? "Sound is off — unmute using the header toggle to hear live cues."
+          ? "Sound is off. Unmute using the header toggle to hear live cues."
           : lastPlayed
             ? `Played "${lastPlayed.id}" (${lastPlayed.context}) · ${formatHorizontal(lastPlayed.x)}`
-            : "Interact with any control above to hear its spatial sound cue and see its SoundId."}
+            : "Interact with any control above to hear its spatial cue."}
       </div>
     </DemoShell>
   )

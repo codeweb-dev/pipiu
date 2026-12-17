@@ -64,11 +64,11 @@ Then publish the GitHub Release for tag `v0.1.0` at https://github.com/codeweb-d
 ## 4. Official Copy-Ready GitHub Release Notes (`v0.1.0`)
 
 ````markdown
-## Pipiu v0.1.0 — First Official Public Release
+## Pipiu v0.1.0: First Official Public Release
 
 **Little sounds. Big feelings.**
 
-Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized, ASMR-inspired UI sounds**, **native Web Audio spatial audio**, real-time customization, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
+Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized, ASMR-inspired UI sounds**, **native Web Audio spatial audio**, real-time customization, and offline **16-bit PCM WAV export**, created by [Allen Labrague](https://www.madebyallen.fun/).
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with any icon library, button, or custom interface component.
 

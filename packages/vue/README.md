@@ -26,12 +26,12 @@ bun add @pipiu/core @pipiu/vue
 
 ## Features
 
-- `PipiuPlugin` / `createPipiuPlugin(options?)` — Registers a shared store via Vue `provide`/`inject`, `$pipiu`, and the `v-sound` directive.
-- `useSound(sound, defaultOptions?)` — Reactive playback state (`isPlaying`, `state`, `play`, `stop`, `pause`, `resume`) with `onScopeDispose` safety.
-- `usePipiuControls()` — Reactive `muted`, `volume`, `spatial`, `toggleMute`, `setVolume`, `setSpatial`, and `stopAll`.
-- `usePipiu()` — Full store access with automatic fallback when used without the plugin.
-- `SoundButton` — Accessible `<button>` component with pointer/keyboard spatial positioning.
-- `vSound` (`v-sound`) — SSR-safe directive for declarative element sounds.
+- `PipiuPlugin` / `createPipiuPlugin(options?)`: Registers a shared store via Vue `provide`/`inject`, `$pipiu`, and the `v-sound` directive.
+- `useSound(sound, defaultOptions?)`: Reactive playback state (`isPlaying`, `state`, `play`, `stop`, `pause`, `resume`) with `onScopeDispose` safety.
+- `usePipiuControls()`: Reactive `muted`, `volume`, `spatial`, `toggleMute`, `setVolume`, `setSpatial`, and `stopAll`.
+- `usePipiu()`: Full store access with automatic fallback when used without the plugin.
+- `SoundButton`: Accessible `<button>` component with pointer/keyboard spatial positioning.
+- `vSound` (`v-sound`): SSR-safe directive for declarative element sounds.
 
 ## Setup (`main.ts`)
 
@@ -76,4 +76,4 @@ const { muted, toggleMute } = usePipiuControls()
 
 ## License
 
-MIT — see [`LICENSE`](./LICENSE). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.
+MIT (see [`LICENSE`](./LICENSE)). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.

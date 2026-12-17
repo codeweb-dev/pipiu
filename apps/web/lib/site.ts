@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 
 export const SITE_NAME = "Pipiu"
 export const SITE_TAGLINE = "Little sounds. Big feelings."
-export const SITE_DEFAULT_TITLE = "Pipiu — Little sounds. Big feelings."
-export const SITE_TITLE_TEMPLATE = "%s — Pipiu"
+export const SITE_DEFAULT_TITLE = "Pipiu · Little sounds. Big feelings."
+export const SITE_TITLE_TEMPLATE = "%s · Pipiu"
 export const SITE_DESCRIPTION =
   "Free, open-source UI sounds with native spatial audio. Preview, customize, and integrate 24 playful sounds into your next project."
 export const SITE_CREATOR = "Allen Labrague"
@@ -122,7 +122,7 @@ export function createPageMetadata({
   path,
   ogImage = "/og-image.png",
   twitterImage,
-  ogAlt = "Pipiu — Little sounds. Big feelings. Free and open-source UI sounds.",
+  ogAlt = "Pipiu: Little sounds. Big feelings. Free and open-source UI sounds.",
   noIndex = false,
 }: {
   title?: string
@@ -133,7 +133,7 @@ export function createPageMetadata({
   ogAlt?: string
   noIndex?: boolean
 }): Metadata {
-  const resolvedTitle = title ? `${title} — ${SITE_NAME}` : SITE_DEFAULT_TITLE
+  const resolvedTitle = title ? `${title} · ${SITE_NAME}` : SITE_DEFAULT_TITLE
   const canonical = absoluteUrl(path)
   const resolvedOgImage = absoluteAssetUrl(ogImage)
   const resolvedTwitterImage = absoluteAssetUrl(twitterImage ?? ogImage)

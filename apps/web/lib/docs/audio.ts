@@ -30,29 +30,29 @@ export const audioPages: Record<
       "toggle",
     ],
     description: [
-      "Pipiu includes 24 ",
+      "All 24 ",
       term(
         "procedurally synthesized",
-        "Each sound is calculated live with Web Audio oscillators, colored noise, and filters instead of loading MP3 or WAV files.",
+        "Generated live with Web Audio oscillators, noise, and filters instead of MP3 or WAV files.",
       ),
-      ", ASMR-inspired UI cues grouped into six functional categories. Every cue is short, tactile, and tuned to feel responsive without fatiguing the ear.",
+      " UI cues across six categories. Short, tactile, and gentle enough for everyday apps.",
     ],
     blocks: [
       { type: "demo", id: "sound-library" },
       {
         type: "section",
-        heading: "All 24 sounds and recommended use cases",
+        heading: "All 24 sounds",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Each sound has a stable kebab-case ",
+              "Play any sound by its kebab-case ",
               code("SoundId"),
-              " (such as ",
+              " (like ",
               code('"toggle-on"'),
-              ") and a matching single-sound module under ",
+              "), or import its camelCase module from ",
               code("@pipiu/core/sounds/<id>"),
-              " whose named export uses camelCase (such as ",
+              " (like ",
               code("toggleOn"),
               ").",
             ],
@@ -60,200 +60,77 @@ export const audioPages: Record<
           {
             type: "table",
             caption: "All 24 Pipiu procedural sounds, durations, and recommended UI use cases",
-            columns: ["Sound ID", "Category", "Duration", "Character & Recommended Use Cases"],
+            columns: ["Sound ID", "Category", "Duration", "Best for"],
             codeColumns: [0, 2],
             rows: [
+              { cells: ["click", "Interaction", "55 ms", "Primary buttons and toolbar actions."] },
               {
-                cells: [
-                  "click",
-                  "Interaction",
-                  "55 ms",
-                  "A soft, crisp mechanical switch click. Best for primary buttons, toolbar actions, and toolbar links.",
-                ],
+                cells: ["tap", "Interaction", "75 ms", "Soft touch targets, cards, and steppers."],
               },
               {
-                cells: [
-                  "tap",
-                  "Interaction",
-                  "75 ms",
-                  "A soft, cushioned silicone tap. Best for mobile-style touch targets, quantity steppers, and card presses.",
-                ],
+                cells: ["hover", "Interaction", "42 ms", "Deliberate focus or scrubbed sliders."],
+              },
+              { cells: ["pop", "Interaction", "105 ms", "Chips, add-to-cart, and pill filters."] },
+              {
+                cells: ["success", "Feedback", "270 ms", "Saved forms, copies, and OK responses."],
               },
               {
-                cells: [
-                  "hover",
-                  "Interaction",
-                  "42 ms",
-                  "A delicate, barely audible tactile tick. Use sparingly for deliberate focus highlights or scrubbed sliders.",
-                ],
+                cells: ["error", "Feedback", "195 ms", "Validation errors and failed requests."],
               },
               {
-                cells: [
-                  "pop",
-                  "Interaction",
-                  "105 ms",
-                  "A rounded, buoyant bubble pop. Best for chips, add-to-cart buttons, pill filters, and quick reactions.",
-                ],
-              },
-              {
-                cells: [
-                  "success",
-                  "Feedback",
-                  "270 ms",
-                  "A warm, harmonious two-note confirmation. Best for saved forms, copied text, and succeeded API requests.",
-                ],
-              },
-              {
-                cells: [
-                  "error",
-                  "Feedback",
-                  "195 ms",
-                  "A soft, muted double wood knock. Best for validation failures, rejected requests, and destructive confirmations.",
-                ],
-              },
-              {
-                cells: [
-                  "warning",
-                  "Feedback",
-                  "220 ms",
-                  "A gentle, hollow two-beat pulse. Best for unsaved-changes prompts, rate limits, and cautionary notices.",
-                ],
+                cells: ["warning", "Feedback", "220 ms", "Unsaved changes and caution notices."],
               },
               {
                 cells: [
                   "complete",
                   "Feedback",
                   "350 ms",
-                  "A three-note sequence with a clean finish. Best for multi-step checkouts, file uploads, and finished AI runs.",
+                  "Uploads, checkouts, and finished AI runs.",
                 ],
               },
               {
-                cells: [
-                  "open",
-                  "Navigation",
-                  "165 ms",
-                  "A smooth, airy unfolding rise. Best for opening modals, drawers, command palettes, and dropdown menus.",
-                ],
+                cells: ["open", "Navigation", "165 ms", "Modals, drawers, menus, and palettes."],
               },
               {
-                cells: [
-                  "close",
-                  "Navigation",
-                  "140 ms",
-                  "A soft, cushioned closing glide. Best for dismissing dialogs, collapsing sheets, and closing popovers.",
-                ],
+                cells: ["close", "Navigation", "140 ms", "Dismissing dialogs, sheets, and menus."],
+              },
+              { cells: ["back", "Navigation", "130 ms", "Back buttons, undo, and breadcrumbs."] },
+              {
+                cells: ["swipe", "Navigation", "155 ms", "Tab switches, carousels, and gestures."],
               },
               {
-                cells: [
-                  "back",
-                  "Navigation",
-                  "130 ms",
-                  "A subtle reverse pull and soft settle. Best for back buttons, undo actions, and breadcrumb navigation.",
-                ],
+                cells: ["toggle-on", "Controls", "95 ms", "Turning switches and features on."],
               },
               {
-                cells: [
-                  "swipe",
-                  "Navigation",
-                  "155 ms",
-                  "A silky, directional air sweep. Best for carousel slides, tab switches, and swipe-to-dismiss cards.",
-                ],
+                cells: ["toggle-off", "Controls", "90 ms", "Turning switches and features off."],
               },
               {
-                cells: [
-                  "toggle-on",
-                  "Controls",
-                  "95 ms",
-                  "A crisp, springy mechanical snap on. Best for enabling switches, dark/sound toggles, and active filters.",
-                ],
+                cells: ["select", "Controls", "82 ms", "Checkboxes checked, radios, and tabs."],
               },
               {
-                cells: [
-                  "toggle-off",
-                  "Controls",
-                  "90 ms",
-                  "A soft, cushioned mechanical release off. Best for disabling switches and turning off feature flags.",
-                ],
+                cells: ["deselect", "Controls", "75 ms", "Unchecking boxes and clearing filters."],
               },
               {
-                cells: [
-                  "select",
-                  "Controls",
-                  "82 ms",
-                  "A delicate, crystalline selection tick. Best for checkboxes checked, radio options, tabs, and menu items.",
-                ],
+                cells: ["sparkle", "Delight", "320 ms", "AI actions, magic tools, and bookmarks."],
               },
               {
-                cells: [
-                  "deselect",
-                  "Controls",
-                  "75 ms",
-                  "A gentle, soft release tick. Best for unchecking checkboxes, clearing filters, and removing selected tags.",
-                ],
+                cells: ["bubble", "Delight", "145 ms", "Playful confirmations and reactions."],
+              },
+              { cells: ["heart", "Delight", "260 ms", "Likes, favorites, and wishlists."] },
+              {
+                cells: ["achievement", "Delight", "470 ms", "Milestones, streaks, and rewards."],
               },
               {
-                cells: [
-                  "sparkle",
-                  "Delight",
-                  "320 ms",
-                  "Soft, shimmering glass particles in sequence. Best for AI generation starts, magic actions, and bookmarks.",
-                ],
+                cells: ["notification", "Communication", "285 ms", "Inbox alerts and toast cues."],
               },
               {
-                cells: [
-                  "bubble",
-                  "Delight",
-                  "145 ms",
-                  "A natural, rounded water droplet. Best for playful confirmations, reactions, and lightweight onboarding hints.",
-                ],
+                cells: ["send", "Communication", "165 ms", "Sending messages, comments, prompts."],
               },
               {
-                cells: [
-                  "heart",
-                  "Delight",
-                  "260 ms",
-                  "A warm, gentle double heartbeat. Best for likes, favorites, wishlists, and sponsor appreciation.",
-                ],
+                cells: ["receive", "Communication", "185 ms", "Incoming replies and live updates."],
               },
               {
-                cells: [
-                  "achievement",
-                  "Delight",
-                  "470 ms",
-                  "A rich, uplifting harmonic progression. Best for completed milestones, streaks, and unlocked rewards.",
-                ],
-              },
-              {
-                cells: [
-                  "notification",
-                  "Communication",
-                  "285 ms",
-                  "A delicate, resonant glass chime. Best for inbox alerts, reminders, and high-priority toast banners.",
-                ],
-              },
-              {
-                cells: [
-                  "send",
-                  "Communication",
-                  "165 ms",
-                  "A smooth, lightweight rising glide. Best for sending chat messages, comments, or AI prompts.",
-                ],
-              },
-              {
-                cells: [
-                  "receive",
-                  "Communication",
-                  "185 ms",
-                  "A soft, cushioned incoming landing. Best for incoming chat replies and live collaboration updates.",
-                ],
-              },
-              {
-                cells: [
-                  "message",
-                  "Communication",
-                  "225 ms",
-                  "A playful, warm double bubble pop. Best for new thread pings and unread conversation badges.",
-                ],
+                cells: ["message", "Communication", "225 ms", "New thread pings and badges."],
               },
             ],
           },
@@ -261,16 +138,16 @@ export const audioPages: Record<
       },
       {
         type: "section",
-        heading: "Importing single sounds vs. the full catalog",
+        heading: "Single sounds vs. full catalog",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "You can trigger any cue by string ID through ",
+              "Use ",
               code("pipiu.play(id)"),
-              ", or import individual ",
+              " for convenience, or import individual ",
               code("SoundModule"),
-              " entry points when you want your bundler to tree-shake unused recipes.",
+              " files so bundlers drop unused sounds:",
             ],
           },
           {
@@ -311,7 +188,7 @@ await uiAudio.play("success")`,
                 filename: "src/inspect-catalog.ts",
                 code: `import { catalog, getSound } from "@pipiu/core"
 
-// Safe during SSR — never initializes AudioContext
+// Safe during SSR (never initializes AudioContext)
 console.log(catalog.length) // 24
 
 const bubble = getSound("bubble")
@@ -325,9 +202,7 @@ console.log(bubble?.spatial.label) // "Droplet ripple"`,
             tone: "note",
             title: "Website animated icons are private",
             content: [
-              "Pipiu's npm packages distribute sound synthesis and audio adapters only. The 24 animated icons shown on this website are private visual demos and are not exported by any ",
-              code("@pipiu/*"),
-              " package.",
+              "Pipiu packages ship sounds and audio adapters only. The 24 animated icons on this website are private visual demos.",
             ],
           },
         ],
@@ -340,17 +215,12 @@ console.log(bubble?.spatial.label) // "Droplet ripple"`,
             type: "links",
             items: [
               {
-                label: "Browse full Sound Library",
+                label: "Browse Sound Library",
                 href: "/sounds/",
                 useSoundLink: true,
                 arrow: "right",
               },
-              {
-                label: "Playback & Lifecycle",
-                href: "/docs/#playback",
-                docId: "playback",
-                arrow: "right",
-              },
+              { label: "Playback", href: "/docs/#playback", docId: "playback", arrow: "right" },
               {
                 label: "Real-World Examples",
                 href: "/docs/#examples",
@@ -382,28 +252,28 @@ console.log(bubble?.spatial.label) // "Droplet ripple"`,
       "dispose",
     ],
     description: [
-      "Trigger sounds safely inside user interactions, inspect ",
+      "Play cues inside user gestures, inspect ",
       code("PlayResult"),
-      " without try/catch boilerplate, control active playback handles, and manage Web Audio lifecycle and browser autoplay rules cleanly.",
+      " without try/catch, and control playback lifecycle cleanly.",
     ],
     blocks: [
       {
         type: "section",
-        heading: "Overview",
+        heading: "How playback works",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Browsers protect users from unexpected noise through ",
+              "Browsers enforce ",
               term(
                 "autoplay policies",
-                "Web browsers keep a new AudioContext suspended until a user clicks, taps, or presses a key inside the page.",
+                "AudioContext stays suspended until the user clicks, taps, or presses a key.",
               ),
-              ". Pipiu handles this automatically: ",
+              ". Pipiu creates ",
               code("AudioContext"),
-              " is never created on page load or SSR. Instead, the first ",
+              " lazily on the first ",
               code("play()"),
-              " call inside a click, tap, or keydown handler unlocks audio lazily, renders the cue, and releases all audio nodes automatically once the sound ends.",
+              " inside a user gesture and releases all nodes automatically when the cue ends.",
             ],
           },
         ],
@@ -416,42 +286,20 @@ console.log(bubble?.spatial.label) // "Droplet ripple"`,
           {
             type: "table",
             caption: "Playback entry points in @pipiu/core",
-            columns: ["Method", "Best For", "Shared Global Mute & Volume"],
+            columns: ["Method", "Best for", "Shared mute"],
             codeColumns: [0],
             rows: [
+              { cells: ['pipiu.play("click", opts?)', "Any of the 24 cues by ID", "Yes"] },
+              { cells: ["bubble.play(opts?)", "Tree-shaken single-sound import", "Yes"] },
+              { cells: ["playSound(mod, opts?)", "Dynamic SoundModule or Definition", "Yes"] },
               {
-                cells: [
-                  'pipiu.play("click", options?)',
-                  "General app usage with all 24 sounds available by string ID",
-                  "Yes (shared runtime)",
-                ],
-              },
-              {
-                cells: [
-                  "bubble.play(options?)",
-                  "Tree-shakeable single-sound imports from @pipiu/core/sounds/<id>",
-                  "Yes (shared runtime)",
-                ],
-              },
-              {
-                cells: [
-                  "playSound(module, options?)",
-                  "Playing a dynamic SoundModule or custom Definition",
-                  "Yes (shared runtime)",
-                ],
-              },
-              {
-                cells: [
-                  "createPipiu(config).play(id)",
-                  "Isolated audio channel with its own AudioContext, mute, and volume",
-                  "No (isolated instance)",
-                ],
+                cells: ["createPipiu(cfg).play(id)", "Isolated channel with its own state", "No"],
               },
               {
                 cells: [
                   "createSoundPlayer(mods).play(id)",
-                  "Isolated subset engine with strict union types for only the chosen sounds",
-                  "No (isolated instance)",
+                  "Isolated subset with narrowed types",
+                  "No",
                 ],
               },
             ],
@@ -460,21 +308,19 @@ console.log(bubble?.spatial.label) // "Droplet ripple"`,
       },
       {
         type: "section",
-        heading: "Inspecting PlayResult and Playback handles",
+        heading: "PlayResult and Playback handles",
         blocks: [
           {
             type: "paragraph",
             content: [
               code("play()"),
-              " always resolves to a discriminated union ",
+              " never throws for mute states or autoplay blocks. It resolves to ",
               code("PlayResult"),
-              " and never throws for autoplay blocks, mute states, or missing Web Audio. When ",
-              code('result.status === "started"'),
-              ", ",
+              ", and attaches ",
               code("result.playback"),
-              " exposes live controls and a ",
-              code("finished"),
-              " promise.",
+              " when ",
+              code('result.status === "started"'),
+              ":",
             ],
           },
           {
@@ -503,129 +349,63 @@ if (result.status === "started") {
           {
             type: "table",
             caption: "PlayResult status values",
-            columns: ["Status", "Meaning", "Recommended Handling"],
+            columns: ["Status", "Meaning", "What to do"],
             codeColumns: [0],
             rows: [
+              { cells: ['"started"', "Audio started or scheduled.", "Await playback.finished."] },
+              { cells: ['"muted"', "Muted or volume is 0.", "Keep visual UI normal."] },
               {
-                cells: [
-                  '"started"',
-                  "Audio started (or scheduled with delay); playback handle is attached.",
-                  "Await playback.finished or call stop/pause/resume if needed.",
-                ],
+                cells: ['"blocked"', "Called outside a user gesture.", "Call inside click/key."],
               },
-              {
-                cells: [
-                  '"muted"',
-                  "Engine is muted or volume is 0. AudioContext was not initialized.",
-                  "No action needed; keep visual feedback unchanged.",
-                ],
-              },
-              {
-                cells: [
-                  '"blocked"',
-                  "Browser autoplay policy suspended AudioContext outside a user gesture.",
-                  "Trigger play() from a click, pointerdown, or keydown event.",
-                ],
-              },
-              {
-                cells: [
-                  '"unavailable"',
-                  "Running on the server (SSR) or an environment without Web Audio.",
-                  "Safe no-op; no guards required.",
-                ],
-              },
-              {
-                cells: [
-                  '"cancelled"',
-                  "Playback was stopped or replaced while starting or waiting on delay.",
-                  "Normal when users click rapidly with overlap: false.",
-                ],
-              },
-              {
-                cells: [
-                  '"disposed"',
-                  "dispose() was already called on this engine instance.",
-                  "Create a new engine via createPipiu() if needed.",
-                ],
-              },
-              {
-                cells: [
-                  '"failed"',
-                  "An unexpected Web Audio runtime error occurred.",
-                  "Log optionally; UI continues working silently.",
-                ],
-              },
+              { cells: ['"unavailable"', "SSR or no Web Audio.", "Safe no-op."] },
+              { cells: ['"cancelled"', "Stopped or replaced early.", "Normal on fast clicks."] },
+              { cells: ['"disposed"', "dispose() was already called.", "Create a new engine."] },
+              { cells: ['"failed"', "Unexpected Web Audio error.", "Log optionally."] },
             ],
           },
           {
             type: "table",
-            caption: "Playback handle methods and properties",
+            caption: "Playback handle members",
             columns: ["Member", "Type", "Behavior"],
             codeColumns: [0, 1],
             rows: [
               {
                 cells: ["state", "PlaybackState", '"playing" | "paused" | "resuming" | Completion'],
               },
-              { cells: ["position", "number", "Elapsed milliseconds on the Web Audio clock."] },
-              {
-                cells: [
-                  "finished",
-                  "Promise<Completion>",
-                  "Resolves once the sound ends, stops, or is replaced.",
-                ],
-              },
-              {
-                cells: [
-                  "stop()",
-                  "() => void",
-                  'Immediately fades/stops active nodes and resolves finished with "stopped".',
-                ],
-              },
-              {
-                cells: [
-                  "replay()",
-                  "() => Promise<PlayResult>",
-                  "Stops the current voice and replays the same sound and options from 0 ms.",
-                ],
-              },
+              { cells: ["position", "number", "Elapsed ms on the Web Audio clock."] },
+              { cells: ["finished", "Promise<Completion>", "Resolves when playback ends."] },
+              { cells: ["stop()", "() => void", 'Stops audio with reason "stopped".'] },
+              { cells: ["replay()", "() => Promise<PlayResult>", "Replays from 0 ms."] },
               {
                 cells: [
                   "pause()",
                   '() => PlaybackState | "unavailable"',
-                  "Pauses at the current offset (requires OfflineAudioContext to resume cleanly).",
+                  "Pauses at current offset (needs OfflineAudioContext).",
                 ],
               },
-              {
-                cells: [
-                  "resume()",
-                  "() => Promise<PlaybackState>",
-                  "Resumes a paused voice from its paused offset.",
-                ],
-              },
+              { cells: ["resume()", "() => Promise<PlaybackState>", "Resumes a paused voice."] },
             ],
           },
         ],
       },
       {
         type: "section",
-        heading: "Browser autoplay restrictions & async feedback",
+        heading: "Autoplay & async feedback",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Chrome, Safari, and Firefox block Web Audio if an ",
-              code("AudioContext"),
-              " is created inside a ",
-              code("setTimeout"),
-              ", ",
-              code("useEffect"),
-              ", or after an ",
-              code("await fetch(...)"),
-              " when the user has not interacted yet. To play a ",
+              "To play ",
               code('"success"'),
               " or ",
               code('"error"'),
-              " cue after an async request, unlock the engine synchronously inside the button click that initiates the request:",
+              " after ",
+              code("await fetch(...)"),
+              ", call ",
+              code("pipiu.initialize()"),
+              " (or play a ",
+              code('"tap"'),
+              " cue) inside the click handler first:",
             ],
           },
           {
@@ -651,24 +431,18 @@ async function handleSaveClick() {
       },
       {
         type: "section",
-        heading: "Voice limiting, overlap, and lifecycle cleanup",
+        heading: "Overlap, polyphony & cleanup",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "By default, Pipiu configures ",
+              "By default ",
               code("overlap: false"),
               " and ",
               code("maxPolyphony: 4"),
-              " (bounded between ",
-              code("1"),
-              " and ",
-              code("8"),
-              "). With ",
-              code("overlap: false"),
-              ", triggering a new sound cleanly replaces any active voice so rapid clicks never stack into harsh distortion. Enable ",
-              code("overlap: true"),
-              " only when you intentionally want concurrent layers (such as a rapid checklist or keyboard-like controls).",
+              " (range ",
+              code("1..8"),
+              "). New cues cleanly replace active ones so rapid clicks never stack into distortion.",
             ],
           },
           {
@@ -683,7 +457,6 @@ const modalAudio = createPipiu({
   maxPolyphony: 2,
 })
 
-// Check if Web Audio exists without touching AudioContext
 if (modalAudio.available()) {
   await modalAudio.play("open")
 }
@@ -691,25 +464,21 @@ if (modalAudio.available()) {
 // Stop ringing sounds on route change or modal unmount
 modalAudio.stopAll()
 
-// Permanently close an isolated engine when tearing down a widget
+// Permanently close an isolated engine
 await modalAudio.dispose()`,
           },
           {
             type: "callout",
             tone: "warning",
-            title: "Do not dispose the shared singleton pipiu engine",
+            title: "Do not dispose the shared pipiu singleton",
             content: [
-              "Call ",
+              "Use ",
               code("stopAll()"),
               " or ",
               code("stopAllSounds()"),
-              " on route transitions instead of ",
-              code("pipiu.dispose()"),
-              ". Disposing an engine permanently marks it ",
-              code('"disposed"'),
-              "—reserve ",
+              " on route changes. Reserve ",
               code("dispose()"),
-              " for isolated engines created with ",
+              " for isolated engines from ",
               code("createPipiu()"),
               " or ",
               code("createSoundPlayer()"),
@@ -732,13 +501,13 @@ await modalAudio.dispose()`,
                 arrow: "right",
               },
               {
-                label: "Customization & ADSR",
+                label: "Customization",
                 href: "/docs/#customization",
                 docId: "customization",
                 arrow: "right",
               },
               {
-                label: "Troubleshooting Autoplay",
+                label: "Troubleshooting",
                 href: "/docs/#troubleshooting",
                 docId: "troubleshooting",
                 arrow: "right",
@@ -769,32 +538,32 @@ await modalAudio.dispose()`,
       "spatialFromScreen",
     ],
     description: [
-      "Spatial audio is native and enabled by default (",
+      "Spatial audio is enabled by default (",
       code("spatial: true"),
-      "). Sounds gently originate from where the user clicked, tapped, or focused—creating physical feedback instead of flat, centered audio.",
+      "). Sounds subtly originate from where you click, tap, or focus instead of flat centered audio.",
     ],
     blocks: [
       {
         type: "section",
-        heading: "What spatial audio does",
+        heading: "How it works",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "In most web apps, every UI sound comes from the exact center of the speakers—even when the button sits in the top-left corner or a toast slides in from the bottom-right. Pipiu uses the browser's built-in ",
+              "Pipiu routes each cue through Web Audio's ",
               term(
-                "HRTF (Head-Related Transfer Function)",
-                "A psychoacoustic filter built into Web Audio PannerNode that models left/right timing, head shadow, and subtle vertical cues.",
+                "HRTF",
+                "Head-Related Transfer Function. Models left/right timing, head shadow, and subtle vertical depth.",
               ),
               " ",
               code("PannerNode"),
-              " so cues subtly pan horizontally (",
+              " using horizontal (",
               code("x"),
-              "), shift vertically (",
+              "), vertical (",
               code("y"),
-              "), and convey depth (",
+              "), and depth (",
               code("distance"),
-              ") while staying comfortable on both headphones and laptop speakers.",
+              ") coordinates.",
             ],
           },
         ],
@@ -802,16 +571,16 @@ await modalAudio.dispose()`,
       { type: "demo", id: "spatial-audio" },
       {
         type: "section",
-        heading: "Spatial coordinates and options",
+        heading: "Coordinates & options",
         blocks: [
           {
             type: "paragraph",
             content: [
               "Pass ",
               code("spatial: { x, y, distance, intensity }"),
-              " to position any sound explicitly, or pass ",
+              " to place a cue manually, or ",
               code("spatial: false"),
-              " to bypass spatialization and render dry mono output.",
+              " for centered mono:",
             ],
           },
           {
@@ -820,46 +589,11 @@ await modalAudio.dispose()`,
             columns: ["Property", "Range", "Default", "Effect"],
             codeColumns: [0, 1, 2],
             rows: [
-              {
-                cells: [
-                  "enabled",
-                  "boolean",
-                  "true",
-                  "Set to false (or pass spatial: false directly) to disable spatialization for a cue.",
-                ],
-              },
-              {
-                cells: [
-                  "x",
-                  "-1 to 1",
-                  "0",
-                  "Horizontal position: -1 is far left, 0 is center, +1 is far right.",
-                ],
-              },
-              {
-                cells: [
-                  "y",
-                  "-1 to 1",
-                  "0",
-                  "Vertical position: -1 is bottom of viewport, 0 is middle, +1 is top of viewport.",
-                ],
-              },
-              {
-                cells: [
-                  "distance",
-                  "0 to 1",
-                  "0.35",
-                  "Perceived depth: 0 feels close and immediate; 1 feels softer and further away.",
-                ],
-              },
-              {
-                cells: [
-                  "intensity",
-                  "0 to 1",
-                  "0.75",
-                  "Wet/dry spatial strength: 0 stays nearly centered; 1 applies full 3D panning and room presence.",
-                ],
-              },
+              { cells: ["enabled", "boolean", "true", "Set false to bypass spatial audio."] },
+              { cells: ["x", "-1 to 1", "0", "Left (-1), center (0), right (+1)."] },
+              { cells: ["y", "-1 to 1", "0", "Bottom (-1), middle (0), top (+1)."] },
+              { cells: ["distance", "0 to 1", "0.35", "Close (0) to softer and further (1)."] },
+              { cells: ["intensity", "0 to 1", "0.75", "Subtle (0) to full 3D stage (1)."] },
             ],
           },
           {
@@ -874,31 +608,29 @@ await pipiu.play("notification", {
   spatial: { x: 0.72, y: 0.65, distance: 0.3, intensity: 0.85 },
 })
 
-// Opt out for a strictly centered mono cue
+// Opt out for centered mono output
 await pipiu.play("click", { spatial: false })`,
           },
         ],
       },
       {
         type: "section",
-        heading: "Automatic positioning from pointer events & elements",
+        heading: "Automatic positioning helpers",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Instead of calculating screen coordinates manually, pass a DOM ",
+              "Pass an ",
               code("Event"),
               " or ",
               code("Element"),
-              " into Pipiu's coordinate helpers. Framework components like ",
+              " to compute coordinates automatically (",
               code("<SoundButton>"),
               ", ",
               code("v-sound"),
               ", and ",
               code("bindSounds()"),
-              " call ",
-              code("spatialFromInteraction"),
-              " automatically.",
+              " do this for you):",
             ],
           },
           {
@@ -914,8 +646,7 @@ await pipiu.play("click", { spatial: false })`,
                 code: `import { pipiu, spatialFromInteraction } from "@pipiu/core"
 
 button.addEventListener("click", (event) => {
-  // Uses pointer (clientX/clientY) for clicks, or falls back to
-  // the target element's bounding box for keyboard Enter/Space activation
+  // Uses pointer position for clicks, or target element center for keyboard
   const spatial = spatialFromInteraction(event)
   void pipiu.play("pop", { spatial })
 })`,
@@ -929,7 +660,7 @@ button.addEventListener("click", (event) => {
                 code: `import { pipiu, spatialFromElement } from "@pipiu/core"
 
 export function notifyAtElement(toastEl: HTMLElement) {
-  // Computes { x, y } from toastEl.getBoundingClientRect() center
+  // Computes { x, y } from getBoundingClientRect() center
   const spatial = spatialFromElement(toastEl, { distance: 0.25, intensity: 0.85 })
   void pipiu.play("notification", { spatial })
 }`,
@@ -956,47 +687,28 @@ export function playAtCanvasPoint(clientX: number, clientY: number) {
       },
       {
         type: "section",
-        heading: "4-tier browser fallback chain",
+        heading: "Browser fallback chain",
         blocks: [
           {
             type: "paragraph",
-            content: [
-              "Different browsers and audio hardware support different Web Audio nodes. Pipiu automatically selects the best available spatial path without throwing errors:",
-            ],
+            content: ["Pipiu automatically picks the best spatial node available in the browser:"],
           },
           {
             type: "list",
             items: [
               [
-                strong("1. HRTF PannerNode (preferred):"),
-                " full 3D horizontal, vertical, and distance modeling with subtle per-sound trajectories (for example, ",
-                code("toggle-on"),
-                " snaps slightly rightward and ",
-                code("toggle-off"),
-                " releases slightly leftward).",
+                strong("1. HRTF PannerNode:"),
+                " Full 3D left/right, vertical, and distance modeling.",
               ],
-              [
-                strong("2. StereoPannerNode:"),
-                " smooth left/right stereo panning paired with distance gain attenuation when HRTF ",
-                code("PannerNode"),
-                " is unavailable.",
-              ],
-              [
-                strong("3. Equal-power ChannelMergerNode:"),
-                " manual left/right gain matrix when ",
-                code("StereoPannerNode"),
-                " is unsupported.",
-              ],
-              [
-                strong("4. Mono distance gain:"),
-                " clean volume scaling in single-channel or constrained audio environments.",
-              ],
+              [strong("2. StereoPannerNode:"), " Left/right panning with distance gain."],
+              [strong("3. Equal-power ChannelMergerNode:"), " Manual stereo gain matrix."],
+              [strong("4. Mono distance gain:"), " Clean volume scaling on mono outputs."],
             ],
           },
           {
             type: "paragraph",
             content: [
-              "Disable spatial audio globally at any time with ",
+              "Disable spatial audio globally anytime with ",
               code("setSpatial(false)"),
               " or ",
               code("configurePipiu({ spatial: false })"),
@@ -1028,57 +740,49 @@ export function playAtCanvasPoint(clientX: number, clientY: number) {
       "validateSoundOptions",
     ],
     description: [
-      "Shape any of Pipiu's 24 sounds at runtime—adjusting pitch, duration, delay, waveform, and the ",
+      "Shape any sound live by adjusting pitch, duration, delay, waveform, and its ",
       term(
         "ADSR envelope",
-        "Attack, Decay, Sustain, and Release — four parameters that control how quickly a sound fades in, settles, holds, and fades out.",
+        "Attack, Decay, Sustain, and Release. Controls how quickly a sound fades in, settles, holds, and fades out.",
       ),
-      "—without re-exporting audio files.",
+      " without re-exporting audio files.",
     ],
     blocks: [
       { type: "demo", id: "customization" },
       {
         type: "section",
-        heading: "Sound shaping in plain language",
+        heading: "Sound shaping in plain words",
         blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "You do not need an audio engineering background to tailor Pipiu cues. Every customization option maps to a simple perceptual quality:",
-            ],
-          },
           {
             type: "list",
             items: [
               [
-                strong("Pitch (0.5× to 2×):"),
-                " makes the cue sound deeper (",
+                strong("Pitch (0.5x to 2x):"),
+                " Deeper (",
                 code("0.8"),
                 ") or brighter (",
                 code("1.25"),
-                "). Great for giving list items or ascending counters subtle variation without adding new sounds.",
+                "). Ideal for subtle list or step variation.",
               ],
               [
-                strong("Duration (40–1000 ms):"),
-                " controls total length including the fade-out tail. Shorter durations feel snappier; longer durations feel airier and more resonant.",
+                strong("Duration (40 to 1000 ms):"),
+                " Total length including fade-out. Shorter feels snappier; longer feels airier.",
               ],
               [
-                strong("Delay (0–5000 ms):"),
-                " waits a precise number of milliseconds on the Web Audio clock before starting—useful for syncing a cue with a CSS transition or modal animation.",
+                strong("Delay (0 to 5000 ms):"),
+                " Waits on the Web Audio clock before starting, useful for syncing with CSS transitions.",
               ],
               [
-                strong("Volume (0–1):"),
-                " scales this specific cue relative to the global master volume. Unlike global volume, per-sound ",
-                code("volume"),
-                " is also preserved inside offline WAV exports.",
+                strong("Volume (0 to 1):"),
+                " Per-cue gain relative to master volume. Preserved in WAV exports.",
               ],
               [
-                strong('Waveform ("sine" or "triangle"):'),
+                strong('Waveform ("sine" | "triangle"):'),
                 " ",
                 code('"sine"'),
-                " produces a pure, silky, rounded tone; ",
+                " is pure and smooth; ",
                 code('"triangle"'),
-                " adds gentle upper harmonics for slightly more crispness and presence.",
+                " adds subtle crispness.",
               ],
             ],
           },
@@ -1086,39 +790,29 @@ export function playAtCanvasPoint(clientX: number, clientY: number) {
       },
       {
         type: "section",
-        heading: "Understanding ADSR (Attack, Decay, Sustain, Release)",
+        heading: "ADSR envelope",
         blocks: [
           {
             type: "paragraph",
-            content: [
-              "Every sound's volume rises and falls over time following a four-stage shape called an ",
-              strong("ADSR envelope"),
-              ":",
-            ],
+            content: ["Four controls shape a sound's loudness over time:"],
           },
           {
             type: "list",
             items: [
               [
-                strong("Attack (0–1000 ms):"),
-                " how fast the sound climbs from silence to peak loudness. Near ",
-                code("0–5 ms"),
-                " feels crisp and percussive (like a switch); ",
-                code("20–60 ms"),
-                " feels soft and airy.",
+                strong("Attack (0 to 1000 ms):"),
+                " Fade-in time. ",
+                code("0 to 5 ms"),
+                " feels crisp; ",
+                code("20 to 60 ms"),
+                " feels soft.",
               ],
+              [strong("Decay (0 to 1000 ms):"), " Drop from initial peak to sustain level."],
               [
-                strong("Decay (0–1000 ms):"),
-                " how quickly the sound drops from its initial peak down to the sustain level.",
+                strong("Sustain (0 to 1):"),
+                " Held loudness ratio in the middle (not milliseconds).",
               ],
-              [
-                strong("Sustain (0–1 level):"),
-                " the loudness held in the middle of the cue (as a fraction of peak volume, not milliseconds). Lower sustain makes a pluck; higher sustain makes a chime.",
-              ],
-              [
-                strong("Release (0–1000 ms):"),
-                " how smoothly the sound fades back to silence at the end. Longer release adds a gentle tail.",
-              ],
+              [strong("Release (0 to 1000 ms):"), " Fade-out tail back to silence."],
             ],
           },
           {
@@ -1130,94 +824,43 @@ export function playAtCanvasPoint(clientX: number, clientY: number) {
               code("attack + decay + release"),
               " exceeds ",
               code("duration"),
-              ", Pipiu scales the stages proportionally so the cue always fits cleanly inside ",
-              code("duration"),
-              " with zero hard clipping or clicks.",
+              ", Pipiu scales the stages proportionally so the sound never clips or clicks.",
             ],
           },
         ],
       },
       {
         type: "section",
-        heading: "SoundOptions reference & validation",
+        heading: "SoundOptions reference",
         blocks: [
           {
             type: "table",
             caption: "All SoundOptions properties and supported bounds",
-            columns: ["Option", "Type", "Supported Range", "Effect"],
+            columns: ["Option", "Type", "Range", "Effect"],
             codeColumns: [0, 1, 2],
             rows: [
-              {
-                cells: [
-                  "pitch",
-                  "number",
-                  "0.5 – 2",
-                  "Multiplies preset oscillator frequencies (1 = preset default).",
-                ],
-              },
-              {
-                cells: [
-                  "duration",
-                  "number",
-                  "40 – 1000 ms",
-                  "Total cue duration including release tail.",
-                ],
-              },
-              {
-                cells: [
-                  "delay",
-                  "number",
-                  "0 – 5000 ms",
-                  "Start offset scheduled on the audio clock (default 0).",
-                ],
-              },
-              {
-                cells: [
-                  "volume",
-                  "number",
-                  "0 – 1",
-                  "Per-cue gain relative to master volume; included in WAV exports.",
-                ],
-              },
+              { cells: ["pitch", "number", "0.5 to 2", "Frequency multiplier (1 = default)."] },
+              { cells: ["duration", "number", "40 to 1000 ms", "Total cue duration."] },
+              { cells: ["delay", "number", "0 to 5000 ms", "Start offset (default 0)."] },
+              { cells: ["volume", "number", "0 to 1", "Per-cue gain (kept in WAV)."] },
               {
                 cells: [
                   "waveform",
                   '"sine" | "triangle"',
                   '"sine" | "triangle"',
-                  "Tonal layer oscillator shape (smooth vs. brighter).",
+                  "Smooth vs. brighter oscillator shape.",
                 ],
               },
-              {
-                cells: [
-                  "attack",
-                  "number",
-                  "0 – 1000 ms",
-                  "Rise time from silence to peak amplitude.",
-                ],
-              },
-              {
-                cells: [
-                  "decay",
-                  "number",
-                  "0 – 1000 ms",
-                  "Fall time from peak amplitude to sustain level.",
-                ],
-              },
-              {
-                cells: [
-                  "sustain",
-                  "number",
-                  "0 – 1",
-                  "Held amplitude ratio between decay and release.",
-                ],
-              },
-              { cells: ["release", "number", "0 – 1000 ms", "Fade-out tail duration to silence."] },
+              { cells: ["attack", "number", "0 to 1000 ms", "Fade-in rise time."] },
+              { cells: ["decay", "number", "0 to 1000 ms", "Peak-to-sustain fall time."] },
+              { cells: ["sustain", "number", "0 to 1", "Held amplitude ratio."] },
+              { cells: ["release", "number", "0 to 1000 ms", "Fade-out tail time."] },
               {
                 cells: [
                   "spatial",
                   "boolean | SpatialOptions",
-                  "true / false / object",
-                  "Spatial coordinates or false for centered mono output.",
+                  "bool or object",
+                  "3D coordinates or false for mono.",
                 ],
               },
             ],
@@ -1229,7 +872,7 @@ export function playAtCanvasPoint(clientX: number, clientY: number) {
             highlightLines: [4, 15],
             code: `import { pipiu, validateSoundOptions } from "@pipiu/core"
 
-// Subtle pitch climbing across consecutive checklist items
+// Gentle pitch climb across checklist steps
 export async function playStepTick(stepIndex: number) {
   const pitch = Math.min(1.4, 0.92 + stepIndex * 0.08)
   await pipiu.play("select", {
@@ -1241,7 +884,7 @@ export async function playStepTick(stepIndex: number) {
   })
 }
 
-// Validate untrusted or user-supplied options before storing or rendering
+// Clamp and validate user-supplied options
 const safeOptions = validateSoundOptions("bubble", {
   pitch: 1.15,
   duration: 180,
@@ -1253,13 +896,13 @@ const safeOptions = validateSoundOptions("bubble", {
             topPadding: true,
             items: [
               {
-                label: "Experiment interactively in Playground",
+                label: "Try in Playground",
                 href: "/playground/?sound=bubble",
                 useSoundLink: true,
                 arrow: "right",
               },
               {
-                label: "Export customized sound to WAV",
+                label: "WAV Export",
                 href: "/docs/#wav-export",
                 docId: "wav-export",
                 arrow: "right",
@@ -1289,82 +932,48 @@ const safeOptions = validateSoundOptions("bubble", {
       "accessibility",
     ],
     description: [
-      "Manage master volume, mute state, polyphony, overlap, and global spatial audio from one shared runtime that stays in sync across ",
-      code("pipiu"),
-      ", single-sound imports, and framework adapters.",
+      "Control master volume, mute, polyphony, overlap, and spatial audio from one shared runtime across all imports.",
     ],
     blocks: [
       {
         type: "section",
-        heading: "Default configuration",
+        heading: "Defaults",
         blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "Every Pipiu runtime starts with conservative, ear-friendly defaults so UI audio blends softly under music, calls, or screen readers:",
-            ],
-          },
           {
             type: "table",
             caption: "Default Pipiu Configuration",
-            columns: ["Key", "Default", "Range / Type", "Description"],
+            columns: ["Key", "Default", "Range / Type", "Effect"],
             codeColumns: [0, 1, 2],
             rows: [
-              {
-                cells: [
-                  "volume",
-                  "0.4",
-                  "0 – 1",
-                  "Master output gain (40% keeps UI cues subtle and comfortable).",
-                ],
-              },
+              { cells: ["volume", "0.4", "0 to 1", "Master output gain (40% default)."] },
               {
                 cells: [
                   "muted",
                   "false",
                   "boolean",
-                  'When true, play() skips AudioContext initialization and returns { status: "muted" }.',
+                  'When true, play() returns { status: "muted" }.',
                 ],
               },
+              { cells: ["maxPolyphony", "4", "integer 1 to 8", "Max active voices on overlap."] },
               {
-                cells: [
-                  "maxPolyphony",
-                  "4",
-                  "integer 1 – 8",
-                  "Maximum simultaneous active voices when overlap is enabled.",
-                ],
+                cells: ["overlap", "false", "boolean", "When false, new cues replace active ones."],
               },
-              {
-                cells: [
-                  "overlap",
-                  "false",
-                  "boolean",
-                  "When false, a new cue cleanly replaces the currently playing cue.",
-                ],
-              },
-              {
-                cells: [
-                  "spatial",
-                  "true",
-                  "boolean",
-                  "Enables or disables native Web Audio spatialization globally.",
-                ],
-              },
+              { cells: ["spatial", "true", "boolean", "Global spatial audio toggle."] },
             ],
           },
         ],
       },
       {
         type: "section",
-        heading: "One shared runtime across imports",
+        heading: "Shared runtime",
         blocks: [
           {
             type: "paragraph",
             content: [
               code("pipiu"),
-              ", every tree-shakeable ",
+              ", all ",
               code("@pipiu/core/sounds/<id>"),
-              " module, and the global helpers (",
+              " imports, and global helpers (",
               code("setMuted"),
               ", ",
               code("setVolume"),
@@ -1378,33 +987,33 @@ const safeOptions = validateSoundOptions("bubble", {
               code("stopAllSounds"),
               ", ",
               code("subscribePipiu"),
-              ") all share a single global runtime keyed by ",
+              ") share one runtime keyed by ",
               code('Symbol.for("pipiu.core.sharedRuntime")'),
-              ". Toggling mute in your header immediately silences every single-sound import everywhere in the app.",
+              ". Muting once silences everything.",
             ],
           },
         ],
       },
       {
         type: "section",
-        heading: "Persisting user preferences safely (SSR-safe)",
+        heading: "Persisting preferences (SSR-safe)",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Always defer reading ",
+              "Read ",
               code("localStorage"),
-              " until client mount (or let ",
-              code("PipiuAppProvider"),
-              " in ",
-              code("@pipiu/next"),
-              " or ",
-              code("createPipiuNuxtPlugin"),
-              " in ",
-              code("@pipiu/nuxt"),
-              " handle persistence for you via ",
+              " after client mount, or pass ",
               code("storageKey"),
-              ").",
+              " to ",
+              code("PipiuAppProvider"),
+              " (",
+              code("@pipiu/next"),
+              ") or ",
+              code("createPipiuNuxtPlugin"),
+              " (",
+              code("@pipiu/nuxt"),
+              "):",
             ],
           },
           {
@@ -1450,7 +1059,6 @@ export function watchAudioPreferences() {
   })
 }
 
-// Update at any time
 setVolume(0.45)
 setMuted(false)
 console.log(pipiu.configuration.muted) // false`,
@@ -1458,9 +1066,9 @@ console.log(pipiu.configuration.muted) // false`,
           {
             type: "callout",
             tone: "tip",
-            title: "Accessibility best practice",
+            title: "Accessibility",
             content: [
-              "Provide an easy-to-find mute toggle (in your navbar or settings menu), remember the user's choice, and never rely on hearing a sound as the sole indicator of an error, validation state, or status update.",
+              "Keep a mute toggle easy to reach, remember the user's setting, and always pair sound cues with visible UI state.",
             ],
           },
         ],
@@ -1486,18 +1094,18 @@ console.log(pipiu.configuration.muted) // false`,
       "mono",
     ],
     description: [
-      "Render any customized sound offline with ",
+      "Render any customized cue offline with ",
       term(
         "OfflineAudioContext",
-        "A Web Audio context that synthesizes audio directly into an in-memory buffer faster than real time instead of sending it to speakers.",
+        "Synthesizes audio directly into memory faster than real time instead of playing through speakers.",
         true,
       ),
-      " and encode a standard ",
+      " into a standard ",
       term(
         "16-bit PCM WAV",
-        "An uncompressed, universally supported audio format compatible with browsers, iOS/Android apps, game engines, and video editors.",
+        "Uncompressed audio format supported across browsers, mobile apps, game engines, and video editors.",
       ),
-      " buffer at ",
+      " at ",
       code("44100"),
       " or ",
       code("48000"),
@@ -1506,14 +1114,14 @@ console.log(pipiu.configuration.muted) // false`,
     blocks: [
       {
         type: "section",
-        heading: "How offline WAV rendering works",
+        heading: "How offline rendering works",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Pipiu uses the exact same synthesis scheduler for live preview and offline WAV rendering. Because offline rendering bypasses the live engine's master monitor gain and mute switch, exported WAV files always maintain consistent loudness—even if the user currently has preview sound muted. Spatial sounds render as ",
+              "Live previews and WAV exports share the same synthesis scheduler. Exports ignore the live mute switch and master volume so file loudness stays consistent. Spatial cues render as ",
               strong("2-channel stereo"),
-              "; passing ",
+              "; ",
               code("spatial: false"),
               " renders ",
               strong("1-channel mono"),
@@ -1524,7 +1132,7 @@ console.log(pipiu.configuration.muted) // false`,
       },
       {
         type: "section",
-        heading: "Exporting and downloading a WAV file",
+        heading: "Exporting a WAV file",
         blocks: [
           {
             type: "code-tabs",
@@ -1574,7 +1182,7 @@ export async function downloadBubbleWav() {
 // Export mono 48 kHz WAV straight from a single sound module
 const monoWav = await success.exportWav({ spatial: false }, 48000)
 
-// Or render an AudioBuffer for waveform visualization or custom DSP
+// Or render an AudioBuffer for waveform visualization
 const audioBuffer = await success.render({ pitch: 1.05 }, 44100)
 console.log(audioBuffer.numberOfChannels, audioBuffer.length)`,
               },
@@ -1586,14 +1194,14 @@ console.log(audioBuffer.numberOfChannels, audioBuffer.length)`,
                 highlightLines: [4, 9],
                 code: `import { encodeWav, renderSound } from "@pipiu/core"
 
-// Step 1: Render to a Web Audio AudioBuffer
+// 1. Render to a Web Audio AudioBuffer
 const buffer = await renderSound("sparkle", { duration: 360 }, 48000)
 
 // Inspect peak amplitude on channel 0
 const samples = buffer.getChannelData(0)
 const peak = samples.reduce((max, s) => Math.max(max, Math.abs(s)), 0)
 
-// Step 2: Encode the AudioBuffer into a 16-bit PCM WAV ArrayBuffer
+// 2. Encode into a 16-bit PCM WAV ArrayBuffer
 const wav = encodeWav(buffer)
 console.log({ peak, bytes: wav.byteLength })`,
               },
@@ -1603,40 +1211,34 @@ console.log({ peak, bytes: wav.byteLength })`,
       },
       {
         type: "section",
-        heading: "Sample rates, channels & browser support",
+        heading: "Format & browser support",
         blocks: [
           {
             type: "table",
             caption: "WAV export options and output format",
-            columns: ["Parameter", "Options / Output", "Notes"],
+            columns: ["Parameter", "Options", "Notes"],
             codeColumns: [0, 1],
             rows: [
               {
                 cells: [
                   "sampleRate",
                   "44100 | 48000",
-                  "Defaults to 44100 Hz (standard audio/web). Use 48000 Hz for video production.",
+                  "44100 Hz default for web; 48000 Hz for video.",
                 ],
               },
               {
                 cells: [
                   "Channels",
                   "2 (stereo) or 1 (mono)",
-                  "Stereo when spatial is enabled (default); mono when spatial: false.",
+                  "Stereo by default; mono if spatial: false.",
                 ],
               },
+              { cells: ["Bit depth", "16-bit signed PCM", "Standard RIFF/WAVE, peak-safe."] },
               {
                 cells: [
-                  "Bit depth",
-                  "16-bit signed PCM",
-                  "Standard RIFF/WAVE header, peak-safe without harsh clipping.",
-                ],
-              },
-              {
-                cells: [
-                  "Environment",
-                  "Browser with OfflineAudioContext",
-                  "Check getAudioSupport().offlineAudio before showing download buttons.",
+                  "Support",
+                  "OfflineAudioContext",
+                  "Check getAudioSupport().offlineAudio first.",
                 ],
               },
             ],
@@ -1646,13 +1248,13 @@ console.log({ peak, bytes: wav.byteLength })`,
             topPadding: true,
             items: [
               {
-                label: "Export interactively in Playground",
+                label: "Export in Playground",
                 href: "/playground/",
                 useSoundLink: true,
                 arrow: "right",
               },
               {
-                label: "Check Browser Compatibility",
+                label: "Browser Compatibility",
                 href: "/docs/#browser-compatibility",
                 docId: "browser-compatibility",
                 arrow: "right",

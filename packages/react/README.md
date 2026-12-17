@@ -26,11 +26,11 @@ bun add @pipiu/core @pipiu/react
 
 ## Hooks and components
 
-- `PipiuProvider` — Shares a single Pipiu sound engine across a React tree and cleans up on unmount.
-- `useSound(sound, defaultOptions?)` — Play, pause, resume, stop, and observe playback state for any sound ID or tree-shaken sound module.
-- `usePipiuControls()` — Reactive global mute, volume, spatial audio toggle, and `stopAll`.
-- `usePipiu()` — Full transport and preview store hook inside `PipiuProvider`.
-- `SoundButton` / `SoundTrigger` — Accessible UI triggers with automatic pointer/keyboard spatial positioning.
+- `PipiuProvider`: Shares a single Pipiu sound engine across a React tree and cleans up on unmount.
+- `useSound(sound, defaultOptions?)`: Play, pause, resume, stop, and observe playback state for any sound ID or tree-shaken sound module.
+- `usePipiuControls()`: Reactive global mute, volume, spatial audio toggle, and `stopAll`.
+- `usePipiu()`: Full transport and preview store hook inside `PipiuProvider`.
+- `SoundButton` / `SoundTrigger`: Accessible UI triggers with automatic pointer/keyboard spatial positioning.
 
 ## Quick start
 
@@ -91,4 +91,4 @@ function BubbleButton() {
 
 ## License
 
-MIT — see [`LICENSE`](./LICENSE). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.
+MIT (see [`LICENSE`](./LICENSE)). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.

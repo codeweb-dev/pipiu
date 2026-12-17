@@ -307,7 +307,7 @@ function DraggableSticker({
               ? { duration: 0.1 }
               : { type: "spring", duration: 0.32, bounce: 0.22 }
           }
-          aria-label={`${item.name} (${item.pkg}) — click to audition or drag to move`}
+          aria-label={`${item.name} (${item.pkg}), click to audition or drag to move`}
           aria-pressed={isSelected}
           data-dragging={isDragging || undefined}
           onPointerEnter={isDragging ? undefined : onIconHover}

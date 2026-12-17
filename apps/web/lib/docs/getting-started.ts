@@ -19,12 +19,12 @@ export const gettingStartedPages: Record<
       "open source",
     ],
     description: [
-      "Pipiu is a free, open-source UI sound library of 24 ",
+      "Pipiu is a free, open-source library of 24 ",
       term(
         "procedurally synthesized",
-        "Sounds are generated mathematically in real time with the Web Audio API instead of downloading MP3 or WAV files.",
+        "Generated in real time with the Web Audio API instead of loading MP3 or WAV files.",
       ),
-      ", ASMR-inspired cues with native Web Audio spatial audio and offline 16-bit PCM WAV export.",
+      " UI sounds with native spatial audio and offline WAV export.",
     ],
     blocks: [
       { type: "demo", id: "intro-quick" },
@@ -35,60 +35,54 @@ export const gettingStartedPages: Record<
           {
             type: "paragraph",
             content: [
-              "Traditional UI sound sets ship dozens of MP3 or WAV files that you have to host, preload, cache-bust, and re-export whenever you want a softer pitch or shorter tail. Pipiu replaces audio asset management with lightweight synthesis recipes inside a zero-dependency TypeScript core (",
+              "Instead of hosting and preloading MP3 files, ",
               code("@pipiu/core"),
-              ").",
+              " generates all 24 cues in real time with zero dependencies.",
             ],
           },
           {
             type: "list",
             items: [
               [
-                strong("Zero audio files to host:"),
-                " all 24 cues are generated mathematically using Web Audio oscillators, colored noise, and filters.",
+                strong("Zero audio files:"),
+                " Synthesized with Web Audio oscillators, noise, and filters.",
               ],
               [
                 strong([
                   term(
                     "Tree-shakeable",
-                    "Unused sounds are automatically excluded from your final production bundle when you import a single sound module.",
+                    "Unused sounds are removed from your bundle when you import single sound modules.",
                   ),
-                  " single-sound imports:",
+                  " imports:",
                 ]),
-                " import just ",
+                " Import only what you need, such as ",
                 code("@pipiu/core/sounds/bubble"),
-                " or ",
-                code("@pipiu/core/sounds/click"),
-                " so your bundle ships only what you use.",
+                ".",
               ],
               [
                 strong("Native spatial audio:"),
-                " enabled by default through Web Audio ",
+                " Enabled by default via Web Audio ",
                 term(
                   "HRTF",
-                  "Head-Related Transfer Function — models how human ears perceive direction, height, and depth in 3D space.",
+                  "Head-Related Transfer Function. Models left/right direction, height, and depth in 3D space.",
                 ),
                 " ",
                 code("PannerNode"),
-                " with automatic ",
-                code("StereoPannerNode"),
-                " and equal-power fallbacks.",
+                " with automatic stereo fallbacks.",
               ],
               [
-                strong("Real-time shaping & WAV export:"),
-                " adjust pitch, duration, delay, ADSR envelope, waveform, and 2D spatial position at runtime—or render the exact same sound offline to a 16-bit PCM WAV file.",
+                strong("Runtime shaping & WAV export:"),
+                " Tune pitch, duration, delay, ADSR, and 2D placement live, or export 16-bit PCM WAV files.",
               ],
               [
-                strong("SSR-safe & accessible by default:"),
-                " importing any Pipiu package never touches ",
+                strong("SSR-safe & accessible:"),
+                " Never touches ",
                 code("window"),
-                ", ",
-                code("document"),
                 ", ",
                 code("localStorage"),
                 ", or ",
                 code("AudioContext"),
-                ". Audio unlocks lazily inside user gestures and respects global mute controls.",
+                " on import. Audio unlocks lazily inside user gestures.",
               ],
             ],
           },
@@ -97,7 +91,7 @@ export const gettingStartedPages: Record<
             tone: "note",
             title: "Sounds only, not an icon library",
             content: [
-              "Pipiu distributes UI sounds and framework audio adapters only. Pair Pipiu with any icon library (such as Lucide, Heroicons, or custom SVGs) or native controls. The 24 animated icons shown on this website are private visual demos used solely to illustrate each sound.",
+              "Pipiu ships UI sounds and framework audio adapters only. Pair it with your own icons or controls. The 24 animated icons on this site are private visual demos.",
             ],
           },
         ],
@@ -109,22 +103,22 @@ export const gettingStartedPages: Record<
           {
             type: "paragraph",
             content: [
-              "Start with ",
+              "Use ",
               code("@pipiu/core"),
-              " for JavaScript, TypeScript, or plain HTML, and add a framework adapter when using React, Next.js, Vue 3, or Nuxt 3/4:",
+              " for JavaScript, TypeScript, or plain HTML, or add a framework adapter:",
             ],
           },
           {
             type: "table",
             caption: "Official Pipiu v0.1.0 npm packages",
-            columns: ["Package", "Environment", "Key Features"],
+            columns: ["Package", "Environment", "Includes"],
             codeColumns: [0],
             rows: [
               {
                 cells: [
                   "@pipiu/core",
                   "JS, TS, HTML / CDN",
-                  "Zero-dependency engine, 24 sounds, spatializer, DOM helpers, WAV export, browser bundles",
+                  "Core engine, 24 sounds, spatializer, DOM helpers, WAV export, browser bundles",
                 ],
               },
               {
@@ -137,15 +131,15 @@ export const gettingStartedPages: Record<
               {
                 cells: [
                   "@pipiu/next",
-                  "Next.js 14+ (App & Pages)",
-                  "SSR-safe PipiuAppProvider, PipiuNextProvider, localStorage hydration, route cleanup",
+                  "Next.js 14+",
+                  "SSR-safe PipiuAppProvider, PipiuNextProvider, localStorage sync, route cleanup",
                 ],
               },
               {
                 cells: [
                   "@pipiu/vue",
                   "Vue 3.3+",
-                  "createPipiuPlugin, useSound, usePipiuControls, usePipiu, SoundButton, v-sound directive",
+                  "createPipiuPlugin, useSound, usePipiuControls, usePipiu, SoundButton, v-sound",
                 ],
               },
               {
@@ -174,7 +168,7 @@ export const gettingStartedPages: Record<
                 arrow: "right",
               },
               {
-                label: "Quick Start (3-minute guide)",
+                label: "Quick Start",
                 href: "/docs/#quick-start",
                 docId: "quick-start",
               },
@@ -184,7 +178,7 @@ export const gettingStartedPages: Record<
                 docId: "examples",
               },
               {
-                label: "Browse Sound Library",
+                label: "Sound Library",
                 href: "/sounds/",
                 useSoundLink: true,
               },
@@ -200,9 +194,9 @@ export const gettingStartedPages: Record<
     title: "Installation",
     keywords: ["install", "npm", "pnpm", "yarn", "bun", "cdn", "jsdelivr", "unpkg", "packages"],
     description: [
-      "All five public Pipiu sound packages (",
+      "All five Pipiu packages (",
       code("0.1.0"),
-      ") are published on npm. Choose your package manager once—Pipiu remembers your preference across documentation pages—or load the standalone browser bundles directly from jsDelivr or unpkg.",
+      ") are live on npm. Pick your package manager below, or load a standalone CDN bundle in plain HTML.",
     ],
     blocks: [
       {
@@ -212,25 +206,20 @@ export const gettingStartedPages: Record<
           {
             type: "list",
             items: [
-              [
-                strong("Runtime / Bundler:"),
-                " Node.js ",
-                code("18+"),
-                " with ES modules support (Vite, Next.js, Nuxt, Rollup, esbuild, Webpack 5, Bun, or native browser ESM).",
-              ],
+              [strong("Runtime:"), " Node.js ", code("18+"), " with ESM support."],
               [
                 strong("Browser:"),
-                " Any modern desktop or mobile browser supporting the Web Audio API (",
+                " Any modern browser with Web Audio (",
                 code("AudioContext"),
                 " or ",
                 code("webkitAudioContext"),
                 ").",
               ],
               [
-                strong("Peer dependencies:"),
-                " Every framework adapter requires ",
+                strong("Peers:"),
+                " All adapters require ",
                 code("@pipiu/core"),
-                " alongside its framework peer (",
+                " plus their framework (",
                 code("react ^18 || ^19"),
                 ", ",
                 code("next >=14"),
@@ -240,9 +229,9 @@ export const gettingStartedPages: Record<
                 code("nuxt ^3 || ^4"),
                 "). ",
                 code("@pipiu/next"),
-                " installs ",
+                " includes ",
                 code("@pipiu/react"),
-                " automatically.",
+                ".",
               ],
             ],
           },
@@ -252,14 +241,8 @@ export const gettingStartedPages: Record<
         type: "section",
         heading: "JavaScript & TypeScript (Core)",
         headingTooltip:
-          "Install @pipiu/core alone when building with vanilla JavaScript, TypeScript, Svelte, Solid, Astro, or any custom frontend.",
+          "Use @pipiu/core alone for vanilla JS, TypeScript, Svelte, Solid, Astro, or any custom app.",
         blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "Install the zero-dependency core engine, all 24 procedural sounds, DOM helpers, spatializer, and offline WAV exporter:",
-            ],
-          },
           {
             type: "install",
             packages: ["@pipiu/core"],
@@ -272,18 +255,6 @@ export const gettingStartedPages: Record<
         heading: "React",
         blocks: [
           {
-            type: "paragraph",
-            content: [
-              "Install ",
-              code("@pipiu/core"),
-              " and ",
-              code("@pipiu/react"),
-              " for React 18 or 19 hooks, ",
-              code("PipiuProvider"),
-              ", and accessible trigger components:",
-            ],
-          },
-          {
             type: "install",
             packages: ["@pipiu/core", "@pipiu/react"],
             label: "Install @pipiu/core and @pipiu/react",
@@ -294,18 +265,6 @@ export const gettingStartedPages: Record<
         type: "section",
         heading: "Next.js",
         blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "Install ",
-              code("@pipiu/core"),
-              " and ",
-              code("@pipiu/next"),
-              " for App Router or Pages Router (",
-              code("@pipiu/react"),
-              " is installed automatically as a runtime dependency):",
-            ],
-          },
           {
             type: "install",
             packages: ["@pipiu/core", "@pipiu/next"],
@@ -318,20 +277,6 @@ export const gettingStartedPages: Record<
         heading: "Vue 3",
         blocks: [
           {
-            type: "paragraph",
-            content: [
-              "Install ",
-              code("@pipiu/core"),
-              " and ",
-              code("@pipiu/vue"),
-              " for Vue 3.3+ plugins, composables, ",
-              code("SoundButton"),
-              ", and the ",
-              code("v-sound"),
-              " directive:",
-            ],
-          },
-          {
             type: "install",
             packages: ["@pipiu/core", "@pipiu/vue"],
             label: "Install @pipiu/core and @pipiu/vue",
@@ -343,16 +288,6 @@ export const gettingStartedPages: Record<
         heading: "Nuxt 3 & 4",
         blocks: [
           {
-            type: "paragraph",
-            content: [
-              "Install ",
-              code("@pipiu/core"),
-              " and ",
-              code("@pipiu/nuxt"),
-              " for SSR-safe Nuxt plugins, hydration-safe preferences, and automatic route-change audio cleanup:",
-            ],
-          },
-          {
             type: "install",
             packages: ["@pipiu/core", "@pipiu/nuxt"],
             label: "Install @pipiu/core and @pipiu/nuxt",
@@ -361,26 +296,22 @@ export const gettingStartedPages: Record<
       },
       {
         type: "section",
-        heading: "No build step (CDN bundles)",
+        heading: "No build step (CDN)",
         headingTooltip:
-          'Load dist/browser/pipiu.mjs inside <script type="module">, or load dist/browser/pipiu.global.js in a classic <script> tag to access window.Pipiu.',
+          'Load pipiu.mjs with <script type="module">, or load pipiu.global.js in a classic <script> tag for window.Pipiu.',
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Using plain HTML without a bundler? Load ",
+              "Load self-contained browser bundles for ",
               code("@pipiu/core@0.1.0"),
-              " directly from ",
-              code("jsDelivr"),
-              " or ",
-              code("unpkg"),
-              ". Both bundles are self-contained with zero external imports:",
+              " directly from jsDelivr or unpkg:",
             ],
           },
           {
             type: "table",
             caption: "Verified browser CDN URLs for @pipiu/core@0.1.0",
-            columns: ["Format", "CDN", "Verified URL"],
+            columns: ["Format", "CDN", "URL"],
             codeColumns: [2],
             rows: [
               {
@@ -417,7 +348,7 @@ export const gettingStartedPages: Record<
             type: "links",
             items: [
               {
-                label: "Read the No Build Step guide",
+                label: "No Build Step guide",
                 href: "/docs/#no-build-step",
                 docId: "no-build-step",
                 arrow: "right",
@@ -476,32 +407,16 @@ export const gettingStartedPages: Record<
             type: "links",
             items: [
               {
-                label: "Continue to Quick Start",
+                label: "Quick Start",
                 href: "/docs/#quick-start",
                 docId: "quick-start",
                 emphasized: true,
                 arrow: "right",
               },
-              {
-                label: "React guide",
-                href: "/docs/#react",
-                docId: "react",
-              },
-              {
-                label: "Next.js guide",
-                href: "/docs/#nextjs",
-                docId: "nextjs",
-              },
-              {
-                label: "Vue guide",
-                href: "/docs/#vue",
-                docId: "vue",
-              },
-              {
-                label: "Nuxt guide",
-                href: "/docs/#nuxt",
-                docId: "nuxt",
-              },
+              { label: "React", href: "/docs/#react", docId: "react" },
+              { label: "Next.js", href: "/docs/#nextjs", docId: "nextjs" },
+              { label: "Vue", href: "/docs/#vue", docId: "vue" },
+              { label: "Nuxt", href: "/docs/#nuxt", docId: "nuxt" },
             ],
           },
         ],
@@ -514,24 +429,24 @@ export const gettingStartedPages: Record<
     title: "Quick Start",
     keywords: ["getting started", "first sound", "beginner", "click", "gesture", "mute"],
     description: [
-      "Play your first spatial UI sound in under three minutes. You only need two rules to succeed with Web Audio: trigger ",
+      "Play your first spatial sound in minutes. Call ",
       code("play()"),
-      " inside a user interaction handler, and pass the event for automatic spatial positioning.",
+      " inside a click, tap, or key handler and pass the event for automatic 3D placement.",
     ],
     blocks: [
       { type: "demo", id: "quick-start" },
       {
         type: "section",
-        heading: "Step 1: Install @pipiu/core",
+        heading: "1. Install @pipiu/core",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Start by adding ",
+              "Install ",
               code("@pipiu/core"),
-              " to your project (or add a framework adapter from the ",
+              ", or see ",
               docLink("Installation", "installation"),
-              " page):",
+              " for framework adapters:",
             ],
           },
           {
@@ -543,21 +458,19 @@ export const gettingStartedPages: Record<
       },
       {
         type: "section",
-        heading: "Step 2: Play a sound inside a user gesture",
+        heading: "2. Play inside a user gesture",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Browsers block audio until the visitor clicks, taps, or presses a key. Pipiu ",
+              "Browsers block audio until the user interacts. Pipiu ",
               term(
-                "unlocks Web Audio lazily",
-                "AudioContext is only created and resumed on the first play() call inside a user gesture—never on page load.",
+                "unlocks audio lazily",
+                "AudioContext is created and resumed on the first play() inside a click, tap, or key handler, never on page load.",
               ),
-              ", so calling ",
-              code("pipiu.play()"),
-              " inside a click handler is all the setup you need. Passing ",
+              ", and ",
               code("spatialFromInteraction(event)"),
-              " makes the sound originate from the button's screen position:",
+              " places the sound where the user clicked:",
             ],
           },
           {
@@ -580,7 +493,7 @@ document.querySelector("#save-button")?.addEventListener("click", (event) => {
               },
               {
                 id: "tree",
-                label: "Tree-shaken",
+                label: "Single sound",
                 language: "ts",
                 filename: "src/bubble-button.ts",
                 highlightLines: [1, 4],
@@ -656,16 +569,16 @@ import { SoundButton } from "@pipiu/vue"
       },
       {
         type: "section",
-        heading: "Step 3: Add a global mute control",
+        heading: "3. Add a mute toggle",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Always give users a quick way to silence interface sounds. Pipiu's shared runtime keeps mute and volume synchronized across ",
-              code("pipiu.play()"),
-              ", tree-shaken ",
-              code("@pipiu/core/sounds/*"),
-              " imports, and DOM helpers:",
+              "Always offer a mute control. ",
+              code("toggleMute()"),
+              " updates ",
+              code("pipiu"),
+              ", single-sound imports, and DOM helpers together:",
             ],
           },
           {
@@ -686,23 +599,22 @@ muteButton?.addEventListener("click", () => {
       },
       {
         type: "section",
-        heading: "Common first-time mistakes",
+        heading: "Common mistakes",
         blocks: [
           {
             type: "list",
-            gap: "relaxed",
             items: [
               [
-                strong("Calling play() on page load or inside a timer:"),
+                strong("Playing on page load or in a timer:"),
                 " Browsers block unprompted audio and Pipiu returns ",
                 code('{ status: "blocked" }'),
-                " without throwing. Always call ",
+                ". Trigger ",
                 code("play()"),
-                " from a click, tap, or keydown handler.",
+                " from a click, tap, or key handler.",
               ],
               [
-                strong("Relying on sound as the only feedback:"),
-                " Some users browse muted or without speakers. Always pair audio cues with visible UI state changes.",
+                strong("Audio-only feedback:"),
+                " Always pair sounds with visible UI updates for muted or silent devices.",
               ],
             ],
           },
@@ -716,14 +628,14 @@ muteButton?.addEventListener("click", () => {
             type: "links",
             items: [
               {
-                label: "Explore your framework guide (React)",
+                label: "React guide",
                 href: "/docs/#react",
                 docId: "react",
                 emphasized: true,
                 arrow: "right",
               },
               {
-                label: "All 24 sounds & use cases",
+                label: "All 24 sounds",
                 href: "/docs/#sound-library",
                 docId: "sound-library",
               },
@@ -733,7 +645,7 @@ muteButton?.addEventListener("click", () => {
                 docId: "examples",
               },
               {
-                label: "Spatial Audio guide",
+                label: "Spatial Audio",
                 href: "/docs/#spatial-audio",
                 docId: "spatial-audio",
               },
@@ -749,15 +661,17 @@ muteButton?.addEventListener("click", () => {
     title: "AI Integration",
     keywords: ["agents.md", "llms.txt", "chatgpt", "claude", "cursor", "codex", "antigravity"],
     description: [
-      "Use Pipiu's public ",
+      "Point AI coding assistants to ",
       term(
         "agents.md",
-        "A clean Markdown integration specification written specifically for AI coding agents.",
+        "A Markdown integration guide written specifically for AI coding agents.",
         true,
       ),
-      " guide and per-page Markdown endpoints so AI coding assistants install the exact published ",
+      " or any ",
+      code("/docs/<id>.md"),
+      " page so they install the published ",
       code("0.1.0"),
-      " packages and wire spatial sounds thoughtfully.",
+      " packages accurately.",
     ],
     blocks: [
       {
@@ -769,44 +683,34 @@ muteButton?.addEventListener("click", () => {
             type: "links",
             items: [
               {
-                label: "View raw agents.md",
+                label: "View agents.md",
                 href: "/agents.md",
                 rawFile: true,
                 emphasized: true,
                 arrow: "right",
               },
-              {
-                label: "View llms.txt",
-                href: "/llms.txt",
-                rawFile: true,
-              },
-              {
-                label: "View llms-full.txt",
-                href: "/llms-full.txt",
-                rawFile: true,
-              },
+              { label: "View llms.txt", href: "/llms.txt", rawFile: true },
+              { label: "View llms-full.txt", href: "/llms-full.txt", rawFile: true },
             ],
           },
           {
             type: "paragraph",
             content: [
-              "Works with Codex, Claude Code, Cursor, Antigravity, or any assistant that can read a Markdown URL and edit your project.",
+              "Works with Codex, Claude Code, Cursor, Antigravity, and other AI editors that can fetch Markdown.",
             ],
           },
         ],
       },
       {
         type: "section",
-        heading: "Using Copy Page, ChatGPT, and Claude",
+        heading: "Copy Page, ChatGPT, and Claude",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Every documentation page includes a ",
+              "Use ",
               strong("Copy Page"),
-              " toolbar beside the page title. Click ",
-              strong("Copy Page"),
-              " to copy clean Markdown (with complete package manager commands and code blocks, minus navigation chrome), or open the menu for ",
+              " at the top of any docs page to copy clean Markdown with code blocks and install commands. Open its menu for ",
               strong("View as Markdown"),
               " (",
               code("/docs/<id>.md"),
@@ -823,50 +727,30 @@ muteButton?.addEventListener("click", () => {
       },
       {
         type: "section",
-        heading: "What agents.md covers",
+        heading: "What agents.md includes",
         blocks: [
           {
             type: "list",
             items: [
               [
-                strong("Published npm packages & verified CDN URLs:"),
-                " documents all five live ",
+                strong("Packages & CDN URLs:"),
+                " All five ",
                 code("0.1.0"),
-                " npm packages (",
-                code("@pipiu/core"),
-                ", ",
-                code("@pipiu/react"),
-                ", ",
-                code("@pipiu/next"),
-                ", ",
-                code("@pipiu/vue"),
-                ", and ",
-                code("@pipiu/nuxt"),
-                "), exact install commands, and verified jsDelivr/unpkg browser bundles.",
+                " packages, install commands, and verified jsDelivr/unpkg bundles.",
               ],
               [
-                strong("Meaningful sound mapping:"),
-                " maps all 24 ",
+                strong("Sound mapping:"),
+                " All 24 ",
                 code("SoundId"),
-                " cues to buttons, toggles, selections, dialogs, async ",
-                code("success"),
-                "/",
-                code("error"),
-                " states, and silent scroll or streaming states.",
+                " cues mapped to UI actions and silent states.",
               ],
               [
-                strong("SSR, spatial audio & accessibility:"),
-                " enforces native spatial positioning (",
-                code("spatialFromInteraction"),
-                "), lazy gesture unlock, persistent Sound on/off toggles, and ",
-                code("prefers-reduced-motion"),
-                " awareness.",
+                strong("SSR & accessibility:"),
+                " Spatial positioning, gesture unlock, mute controls, and reduced motion.",
               ],
               [
-                strong("Strict product boundaries:"),
-                " preserves the host app's design system and icons, never copies Pipiu's private website animated icons or brand assets, and stays separate from the repository's internal contributor ",
-                code("AGENTS.md"),
-                ".",
+                strong("Product boundaries:"),
+                " Keeps your app's icons and styles intact and never copies Pipiu's private website icons.",
               ],
             ],
           },

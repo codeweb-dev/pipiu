@@ -11,7 +11,7 @@ export const metadata = createPageMetadata({
     "Customize Pipiu UI sounds in real time. Adjust pitch, duration, ADSR envelope, waveform, and 2D spatial audio position, then copy framework code or export a 16-bit WAV.",
   path: "/playground/",
   ogImage: "/og-playground.png",
-  ogAlt: "Pipiu Playground — Shape pitch, timing, envelope, and 2D spatial audio.",
+  ogAlt: "Pipiu Playground: Shape pitch, timing, envelope, and 2D spatial audio.",
 })
 
 export default function Page() {
