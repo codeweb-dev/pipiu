@@ -8,13 +8,9 @@ import {
   ArrowRight,
   Badge,
   Button,
-  Code2,
   IconButton,
   LinkArrow,
   Play,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
   SegmentedControl,
   SegmentedControlItem,
   SlidersHorizontal,
@@ -31,7 +27,7 @@ import type { Preset, SoundId, SpatialOptions } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { loadSoundBuffer } from "../lib/offline"
 import { AGENTS_GUIDE_PATH } from "../lib/site"
-import { playCode, playgroundHref } from "../lib/sounds"
+import { playgroundHref } from "../lib/sounds"
 import {
   WEBSITE_DEFAULT_VOLUME,
   formatHorizontal,
@@ -41,7 +37,6 @@ import {
 } from "../lib/spatial"
 import waveforms from "../lib/waveforms.json"
 import { AgentsCopyButton } from "./agents-copy-button"
-import { SiteCopy } from "./site-copy"
 import { PlayButton, SoundIcon, SoundStageButton, Waveform, playLabel, playbackText } from "./sound"
 import { SoundLink } from "./sound-link"
 
@@ -61,12 +56,10 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const [padPlayCounts, setPadPlayCounts] = useState<Partial<Record<SoundId, number>>>({})
   const [lastCoords, setLastCoords] = useState<SpatialOptions>()
   const [lastSpatial, setLastSpatial] = useState<{ id: SoundId; x: number; seq: number }>()
-  const [codeOpen, setCodeOpen] = useState(false)
   const [introCuePulse, setIntroCuePulse] = useState(0)
   const [introSpatialStep, setIntroSpatialStep] = useState(0)
   const [isPlayingAll, setIsPlayingAll] = useState(false)
   const [pitchWaveform, setPitchWaveform] = useState<{ key: string; bars: number[] }>()
-  const codeTriggerRef = useRef<HTMLButtonElement>(null)
   const padRefs = useRef<Partial<Record<SoundId, HTMLButtonElement | null>>>({})
   const sequenceRunRef = useRef(0)
   const sequenceTimerRef = useRef<number | undefined>(undefined)
@@ -182,7 +175,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   async function playAllSounds() {
     if (sounds.length === 0) return
     cancelPlayAll()
-    setCodeOpen(false)
 
     if (configuration.muted || configuration.volume === 0) {
       void play(selected.id).catch(() => {})
@@ -241,7 +233,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
 
   function audition(sound: Preset, opts?: { pitch?: PitchOption; source?: SpatialSource }) {
     cancelPlayAll()
-    setCodeOpen(false)
     const nextPitch = opts?.pitch ?? (sound.id === selected.id ? pitch : 1)
     setSelected(sound)
     setPitch(nextPitch)
@@ -300,8 +291,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           : { pitch }
     void play(selected.id, options).catch(() => {})
   }
-
-  const snippet = playCode(selected.id, pitch)
 
   return (
     <>
@@ -516,7 +505,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <SegmentedControl variant="subtle" size="sm" aria-label="Pitch preview">
                 {pitchOptions.map((option) => (
                   <SegmentedControlItem
@@ -531,52 +520,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                   </SegmentedControlItem>
                 ))}
               </SegmentedControl>
-
-              <Popover
-                open={codeOpen}
-                onOpenChange={(nextOpen) => {
-                  if (nextOpen && isPlayingAll) stopPlayAll()
-                  setCodeOpen(nextOpen)
-                  playUi(nextOpen ? "pop" : "close", codeTriggerRef.current)
-                }}
-              >
-                <PopoverTrigger asChild>
-                  <Button
-                    ref={codeTriggerRef}
-                    variant="subtle"
-                    size="sm"
-                    aria-label={`Code snippet for ${selected.name}`}
-                    className="text-muted-foreground hover:text-foreground"
-                  >
-                    <Code2 className="size-3.5" aria-hidden="true" />
-                    Code
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent align="end" sideOffset={8} className="w-80 p-3">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="font-semibold text-foreground">{selected.name}</span>
-                    <div className="flex items-center gap-1">
-                      <Button asChild variant="ghost" size="xs">
-                        <Link
-                          href={playgroundHref(selected.id)}
-                          onClick={(event) => {
-                            setCodeOpen(false)
-                            playUi("tap", event)
-                          }}
-                          className="no-underline"
-                        >
-                          <SlidersHorizontal className="size-3.5" aria-hidden="true" />
-                          Customize
-                        </Link>
-                      </Button>
-                      <SiteCopy iconOnly label={`Copy ${selected.name} code`} text={snippet} />
-                    </div>
-                  </div>
-                  <pre className="m-0 overflow-x-auto rounded-xl border border-black/[0.06] bg-[#FAFAFA] px-3 py-2 font-code text-code text-foreground">
-                    <code className="border-0 bg-transparent p-0">{snippet}</code>
-                  </pre>
-                </PopoverContent>
-              </Popover>
             </div>
           </div>
 
