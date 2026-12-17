@@ -53,7 +53,7 @@ const pitchOptions = [
 type PitchOption = (typeof pitchOptions)[number]["value"]
 
 export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
-  const defaultSound = sounds.find((sound) => sound.id === "bubble") ?? sounds[0]!
+  const defaultSound = sounds.find((sound) => sound.id === "receive") ?? sounds[0]!
   const [selected, setSelected] = useState<Preset>(defaultSound)
   const [pitch, setPitch] = useState<PitchOption>(1)
   const [stagePlayId, setStagePlayId] = useState(0)
