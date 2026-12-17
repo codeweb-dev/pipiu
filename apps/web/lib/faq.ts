@@ -28,7 +28,7 @@ export const homeFaqItems: readonly FaqItem[] = [
     id: "frameworks",
     question: "Which frameworks and runtimes are supported?",
     answer:
-      "The core engine (pipiu) has zero runtime dependencies and works in JavaScript, TypeScript, and no-build HTML (pipiu.mjs and pipiu.global.js). SSR-safe adapters for React (@pipiu/react), Next.js (@pipiu/next), Vue (@pipiu/vue), and Nuxt (@pipiu/nuxt) are included in the monorepo alongside tree-shakeable single-sound imports (pipiu/sounds/<id>).",
+      "The core engine (pipiu) has zero runtime dependencies and works in JavaScript, TypeScript, and no-build HTML (dist/browser/pipiu.mjs and dist/browser/pipiu.global.js). SSR-safe adapters for React (@pipiu/react), Next.js (@pipiu/next), Vue (@pipiu/vue), and Nuxt (@pipiu/nuxt) are prepared for the 0.1.0 public npm release alongside tree-shakeable single-sound imports (pipiu/sounds/<id>).",
     links: [{ label: "Framework docs", href: "/docs/#react" }],
   },
   {
@@ -55,7 +55,7 @@ export const homeFaqItems: readonly FaqItem[] = [
     id: "licensing",
     question: "Can I use Pipiu and exported sounds in commercial projects?",
     answer:
-      "Pipiu's sound library source code and technical documentation are under the MIT License, and exported audio files may be used and edited in personal and commercial projects. Brand assets, bundled fonts, and website-only animated icons carry separate terms, and workspace packages currently remain private at 0.1.0 in GitHub pending public npm release.",
+      "Pipiu's sound library source code and technical documentation are under the MIT License, and exported audio files may be used and edited in personal and commercial projects. Brand assets, bundled fonts, and website-only animated icons remain private and carry separate terms; the five public sound packages are prepared for their 0.1.0 npm release pending publication confirmation.",
     links: [{ label: "License & permissions", href: "/terms/#code-license" }],
   },
 ]

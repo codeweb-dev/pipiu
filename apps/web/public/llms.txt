@@ -12,9 +12,9 @@
   - Delight: `sparkle`, `bubble`, `heart`, `achievement`
   - Communication: `notification`, `send`, `receive`, `message`
 - **Native Spatial Audio:** Enabled by default via Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks.
-- **Product Positioning:** Pipiu provides UI sounds, not icons. Developers pair Pipiu sounds with their own icons, buttons, and interface components; the animated icons on the Pipiu website are internal visual assets used solely to demonstrate each sound.
-- **Framework Support:** Zero-dependency core (`pipiu`, plus tree-shakeable `pipiu/sounds/<id>` and standalone browser bundles `pipiu.mjs` / `pipiu.global.js`), `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`.
-- **Distribution Status:** All workspace packages are currently `"private": true` at `0.1.0` in the GitHub monorepo pending owner npm release authorization.
+- **Product Positioning:** Pipiu provides UI sounds, not icons. Developers pair Pipiu sounds with their own icons, buttons, and interface components; the animated icons on the Pipiu website are internal visual assets used solely to demonstrate each sound and are never published as a package.
+- **Framework Support:** Zero-dependency core (`pipiu`, plus tree-shakeable `pipiu/sounds/<id>` and standalone CDN-ready browser bundles `dist/browser/pipiu.mjs` / `dist/browser/pipiu.global.js`), `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`.
+- **Distribution Status:** Version `0.1.0` of the five public sound packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) is prepared for its initial public npm release (manual publication pending owner confirmation). The website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and workspace root remain private.
 
 ## Documentation & Links
 
@@ -33,6 +33,7 @@
 - Markdown Docs in Repository:
   - `apps/web/public/agents.md` (public external AI coding agent integration guide served at `/agents.md`)
   - `README.md`
+  - `NPM_RELEASE.md`
   - `docs/API_REFERENCE.md`
   - `docs/SPATIAL_AUDIO.md`
   - `brand/BRAND_GUIDELINES.md`

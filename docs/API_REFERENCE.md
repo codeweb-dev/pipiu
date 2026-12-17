@@ -1,6 +1,6 @@
 # Pipiu API Reference
 
-Complete reference for the actual implemented public APIs across all five workspace sound packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`). All packages remain `"private": true` at `0.1.0` prior to public npm publication.
+Complete reference for the actual implemented public APIs across all five publishable sound packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`). Version `0.1.0` is prepared for initial public npm release (manual publication pending owner confirmation; the website, `@pipiu/ui`, and internal animated icons remain private).
 
 > For external AI coding agents integrating Pipiu into another project, see [apps/web/public/agents.md](../apps/web/public/agents.md) (served at `/agents.md`).
 
@@ -92,8 +92,8 @@ Each `SoundModule` exposes: `id`, `name`, `description`, `category`, `tags`, `de
 
 ### Browser Bundles (`pipiu/browser`, `pipiu/browser/global`)
 
-- `packages/core/dist/browser/pipiu.mjs`: Native browser ESM bundle.
-- `packages/core/dist/browser/pipiu.global.js`: Classic IIFE exposing `window.Pipiu`.
+- `dist/browser/pipiu.mjs`: Standalone minified browser ES module (`<script type="module">`).
+- `dist/browser/pipiu.global.js`: Classic minified IIFE exposing `window.Pipiu` (`<script>`, configured via `unpkg` and `jsdelivr` package fields for CDN usage once `0.1.0` is published).
 
 ---
 

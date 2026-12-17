@@ -1,22 +1,27 @@
 {
   "name": "@pipiu/nuxt",
   "version": "0.1.0",
-  "private": true,
   "description": "SSR-safe Nuxt 3 and Nuxt 4 plugin, composables, and directive for the Pipiu UI sound library.",
   "keywords": [
+    "pipiu",
     "nuxt",
     "nuxt3",
+    "nuxt4",
     "vue",
     "audio",
     "sound",
     "ui-sounds",
-    "ssr",
-    "pipiu"
+    "spatial-audio",
+    "ssr"
   ],
   "license": "MIT",
   "author": {
     "name": "Allen Labrague",
     "url": "https://www.madebyallen.fun/"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/codeweb-dev"
   },
   "homepage": "https://github.com/codeweb-dev/pipiu#readme",
   "bugs": {
@@ -24,7 +29,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/codeweb-dev/pipiu.git",
+    "url": "git+https://github.com/codeweb-dev/pipiu.git",
     "directory": "packages/nuxt"
   },
   "type": "module",
@@ -37,7 +42,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
@@ -52,7 +58,8 @@
       "types": "./dist/plugin.d.ts",
       "import": "./dist/plugin.js",
       "default": "./dist/plugin.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsup",
@@ -60,7 +67,7 @@
   },
   "peerDependencies": {
     "nuxt": "^3.0.0 || ^4.0.0",
-    "pipiu": "workspace:*",
+    "pipiu": "workspace:^",
     "vue": "^3.3.0"
   },
   "peerDependenciesMeta": {

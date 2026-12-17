@@ -1,6 +1,28 @@
 # @pipiu/next
 
-SSR-safe Next.js integration for `pipiu`, designed for both App Router and Pages Router.
+SSR-safe Next.js integration for the [`pipiu`](https://github.com/codeweb-dev/pipiu) UI sound library, designed for both App Router and Pages Router.
+
+> Pipiu provides UI sounds, not icons. Pair Pipiu sounds with your own buttons, icon library, or custom Next.js components.
+
+## Installation
+
+Peer dependencies: `pipiu` (`^0.1.0`), `react` (`^18.0.0 || ^19.0.0`), and optional `next` (`>=14.0.0`). `@pipiu/react` is installed automatically as a dependency.
+
+```sh
+npm install pipiu @pipiu/next
+```
+
+```sh
+pnpm add pipiu @pipiu/next
+```
+
+```sh
+yarn add pipiu @pipiu/next
+```
+
+```sh
+bun add pipiu @pipiu/next
+```
 
 ## Features
 
@@ -52,6 +74,12 @@ export function Toolbar() {
 }
 ```
 
+## Links & funding
+
+- **Repository:** https://github.com/codeweb-dev/pipiu
+- **Issues:** https://github.com/codeweb-dev/pipiu/issues
+- **Sponsor Pipiu:** https://github.com/sponsors/codeweb-dev
+
 ## License
 
-MIT. See `docs/LICENSING.md` in the repository for audio, brand, and font terms.
+MIT — see [`LICENSE`](./LICENSE). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.

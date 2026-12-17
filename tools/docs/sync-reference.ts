@@ -29,6 +29,9 @@ type PackageManifest = {
   name: string
   version: string
   private?: boolean
+  publishConfig?: {
+    access?: string
+  }
   peerDependencies?: Record<string, string>
 }
 
@@ -166,8 +169,26 @@ async function run() {
     }
   }
 
-  // 2. Verify all 5 package names, versions, and private status
+  // 2. Verify all 5 public package names, versions, access config, and private workspace boundaries
+  const privateManifestPaths = [
+    "package.json",
+    "apps/web/package.json",
+    "packages/ui/package.json",
+  ] as const
+  for (const relPath of privateManifestPaths) {
+    const manifest = JSON.parse(readUtf8(relPath)) as PackageManifest
+    if (manifest.private !== true) {
+      errors.push(`${relPath} must remain "private": true.`)
+    }
+  }
+
   for (const pkg of manifests) {
+    if (pkg.private) {
+      errors.push(`Public package "${pkg.name}" unexpectedly has "private": true in package.json.`)
+    }
+    if (pkg.publishConfig?.access !== "public") {
+      errors.push(`Public package "${pkg.name}" must set publishConfig.access to "public".`)
+    }
     for (const [docName, content] of [
       ["apps/web/public/agents.md", agentsMd],
       ["apps/web/public/llms.txt", llmsTxt],
@@ -183,6 +204,11 @@ async function run() {
       if (pkg.private && !content.includes('"private": true')) {
         errors.push(
           `${docName} does not document current "private": true status for "${pkg.name}".`,
+        )
+      }
+      if (!pkg.private && content.includes('"private": true')) {
+        errors.push(
+          `${docName} still mentions '"private": true' even though "${pkg.name}" is prepared for public release.`,
         )
       }
     }

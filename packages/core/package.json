@@ -1,16 +1,18 @@
 {
   "name": "pipiu",
   "version": "0.1.0",
-  "private": true,
-  "description": "Framework-independent procedural UI sound library with 24 synthesized cues and native Web Audio spatialization.",
+  "description": "Framework-independent procedural UI sound library with 24 synthesized cues, native Web Audio spatialization, and offline WAV export.",
   "keywords": [
+    "pipiu",
     "audio",
     "sound",
     "ui-sounds",
+    "sound-effects",
     "web-audio",
     "spatial-audio",
     "hrtf",
     "micro-interactions",
+    "wav",
     "typescript"
   ],
   "license": "MIT",
@@ -18,26 +20,33 @@
     "name": "Allen Labrague",
     "url": "https://www.madebyallen.fun/"
   },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/codeweb-dev"
+  },
   "homepage": "https://github.com/codeweb-dev/pipiu#readme",
   "bugs": {
     "url": "https://github.com/codeweb-dev/pipiu/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/codeweb-dev/pipiu.git",
+    "url": "git+https://github.com/codeweb-dev/pipiu.git",
     "directory": "packages/core"
   },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "unpkg": "./dist/browser/pipiu.global.js",
+  "jsdelivr": "./dist/browser/pipiu.global.js",
   "sideEffects": false,
   "engines": {
     "node": ">=18"
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
@@ -45,114 +54,143 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./sounds": {
       "types": "./dist/sounds/index.d.ts",
-      "import": "./dist/sounds/index.js"
+      "import": "./dist/sounds/index.js",
+      "default": "./dist/sounds/index.js"
     },
     "./sounds/click": {
       "types": "./dist/sounds/click.d.ts",
-      "import": "./dist/sounds/click.js"
+      "import": "./dist/sounds/click.js",
+      "default": "./dist/sounds/click.js"
     },
     "./sounds/tap": {
       "types": "./dist/sounds/tap.d.ts",
-      "import": "./dist/sounds/tap.js"
+      "import": "./dist/sounds/tap.js",
+      "default": "./dist/sounds/tap.js"
     },
     "./sounds/hover": {
       "types": "./dist/sounds/hover.d.ts",
-      "import": "./dist/sounds/hover.js"
+      "import": "./dist/sounds/hover.js",
+      "default": "./dist/sounds/hover.js"
     },
     "./sounds/pop": {
       "types": "./dist/sounds/pop.d.ts",
-      "import": "./dist/sounds/pop.js"
+      "import": "./dist/sounds/pop.js",
+      "default": "./dist/sounds/pop.js"
     },
     "./sounds/success": {
       "types": "./dist/sounds/success.d.ts",
-      "import": "./dist/sounds/success.js"
+      "import": "./dist/sounds/success.js",
+      "default": "./dist/sounds/success.js"
     },
     "./sounds/error": {
       "types": "./dist/sounds/error.d.ts",
-      "import": "./dist/sounds/error.js"
+      "import": "./dist/sounds/error.js",
+      "default": "./dist/sounds/error.js"
     },
     "./sounds/warning": {
       "types": "./dist/sounds/warning.d.ts",
-      "import": "./dist/sounds/warning.js"
+      "import": "./dist/sounds/warning.js",
+      "default": "./dist/sounds/warning.js"
     },
     "./sounds/complete": {
       "types": "./dist/sounds/complete.d.ts",
-      "import": "./dist/sounds/complete.js"
+      "import": "./dist/sounds/complete.js",
+      "default": "./dist/sounds/complete.js"
     },
     "./sounds/open": {
       "types": "./dist/sounds/open.d.ts",
-      "import": "./dist/sounds/open.js"
+      "import": "./dist/sounds/open.js",
+      "default": "./dist/sounds/open.js"
     },
     "./sounds/close": {
       "types": "./dist/sounds/close.d.ts",
-      "import": "./dist/sounds/close.js"
+      "import": "./dist/sounds/close.js",
+      "default": "./dist/sounds/close.js"
     },
     "./sounds/back": {
       "types": "./dist/sounds/back.d.ts",
-      "import": "./dist/sounds/back.js"
+      "import": "./dist/sounds/back.js",
+      "default": "./dist/sounds/back.js"
     },
     "./sounds/swipe": {
       "types": "./dist/sounds/swipe.d.ts",
-      "import": "./dist/sounds/swipe.js"
+      "import": "./dist/sounds/swipe.js",
+      "default": "./dist/sounds/swipe.js"
     },
     "./sounds/toggle-on": {
       "types": "./dist/sounds/toggle-on.d.ts",
-      "import": "./dist/sounds/toggle-on.js"
+      "import": "./dist/sounds/toggle-on.js",
+      "default": "./dist/sounds/toggle-on.js"
     },
     "./sounds/toggle-off": {
       "types": "./dist/sounds/toggle-off.d.ts",
-      "import": "./dist/sounds/toggle-off.js"
+      "import": "./dist/sounds/toggle-off.js",
+      "default": "./dist/sounds/toggle-off.js"
     },
     "./sounds/select": {
       "types": "./dist/sounds/select.d.ts",
-      "import": "./dist/sounds/select.js"
+      "import": "./dist/sounds/select.js",
+      "default": "./dist/sounds/select.js"
     },
     "./sounds/deselect": {
       "types": "./dist/sounds/deselect.d.ts",
-      "import": "./dist/sounds/deselect.js"
+      "import": "./dist/sounds/deselect.js",
+      "default": "./dist/sounds/deselect.js"
     },
     "./sounds/sparkle": {
       "types": "./dist/sounds/sparkle.d.ts",
-      "import": "./dist/sounds/sparkle.js"
+      "import": "./dist/sounds/sparkle.js",
+      "default": "./dist/sounds/sparkle.js"
     },
     "./sounds/bubble": {
       "types": "./dist/sounds/bubble.d.ts",
-      "import": "./dist/sounds/bubble.js"
+      "import": "./dist/sounds/bubble.js",
+      "default": "./dist/sounds/bubble.js"
     },
     "./sounds/heart": {
       "types": "./dist/sounds/heart.d.ts",
-      "import": "./dist/sounds/heart.js"
+      "import": "./dist/sounds/heart.js",
+      "default": "./dist/sounds/heart.js"
     },
     "./sounds/achievement": {
       "types": "./dist/sounds/achievement.d.ts",
-      "import": "./dist/sounds/achievement.js"
+      "import": "./dist/sounds/achievement.js",
+      "default": "./dist/sounds/achievement.js"
     },
     "./sounds/notification": {
       "types": "./dist/sounds/notification.d.ts",
-      "import": "./dist/sounds/notification.js"
+      "import": "./dist/sounds/notification.js",
+      "default": "./dist/sounds/notification.js"
     },
     "./sounds/send": {
       "types": "./dist/sounds/send.d.ts",
-      "import": "./dist/sounds/send.js"
+      "import": "./dist/sounds/send.js",
+      "default": "./dist/sounds/send.js"
     },
     "./sounds/receive": {
       "types": "./dist/sounds/receive.d.ts",
-      "import": "./dist/sounds/receive.js"
+      "import": "./dist/sounds/receive.js",
+      "default": "./dist/sounds/receive.js"
     },
     "./sounds/message": {
       "types": "./dist/sounds/message.d.ts",
-      "import": "./dist/sounds/message.js"
+      "import": "./dist/sounds/message.js",
+      "default": "./dist/sounds/message.js"
     },
     "./browser": {
-      "import": "./dist/browser/pipiu.mjs"
+      "import": "./dist/browser/pipiu.mjs",
+      "default": "./dist/browser/pipiu.mjs"
     },
     "./browser/global": {
-      "import": "./dist/browser/pipiu.global.js"
-    }
+      "import": "./dist/browser/pipiu.global.js",
+      "default": "./dist/browser/pipiu.global.js"
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsup",

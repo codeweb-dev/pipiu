@@ -3,9 +3,10 @@
 > **Product:** Pipiu ("Little sounds. Big feelings.")  
 > **Creator:** Allen Labrague (https://www.madebyallen.fun/, https://x.com/a11endev)  
 > **Repository:** https://github.com/codeweb-dev/pipiu  
+> **Sponsors:** https://github.com/sponsors/codeweb-dev  
 > **AI Integration Guide:** `/agents.md` (`apps/web/public/agents.md`) for external coding agents integrating Pipiu into another project  
 > **Per-Page Markdown Docs:** `/docs/<id>.md` (e.g., `/docs/introduction.md`, `/docs/ai-integration.md`, `/docs/react.md`, `/docs/api-reference.md`)  
-> **Status:** Open-source monorepo (`0.1.0`, packages marked `"private": true` pending owner npm release authorization)
+> **Status:** Version `0.1.0` prepared for initial public npm release (manual publication pending owner confirmation; website, `@pipiu/ui`, and internal animated icons remain private)
 
 Pipiu is a framework-independent UI sound library of 24 procedurally synthesized Web Audio cues with native spatial audio, interactive sound shaping, and offline 16-bit PCM WAV export. Pipiu provides UI sounds (not an animated icon library)—developers can pair Pipiu with any icon library or custom UI, while the Pipiu website uses internal animated icons solely to visually demonstrate each sound.
 
@@ -42,13 +43,36 @@ Pipiu is a framework-independent UI sound library of 24 procedurally synthesized
 
 ---
 
-## 2. Workspace Packages
+## 2. Public Sound Packages (`0.1.0`) & Installation
 
-- `pipiu` (`packages/core`) — Zero-dependency core audio engine, 24 presets, spatializer, DOM helpers, WAV export, individual `pipiu/sounds/<id>` modules, and standalone browser ESM/IIFE bundles (`packages/core/dist/browser/pipiu.mjs` and `pipiu.global.js`).
-- `@pipiu/react` (`packages/react`) — `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger`.
-- `@pipiu/next` (`packages/next`) — SSR-safe `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, and React re-exports.
-- `@pipiu/vue` (`packages/vue`) — Vue 3 `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`.
-- `@pipiu/nuxt` (`packages/nuxt`) — SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, `@pipiu/nuxt/plugin`, composables, `SoundButton`, `vSound`.
+The five publishable sound packages below are configured for public npm release (`0.1.0`, manual publication pending confirmation):
+
+- `pipiu` (`packages/core`) — Zero-dependency core audio engine, 24 presets, spatializer, DOM helpers, WAV export, individual `pipiu/sounds/<id>` modules, and standalone CDN-ready browser ESM/IIFE bundles (`dist/browser/pipiu.mjs` and `dist/browser/pipiu.global.js`, configured via `unpkg` and `jsdelivr` fields).
+- `@pipiu/react` (`packages/react`) — `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger` (peers: `pipiu@^0.1.0`, `react@^18.0.0 || ^19.0.0`).
+- `@pipiu/next` (`packages/next`) — SSR-safe `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, and React re-exports (depends on `@pipiu/react@^0.1.0`; peers: `pipiu@^0.1.0`, `react@^18.0.0 || ^19.0.0`, optional `next@>=14.0.0`).
+- `@pipiu/vue` (`packages/vue`) — Vue 3 `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound` (peers: `pipiu@^0.1.0`, `vue@^3.3.0`).
+- `@pipiu/nuxt` (`packages/nuxt`) — SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, `@pipiu/nuxt/plugin`, composables, `SoundButton`, `vSound` (peers: `pipiu@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 || ^4.0.0`).
+
+### npm Installation Commands (once `0.1.0` is published)
+
+```sh
+# JavaScript / TypeScript
+npm install pipiu
+
+# React
+npm install pipiu @pipiu/react
+
+# Next.js
+npm install pipiu @pipiu/next
+
+# Vue 3
+npm install pipiu @pipiu/vue
+
+# Nuxt 3 / 4
+npm install pipiu @pipiu/nuxt
+```
+
+(Equivalent `pnpm add`, `yarn add`, and `bun add` commands apply. Until manual publication to npm is confirmed, build locally with `pnpm build:packages` or install local tarballs via `pnpm pack`.)
 
 ---
 

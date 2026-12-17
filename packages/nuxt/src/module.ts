@@ -1,4 +1,4 @@
-import { createPipiuNuxtPlugin, type PipiuNuxtPluginOptions } from "./plugin"
+import { createPipiuNuxtPlugin, type PipiuNuxtPlugin, type PipiuNuxtPluginOptions } from "./plugin"
 
 export type PipiuNuxtModuleOptions = PipiuNuxtPluginOptions
 
@@ -15,7 +15,7 @@ export const pipiuNuxtModule = {
     registerDirective: true,
     registerComponents: false,
   } satisfies PipiuNuxtModuleOptions,
-  createPlugin(options?: PipiuNuxtModuleOptions) {
+  createPlugin(options?: PipiuNuxtModuleOptions): PipiuNuxtPlugin {
     return createPipiuNuxtPlugin({ ...this.defaults, ...options })
   },
 }

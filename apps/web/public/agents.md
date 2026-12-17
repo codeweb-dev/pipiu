@@ -2,8 +2,9 @@
 
 > **Product:** Pipiu ("Little sounds. Big feelings.")  
 > **Repository:** https://github.com/codeweb-dev/pipiu  
+> **Sponsors:** https://github.com/sponsors/codeweb-dev  
 > **Creator:** Allen Labrague (https://www.madebyallen.fun/, X: https://x.com/a11endev)  
-> **Status:** Open-source monorepo (`0.1.0`; all workspace packages currently remain `"private": true` pending owner npm release authorization)
+> **Status:** Version `0.1.0` prepared for initial public npm release (manual publication pending owner confirmation; website, `@pipiu/ui`, and internal animated icons remain private)
 
 This guide is for external developers and AI coding agents integrating **Pipiu** into another project. (Internal repository contributors should follow the separate root `AGENTS.md`.)
 
@@ -22,19 +23,32 @@ This guide is for external developers and AI coding agents integrating **Pipiu**
 
 ---
 
-## 2. Verified Workspace Packages (`0.1.0`, `"private": true`)
+## 2. Public Sound Packages (`0.1.0`) & Installation
 
-All five packages are currently `"private": true` at `0.1.0` in the monorepo pending public npm publication. Install and build from a local checkout, pack tarballs with `pnpm pack`, or copy the standalone browser bundles:
+The five sound packages below are configured for public npm release (`publishConfig.access: "public"`) at version `0.1.0` (manual publication to npm pending confirmation). If npm publication has not completed yet, build locally from the GitHub repository or install packed tarballs via `pnpm pack`.
 
-| Package        | Version | Private           | Purpose & Peers                                                                                                                  |
-| -------------- | ------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `pipiu`        | `0.1.0` | `"private": true` | Zero-dependency core engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, WAV export, browser bundles (Peers: None) |
-| `@pipiu/react` | `0.1.0` | `"private": true` | React hooks & components (`react@^18.0.0                                                                                         |     | ^19.0.0`)                |
-| `@pipiu/next`  | `0.1.0` | `"private": true` | SSR-safe Next.js App Router & Pages Router providers (`next@^15.0.0                                                              |     | ^16.0.0`, `react@^18.0.0 |     | ^19.0.0`) |
-| `@pipiu/vue`   | `0.1.0` | `"private": true` | Vue 3 plugin, composables, `v-sound` directive, `SoundButton` (`vue@^3.3.0`)                                                     |
-| `@pipiu/nuxt`  | `0.1.0` | `"private": true` | SSR-safe Nuxt 3/4 plugin, module, composables, and directive (`nuxt@^3.12.0                                                      |     | ^4.0.0`, `vue@^3.3.0`)   |
+| Package        | Version | Access | Purpose & Peer Dependencies                                                                                                                                            |
+| -------------- | ------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pipiu`        | `0.1.0` | Public | Zero-dependency core engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, WAV export, browser bundles (Peers: None)                                       |
+| `@pipiu/react` | `0.1.0` | Public | React hooks, provider & components (Peers: `pipiu@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`)                                                                               |
+| `@pipiu/next`  | `0.1.0` | Public | SSR-safe Next.js App Router & Pages Router providers (Depends on `@pipiu/react@^0.1.0`; Peers: `pipiu@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`, optional `next@>=14.0.0`) |
+| `@pipiu/vue`   | `0.1.0` | Public | Vue 3 plugin, composables, `v-sound` directive, `SoundButton` (Peers: `pipiu@^0.1.0`, `vue@^3.3.0`)                                                                    |
+| `@pipiu/nuxt`  | `0.1.0` | Public | SSR-safe Nuxt 3/4 plugin, module, composables & directive (Peers: `pipiu@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 \|\| ^4.0.0`)                                    |
 
-Standalone browser bundles (no bundler required): `packages/core/dist/browser/pipiu.mjs` (ESM) and `packages/core/dist/browser/pipiu.global.js` (`window.Pipiu` IIFE).
+### Package installation commands
+
+- **JavaScript / TypeScript:** `npm install pipiu` (`pnpm add pipiu` / `yarn add pipiu` / `bun add pipiu`)
+- **React:** `npm install pipiu @pipiu/react` (`pnpm add pipiu @pipiu/react` / `yarn add pipiu @pipiu/react` / `bun add pipiu @pipiu/react`)
+- **Next.js:** `npm install pipiu @pipiu/next` (`pnpm add pipiu @pipiu/next` / `yarn add pipiu @pipiu/next` / `bun add pipiu @pipiu/next`)
+- **Vue 3:** `npm install pipiu @pipiu/vue` (`pnpm add pipiu @pipiu/vue` / `yarn add pipiu @pipiu/vue` / `bun add pipiu @pipiu/vue`)
+- **Nuxt 3 / 4:** `npm install pipiu @pipiu/nuxt` (`pnpm add pipiu @pipiu/nuxt` / `yarn add pipiu @pipiu/nuxt` / `bun add pipiu @pipiu/nuxt`)
+
+### Browser bundles (no build step / CDN-ready)
+
+`pipiu` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`:
+
+- `dist/browser/pipiu.mjs` — Native browser ES module (`<script type="module">`)
+- `dist/browser/pipiu.global.js` — Classic IIFE bundle exposing `window.Pipiu` (also configured as `unpkg` and `jsdelivr` default entry for npm CDN delivery once `0.1.0` is published)
 
 ---
 

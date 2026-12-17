@@ -1,6 +1,28 @@
 # @pipiu/react
 
-React hooks, context provider, and accessible components for `pipiu`.
+React hooks, context provider, and accessible components for the [`pipiu`](https://github.com/codeweb-dev/pipiu) UI sound library.
+
+> Pipiu provides UI sounds, not icons. Pair Pipiu sounds with your own buttons, icon library, or custom React components.
+
+## Installation
+
+Peer dependencies: `pipiu` (`^0.1.0`) and `react` (`^18.0.0 || ^19.0.0`).
+
+```sh
+npm install pipiu @pipiu/react
+```
+
+```sh
+pnpm add pipiu @pipiu/react
+```
+
+```sh
+yarn add pipiu @pipiu/react
+```
+
+```sh
+bun add pipiu @pipiu/react
+```
 
 ## Hooks and components
 
@@ -60,6 +82,12 @@ function BubbleButton() {
 }
 ```
 
+## Links & funding
+
+- **Repository:** https://github.com/codeweb-dev/pipiu
+- **Issues:** https://github.com/codeweb-dev/pipiu/issues
+- **Sponsor Pipiu:** https://github.com/sponsors/codeweb-dev
+
 ## License
 
-MIT. See `docs/LICENSING.md` in the repository for audio, brand, and font terms.
+MIT — see [`LICENSE`](./LICENSE). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.

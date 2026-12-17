@@ -2,16 +2,36 @@
 
 **Little sounds. Big feelings.**
 
-`pipiu` is a zero-dependency, framework-independent UI sound library with 24 procedurally synthesized cues, a native Web Audio spatializer (HRTF with automatic stereo fallback), tree-shakeable sound modules, and offline WAV export.
+`pipiu` is a zero-dependency, framework-independent UI sound library with **24 procedurally synthesized cues**, **native Web Audio spatial audio** (HRTF with automatic stereo fallback), tree-shakeable sound modules, DOM event helpers, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
+
+> Pipiu provides UI sounds, not icons. Pair Pipiu sounds with any icon library, button, or custom UI component.
+
+## Installation
+
+```sh
+npm install pipiu
+```
+
+```sh
+pnpm add pipiu
+```
+
+```sh
+yarn add pipiu
+```
+
+```sh
+bun add pipiu
+```
 
 ## Features
 
-- **24 procedural UI sounds** across Interaction, Feedback, Navigation, Controls, Delight, and Communication.
-- **Native spatial audio** enabled by default with HRTF `PannerNode`, distance air filtering, and automatic `StereoPannerNode` / gain-matrix fallbacks.
+- **24 procedural UI sounds** across Interaction, Feedback, Navigation, Controls, Delight, and Communication—synthesized mathematically with zero external audio files.
+- **Native spatial audio** enabled by default with HRTF `PannerNode`, distance air filtering, and automatic `StereoPannerNode` / equal-power matrix fallbacks.
 - **Tree-shakeable imports** via `pipiu/sounds/<id>` so bundlers keep only the sounds you import.
 - **SSR-safe by construction**: importing `pipiu` or any sound module never accesses `window`, `document`, or `AudioContext`.
 - **Playback customization**: adjust `pitch`, `duration`, `volume`, `delay`, `waveform`, `attack`, `decay`, `sustain`, `release`, and `spatial` per call.
-- **Browser-ready bundles** (`dist/browser/pipiu.mjs` and `dist/browser/pipiu.global.js`) for HTML projects without a build step.
+- **Browser & CDN-ready bundles**: ships minified `dist/browser/pipiu.mjs` (ES module) and `dist/browser/pipiu.global.js` (`window.Pipiu` IIFE, configured as `unpkg` and `jsdelivr` default entry).
 
 ## Quick start
 
@@ -71,16 +91,29 @@ const unbind = bindSounds(document)
 
 ## No build step (HTML & browser bundles)
 
-The build produces two standalone browser bundles in `dist/browser/`:
+The `pipiu` package includes two standalone, zero-dependency minified browser bundles in `dist/browser/`:
 
-- `dist/browser/pipiu.mjs` — ES module (`<script type="module">`)
-- `dist/browser/pipiu.global.js` — Global `window.Pipiu` IIFE script (`<script>`)
+- `dist/browser/pipiu.mjs` — Native ES module (`<script type="module">`)
+- `dist/browser/pipiu.global.js` — Global `window.Pipiu` IIFE script (`<script>`, also configured via `unpkg` and `jsdelivr` fields for npm CDN delivery)
+
+### Native ES module
 
 ```html
 <button data-pipiu-sound="bubble">Play Bubble</button>
 <script type="module">
   import { bindSounds } from "./dist/browser/pipiu.mjs"
   bindSounds(document)
+</script>
+```
+
+### Global script (`window.Pipiu`)
+
+```html
+<button id="click-btn">Click</button>
+<script src="./dist/browser/pipiu.global.js"></script>
+<script>
+  const { attachSound } = window.Pipiu
+  attachSound(document.getElementById("click-btn"), "click")
 </script>
 ```
 
@@ -108,11 +141,17 @@ const blob = new Blob([buffer], { type: "audio/wav" })
 
 ## Framework adapters
 
-- React: `@pipiu/react`
-- Next.js: `@pipiu/next`
-- Vue: `@pipiu/vue`
-- Nuxt: `@pipiu/nuxt`
+- **React:** [`@pipiu/react`](https://github.com/codeweb-dev/pipiu/tree/main/packages/react) (`npm install pipiu @pipiu/react`)
+- **Next.js:** [`@pipiu/next`](https://github.com/codeweb-dev/pipiu/tree/main/packages/next) (`npm install pipiu @pipiu/next`)
+- **Vue 3:** [`@pipiu/vue`](https://github.com/codeweb-dev/pipiu/tree/main/packages/vue) (`npm install pipiu @pipiu/vue`)
+- **Nuxt 3 / 4:** [`@pipiu/nuxt`](https://github.com/codeweb-dev/pipiu/tree/main/packages/nuxt) (`npm install pipiu @pipiu/nuxt`)
+
+## Links & funding
+
+- **Repository:** https://github.com/codeweb-dev/pipiu
+- **Issues:** https://github.com/codeweb-dev/pipiu/issues
+- **Sponsor Pipiu:** https://github.com/sponsors/codeweb-dev
 
 ## License
 
-Code is MIT licensed. See `docs/LICENSING.md` in the repository for exported audio, brand, and font terms.
+MIT — see [`LICENSE`](./LICENSE). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.

@@ -38,13 +38,16 @@ async function play() {
 
 ${onClick}`
   return {
-    JavaScript: `import { pipiu } from "pipiu"
+    JavaScript: `// npm install pipiu
+import { pipiu } from "pipiu"
 ${handler(preset + inline("    "))}`,
-    TypeScript: `import { pipiu, type SoundId${edited ? ", type SoundOptions" : ""} } from "pipiu"
+    TypeScript: `// npm install pipiu
+import { pipiu, type SoundId${edited ? ", type SoundOptions" : ""} } from "pipiu"
 
 const sound: SoundId = ${preset}
 ${edited ? `const options: SoundOptions = ${optionsCode}\n` : ""}${handler(edited ? "sound, options" : "sound")}`,
-    React: `import { PipiuProvider, usePipiu } from "@pipiu/react"
+    React: `// npm install pipiu @pipiu/react
+import { PipiuProvider, usePipiu } from "@pipiu/react"
 
 function SoundButton() {
   const { play } = usePipiu()
@@ -63,6 +66,7 @@ export function App() {
 }`,
     "Next.js": `"use client"
 
+// npm install pipiu @pipiu/next
 import { SoundButton } from "@pipiu/next"
 
 export function PlayAction() {
@@ -76,7 +80,8 @@ export function PlayAction() {
     </SoundButton>
   )
 }`,
-    Vue: `<script setup lang="ts">
+    Vue: `<!-- npm install pipiu @pipiu/vue -->
+<script setup lang="ts">
 import { useSound } from "@pipiu/vue"
 
 const { play } = useSound(${preset}${inline("")})
@@ -87,7 +92,8 @@ const { play } = useSound(${preset}${inline("")})
     Play sound
   </button>
 </template>`,
-    Nuxt: `<script setup lang="ts">
+    Nuxt: `<!-- npm install pipiu @pipiu/nuxt -->
+<script setup lang="ts">
 import { useSound } from "@pipiu/nuxt"
 
 const { play } = useSound(${preset}${inline("")})
@@ -98,7 +104,8 @@ const { play } = useSound(${preset}${inline("")})
     Play sound
   </button>
 </template>`,
-    HTML: `<button id="sound-button">Play sound</button>
+    HTML: `<!-- Copy dist/browser/pipiu.mjs from the pipiu package (or load from an npm CDN once 0.1.0 is published) -->
+<button id="sound-button">Play sound</button>
 
 <script type="module">
   import { pipiu } from "./pipiu.mjs"

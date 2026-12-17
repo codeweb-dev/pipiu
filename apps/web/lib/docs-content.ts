@@ -176,22 +176,126 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
     id: "installation",
     title: "Installation",
     description: [
-      "Pipiu packages are structured in this ",
-      term(
-        "monorepo",
-        "A single repository containing the core engine, framework adapters, and website packages together.",
-      ),
-      " and prepared for npm distribution. Use the workspace packages locally today, or build the browser bundles for HTML projects without a bundler.",
+      "Pipiu’s five public sound packages (",
+      code("0.1.0"),
+      ") are prepared for initial public npm release (manual publication pending confirmation). Install ",
+      code("pipiu"),
+      " alone for JavaScript/TypeScript, add your framework adapter, or use the standalone browser bundles for HTML projects without a bundler.",
     ],
     blocks: [
       {
         type: "section",
-        heading: "Workspace setup",
+        heading: "Install by framework",
+        headingTooltip:
+          "Use pipiu alone for vanilla JavaScript/TypeScript, or install the adapter package alongside pipiu (0.1.0 prepared for initial npm release; manual publication pending confirmation).",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Install dependencies from the repository root and build the core and framework packages together:",
+              "Install the core engine plus your framework adapter with npm, pnpm, yarn, or bun (available on npm once ",
+              code("0.1.0"),
+              " publication is confirmed):",
+            ],
+          },
+          {
+            type: "code-tabs",
+            ariaLabel: "Package installation by framework",
+            tabs: [
+              {
+                id: "core",
+                label: "Core (JS / TS)",
+                language: "sh",
+                code: `# Core engine, 24 sounds, spatializer, DOM helpers, WAV export
+npm install pipiu
+# pnpm add pipiu
+# yarn add pipiu
+# bun add pipiu`,
+              },
+              {
+                id: "react",
+                label: "React",
+                language: "sh",
+                code: `# React 18/19 hooks, PipiuProvider, SoundButton, SoundTrigger
+npm install pipiu @pipiu/react
+# pnpm add pipiu @pipiu/react
+# yarn add pipiu @pipiu/react
+# bun add pipiu @pipiu/react`,
+              },
+              {
+                id: "next",
+                label: "Next.js",
+                language: "sh",
+                code: `# SSR-safe App Router & Pages Router provider + hooks (@pipiu/react included)
+npm install pipiu @pipiu/next
+# pnpm add pipiu @pipiu/next
+# yarn add pipiu @pipiu/next
+# bun add pipiu @pipiu/next`,
+              },
+              {
+                id: "vue",
+                label: "Vue",
+                language: "sh",
+                code: `# Vue 3 plugin, composables, v-sound directive, SoundButton
+npm install pipiu @pipiu/vue
+# pnpm add pipiu @pipiu/vue
+# yarn add pipiu @pipiu/vue
+# bun add pipiu @pipiu/vue`,
+              },
+              {
+                id: "nuxt",
+                label: "Nuxt",
+                language: "sh",
+                code: `# SSR-safe Nuxt 3/4 plugin, module, composables, and directive
+npm install pipiu @pipiu/nuxt
+# pnpm add pipiu @pipiu/nuxt
+# yarn add pipiu @pipiu/nuxt
+# bun add pipiu @pipiu/nuxt`,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "section",
+        heading: "Browser bundles (no build step & CDN-ready)",
+        headingTooltip:
+          'Use dist/browser/pipiu.mjs for modern <script type="module"> imports, or dist/browser/pipiu.global.js (also configured as unpkg/jsdelivr default) to expose window.Pipiu in classic script tags.',
+        blocks: [
+          {
+            type: "paragraph",
+            content: [
+              "The ",
+              code("pipiu"),
+              " package includes two zero-dependency minified browser bundles in ",
+              code("dist/browser/"),
+              " (configured with ",
+              code("unpkg"),
+              " and ",
+              code("jsdelivr"),
+              " entry points for npm CDN delivery once published):",
+            ],
+          },
+          {
+            type: "code",
+            title: "pipiu/dist/browser/",
+            language: "text",
+            code: `dist/browser/pipiu.mjs         # Native ES module (<script type="module">)\ndist/browser/pipiu.global.js   # Global window.Pipiu IIFE (unpkg / jsdelivr default)`,
+          },
+        ],
+      },
+      {
+        type: "section",
+        heading: "Local workspace build",
+        blocks: [
+          {
+            type: "paragraph",
+            content: [
+              "Contributing to the ",
+              term(
+                "monorepo",
+                "A single repository containing the five publishable sound packages alongside the private website and internal tooling.",
+              ),
+              " or testing locally before npm publication? Install and build all five sound packages from source:",
             ],
           },
           {
@@ -199,74 +303,6 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
             title: "terminal",
             language: "sh",
             code: `pnpm install --frozen-lockfile\npnpm build:packages`,
-          },
-        ],
-      },
-      {
-        type: "section",
-        heading: "Packages",
-        headingTooltip:
-          "Use pipiu alone for vanilla JavaScript/TypeScript, or add the adapter package for your framework (packages remain private: true locally until npm release).",
-        blocks: [
-          {
-            type: "code-tabs",
-            ariaLabel: "Package setup",
-            tabs: [
-              {
-                id: "core",
-                label: "Core (JS / TS)",
-                language: "sh",
-                code: `# Core engine, 24 sounds, spatializer, DOM helpers, WAV export\npnpm --filter pipiu build\n\n# Workspace dependency in package.json\n"pipiu": "workspace:*"`,
-              },
-              {
-                id: "react",
-                label: "React",
-                language: "sh",
-                code: `# React hooks, PipiuProvider, SoundButton, SoundTrigger\npnpm --filter @pipiu/react build\n\n# Workspace dependencies\n"pipiu": "workspace:*"\n"@pipiu/react": "workspace:*"`,
-              },
-              {
-                id: "next",
-                label: "Next.js",
-                language: "sh",
-                code: `# SSR-safe App Router & Pages Router provider + hooks\npnpm --filter @pipiu/next build\n\n# Workspace dependencies\n"pipiu": "workspace:*"\n"@pipiu/next": "workspace:*"`,
-              },
-              {
-                id: "vue",
-                label: "Vue",
-                language: "sh",
-                code: `# Vue 3 plugin, composables, v-sound directive, SoundButton\npnpm --filter @pipiu/vue build\n\n# Workspace dependencies\n"pipiu": "workspace:*"\n"@pipiu/vue": "workspace:*"`,
-              },
-              {
-                id: "nuxt",
-                label: "Nuxt",
-                language: "sh",
-                code: `# SSR-safe Nuxt 3/4 plugin, composables, and directive\npnpm --filter @pipiu/nuxt build\n\n# Workspace dependencies\n"pipiu": "workspace:*"\n"@pipiu/nuxt": "workspace:*"`,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        type: "section",
-        heading: "Browser bundles (no build step)",
-        headingTooltip:
-          'Use pipiu.mjs for modern <script type="module"> imports, or pipiu.global.js to expose window.Pipiu in classic script tags.',
-        blocks: [
-          {
-            type: "paragraph",
-            content: [
-              "Running ",
-              code("pnpm --filter pipiu build"),
-              " generates minified browser-ready files in ",
-              code("packages/core/dist/browser/"),
-              " for direct HTML script tags:",
-            ],
-          },
-          {
-            type: "code",
-            title: "packages/core/dist/browser/",
-            language: "text",
-            code: `packages/core/dist/browser/pipiu.mjs         # Native ES module\npackages/core/dist/browser/pipiu.global.js   # Global window.Pipiu IIFE`,
           },
         ],
       },
@@ -396,9 +432,9 @@ import { SoundButton } from "@pipiu/vue"
             items: [
               [
                 strong("Verified release status:"),
-                " documents that workspace packages remain private at ",
+                " documents that the five public sound packages are prepared for initial ",
                 code("0.1.0"),
-                " pending npm release and details supported local build, pack, and HTML bundle workflows.",
+                " npm release (manual publication pending confirmation), with npm install commands plus local build, pack, and HTML bundle workflows.",
               ],
               [
                 strong("Meaningful sound mapping:"),
@@ -460,18 +496,18 @@ import { SoundButton } from "@pipiu/vue"
           {
             type: "paragraph",
             content: [
-              "Build or link ",
+              "Install ",
               code("pipiu"),
               " and ",
               code("@pipiu/react"),
-              " in the workspace (React 18 or 19 peer dependency):",
+              " (React 18 or 19 peer dependency):",
             ],
           },
           {
             type: "code",
-            title: "package.json",
-            language: "json",
-            code: `{\n  "dependencies": {\n    "pipiu": "workspace:*",\n    "@pipiu/react": "workspace:*"\n  }\n}`,
+            title: "terminal",
+            language: "sh",
+            code: `npm install pipiu @pipiu/react\n# pnpm add pipiu @pipiu/react | yarn add pipiu @pipiu/react | bun add pipiu @pipiu/react`,
           },
         ],
       },
@@ -586,20 +622,22 @@ export function BubbleTrigger() {
           {
             type: "paragraph",
             content: [
-              "Add ",
+              "Install ",
               code("@pipiu/next"),
               " alongside ",
               code("pipiu"),
-              " and mount ",
+              " (",
+              code("@pipiu/react"),
+              " is included automatically) and mount ",
               code("PipiuAppProvider"),
               " in your root App Router layout:",
             ],
           },
           {
             type: "code",
-            title: "package.json",
-            language: "json",
-            code: `{\n  "dependencies": {\n    "pipiu": "workspace:*",\n    "@pipiu/next": "workspace:*"\n  }\n}`,
+            title: "terminal",
+            language: "sh",
+            code: `npm install pipiu @pipiu/next\n# pnpm add pipiu @pipiu/next | yarn add pipiu @pipiu/next | bun add pipiu @pipiu/next`,
           },
         ],
       },
@@ -713,7 +751,7 @@ export default function App({ Component, pageProps }: AppProps) {
           {
             type: "paragraph",
             content: [
-              "Include ",
+              "Install ",
               code("pipiu"),
               " and ",
               code("@pipiu/vue"),
@@ -723,6 +761,12 @@ export default function App({ Component, pageProps }: AppProps) {
               code("main.ts"),
               ":",
             ],
+          },
+          {
+            type: "code",
+            title: "terminal",
+            language: "sh",
+            code: `npm install pipiu @pipiu/vue\n# pnpm add pipiu @pipiu/vue | yarn add pipiu @pipiu/vue | bun add pipiu @pipiu/vue`,
           },
           {
             type: "code",
@@ -834,10 +878,20 @@ const { play } = useSound(bubble)
           {
             type: "paragraph",
             content: [
-              "Create a Nuxt plugin or enable the built-in plugin entry in ",
+              "Install ",
+              code("pipiu"),
+              " and ",
+              code("@pipiu/nuxt"),
+              ", then create a Nuxt plugin or enable the built-in plugin entry in ",
               code("nuxt.config.ts"),
               ":",
             ],
+          },
+          {
+            type: "code",
+            title: "terminal",
+            language: "sh",
+            code: `npm install pipiu @pipiu/nuxt\n# pnpm add pipiu @pipiu/nuxt | yarn add pipiu @pipiu/nuxt | bun add pipiu @pipiu/nuxt`,
           },
           {
             type: "code-tabs",
@@ -921,9 +975,9 @@ const { muted, toggleMute } = usePipiuControls()
         blocks: [
           {
             type: "code",
-            title: "package.json",
-            language: "json",
-            code: `{\n  "dependencies": {\n    "pipiu": "workspace:*"\n  }\n}`,
+            title: "terminal",
+            language: "sh",
+            code: `npm install pipiu\n# pnpm add pipiu | yarn add pipiu | bun add pipiu`,
           },
         ],
       },
@@ -1089,19 +1143,31 @@ await player.play("success", { pitch: 1.05 })`,
     blocks: [
       {
         type: "section",
-        heading: "Prepare browser bundles",
+        heading: "Browser & CDN-ready bundles",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Build the standalone browser files locally and copy them beside your HTML page (or serve them from your static assets directory):",
+              "The ",
+              code("pipiu"),
+              " package ships standalone minified browser bundles under ",
+              code("dist/browser/"),
+              " (with ",
+              code("unpkg"),
+              " and ",
+              code("jsdelivr"),
+              " package fields pointing to ",
+              code("dist/browser/pipiu.global.js"),
+              " for npm CDN usage once ",
+              code("0.1.0"),
+              " is published). You can also build them locally and copy them beside your HTML page:",
             ],
           },
           {
             type: "code",
             title: "terminal",
             language: "sh",
-            code: `pnpm --filter pipiu build\n# Outputs:\n# packages/core/dist/browser/pipiu.mjs\n# packages/core/dist/browser/pipiu.global.js`,
+            code: `pnpm --filter pipiu build\n# Outputs inside packages/core/dist/browser/ (shipped in pipiu):\n# dist/browser/pipiu.mjs         # Native ES module\n# dist/browser/pipiu.global.js   # Global window.Pipiu IIFE`,
           },
         ],
       },
@@ -1840,32 +1906,50 @@ if (result.status === "started") {
     id: "changelog",
     title: "Changelog",
     description: [
-      "Pre-launch engineering milestones tracked in ",
+      "Release notes and engineering milestones tracked in ",
       code("CHANGELOG.md"),
-      ". All packages remain private in the workspace until owner release authorization.",
+      ". Version ",
+      code("0.1.0"),
+      " of the five public sound packages is prepared for initial public npm release (manual publication pending confirmation).",
     ],
     blocks: [
       {
         type: "section",
-        heading: "Unreleased (0.1.0 preparation)",
+        heading: "0.1.0 — Prepared for initial public npm release",
         blocks: [
           {
             type: "list",
             items: [
               [
+                "Prepared all five public sound packages (",
+                code("pipiu"),
+                ", ",
+                code("@pipiu/react"),
+                ", ",
+                code("@pipiu/next"),
+                ", ",
+                code("@pipiu/vue"),
+                ", and ",
+                code("@pipiu/nuxt"),
+                ") with public npm access, MIT LICENSE files, GitHub Sponsors funding metadata, resolved semver peer ranges, and CDN-ready browser bundles (",
+                code("dist/browser/pipiu.mjs"),
+                " and ",
+                code("dist/browser/pipiu.global.js"),
+                ").",
+              ],
+              [
                 "Re-voiced all 24 procedural presets with ASMR-inspired tactile sound design, colored noise, bandpass sweeps, and refined spatial room intimacy.",
               ],
               [
-                "Zero-dependency core Web Audio engine with 24 procedural presets and HRTF spatial audio.",
+                "Zero-dependency core Web Audio engine with 24 procedural presets, tree-shakeable ",
+                code("pipiu/sounds/<id>"),
+                " modules, and native HRTF spatial audio.",
               ],
               [
-                "Interactive Playground with ADSR, waveform, 2D spatial pad, and 16-bit PCM WAV export.",
+                "Interactive Playground with ADSR, waveform, 2D spatial pad, and offline 16-bit PCM WAV export at 44.1 kHz and 48 kHz.",
               ],
               [
-                "SSR-safe adapters for React, Next.js, Vue, Nuxt, TypeScript, and browser ESM/IIFE.",
-              ],
-              [
-                "Complete SEO, structured data, brand kit, accessibility, security headers, and docs.",
+                "SSR-safe adapters for React, Next.js, Vue, Nuxt, TypeScript, and plain HTML, while keeping the website, internal UI, and website animated icons private.",
               ],
             ],
           },

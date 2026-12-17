@@ -1,6 +1,28 @@
 # @pipiu/vue
 
-Vue 3 plugin, composables, directive, and components for `pipiu`.
+Vue 3 plugin, composables, directive, and components for the [`pipiu`](https://github.com/codeweb-dev/pipiu) UI sound library.
+
+> Pipiu provides UI sounds, not icons. Pair Pipiu sounds with your own buttons, icon library, or custom Vue components.
+
+## Installation
+
+Peer dependencies: `pipiu` (`^0.1.0`) and `vue` (`^3.3.0`).
+
+```sh
+npm install pipiu @pipiu/vue
+```
+
+```sh
+pnpm add pipiu @pipiu/vue
+```
+
+```sh
+yarn add pipiu @pipiu/vue
+```
+
+```sh
+bun add pipiu @pipiu/vue
+```
 
 ## Features
 
@@ -45,6 +67,12 @@ const { muted, toggleMute } = usePipiuControls()
 </template>
 ```
 
+## Links & funding
+
+- **Repository:** https://github.com/codeweb-dev/pipiu
+- **Issues:** https://github.com/codeweb-dev/pipiu/issues
+- **Sponsor Pipiu:** https://github.com/sponsors/codeweb-dev
+
 ## License
 
-MIT. See `docs/LICENSING.md` in the repository for audio, brand, and font terms.
+MIT — see [`LICENSE`](./LICENSE). See [`docs/LICENSING.md`](https://github.com/codeweb-dev/pipiu/blob/main/docs/LICENSING.md) in the repository for exported audio, brand, and font terms.

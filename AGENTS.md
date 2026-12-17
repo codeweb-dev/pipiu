@@ -4,7 +4,7 @@
 - Maintain Pipiu's identity: monochrome, light-mode-only (`color-scheme: only light`), Geist `16px` Medium `500` (`600` for emphasis, `1.5` line height), `IBM Plex Mono` for code, no mascot, all 24 procedural sounds, native default spatial audio, and the 24 internal animated website icons (positioned strictly as a UI sound library, not an animated icon library).
 - Use original artwork and synthesis. Never copy reference assets, code, layouts, or sounds, and never distribute restricted fonts.
 - Keep `docs/PRD.md`, `docs/ROADMAP.md`, `CHANGELOG.md`, and `docs/DECISIONS.md` in sync with scope and significant decisions.
-- Use the pinned pnpm workspace (`pnpm@12.29.0`) and strict TypeScript. Keep modules small, reuse tokens and components, and avoid speculative dependencies. Keep all packages `"private": true` until owner authorization.
+- Use the pinned pnpm workspace (`pnpm@12.29.0`) and strict TypeScript. Keep modules small, reuse tokens and components, and avoid speculative dependencies. Only the five public sound packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) are publishable (`0.1.0`); keep the workspace root, `apps/web`, `packages/ui`, internal animated icons, and dev tools `"private": true`.
 - Workspace packages:
   - `packages/core` (`pipiu`): framework-independent engine, 24 sounds, spatializer, DOM helpers, WAV export, browser bundles. Keep free of React/UI dependencies.
   - `packages/react` (`@pipiu/react`), `packages/next` (`@pipiu/next`), `packages/vue` (`@pipiu/vue`), `packages/nuxt` (`@pipiu/nuxt`).

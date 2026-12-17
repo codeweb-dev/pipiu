@@ -291,7 +291,7 @@ importers:
   packages/next:
     dependencies:
       '@pipiu/react':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../react
     devDependencies:
       next:

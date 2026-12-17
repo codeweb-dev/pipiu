@@ -1,21 +1,25 @@
 {
   "name": "@pipiu/vue",
   "version": "0.1.0",
-  "private": true,
   "description": "Vue 3 composables, plugin, directive, and components for the Pipiu UI sound library.",
   "keywords": [
+    "pipiu",
     "vue",
     "vue3",
     "composables",
     "audio",
     "sound",
     "ui-sounds",
-    "pipiu"
+    "spatial-audio"
   ],
   "license": "MIT",
   "author": {
     "name": "Allen Labrague",
     "url": "https://www.madebyallen.fun/"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/codeweb-dev"
   },
   "homepage": "https://github.com/codeweb-dev/pipiu#readme",
   "bugs": {
@@ -23,7 +27,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/codeweb-dev/pipiu.git",
+    "url": "git+https://github.com/codeweb-dev/pipiu.git",
     "directory": "packages/vue"
   },
   "type": "module",
@@ -36,7 +40,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
@@ -46,14 +51,15 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "pipiu": "workspace:*",
+    "pipiu": "workspace:^",
     "vue": "^3.3.0"
   },
   "devDependencies": {

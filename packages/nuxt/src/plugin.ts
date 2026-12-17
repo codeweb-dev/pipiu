@@ -1,8 +1,17 @@
-import type { NuxtApp, NuxtPlugin } from "nuxt"
+import type { App } from "vue"
 import type { Configuration } from "pipiu"
 import { SoundButton } from "./components"
 import { vSound } from "./directive"
 import { createNuxtStore, isClient, PIPIU_KEY } from "./store"
+
+export interface PipiuNuxtApp {
+  vueApp: App
+  provide?: (name: string, value: unknown) => void
+  hook?: (name: "app:mounted" | "page:start", cb: () => void) => unknown
+  $pipiu?: unknown
+}
+
+export type PipiuNuxtPlugin = (nuxtApp: PipiuNuxtApp) => void
 
 export interface PipiuNuxtPluginOptions {
   defaults?: Partial<Configuration>
@@ -51,8 +60,8 @@ function writeStoredConfig(storageKey: string, config: Configuration) {
   }
 }
 
-export function createPipiuNuxtPlugin(options: PipiuNuxtPluginOptions = {}): NuxtPlugin {
-  return (nuxtApp: NuxtApp) => {
+export function createPipiuNuxtPlugin(options: PipiuNuxtPluginOptions = {}): PipiuNuxtPlugin {
+  return (nuxtApp: PipiuNuxtApp) => {
     const store = createNuxtStore(options.defaults)
     nuxtApp.vueApp.provide(PIPIU_KEY, store)
     nuxtApp.vueApp.config.globalProperties.$pipiu = store

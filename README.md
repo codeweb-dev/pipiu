@@ -8,7 +8,7 @@
 
 Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized sounds**, **native Web Audio spatial audio**, real-time customization, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
 
-> Pipiu provides UI sounds, not icons. Pair Pipiu sounds with any icon library, button, or custom interface component. The animated sound icons on the Pipiu website are internal visual assets used solely to demonstrate each sound.
+> Pipiu provides UI sounds, not icons. Pair Pipiu sounds with any icon library, button, or custom interface component. The animated sound icons on the Pipiu website are internal visual assets used solely to demonstrate each sound and are never published or distributed as a package.
 
 ---
 
@@ -17,37 +17,83 @@ Pipiu is a free, open-source UI sound library featuring **24 procedurally synthe
 - **24 procedural UI sounds** across 6 categories (`Interaction`, `Feedback`, `Navigation`, `Controls`, `Delight`, `Communication`)—synthesized mathematically with zero external audio files.
 - **Native spatial audio** enabled by default using Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks.
 - **Pair with any UI or icon library:** Framework-independent hooks, components, directives, and DOM helpers attach sounds to your existing buttons, custom SVGs, or third-party icon libraries.
-- **Framework-independent core** (`pipiu`) with SSR-safe integrations for **React**, **Next.js**, **Vue**, **Nuxt**, **JavaScript**, **TypeScript**, and **no-build HTML** (`pipiu.mjs` & `pipiu.global.js`).
+- **Framework-independent core** (`pipiu`) with SSR-safe integrations for **React**, **Next.js**, **Vue**, **Nuxt**, **JavaScript**, **TypeScript**, and **no-build HTML** (`dist/browser/pipiu.mjs` & `dist/browser/pipiu.global.js`).
 - **Offline WAV export** (`44.1 kHz` / `48 kHz`, 16-bit PCM, stereo spatial or mono) shared with the live scheduler.
 - **Accessible by design**: lazy audio unlock inside user gestures, global mute/volume controls, keyboard navigation, and zero reliance on sound as the sole feedback channel.
 
 ---
 
-## Workspace packages
+## Packages (`0.1.0`)
 
-> All workspace packages currently remain `"private": true` (`0.1.0`) pending owner release authorization.
+> **Release status:** Version `0.1.0` of the five public sound packages below is prepared for its initial public npm release (manual publication pending confirmation; see [`NPM_RELEASE.md`](NPM_RELEASE.md)). The workspace root, website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and development tooling remain private (`"private": true`).
 
-| Package        | Path             | Purpose                                                                                                       |
-| -------------- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
-| `pipiu`        | `packages/core`  | Zero-dependency engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, WAV export, browser bundles |
-| `@pipiu/react` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`        |
-| `@pipiu/next`  | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                    |
-| `@pipiu/vue`   | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive           |
-| `@pipiu/nuxt`  | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`           |
+| Package        | Version | Path             | Purpose                                                                                                       |
+| -------------- | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| `pipiu`        | `0.1.0` | `packages/core`  | Zero-dependency engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, WAV export, browser bundles |
+| `@pipiu/react` | `0.1.0` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`        |
+| `@pipiu/next`  | `0.1.0` | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                    |
+| `@pipiu/vue`   | `0.1.0` | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive           |
+| `@pipiu/nuxt`  | `0.1.0` | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`           |
 
 ---
 
-## Quick start (local workspace)
+## Installation
 
-Prerequisites: **Node.js 22.18+**, **pnpm 12.29.0**, and **Python 3**.
+Once `0.1.0` is published to npm, install `pipiu` alone for JavaScript/TypeScript or pair it with your framework adapter:
+
+### JavaScript / TypeScript
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm build:packages
-pnpm dev
+npm install pipiu
+# or: pnpm add pipiu | yarn add pipiu | bun add pipiu
 ```
 
-Open `http://127.0.0.1:3000/` for Home, `/sounds/` for the Sound Library, `/playground/` for live customization and WAV export, `/docs/` for developer documentation, and `/sponsor/` for sponsorship information.
+### React
+
+```sh
+npm install pipiu @pipiu/react
+# or: pnpm add pipiu @pipiu/react | yarn add pipiu @pipiu/react | bun add pipiu @pipiu/react
+```
+
+### Next.js
+
+```sh
+npm install pipiu @pipiu/next
+# or: pnpm add pipiu @pipiu/next | yarn add pipiu @pipiu/next | bun add pipiu @pipiu/next
+```
+
+### Vue 3
+
+```sh
+npm install pipiu @pipiu/vue
+# or: pnpm add pipiu @pipiu/vue | yarn add pipiu @pipiu/vue | bun add pipiu @pipiu/vue
+```
+
+### Nuxt 3 / 4
+
+```sh
+npm install pipiu @pipiu/nuxt
+# or: pnpm add pipiu @pipiu/nuxt | yarn add pipiu @pipiu/nuxt | bun add pipiu @pipiu/nuxt
+```
+
+### No-build HTML & browser bundles
+
+`pipiu` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`:
+
+- `dist/browser/pipiu.mjs` — Native ES module (`<script type="module">`)
+- `dist/browser/pipiu.global.js` — Global `window.Pipiu` IIFE bundle (`<script>`, also configured via `unpkg` and `jsdelivr` package fields for npm CDN delivery once published)
+
+```html
+<button data-pipiu-sound="pop">Pop</button>
+<script type="module">
+  import { bindSounds } from "./pipiu.mjs"
+  bindSounds(document)
+</script>
+```
+
+---
+
+## Usage examples
 
 ### JavaScript / TypeScript
 
@@ -100,17 +146,17 @@ export function App() {
 }
 ```
 
-### No-build HTML
+### Local workspace development
 
-Run `pnpm --filter pipiu build` to emit standalone browser bundles in `packages/core/dist/browser/pipiu.mjs` (ESM) and `packages/core/dist/browser/pipiu.global.js` (`window.Pipiu`).
+Prerequisites: **Node.js 22.18+**, **pnpm 12.29.0**, and **Python 3**.
 
-```html
-<button data-pipiu-sound="pop">Pop</button>
-<script type="module">
-  import { bindSounds } from "./pipiu.mjs"
-  bindSounds(document)
-</script>
+```sh
+pnpm install --frozen-lockfile
+pnpm build:packages
+pnpm dev
 ```
+
+Open `http://127.0.0.1:3000/` for Home, `/sounds/` for the Sound Library, `/playground/` for live customization and WAV export, `/docs/` for developer documentation, and `/sponsor/` for sponsorship information.
 
 ---
 
@@ -133,7 +179,7 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 | Command                                   | Result                                                                               |
 | ----------------------------------------- | ------------------------------------------------------------------------------------ |
 | `pnpm dev`                                | Prepare brand/font/token assets and start the local Next.js server                   |
-| `pnpm build:packages`                     | Build all 5 workspace library packages and browser bundles                           |
+| `pnpm build:packages`                     | Build all 5 public sound packages and browser bundles                                |
 | `pnpm build`                              | Build all packages, statically export `apps/web/out`, and verify Node SSR imports    |
 | `pnpm docs:check`                         | Verify `agents.md`, `llms.txt`, `llms-full.txt`, and `API_REFERENCE.md` match source |
 | `pnpm lint`                               | Run ESLint across source, scripts, and tooling (`--max-warnings=0`)                  |
@@ -155,7 +201,9 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 | [Contributing](CONTRIBUTING.md)                   | Workspace setup, conventions, and pull request workflow                                         |
 | [Security Policy](SECURITY.md)                    | Responsible vulnerability reporting                                                             |
 | [Deployment Guide](docs/DEPLOYMENT.md)            | Environment variables, security headers, and static deployment                                  |
-| [Release Checklist](docs/RELEASE.md)              | Pre-publication package checks and release process                                              |
+| [npm Release Runbook](NPM_RELEASE.md)             | Exact manual publication commands, publishing order, and future release instructions            |
+| [Release Checklist](docs/RELEASE.md)              | Pre-publication package checks and release gates                                                |
+| [Changelog](CHANGELOG.md)                         | Version `0.1.0` release notes and engineering history                                           |
 
 ---
 

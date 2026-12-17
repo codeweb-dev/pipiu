@@ -98,5 +98,5 @@ Implemented [24 original procedural presets](CATALOG.md), four per category. The
 
 ## [ ] 12. Package publication and deployment
 
-- Recheck registry availability, rights, notices, package contents, secrets, owner permissions and versioned release notes. Dry-run packaging and preview the static site. Prepare rollback to the previous site build and a package correction plan.
-- **Exit** — after explicit release authorization, publish approved packages to npm and deploy to Vercel. Verify public installation, playback, WAV, docs, repository and deep links from a clean environment. Record released versions and URLs.
+- Prepared `0.1.0` public npm release for `pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` (removed `private: true` only on those five packages, added `LICENSE` files, GitHub Sponsors funding metadata, CDN-ready `unpkg`/`jsdelivr` fields on `pipiu`, `workspace:^` -> `^0.1.0` dependency resolution, built and inspected all five package tarballs, synced docs, and created `NPM_RELEASE.md`). Website, `@pipiu/ui`, root workspace, and internal animated icons remain private.
+- **Exit** — owner personally reviews/tests packages, publishes `0.1.0` manually to npm via `NPM_RELEASE.md`, tags `v0.1.0`, deploys `apps/web` to Vercel with `NEXT_PUBLIC_SITE_URL`, and verifies public installation, playback, WAV, CDN bundles, docs, repository, and deep links from a clean environment. Record released versions and URLs.
