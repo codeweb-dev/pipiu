@@ -250,6 +250,10 @@ console.log(bubble?.spatial.label) // "Droplet ripple"`,
       "overlap",
       "playresult",
       "dispose",
+      "chain",
+      "combine",
+      "sequence",
+      "delay",
     ],
     description: [
       "Play cues inside user gestures, inspect ",
@@ -426,6 +430,125 @@ async function handleSaveClick() {
     await pipiu.play("error")
   }
 }`,
+          },
+        ],
+      },
+      {
+        type: "section",
+        heading: "Chaining & combining sounds",
+        blocks: [
+          {
+            type: "paragraph",
+            content: [
+              "You can chain or layer any of the 24 cues during live playback with ",
+              code("@pipiu/core"),
+              " (for example, ",
+              code("send"),
+              " followed by ",
+              code("success"),
+              " or ",
+              code("error"),
+              "). Choose the approach that matches how the two cues relate:",
+            ],
+          },
+          {
+            type: "list",
+            items: [
+              [
+                strong("Async UI flow:"),
+                " Play the first cue inside the click handler to unlock ",
+                code("AudioContext"),
+                ", then play ",
+                code("success"),
+                " or ",
+                code("error"),
+                " when your async task settles.",
+              ],
+              [
+                strong("Back-to-back sequence:"),
+                " Await ",
+                code('first.playback.finished === "ended"'),
+                " before triggering the second cue. Works with default ",
+                code("overlap: false"),
+                " and skips the follow-up if the first cue was stopped or replaced.",
+              ],
+              [
+                strong("Fixed-timing schedule:"),
+                " Pass ",
+                code("delay"),
+                " (",
+                code("0"),
+                " to ",
+                code("5000"),
+                " ms) with ",
+                code("overlap: true"),
+                " so both cues are scheduled on the Web Audio clock.",
+              ],
+            ],
+          },
+          {
+            type: "code-tabs",
+            ariaLabel: "Chaining and combining two sounds",
+            tabs: [
+              {
+                id: "finished",
+                label: "Back-to-back",
+                filename: "chain-finished.ts",
+                language: "ts",
+                highlightLines: [5, 7, 8],
+                code: `import { pipiu, spatialFromInteraction } from "@pipiu/core"
+
+async function sendAndConfirm(event: MouseEvent, ok: boolean) {
+  const spatial = spatialFromInteraction(event)
+  const first = await pipiu.play("send", { spatial })
+
+  if (first.status === "started" && (await first.playback.finished) === "ended") {
+    await pipiu.play(ok ? "success" : "error", { spatial })
+  }
+}`,
+              },
+              {
+                id: "delay",
+                label: "Fixed delay",
+                filename: "chain-delay.ts",
+                language: "ts",
+                highlightLines: [4, 8, 9],
+                code: `import { createPipiu, spatialFromInteraction } from "@pipiu/core"
+
+// Enable overlap on a dedicated engine so the delayed cue does not replace the first
+const composerAudio = createPipiu({ overlap: true })
+
+function playSendResult(event: MouseEvent, ok: boolean) {
+  const spatial = spatialFromInteraction(event)
+  void composerAudio.play("send", { spatial })
+  void composerAudio.play(ok ? "success" : "error", { delay: 220, spatial })
+}`,
+              },
+            ],
+          },
+          {
+            type: "callout",
+            tone: "note",
+            title: "Overlap and WAV export behavior",
+            content: [
+              "With default ",
+              code("overlap: false"),
+              ", calling ",
+              code("play()"),
+              " a second time immediately replaces the active voice, so ",
+              code("delay"),
+              " pairs require ",
+              code("overlap: true"),
+              " (on a dedicated ",
+              code("createPipiu({ overlap: true })"),
+              " engine or via ",
+              code("pipiu.configure({ overlap: true })"),
+              "). Combining cues applies to live playback: ",
+              code("renderSound()"),
+              " and ",
+              code("exportWav()"),
+              " render one cue per call.",
+            ],
           },
         ],
       },

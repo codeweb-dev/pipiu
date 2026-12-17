@@ -20,6 +20,11 @@ This guide is for external developers and AI coding agents integrating **Pipiu**
    - Call `play()` directly inside active user gesture handlers (`click`, `keydown`, `pointerdown`). `play()` never throws on autoplay blocks; inspect `result.status`.
    - Always pair sound cues with visible UI feedback and provide a persistent mute / Sound on/off control.
    - Respect `prefers-reduced-motion` and keep `getAudioSupport()` checks before exposing `OfflineAudioContext` features like WAV export.
+5. **Chaining & Combining Sounds (Live Playback):** Combine action and outcome cues (for example, `send` followed by `success` or `error`) directly in `0.1.0`:
+   - **Async UI flow:** Play the first cue inside the click handler (which unlocks `AudioContext`), capture `spatialFromInteraction(event)`, then play the outcome cue once async work settles.
+   - **Back-to-back sequence:** Check `first.status === "started" && (await first.playback.finished) === "ended"` before playing the second cue (works under default `overlap: false`).
+   - **Fixed-timing schedule:** Pass `delay` (`0` to `5000` ms) with `overlap: true` (for example on a dedicated `createPipiu({ overlap: true })` engine) so the delayed cue does not replace the first.
+   - **WAV export note:** Combining applies to live playback only; `renderSound()` and `exportWav()` render one cue per call in `0.1.0`.
 
 ---
 

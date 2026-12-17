@@ -1,5 +1,5 @@
 import type { DocPageDefinition } from "./types.ts"
-import { code, strong } from "./types.ts"
+import { code, docLink, strong } from "./types.ts"
 
 export const guidePages: Record<"examples", DocPageDefinition> = {
   examples: {
@@ -25,6 +25,10 @@ export const guidePages: Record<"examples", DocPageDefinition> = {
       "cart",
       "ai",
       "async",
+      "chain",
+      "combine",
+      "sequence",
+      "delay",
     ],
     description: [
       "Practical patterns for buttons, forms, switches, dialogs, toasts, chat, dashboards, commerce, and AI apps.",
@@ -631,6 +635,114 @@ export async function deployProject(event: MouseEvent) {
     return { ok: false as const }
   }
 }`,
+          },
+        ],
+      },
+      {
+        type: "section",
+        heading: "Chaining two sounds",
+        blocks: [
+          {
+            type: "paragraph",
+            content: [
+              "Combine an immediate action cue with an outcome cue (for example, ",
+              code("send"),
+              " followed by ",
+              code("success"),
+              " or ",
+              code("error"),
+              ") so a single click gives instant confirmation and a clear finish. Capture ",
+              code("spatialFromInteraction(...)"),
+              " on the click so both sounds pan from the same button.",
+            ],
+          },
+          {
+            type: "code-tabs",
+            ariaLabel: "Chaining send with success or error",
+            tabs: [
+              {
+                id: "react",
+                label: "React",
+                filename: "src/components/SendActions.tsx",
+                language: "tsx",
+                highlightLines: [18, 21, 25],
+                code: `"use client"
+
+import type { MouseEvent } from "react"
+import { spatialFromInteraction } from "@pipiu/core"
+import { useSound } from "@pipiu/react"
+
+export function SendActions({
+  onSubmit,
+}: {
+  onSubmit: (simulateError: boolean) => Promise<boolean>
+}) {
+  const send = useSound("send")
+  const success = useSound("success")
+  const error = useSound("error")
+
+  async function handleSend(event: MouseEvent<HTMLButtonElement>, simulateError: boolean) {
+    const spatial = spatialFromInteraction(event.nativeEvent)
+    const first = await send.play({ spatial })
+    const [ok, completion] = await Promise.all([
+      onSubmit(simulateError),
+      first.status === "started" ? first.playback.finished : Promise.resolve(first.status),
+    ])
+
+    if (completion === "ended") {
+      await (ok ? success : error).play({ spatial })
+    }
+  }
+
+  return (
+    <div className="flex gap-2">
+      <button type="button" onClick={(e) => void handleSend(e, false)}>
+        Send success
+      </button>
+      <button type="button" onClick={(e) => void handleSend(e, true)}>
+        Send error
+      </button>
+    </div>
+  )
+}`,
+              },
+              {
+                id: "core",
+                label: "TypeScript (delay)",
+                filename: "src/lib/send-pair.ts",
+                language: "ts",
+                highlightLines: [4, 9, 10],
+                code: `import { createPipiu, spatialFromInteraction } from "@pipiu/core"
+
+// Dedicated engine with overlap enabled for fixed-timing two-sound cues
+const pairAudio = createPipiu({ overlap: true })
+
+export function triggerSendFeedback(event: MouseEvent, ok: boolean) {
+  const spatial = spatialFromInteraction(event)
+
+  void pairAudio.play("send", { spatial })
+  void pairAudio.play(ok ? "success" : "error", { delay: 280, spatial })
+}`,
+              },
+            ],
+          },
+          {
+            type: "callout",
+            tone: "tip",
+            title: "Back-to-back vs. fixed delay",
+            content: [
+              "Await ",
+              code('playback.finished === "ended"'),
+              " to chain cues cleanly under default ",
+              code("overlap: false"),
+              ", or use ",
+              code("delay"),
+              " on an ",
+              code("overlap: true"),
+              " engine for fixed timing. See ",
+              docLink("Chaining & combining sounds", "playback", "chaining-and-combining-sounds"),
+              " for full lifecycle details.",
+            ],
           },
           {
             type: "links",

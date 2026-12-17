@@ -1,6 +1,13 @@
 "use client"
 
-import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react"
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+} from "react"
 import { usePipiu } from "@pipiu/react"
 import {
   Button,
@@ -991,19 +998,48 @@ export function RealWorldPatternsDemo() {
   const [notificationsOn, setNotificationsOn] = useState(true)
   const [termsChecked, setTermsChecked] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [shouldFail, setShouldFail] = useState(false)
+  const [sendFeedback, setSendFeedback] = useState<{
+    outcome: "success" | "error"
+    phase: "sending" | "done"
+  } | null>(null)
+  const [chainPulses, setChainPulses] = useState({ success: 0, error: 0 })
   const [lastPlayed, setLastPlayed] = useState<{
     id: SoundId
+    chainFrom?: SoundId
     context: string
     x: number
   } | null>(null)
   const [pulses, setPulses] = useState<Partial<Record<SoundId, number>>>({})
+  const chainSeqRef = useRef(0)
+  const chainOutcomeTimerRef = useRef<number | undefined>(undefined)
+  const chainResetTimerRef = useRef<number | undefined>(undefined)
+
+  function clearChainTimers() {
+    if (chainOutcomeTimerRef.current !== undefined) {
+      window.clearTimeout(chainOutcomeTimerRef.current)
+      chainOutcomeTimerRef.current = undefined
+    }
+    if (chainResetTimerRef.current !== undefined) {
+      window.clearTimeout(chainResetTimerRef.current)
+      chainResetTimerRef.current = undefined
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      chainSeqRef.current += 1
+      clearChainTimers()
+    }
+  }, [])
 
   function fire(
     id: SoundId,
     context: string,
     event?: MouseEvent<HTMLElement> | HTMLElement | null,
   ) {
+    chainSeqRef.current += 1
+    clearChainTimers()
+    setSendFeedback(null)
     stop()
     const spatial = spatialFromEvent(event)
     setPulses((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }))
@@ -1011,47 +1047,80 @@ export function RealWorldPatternsDemo() {
     void play(id, { spatial }).catch(() => {})
   }
 
+  function fireSendChain(outcome: "success" | "error", event: MouseEvent<HTMLButtonElement>) {
+    const seq = ++chainSeqRef.current
+    clearChainTimers()
+    const spatial = spatialFromEvent(event)
+
+    setChainPulses((prev) => ({ ...prev, [outcome]: prev[outcome] + 1 }))
+    setSendFeedback({ outcome, phase: "sending" })
+    setLastPlayed({ id: "send", context: "Sending request", x: spatial.x ?? 0 })
+    stop()
+    void play("send", { spatial }).catch(() => {})
+
+    chainOutcomeTimerRef.current = window.setTimeout(() => {
+      chainOutcomeTimerRef.current = undefined
+      if (chainSeqRef.current !== seq) return
+      setChainPulses((prev) => ({ ...prev, [outcome]: prev[outcome] + 1 }))
+      setSendFeedback({ outcome, phase: "done" })
+      setLastPlayed({
+        id: outcome,
+        chainFrom: "send",
+        context: outcome === "success" ? "Sent and saved" : "Sent then failed",
+        x: spatial.x ?? 0,
+      })
+      stop()
+      void play(outcome, { spatial }).catch(() => {})
+    }, 280)
+
+    chainResetTimerRef.current = window.setTimeout(() => {
+      chainResetTimerRef.current = undefined
+      if (chainSeqRef.current !== seq) return
+      setSendFeedback(null)
+    }, 1800)
+  }
+
+  const isSuccessActive = sendFeedback?.outcome === "success"
+  const isErrorActive = sendFeedback?.outcome === "error"
+  const isSuccessDone = isSuccessActive && sendFeedback.phase === "done"
+  const isErrorDone = isErrorActive && sendFeedback.phase === "done"
+  const playedLabel = lastPlayed
+    ? lastPlayed.chainFrom
+      ? `${lastPlayed.chainFrom} → ${lastPlayed.id}`
+      : lastPlayed.id
+    : null
+
   return (
     <DemoShell
       title="Interactive UI patterns"
       meta={
-        configuration.muted ? "Muted" : lastPlayed ? `sound: ${lastPlayed.id}` : "Click any control"
+        configuration.muted ? "Muted" : playedLabel ? `sound: ${playedLabel}` : "Click any control"
       }
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <Surface variant="default" padding="sm" radius="xl" className="grid gap-2.5">
-          <span className="font-semibold text-foreground">Form &amp; async outcome</span>
+          <span className="font-semibold text-foreground">Form &amp; chained outcome</span>
           <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="default"
               size="sm"
-              onClick={(event) =>
-                fire(
-                  shouldFail ? "error" : "success",
-                  shouldFail ? "Validation failed" : "Saved changes",
-                  event,
-                )
-              }
+              onClick={(event) => fireSendChain("success", event)}
             >
               <SoundIcon
-                id={shouldFail ? "error" : "success"}
-                playId={pulses[shouldFail ? "error" : "success"] ?? 0}
+                id={isSuccessDone ? "success" : "send"}
+                playId={isSuccessActive ? chainPulses.success : 0}
                 className="size-4"
               />
-              <span>{shouldFail ? "Submit (Error)" : "Submit (Success)"}</span>
+              <span>Send success</span>
             </Button>
-            <Chip
-              variant="subtle"
-              size="sm"
-              active={shouldFail}
-              onClick={(event) => {
-                const next = !shouldFail
-                setShouldFail(next)
-                fire(next ? "select" : "deselect", "Switched demo outcome", event)
-              }}
-            >
-              Simulate error
-            </Chip>
+            <Button variant="outline" size="sm" onClick={(event) => fireSendChain("error", event)}>
+              <SoundIcon
+                id={isErrorDone ? "error" : "send"}
+                playId={isErrorActive ? chainPulses.error : 0}
+                className="size-4"
+              />
+              <span>Send error</span>
+            </Button>
           </div>
         </Surface>
 
@@ -1161,8 +1230,8 @@ export function RealWorldPatternsDemo() {
       >
         {configuration.muted
           ? "Sound is off. Unmute using the header toggle to hear live cues."
-          : lastPlayed
-            ? `Played "${lastPlayed.id}" (${lastPlayed.context}) · ${formatHorizontal(lastPlayed.x)}`
+          : lastPlayed && playedLabel
+            ? `Played "${playedLabel}" (${lastPlayed.context}) · ${formatHorizontal(lastPlayed.x)}`
             : "Interact with any control above to hear its spatial cue."}
       </div>
     </DemoShell>

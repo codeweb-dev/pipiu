@@ -129,6 +129,33 @@ const wavBuffer = await exportWav("bubble", { pitch: 1.1 }, 44100)
 }
 ```
 
+### Chaining & Combining Sounds
+
+Combine two cues during live playback using either `playback.finished` (works under default `overlap: false`) or `delay` (`0` to `5000` ms) with `overlap: true`:
+
+```ts
+import { createPipiu, pipiu, spatialFromInteraction } from "@pipiu/core"
+
+// 1. Back-to-back sequence (default overlap: false)
+async function sendAndConfirm(event: MouseEvent, ok: boolean) {
+  const spatial = spatialFromInteraction(event)
+  const first = await pipiu.play("send", { spatial })
+  if (first.status === "started" && (await first.playback.finished) === "ended") {
+    await pipiu.play(ok ? "success" : "error", { spatial })
+  }
+}
+
+// 2. Fixed-timing pair (requires overlap: true so the second call does not replace the first)
+const pairAudio = createPipiu({ overlap: true })
+function triggerSendPair(event: MouseEvent, ok: boolean) {
+  const spatial = spatialFromInteraction(event)
+  void pairAudio.play("send", { spatial })
+  void pairAudio.play(ok ? "success" : "error", { delay: 280, spatial })
+}
+```
+
+Note: Combining applies to live playback only; `renderSound()` and `exportWav()` render one sound per call in `0.1.0`.
+
 ### Tree-Shakeable Single Sound Import
 
 ```ts
