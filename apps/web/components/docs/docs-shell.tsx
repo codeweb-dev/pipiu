@@ -17,6 +17,7 @@ import { useUiSound } from "../../hooks/use-ui-sound"
 import { getDocPage } from "../../lib/docs-content"
 import { DocPageActions } from "./doc-page-actions"
 import { DocPageRenderer } from "./doc-page-renderer"
+import { DocsPartnerSpotlight } from "./docs-partner-spotlight"
 import {
   DOCS_NAVIGATE_EVENT,
   docGroups,
@@ -320,6 +321,8 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                 </a>
               )}
             </nav>
+
+            <DocsPartnerSpotlight />
           </article>
         </div>
       </div>

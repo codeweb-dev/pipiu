@@ -159,6 +159,26 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 
 ---
 
+## Sponsors
+
+Pipiu is free and open source under the MIT License. If Pipiu improves your product, consider supporting ongoing sound design, spatial audio R&D, and framework maintenance on [GitHub Sponsors](https://github.com/sponsors/codeweb-dev):
+
+- **Partner (`$100 / mo`):** Large featured card on the Home screen and `/sponsor/`, featured spotlight in `/docs/`, top placement here, major `/releases/` shoutouts, and roadmap input.
+- **Backer (`$25 / mo`):** Compact studio/team card on the Home screen and `/sponsor/`, recognition here, and early listening previews.
+- **Supporter (`$5 one-time`):** GitHub profile listed in the Supporters strip on the Home screen and `/sponsor/`.
+
+> Recognition is strictly opt-in—names, logos, and links are added manually only with each sponsor's permission in [`apps/web/lib/sponsors.ts`](apps/web/lib/sponsors.ts) and below.
+
+<!-- Approved Partners and Backers (add manually with permission):
+### Partners
+- [Sponsor Name](https://example.com) — Short description
+
+### Backers
+- [Studio Name](https://example.com)
+-->
+
+---
+
 ## Licensing
 
 - **Sound library & documentation:** [MIT License](LICENSE) (`Copyright (c) 2026 Pipiu contributors`, pending final holder confirmation prior to public release).

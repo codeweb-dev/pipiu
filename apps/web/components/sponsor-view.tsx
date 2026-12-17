@@ -1,18 +1,16 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useRef, useState, type MouseEvent } from "react"
+import { useRef, useState, type MouseEvent } from "react"
 import { usePipiu } from "@pipiu/react"
 import {
   ArrowRight,
   ArrowUpRight,
   Button,
-  Check,
   ChevronDown,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-  Copy,
   cn,
 } from "@pipiu/ui"
 import type { SoundId } from "pipiu"
@@ -20,7 +18,8 @@ import { useUiSound } from "../hooks/use-ui-sound"
 import { SITE_GITHUB_URL, SITE_X_URL } from "../lib/site"
 import { spatialFromEvent } from "../lib/spatial"
 import {
-  buildSponsorInquiryNote,
+  SPONSOR_CONFIG,
+  getTierCheckoutUrl,
   sponsorFaqItems,
   sponsorSupportAreas,
   sponsorTiers,
@@ -31,28 +30,19 @@ import { SoundLink } from "./sound-link"
 import { SponsorShowcase } from "./sponsor-showcase"
 
 export function SponsorView({
-  sponsorUrl,
+  sponsorUrl = SPONSOR_CONFIG.profileUrl,
   sponsors,
 }: {
   sponsorUrl?: string
   sponsors: readonly SponsorRecord[]
 }) {
   const [playCounts, setPlayCounts] = useState<Record<string, number>>({})
-  const [copiedKey, setCopiedKey] = useState<string>()
-  const [copyStatusText, setCopyStatusText] = useState("")
   const [openFaq, setOpenFaq] = useState<Record<string, boolean>>({})
 
-  const copyTimerRef = useRef<number | undefined>(undefined)
   const faqTriggerRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
   const { playCue, stop } = usePipiu()
   const { playUi, onIconHover } = useUiSound()
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== undefined) window.clearTimeout(copyTimerRef.current)
-    }
-  }, [])
 
   function auditionIcon(key: string, soundId: SoundId, event: MouseEvent<HTMLButtonElement>) {
     setPlayCounts((counts) => ({ ...counts, [key]: (counts[key] ?? 0) + 1 }))
@@ -62,50 +52,21 @@ export function SponsorView({
     }).catch(() => {})
   }
 
-  async function handleCopyNote(
-    key: string,
-    tierName: string | undefined,
-    event: MouseEvent<HTMLButtonElement>,
-  ) {
-    try {
-      if (typeof window === "undefined" || !navigator.clipboard?.writeText) {
-        playUi("error", event)
-        setCopyStatusText("Clipboard is unavailable in this browser.")
-        return
-      }
-      await navigator.clipboard.writeText(buildSponsorInquiryNote(tierName))
-      setCopiedKey(key)
-      setCopyStatusText(
-        tierName
-          ? `Copied ${tierName} sponsorship inquiry note to clipboard.`
-          : "Copied sponsorship inquiry note to clipboard.",
-      )
-      playUi("success", event)
-      if (copyTimerRef.current !== undefined) window.clearTimeout(copyTimerRef.current)
-      copyTimerRef.current = window.setTimeout(() => {
-        setCopiedKey((current) => (current === key ? undefined : current))
-        copyTimerRef.current = undefined
-      }, 1600)
-    } catch {
-      playUi("error", event)
-      setCopyStatusText("Could not copy sponsorship inquiry note.")
-    }
-  }
-
   function handleFaqOpenChange(id: string, nextOpen: boolean) {
     setOpenFaq((prev) => ({ ...prev, [id]: nextOpen }))
     playUi(nextOpen ? "open" : "close", faqTriggerRefs.current[id])
   }
 
-  const primaryCtaHref = sponsorUrl ?? SITE_X_URL
-  const primaryCtaLabel = sponsorUrl ? "Become a sponsor" : "Sponsor via X"
+  function handleScrollToTiers(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault()
+    playUi("tap", event)
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    document.getElementById("tiers")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
+    window.history.replaceState(null, "", "#tiers")
+  }
 
   return (
     <article className="sponsor-page mx-auto w-full max-w-[640px] px-5 sm:px-6">
-      <p className="sr-only" aria-live="polite">
-        {copyStatusText}
-      </p>
-
       <header>
         <div className="flex items-center gap-3">
           <button
@@ -141,13 +102,13 @@ export function SponsorView({
             className="min-h-10 rounded-full px-4 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
           >
             <a
-              href={primaryCtaHref}
+              href={sponsorUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(event) => playUi("click", event)}
               className="group"
             >
-              {primaryCtaLabel}
+              Sponsor on GitHub
               <ArrowUpRight
                 className="size-3.5 text-primary-foreground/80 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary-foreground motion-reduce:transition-none motion-reduce:group-hover:translate-none"
                 aria-hidden="true"
@@ -156,23 +117,13 @@ export function SponsorView({
           </Button>
 
           <Button
-            type="button"
+            asChild
             variant="secondary"
-            onPointerEnter={onIconHover}
-            onClick={(event) => void handleCopyNote("hero", undefined, event)}
             className="min-h-10 rounded-full border border-black/[0.06] bg-[#F3F3F3] px-4 text-foreground shadow-none transition-[background-color,border-color,transform] duration-150 hover:border-black/[0.1] hover:bg-[#EAEAEA] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
           >
-            {copiedKey === "hero" ? (
-              <>
-                <Check className="size-3.5 text-foreground" aria-hidden="true" />
-                <span>Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                <span>Copy inquiry note</span>
-              </>
-            )}
+            <a href="#tiers" onPointerEnter={onIconHover} onClick={handleScrollToTiers}>
+              View tiers
+            </a>
           </Button>
 
           <a
@@ -183,7 +134,7 @@ export function SponsorView({
             onClick={(event) => playUi("click", event)}
             className="group inline-flex min-h-9 w-fit items-center gap-1 text-muted-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
           >
-            View on GitHub
+            View repository
             <ArrowUpRight
               className="size-3.5 opacity-70 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
               aria-hidden="true"
@@ -244,15 +195,16 @@ export function SponsorView({
           Ways to sponsor.
         </h2>
         <p className="mt-1.5 text-secondary-text">
-          Support Pipiu with a one-time contribution—as an individual, studio, or product team.
-          Every tier is recognized on the home screen.
+          Choose a one-time Supporter contribution or a monthly Backer or Partner sponsorship on
+          GitHub Sponsors—every tier is recognized on the home screen.
         </p>
 
         <div className="mt-6 grid gap-3 rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-4 sm:p-5">
           {sponsorTiers.map((tier) => {
             const key = `tier:${tier.id}`
-            const tierHref = tier.url ?? sponsorUrl
-            const isCopied = copiedKey === key
+            const checkoutHref = getTierCheckoutUrl(tier, sponsorUrl)
+            const isPartner = tier.id === "partner"
+
             return (
               <div
                 key={tier.id}
@@ -282,7 +234,7 @@ export function SponsorView({
                   </div>
 
                   <span className="inline-flex items-center rounded-full border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-0.5 font-code text-code text-muted-foreground">
-                    {tier.amountLabel ?? tier.cadence}
+                    {tier.amountLabel}
                   </span>
                 </div>
 
@@ -295,41 +247,35 @@ export function SponsorView({
                 </ul>
 
                 <div className="mt-4">
-                  {tierHref ? (
+                  <Button
+                    asChild
+                    variant={isPartner ? "default" : "secondary"}
+                    className={
+                      isPartner
+                        ? "min-h-10 rounded-full px-4 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                        : "min-h-10 rounded-full border border-black/[0.06] bg-[#F3F3F3] px-4 text-foreground shadow-none transition-[background-color,border-color,transform] duration-150 hover:border-black/[0.1] hover:bg-[#EAEAEA] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
+                    }
+                  >
                     <a
-                      href={tierHref}
+                      href={checkoutHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       onPointerEnter={onIconHover}
                       onClick={(event) => playUi("click", event)}
-                      className="group inline-flex min-h-9 w-fit items-center gap-1 text-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-foreground"
+                      className="group"
                     >
-                      Sponsor as {tier.name}
+                      {tier.ctaLabel}
                       <ArrowUpRight
-                        className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+                        className={cn(
+                          "size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none",
+                          isPartner
+                            ? "text-primary-foreground/80 group-hover:text-primary-foreground"
+                            : "text-muted-foreground group-hover:text-foreground",
+                        )}
                         aria-hidden="true"
                       />
                     </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onPointerEnter={onIconHover}
-                      onClick={(event) => void handleCopyNote(key, tier.name, event)}
-                      className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#FAFAFA] px-3.5 py-1 text-foreground transition-[background-color,border-color,transform] duration-150 hover:border-black/[0.15] hover:bg-[#F3F3F3] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
-                    >
-                      {isCopied ? (
-                        <>
-                          <Check className="size-3.5 text-foreground" aria-hidden="true" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                          <span>Copy {tier.name} note</span>
-                        </>
-                      )}
-                    </button>
-                  )}
+                  </Button>
                 </div>
               </div>
             )
@@ -343,13 +289,13 @@ export function SponsorView({
                 className="min-h-10 rounded-full px-4 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
               >
                 <a
-                  href={primaryCtaHref}
+                  href={sponsorUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(event) => playUi("click", event)}
                   className="group"
                 >
-                  {primaryCtaLabel}
+                  Sponsor on GitHub
                   <ArrowUpRight
                     className="size-3.5 text-primary-foreground/80 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary-foreground motion-reduce:transition-none motion-reduce:group-hover:translate-none"
                     aria-hidden="true"
@@ -365,7 +311,7 @@ export function SponsorView({
                 onClick={(event) => playUi("click", event)}
                 className="group inline-flex min-h-9 w-fit items-center gap-1 text-muted-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
               >
-                View on GitHub
+                View repository
                 <ArrowUpRight
                   className="size-3.5 opacity-70 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
                   aria-hidden="true"
@@ -390,11 +336,12 @@ export function SponsorView({
           Sponsors.
         </h2>
         <p className="mt-1.5 text-secondary-text">
-          People, studios, and companies helping keep Pipiu free for everyone.
+          People, studios, and companies helping keep Pipiu free for everyone—listed with explicit
+          permission.
         </p>
 
         <div className="mt-6 rounded-2xl border border-black/[0.06] bg-[#F7F7F7] p-4 sm:p-5">
-          <SponsorShowcase sponsors={sponsors} slotHref={primaryCtaHref} slotExternal />
+          <SponsorShowcase sponsors={sponsors} slotHref={sponsorUrl} slotExternal />
         </div>
       </section>
 

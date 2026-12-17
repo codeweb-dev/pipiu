@@ -10,6 +10,7 @@ export const SITE_CREATOR = "Allen Labrague"
 export const SITE_CREATOR_URL = "https://www.madebyallen.fun/"
 export const SITE_GITHUB_URL = "https://github.com/codeweb-dev/pipiu"
 export const SITE_GITHUB_LICENSE_URL = "https://github.com/codeweb-dev/pipiu/blob/main/LICENSE"
+export const SITE_GITHUB_SPONSORS_URL = "https://github.com/sponsors/codeweb-dev"
 export const SITE_X_URL = "https://x.com/a11endev"
 export const SITE_X_HANDLE = "@a11endev"
 export const SITE_THEME_COLOR = "#FFFFFF"
@@ -29,15 +30,17 @@ export function getSiteUrl(): URL | undefined {
   }
 }
 
-export function getSponsorUrl(): string | undefined {
+export function getSponsorUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SPONSOR_URL?.trim()
-  if (!raw) return undefined
+  if (!raw) return SITE_GITHUB_SPONSORS_URL
   try {
     const parsed = new URL(raw)
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return undefined
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return SITE_GITHUB_SPONSORS_URL
+    }
     return parsed.toString()
   } catch {
-    return undefined
+    return SITE_GITHUB_SPONSORS_URL
   }
 }
 

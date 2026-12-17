@@ -20,6 +20,7 @@
 
 - Website Routes: `/` (Studio Sampler), `/sounds/` (Sound Library), `/playground/` (Live Editor & WAV Export), `/docs/` (Developer Docs), `/releases/` (Releases & Changelog), `/blog/` (Blog), `/sponsor/` (Sponsor Pipiu), `/agents.md` (Public AI Integration Guide), `/terms/`, `/privacy/`, `/license/`
 - Repository: https://github.com/codeweb-dev/pipiu
+- GitHub Sponsors: https://github.com/sponsors/codeweb-dev
 - Creator: Allen Labrague (https://www.madebyallen.fun/, X: https://x.com/a11endev)
 - Public AI Integration Guide (for external projects): `/agents.md`
 - Full AI Reference: `/llms-full.txt`
