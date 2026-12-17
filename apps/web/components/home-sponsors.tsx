@@ -1,35 +1,44 @@
 "use client"
 
-import { Button, LinkArrow, PageSection, SectionHeader, Surface } from "@pipiu/ui"
-import { SPONSOR_CONFIG, type SponsorRecord } from "../lib/sponsors"
-import { ExternalLink, SoundLink } from "./sound-link"
+import { PageSection, SectionHeader, Surface, pageContainerVariants } from "@pipiu/ui"
+import { SPONSOR_CONFIG, getVisibleSponsors, type SponsorRecord } from "../lib/sponsors"
+import { SoundLink } from "./sound-link"
 import { SponsorShowcase } from "./sponsor-showcase"
+import { SponsorTiersGrid, sponsorTiersContainerClass } from "./sponsor-tiers"
 
-export function HomeSponsors({ sponsors }: { sponsors: readonly SponsorRecord[] }) {
+export function HomeSponsors({
+  sponsors,
+  sponsorUrl = SPONSOR_CONFIG.profileUrl,
+}: {
+  sponsors: readonly SponsorRecord[]
+  sponsorUrl?: string
+}) {
+  const hasVisibleSponsors = getVisibleSponsors(sponsors).length > 0
+
   return (
     <PageSection id="sponsors" aria-labelledby="home-sponsors-heading">
-      <SectionHeader
-        headingId="home-sponsors-heading"
-        title="Sponsors."
-        description="Support independent sound design and open-source maintenance."
-      />
-
-      <Surface variant="muted" padding="md" className="mt-7 grid gap-4">
-        <SponsorShowcase sponsors={sponsors} slotHref="/sponsor/#tiers" />
-
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-1">
-          <Button asChild variant="default" size="md" className="group">
-            <SoundLink cue="click" href="/sponsor/" stopOnNavigate>
-              Become a sponsor
-              <LinkArrow direction="right" tone="on-primary" />
+      <div className={sponsorTiersContainerClass}>
+        <SectionHeader
+          headingId="home-sponsors-heading"
+          title="Sponsors."
+          description="Support independent sound design and open-source maintenance."
+          action={
+            <SoundLink cue="tap" href="/sponsor/" stopOnNavigate variant="muted" arrow="right">
+              Sponsor details
             </SoundLink>
-          </Button>
+          }
+        />
 
-          <ExternalLink href={SPONSOR_CONFIG.profileUrl} variant="muted" size="md">
-            GitHub Sponsors
-          </ExternalLink>
+        <SponsorTiersGrid sponsorUrl={sponsorUrl} className="mt-7" />
+      </div>
+
+      {hasVisibleSponsors && (
+        <div className={pageContainerVariants({ size: "md", className: "mt-6" })}>
+          <Surface variant="muted" padding="md">
+            <SponsorShowcase sponsors={sponsors} slotHref="/sponsor/#tiers" />
+          </Surface>
         </div>
-      </Surface>
+      )}
     </PageSection>
   )
 }

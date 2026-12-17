@@ -93,29 +93,25 @@ export const sponsorSupportAreas: readonly SponsorSupportArea[] = [
     id: "new-sounds",
     soundId: "sparkle",
     title: "New procedural sounds",
-    description:
-      "Designing, tuning, and verifying original Web Audio cues for everyday product interactions.",
+    description: "Original Web Audio cues tuned for everyday UI.",
   },
   {
     id: "frameworks-upkeep",
     soundId: "complete",
-    title: "Framework & browser upkeep",
-    description:
-      "Keeping @pipiu/core, @pipiu/react, @pipiu/next, @pipiu/vue, and @pipiu/nuxt lightweight, strictly typed, and SSR-safe.",
+    title: "Framework packages",
+    description: "Lightweight, SSR-safe adapters across five frameworks.",
   },
   {
     id: "spatial-rd",
     soundId: "bubble",
-    title: "Spatial & acoustic R&D",
-    description:
-      "Refining native HRTF panning, distance air filtering, room intimacy, and offline 16-bit PCM WAV export.",
+    title: "Spatial & WAV audio",
+    description: "Native HRTF positioning and offline 16-bit WAV export.",
   },
   {
     id: "docs-playground",
     soundId: "send",
-    title: "Docs, playground & hosting",
-    description:
-      "Maintaining the interactive Playground, Sound Library, AI-ready documentation, and static website infrastructure.",
+    title: "Docs & playground",
+    description: "Interactive Playground, sound library, and guides.",
   },
 ] as const
 
@@ -129,12 +125,9 @@ export const sponsorTiers: readonly SponsorTier[] = [
     frequency: "one-time",
     cadence: "One-time",
     amountLabel: "$5 one-time",
-    ctaLabel: "Sponsor as Supporter",
-    summary: "A quick one-time thank-you that helps fund sound design, docs, and upkeep.",
-    perks: [
-      "GitHub profile linked in the Supporters strip on the home screen and /sponsor/",
-      "Helps keep Pipiu free, zero-tracking, and MIT-licensed",
-    ],
+    ctaLabel: "Become a Supporter",
+    summary: "One-time thank-you for independent sound design and upkeep.",
+    perks: ["GitHub profile on Home and Sponsor", "Keeps Pipiu free and MIT-licensed"],
   },
   {
     id: "backer",
@@ -145,14 +138,13 @@ export const sponsorTiers: readonly SponsorTier[] = [
     frequency: "monthly",
     cadence: "Monthly",
     amountLabel: "$25 / mo",
-    ctaLabel: "Sponsor as Backer",
-    summary:
-      "Ongoing support for new sound presets, spatial audio refinements, and framework adapters.",
+    ctaLabel: "Become a Backer",
+    summary: "Monthly support for new presets, spatial audio, and adapters.",
     perks: [
-      "Compact card with name, short tagline, and link in the Backers grid on the home screen and /sponsor/",
-      "Name and link listed in the repository README.md",
-      "Early listening previews for upcoming cues and acoustic updates",
-      "Weigh in on new sound ideas and framework improvements",
+      "Studio card on Home and Sponsor",
+      "Listed in repository README",
+      "Early previews of upcoming cues",
+      "Input on new sounds and adapters",
     ],
   },
   {
@@ -164,13 +156,13 @@ export const sponsorTiers: readonly SponsorTier[] = [
     frequency: "monthly",
     cadence: "Monthly",
     amountLabel: "$100 / mo",
-    ctaLabel: "Sponsor as Partner",
-    summary: "Sustains Pipiu long-term as free, open-source UI audio infrastructure for the web.",
+    ctaLabel: "Become a Partner",
+    summary: "Sustains Pipiu long-term as free web audio infrastructure.",
     perks: [
-      "Large featured full-width card with name, description, and link at the top of the home screen Sponsors section and /sponsor/",
-      "Featured Partner spotlight in Documentation (/docs/) and top placement in README.md",
-      "Shoutout in major changelog and release notes while active",
-      "Direct input on roadmap priorities, framework integrations, and invoice support",
+      "Featured on Home, Docs & Sponsor",
+      "Top placement in repository README",
+      "Changelog and release note credit",
+      "Roadmap input and invoice support",
     ],
   },
 ] as const
@@ -235,27 +227,27 @@ export function getTierCheckoutUrl(
 export const sponsorFaqItems: readonly FaqItem[] = [
   {
     id: "mit-permanence",
-    question: "Does sponsorship affect Pipiu's open-source license?",
+    question: "Does sponsorship affect the MIT license?",
     answer:
-      "No. Pipiu's sound library code and technical documentation remain under the MIT License for everyone, and sponsorship never puts core presets, spatial audio, or WAV export behind a paywall.",
+      "No. Pipiu's packages and docs stay MIT-licensed and free for everyone, with no paywalled sounds or exports.",
   },
   {
     id: "cadence-and-invoices",
-    question: "Which tiers are one-time vs. monthly, and how does billing work?",
+    question: "How does one-time vs. monthly billing work?",
     answer:
-      "All tiers run through GitHub Sponsors (github.com/sponsors/codeweb-dev). Supporter ($5) is a one-time contribution with no recurring charge, while Backer ($25/mo) and Partner ($100/mo) are monthly tiers that keep your home-screen and docs placements active. Organizations can use GitHub Sponsors billing and receipts or reach out on X or GitHub.",
+      "All tiers run through GitHub Sponsors. Supporter ($5) is one-time; Backer ($25/mo) and Partner ($100/mo) are monthly with GitHub receipts and invoices.",
   },
   {
     id: "recognition-and-anonymity",
-    question: "Do sponsors have to be listed publicly?",
+    question: "Can I sponsor privately?",
     answer:
-      "No. Public recognition on the home screen, /sponsor/, /docs/ (Partners), and README.md is strictly opt-in. Names, logos, and links are only shown with explicit permission, and you can choose to sponsor privately on GitHub Sponsors at any time.",
+      "Yes. Public credit on Home, Sponsor, Docs, and README is strictly opt-in—you can sponsor privately on GitHub anytime.",
   },
   {
     id: "scope-and-terms",
-    question: "What does sponsorship cover vs. brand and asset terms?",
+    question: "What does sponsorship cover?",
     answer:
-      "Sponsorship sustains open-source engineering, procedural sound design, and documentation. Software code, exported audio, self-hosted fonts, and Pipiu's brand and website visual assets remain governed by their separate terms.",
+      "Sponsorship funds open-source engineering, sound design, and docs. Code, exported audio, fonts, and brand assets remain under their stated license terms.",
     links: [{ label: "Read License", href: "/license/" }],
   },
 ] as const

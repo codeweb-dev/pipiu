@@ -11,7 +11,7 @@ import { HomeSponsors } from "../components/home-sponsors"
 import { JsonLd } from "../components/json-ld"
 import { Sampler } from "../components/sampler"
 import { homeFaqItems } from "../lib/faq"
-import { SITE_DESCRIPTION, createPageMetadata } from "../lib/site"
+import { SITE_DESCRIPTION, createPageMetadata, getSponsorUrl } from "../lib/site"
 import { sponsors } from "../lib/sponsors"
 import { buildFaqJsonLd } from "../lib/structured-data"
 
@@ -24,20 +24,26 @@ export const metadata = createPageMetadata({
 })
 
 export default function Home() {
+  const sponsorUrl = getSponsorUrl()
+
   return (
     <>
       <JsonLd data={buildFaqJsonLd(homeFaqItems)} />
-      <PageContainer className="home-page">
-        <Sampler sounds={catalog} />
-        <HomeFeatures />
-        <HomeExperience />
-        <HomeDeveloper />
-        <HomeAiIntegration />
-        <HomeOpenSource />
-        <HomeSponsors sponsors={sponsors} />
-        <HomeFaq items={homeFaqItems} />
-        <HomeFeedback />
-      </PageContainer>
+      <div className="home-page">
+        <PageContainer>
+          <Sampler sounds={catalog} />
+          <HomeFeatures />
+          <HomeExperience />
+          <HomeDeveloper />
+          <HomeAiIntegration />
+          <HomeOpenSource />
+        </PageContainer>
+        <HomeSponsors sponsors={sponsors} sponsorUrl={sponsorUrl} />
+        <PageContainer>
+          <HomeFaq items={homeFaqItems} />
+          <HomeFeedback />
+        </PageContainer>
+      </div>
     </>
   )
 }

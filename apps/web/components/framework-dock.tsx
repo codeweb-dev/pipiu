@@ -341,10 +341,7 @@ function DraggableSticker({
             isDragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
-          <span
-            key={animPulse}
-            className="fw-sticker-art inline-flex items-center justify-center"
-          >
+          <span key={animPulse} className="fw-sticker-art inline-flex items-center justify-center">
             <StickerArtwork id={item.id} animating={animPulse > 0} />
           </span>
         </motion.button>
