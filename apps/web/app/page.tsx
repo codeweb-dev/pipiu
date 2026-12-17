@@ -6,6 +6,7 @@ import { HomeExperience } from "../components/home-experience"
 import { HomeFaq } from "../components/home-faq"
 import { HomeFeatures } from "../components/home-features"
 import { HomeFeedback } from "../components/home-feedback"
+import { HomeLaunchVideo } from "../components/home-launch-video"
 import { HomeOpenSource } from "../components/home-open-source"
 import { HomeSponsors } from "../components/home-sponsors"
 import { JsonLd } from "../components/json-ld"
@@ -32,6 +33,7 @@ export default function Home() {
       <div className="home-page">
         <PageContainer>
           <Sampler sounds={catalog} />
+          <HomeLaunchVideo />
           <HomeFeatures />
           <HomeExperience />
           <HomeDeveloper />

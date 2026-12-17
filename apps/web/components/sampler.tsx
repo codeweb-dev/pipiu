@@ -47,6 +47,7 @@ import {
 } from "../lib/spatial"
 import waveforms from "../lib/waveforms.json"
 import { AgentsCopyButton } from "./agents-copy-button"
+import { useWebAudioActions } from "./providers"
 import { PlayButton, SoundIcon, SoundStageButton, Waveform, playLabel, playbackText } from "./sound"
 import { SoundLink } from "./sound-link"
 
@@ -127,6 +128,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const sequenceCancelWaitRef = useRef<(() => void) | undefined>(undefined)
 
   const { play, playCue, stop, preview, configuration, configure } = usePipiu()
+  const { onMediaPlaybackStart, pauseActiveMedia } = useWebAudioActions()
   const { playUi, onIconHover } = useUiSound()
   const hoverHandler = isPlayingAll ? undefined : onIconHover
 
@@ -134,6 +136,19 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     if (!configuration.muted && configuration.volume > 0) return
     sequenceCancelWaitRef.current?.()
   }, [configuration.muted, configuration.volume])
+
+  useEffect(() => {
+    return onMediaPlaybackStart(() => {
+      sequenceRunRef.current += 1
+      if (sequenceTimerRef.current !== undefined) {
+        window.clearTimeout(sequenceTimerRef.current)
+        sequenceTimerRef.current = undefined
+      }
+      sequenceCancelWaitRef.current?.()
+      sequenceCancelWaitRef.current = undefined
+      setIsPlayingAll(false)
+    })
+  }, [onMediaPlaybackStart])
 
   useEffect(() => {
     return () => {
@@ -336,6 +351,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
 
   function auditionIntroSpatial() {
     cancelPlayAll()
+    pauseActiveMedia()
     const panValues = [-0.85, 0, 0.85] as const
     const panX = panValues[introSpatialStep % panValues.length]!
     setIntroSpatialStep((count) => count + 1)

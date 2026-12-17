@@ -848,6 +848,15 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page, .s
   }
 }
 
+/* Launch Video Player */
+.launch-video-sound-toggle {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
 /* Global Viewport Progressive Blur */
 .viewport-blur {
   position: fixed;

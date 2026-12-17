@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Integrated the Pipiu launch motion graphic (`apps/web/public/videos/pipiu-launch.mp4`) on the homepage directly below the interactive sound sampler via `HomeLaunchVideo` (continuous muted autoplay loop with no poster or player controller, a centered **Watch with sound** / **Sound on** toggle that restarts playback from `0:00` to the end with audio before returning to muted looping, and playback-aware suppression of Pipiu's global UI interaction sounds while unmuted without altering saved user sound preferences).
 - Integrated the official Pipiu GitHub Discussions community (`https://github.com/codeweb-dev/pipiu/discussions`) across the website footer (`Community` under `Connect`), Home feedback routing (routing sound ideas and general feedback to GitHub Discussions and reproducible bugs to GitHub Issues), website developer docs (`Contributing`, `GitHub`, and `Troubleshooting`), `README.md`, `CONTRIBUTING.md`, AI reference guides (`/agents.md`, `/llms.txt`, `/llms-full.txt`), and GitHub issue templates (keeping all five published `v0.1.0` public sound packages untouched).
 - Integrated Vercel Web Analytics (`@vercel/analytics/next`) and Vercel Speed Insights (`@vercel/speed-insights/next`) into `apps/web/app/layout.tsx` for production builds (omitted in local development and Vercel preview deployments), keeping all five published `v0.1.0` public sound packages untouched and completely free of analytics or telemetry.
 

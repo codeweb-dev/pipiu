@@ -93,6 +93,7 @@ const requiredStaticOutputs = [
   "apps/web/out/manifest.webmanifest",
   "apps/web/out/og-image.png",
   "apps/web/out/favicon.ico",
+  "apps/web/out/videos/pipiu-launch.mp4",
 ]
 
 for (const output of requiredStaticOutputs) {

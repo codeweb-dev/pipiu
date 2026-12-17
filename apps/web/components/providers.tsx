@@ -1,6 +1,14 @@
 "use client"
 
-import { createContext, useContext, useLayoutEffect, useMemo, useRef, type ReactNode } from "react"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  type ReactNode,
+} from "react"
 import { PipiuProvider, usePipiu } from "@pipiu/react"
 import type { Configuration } from "@pipiu/core"
 import { TooltipProvider } from "@pipiu/ui"
@@ -17,32 +25,87 @@ export interface WebAudioActions {
   resume: PipiuValue["resume"]
   configure: PipiuValue["configure"]
   getConfiguration: () => Readonly<Configuration>
+  isMediaPlaybackActive: () => boolean
+  beginMediaPlayback: (onInterrupt?: () => void) => () => void
+  pauseActiveMedia: () => void
+  onMediaPlaybackStart: (listener: () => void) => () => void
 }
 
 const WebAudioActionsContext = createContext<WebAudioActions | null>(null)
 const PreviewPlayingContext = createContext(false)
 
+function noop() {}
+
 function WebAudioBridge({ children }: { children: ReactNode }) {
   const { play, playCue, setMutedWithCue, stop, pause, resume, configure, configuration, preview } =
     usePipiu()
   const configRef = useRef(configuration)
+  const mediaSessionsRef = useRef(new Map<symbol, () => void>())
+  const mediaStartListenersRef = useRef(new Set<() => void>())
+  const lastPreviewRequestRef = useRef<number | undefined>(undefined)
+
   useLayoutEffect(() => {
     configRef.current = configuration
   }, [configuration])
 
-  const actions = useMemo<WebAudioActions>(
-    () => ({
-      play,
-      playCue,
+  useEffect(() => {
+    if (!preview || preview.request === lastPreviewRequestRef.current) return
+    lastPreviewRequestRef.current = preview.request
+    if (preview.state !== "starting" && preview.state !== "playing") return
+    if (mediaSessionsRef.current.size === 0) return
+    for (const onInterrupt of [...mediaSessionsRef.current.values()]) {
+      onInterrupt()
+    }
+  }, [preview])
+
+  const actions = useMemo<WebAudioActions>(() => {
+    const pauseActiveMedia = () => {
+      if (mediaSessionsRef.current.size === 0) return
+      for (const onInterrupt of [...mediaSessionsRef.current.values()]) {
+        onInterrupt()
+      }
+    }
+
+    const playWithMediaCheck: PipiuValue["play"] = (id, options) => {
+      pauseActiveMedia()
+      return play(id, options)
+    }
+
+    const playCueWithMediaCheck: PipiuValue["playCue"] = (id, options, cueOptions) => {
+      pauseActiveMedia()
+      return playCue(id, options, cueOptions)
+    }
+
+    return {
+      play: playWithMediaCheck,
+      playCue: playCueWithMediaCheck,
       setMutedWithCue,
       stop,
       pause,
       resume,
       configure,
       getConfiguration: () => configRef.current,
-    }),
-    [play, playCue, setMutedWithCue, stop, pause, resume, configure],
-  )
+      isMediaPlaybackActive: () => mediaSessionsRef.current.size > 0,
+      beginMediaPlayback: (onInterrupt?: () => void) => {
+        const token = Symbol("media-playback")
+        mediaSessionsRef.current.set(token, onInterrupt ?? noop)
+        stop()
+        for (const listener of [...mediaStartListenersRef.current]) {
+          listener()
+        }
+        return () => {
+          mediaSessionsRef.current.delete(token)
+        }
+      },
+      pauseActiveMedia,
+      onMediaPlaybackStart: (listener: () => void) => {
+        mediaStartListenersRef.current.add(listener)
+        return () => {
+          mediaStartListenersRef.current.delete(listener)
+        }
+      },
+    }
+  }, [play, playCue, setMutedWithCue, stop, pause, resume, configure])
 
   const isPlaying = preview?.state === "playing"
 

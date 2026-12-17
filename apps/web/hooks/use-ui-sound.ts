@@ -59,10 +59,12 @@ let lastCueKind: UiSoundKind | undefined
 let lastCueAt = 0
 
 export function useUiSound() {
-  const { playCue, setMutedWithCue, getConfiguration } = useWebAudioActions()
+  const { playCue, setMutedWithCue, configure, getConfiguration, isMediaPlaybackActive } =
+    useWebAudioActions()
 
   const playUi = useCallback(
     (kind: UiSoundKind, source?: SpatialSource) => {
+      if (isMediaPlaybackActive()) return
       const cfg = getConfiguration()
       if (cfg.muted || cfg.volume === 0) return
 
@@ -79,12 +81,13 @@ export function useUiSound() {
       })
       void playCue(kind, { volume: profile.volume, spatial }).catch(() => {})
     },
-    [getConfiguration, playCue],
+    [getConfiguration, isMediaPlaybackActive, playCue],
   )
 
   const onIconHover = useCallback(
     (event: PointerEvent<HTMLElement>) => {
       if (event.pointerType && event.pointerType !== "mouse") return
+      if (isMediaPlaybackActive()) return
       const cfg = getConfiguration()
       if (cfg.muted || cfg.volume === 0) return
 
@@ -106,7 +109,7 @@ export function useUiSound() {
         () => {},
       )
     },
-    [getConfiguration, playCue],
+    [getConfiguration, isMediaPlaybackActive, playCue],
   )
 
   const toggleSound = useCallback(
@@ -119,6 +122,10 @@ export function useUiSound() {
           : WEBSITE_DEFAULT_VOLUME
         : currentVolume
       savePreviewPreferences({ muted: !nextOn, volume: nextVolume })
+      if (isMediaPlaybackActive()) {
+        configure({ muted: !nextOn, volume: nextVolume })
+        return
+      }
       const profile = nextOn ? uiProfiles["toggle-on"] : uiProfiles["toggle-off"]
       const spatial = spatialFromEvent(source, {
         distance: profile.distance,
@@ -126,7 +133,7 @@ export function useUiSound() {
       })
       void setMutedWithCue(!nextOn, { volume: profile.volume, spatial }).catch(() => {})
     },
-    [getConfiguration, setMutedWithCue],
+    [configure, getConfiguration, isMediaPlaybackActive, setMutedWithCue],
   )
 
   return { playUi, onIconHover, toggleSound }
