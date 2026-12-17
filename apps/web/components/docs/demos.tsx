@@ -180,7 +180,7 @@ export function QuickStartDemo() {
           {playCode(soundId, pitch)}
         </code>
         <div className="docs-copy">
-          <SiteCopy text={snippet} label="Copy" />
+          <SiteCopy key={snippet} text={snippet} label="Copy" />
         </div>
       </div>
     </DemoShell>
@@ -580,7 +580,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
           </span>
         </div>
         <div className="docs-copy">
-          <SiteCopy text={importLine} label="Copy import" />
+          <SiteCopy key={importLine} text={importLine} label="Copy import" />
         </div>
       </div>
       <pre className="mt-2 overflow-x-auto rounded-xl border border-black/[0.06] bg-background px-3.5 py-2.5 font-code text-code text-foreground">
@@ -684,7 +684,7 @@ export function SpatialAudioDemo() {
           ))}
         </div>
         <div className="docs-copy">
-          <SiteCopy text={snippet} label="Copy spatial" />
+          <SiteCopy key={snippet} text={snippet} label="Copy spatial" />
         </div>
       </div>
     </DemoShell>
@@ -795,7 +795,7 @@ export function CustomizationDemo() {
       <div className="mt-3 flex items-center justify-between gap-2">
         <span className="text-muted-foreground">Generated options</span>
         <div className="docs-copy">
-          <SiteCopy text={snippet} label="Copy options" />
+          <SiteCopy key={snippet} text={snippet} label="Copy options" />
         </div>
       </div>
       <pre className="mt-1.5 overflow-x-auto rounded-xl border border-black/[0.06] bg-background px-3.5 py-2.5 font-code text-code text-foreground">

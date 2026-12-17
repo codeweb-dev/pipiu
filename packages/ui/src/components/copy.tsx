@@ -103,10 +103,7 @@ export function CodeCopy({
       ) : (
         button
       )}
-      <div
-        className={status === "ready" || (iconOnly && status !== "manual") ? "sr-only" : "result"}
-        role="status"
-      >
+      <div className={status === "manual" ? "result" : "sr-only"} role="status">
         {status === "copying" && "Copying…"}
         {status === "copied" && "Copied to clipboard."}
         {status === "manual" && "Clipboard unavailable. Select and copy this code."}
