@@ -10,7 +10,6 @@ import {
   Button,
   Code2,
   IconButton,
-  InfoTooltip,
   LinkArrow,
   Play,
   Popover,
@@ -385,7 +384,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           </span>
         </h1>
         <p className="mt-3.5 text-secondary-text">
-          Audition any sound below, shape its voice in the{" "}
+          Audition any sound below, shape it in the{" "}
           <SoundLink
             cue="tap"
             href={playgroundHref(selected.id)}
@@ -394,22 +393,6 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           >
             Playground
           </SoundLink>
-          , try{" "}
-          <TextLink
-            href="#home-experience-heading"
-            onClick={(event) => playUi("tap", event)}
-            className="inline decoration-black/25"
-          >
-            live controls
-          </TextLink>
-          , export{" "}
-          <TextLink
-            href="#home-developer-heading"
-            onClick={(event) => playUi("tap", event)}
-            className="inline decoration-black/25"
-          >
-            code &amp; WAV
-          </TextLink>
           , or add with{" "}
           <span className="whitespace-nowrap">
             <span className="inline-flex items-center gap-1.5">
@@ -534,28 +517,20 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5">
-                <SegmentedControl variant="subtle" size="sm" aria-label="Pitch preview">
-                  {pitchOptions.map((option) => (
-                    <SegmentedControlItem
-                      key={option.value}
-                      variant="elevated"
-                      size="sm"
-                      active={pitch === option.value}
-                      className="tabular-nums"
-                      onClick={(event) =>
-                        audition(selected, { pitch: option.value, source: event })
-                      }
-                    >
-                      {option.label}
-                    </SegmentedControlItem>
-                  ))}
-                </SegmentedControl>
-                <InfoTooltip
-                  label="About pitch"
-                  content="Changes how high or low the sound feels."
-                />
-              </div>
+              <SegmentedControl variant="subtle" size="sm" aria-label="Pitch preview">
+                {pitchOptions.map((option) => (
+                  <SegmentedControlItem
+                    key={option.value}
+                    variant="elevated"
+                    size="sm"
+                    active={pitch === option.value}
+                    className="tabular-nums"
+                    onClick={(event) => audition(selected, { pitch: option.value, source: event })}
+                  >
+                    {option.label}
+                  </SegmentedControlItem>
+                ))}
+              </SegmentedControl>
 
               <Popover
                 open={codeOpen}
@@ -723,46 +698,26 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
             <span>{playbackText(selectedPreview, configuration.volume)}</span>
           ) : lastSpatial ? (
             <>
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  key={lastSpatial.seq}
-                  className="selection-reveal inline-flex items-center gap-2"
-                >
-                  {(selectedPreview?.state === "playing" || isPlayingAll) && (
-                    <span
-                      aria-hidden="true"
-                      className="playground-live-dot size-1.5 rounded-full bg-foreground"
-                    />
-                  )}
-                  <span>
-                    {isPlayingAll ? "Playing" : "Played"}{" "}
-                    <span className="font-code text-code text-foreground">{lastSpatial.id}</span> ·{" "}
-                    {formatHorizontal(lastSpatial.x)}
-                  </span>
+              <span
+                key={lastSpatial.seq}
+                className="selection-reveal inline-flex items-center gap-2"
+              >
+                {(selectedPreview?.state === "playing" || isPlayingAll) && (
+                  <span
+                    aria-hidden="true"
+                    className="playground-live-dot size-1.5 rounded-full bg-foreground"
+                  />
+                )}
+                <span>
+                  {isPlayingAll ? "Playing" : "Played"}{" "}
+                  <span className="font-code text-code text-foreground">{lastSpatial.id}</span> ·{" "}
+                  {formatHorizontal(lastSpatial.x)}
                 </span>
-                <InfoTooltip
-                  label="About spatial position and playback status"
-                  content="Shows the active sound status and its left, right, or center position percentage based on where you clicked."
-                />
               </span>
-              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                <span>{selected.spatial.label}</span>
-                <InfoTooltip
-                  label="About spatial profile"
-                  content="Each sound has a built-in 3D spatial feel that blends with where you interact."
-                  align="end"
-                />
-              </span>
+              <span className="text-muted-foreground">{selected.spatial.label}</span>
             </>
           ) : (
-            <>
-              <span>Click any pad, waveform, or Play all to audition.</span>
-              <InfoTooltip
-                label="About playback status"
-                content="Shows playback status and left, right, or center spatial positioning when a sound plays."
-                align="end"
-              />
-            </>
+            <span>Click any pad to audition.</span>
           )}
         </div>
       </section>

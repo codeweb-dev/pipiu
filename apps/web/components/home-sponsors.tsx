@@ -11,35 +11,24 @@ export function HomeSponsors({ sponsors }: { sponsors: readonly SponsorRecord[] 
       <SectionHeader
         headingId="home-sponsors-heading"
         title="Sponsors."
-        description="Individuals, studios, and companies helping keep Pipiu free, open source, and independently crafted."
+        description="Support independent sound design and open-source maintenance."
       />
 
       <Surface variant="muted" padding="md" className="mt-7 grid gap-4">
         <SponsorShowcase sponsors={sponsors} slotHref="/sponsor/#tiers" />
 
-        <Surface
-          variant="default"
-          padding="bar"
-          radius="xl"
-          className="flex flex-wrap items-center justify-between gap-3"
-        >
-          <div className="flex flex-wrap items-center gap-3.5">
-            <Button asChild variant="default" size="md" className="group">
-              <SoundLink cue="click" href="/sponsor/" stopOnNavigate>
-                Become a sponsor
-                <LinkArrow direction="right" tone="on-primary" />
-              </SoundLink>
-            </Button>
-
-            <ExternalLink href={SPONSOR_CONFIG.profileUrl} size="md">
-              GitHub Sponsors
-            </ExternalLink>
-
-            <SoundLink cue="tap" href="/sponsor/#tiers" stopOnNavigate variant="muted">
-              View tiers &amp; perks
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-1">
+          <Button asChild variant="default" size="md" className="group">
+            <SoundLink cue="click" href="/sponsor/" stopOnNavigate>
+              Become a sponsor
+              <LinkArrow direction="right" tone="on-primary" />
             </SoundLink>
-          </div>
-        </Surface>
+          </Button>
+
+          <ExternalLink href={SPONSOR_CONFIG.profileUrl} variant="muted" size="md">
+            GitHub Sponsors
+          </ExternalLink>
+        </div>
       </Surface>
     </PageSection>
   )

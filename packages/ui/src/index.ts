@@ -1,5 +1,6 @@
 export { default as foundations } from "../../../docs/foundations/tokens.json"
 export { default as components } from "../../../docs/components/component-tokens.json"
+export { animate, motion, useMotionValue, useReducedMotion } from "motion/react"
 export { cn } from "./lib/utils"
 export {
   Button,

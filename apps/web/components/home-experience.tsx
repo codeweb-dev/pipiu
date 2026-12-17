@@ -7,7 +7,6 @@ import {
   Button,
   Checkbox,
   IconButton,
-  InfoTooltip,
   Input,
   PageSection,
   SectionHeader,
@@ -135,7 +134,7 @@ export function HomeExperience() {
       <SectionHeader
         headingId="home-experience-heading"
         title="Hear it in context."
-        description="Try real interface controls wired to Pipiu’s spatial audio engine. Every cue plays from where you act."
+        description="Real UI controls wired to Pipiu’s spatial audio engine."
       />
 
       <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -389,28 +388,21 @@ export function HomeExperience() {
                   Sent &ldquo;{sentNote}&rdquo;
                 </span>
               )}
-              <span className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="relative inline-flex h-3 w-20 items-center justify-center"
+              >
+                <span className="h-[2px] w-full rounded-full bg-black/[0.1]" />
+                <span className="absolute top-0.5 bottom-0.5 left-1/2 w-px -translate-x-1/2 bg-black/[0.15]" />
                 <span
-                  aria-hidden="true"
-                  className="relative inline-flex h-3 w-20 items-center justify-center"
-                >
-                  <span className="h-[2px] w-full rounded-full bg-black/[0.1]" />
-                  <span className="absolute top-0.5 bottom-0.5 left-1/2 w-px -translate-x-1/2 bg-black/[0.15]" />
-                  <span
-                    className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground transition-[left] duration-150 ease-[var(--motion-ease-out)] motion-reduce:transition-none"
-                    style={{ left: `${panPercent}%` }}
-                  />
-                </span>
-                <InfoTooltip
-                  label="About spatial position indicator"
-                  content="Shows where the sound is positioned left, right, or center relative to the listener based on where you clicked."
-                  align="end"
+                  className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground transition-[left] duration-150 ease-[var(--motion-ease-out)] motion-reduce:transition-none"
+                  style={{ left: `${panPercent}%` }}
                 />
               </span>
             </div>
           </>
         ) : (
-          <span>Interact with any control above to hear its spatial cue.</span>
+          <span>Try any control above.</span>
         )}
       </div>
     </PageSection>

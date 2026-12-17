@@ -117,7 +117,7 @@ export function HomeDeveloper() {
       <SectionHeader
         headingId="home-developer-heading"
         title="Drop into your code."
-        description="Trigger spatial UI cues in JavaScript, React, Next.js, Vue, Nuxt, or plain HTML, or render WAV files offline."
+        description="Works in React, Next.js, Vue, Nuxt, JavaScript, or plain HTML."
       />
 
       <CodeSnippetTabs

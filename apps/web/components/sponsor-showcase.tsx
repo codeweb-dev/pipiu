@@ -81,8 +81,7 @@ export function SponsorShowcase({
             <div className="min-w-0">
               <span className="block font-semibold text-foreground">Featured partner spot</span>
               <span className="mt-1 block text-muted-foreground">
-                Large full-width showcase on Home, /sponsor/, and /docs/ with your name,
-                description, and link.
+                Featured placement on Home, Docs, and Sponsor.
               </span>
             </div>
 

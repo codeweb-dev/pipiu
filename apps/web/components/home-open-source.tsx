@@ -36,7 +36,7 @@ export function HomeOpenSource() {
       <SectionHeader
         headingId="home-open-source-heading"
         title="Free and open source."
-        description="Thoughtful UI sound belongs in every product. Inspect the synthesis engine, adapt the code, and use exported sounds across your projects."
+        description="MIT-licensed core and adapters, with exported audio free for personal and commercial projects."
       />
 
       <Surface variant="muted" padding="md" className="mt-7">
@@ -76,38 +76,27 @@ export function HomeOpenSource() {
           </Surface>
         </div>
 
-        <Surface
-          variant="default"
-          padding="bar"
-          radius="xl"
-          className="mt-3 flex flex-wrap items-center justify-between gap-3"
-        >
-          <div className="flex flex-wrap items-center gap-3.5">
-            <Button asChild variant="default" size="md" className="group">
-              <a
-                href={SITE_GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(event) => playUi("click", event)}
-              >
-                View on GitHub
-                <LinkArrow direction="up-right" tone="on-primary" />
-              </a>
-            </Button>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5 px-1">
+          <Button asChild variant="default" size="md" className="group">
+            <a
+              href={SITE_GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(event) => playUi("click", event)}
+            >
+              View on GitHub
+              <LinkArrow direction="up-right" tone="on-primary" />
+            </a>
+          </Button>
 
-            <ExternalLink href={SITE_NPM_CORE_URL} variant="muted" size="md">
-              View on npm
-            </ExternalLink>
+          <ExternalLink href={SITE_NPM_CORE_URL} variant="muted" size="md">
+            View on npm
+          </ExternalLink>
 
-            <SoundLink cue="tap" href="/sponsor/" stopOnNavigate variant="muted">
-              Sponsor Pipiu
-            </SoundLink>
-
-            <SoundLink cue="tap" href="/terms/#code-license" variant="muted">
-              License &amp; permissions
-            </SoundLink>
-          </div>
-        </Surface>
+          <SoundLink cue="tap" href="/terms/#code-license" variant="muted">
+            License
+          </SoundLink>
+        </div>
       </Surface>
     </PageSection>
   )

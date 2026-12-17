@@ -10,7 +10,7 @@ export function HomeFaq({ items = homeFaqItems }: { items?: readonly FaqItem[] }
       <SectionHeader
         headingId="home-faq-heading"
         title="Frequently asked questions."
-        description="Answers on procedural audio, framework support, exports, and licensing."
+        description="Quick answers on audio, frameworks, exports, and licensing."
       />
 
       <FaqAccordion items={items} className="mt-7" />

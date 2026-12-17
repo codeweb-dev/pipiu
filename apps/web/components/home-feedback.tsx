@@ -1,18 +1,9 @@
 "use client"
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ChangeEvent,
-  type KeyboardEvent,
-  type MouseEvent,
-} from "react"
+import { useRef, useState, type ChangeEvent, type KeyboardEvent, type MouseEvent } from "react"
 import {
   Button,
-  Check,
   Chip,
-  Copy,
   LinkArrow,
   PageSection,
   SectionHeader,
@@ -25,53 +16,29 @@ import {
   FEEDBACK_MAX_LENGTH,
   buildFeedbackIssueUrl,
   feedbackTopics,
-  formatFeedbackNote,
   type FeedbackTopicId,
 } from "../lib/feedback"
-import { SITE_GITHUB_ISSUES_URL, SITE_X_HANDLE, SITE_X_URL } from "../lib/site"
+import { SITE_X_HANDLE, SITE_X_URL } from "../lib/site"
 import { SoundIcon } from "./sound-icons"
 import { ExternalLink } from "./sound-link"
-
-const DEFAULT_STATUS_TEXT =
-  "Nothing is sent from this page — drafts open on GitHub or copy locally."
 
 export function HomeFeedback() {
   const [topicId, setTopicId] = useState<FeedbackTopicId>("sound-idea")
   const [message, setMessage] = useState("")
   const [topicPulses, setTopicPulses] = useState<Partial<Record<FeedbackTopicId, number>>>({})
-  const [copied, setCopied] = useState(false)
   const [validationError, setValidationError] = useState(false)
   const [statusMessage, setStatusMessage] = useState("")
 
   const textareaRef = useRef<HTMLTextAreaElement>(null)
-  const copyTimerRef = useRef<number | undefined>(undefined)
-
   const { playUi } = useUiSound()
 
   const activeTopic = feedbackTopics.find((topic) => topic.id === topicId) ?? feedbackTopics[0]!
   const issueUrl = buildFeedbackIssueUrl(activeTopic, message)
 
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== undefined) {
-        window.clearTimeout(copyTimerRef.current)
-      }
-    }
-  }, [])
-
-  function clearCopyTimer() {
-    if (copyTimerRef.current !== undefined) {
-      window.clearTimeout(copyTimerRef.current)
-      copyTimerRef.current = undefined
-    }
-  }
-
   function handleSelectTopic(nextTopicId: FeedbackTopicId, event: MouseEvent<HTMLButtonElement>) {
     setTopicId(nextTopicId)
     setTopicPulses((prev) => ({ ...prev, [nextTopicId]: (prev[nextTopicId] ?? 0) + 1 }))
     setValidationError(false)
-    clearCopyTimer()
-    setCopied(false)
     setStatusMessage("")
     playUi("select", event)
   }
@@ -79,8 +46,6 @@ export function HomeFeedback() {
   function handleMessageChange(event: ChangeEvent<HTMLTextAreaElement>) {
     setMessage(event.target.value)
     setValidationError(false)
-    clearCopyTimer()
-    setCopied(false)
     setStatusMessage("")
   }
 
@@ -90,14 +55,14 @@ export function HomeFeedback() {
 
     if (!message.trim()) {
       setValidationError(true)
-      setStatusMessage("Write a short note first, or open GitHub Issues directly.")
+      setStatusMessage("Write a short note first.")
       playUi("error", textareaRef.current)
       return
     }
 
     window.open(issueUrl, "_blank", "noopener,noreferrer")
     setValidationError(false)
-    setStatusMessage("Opened draft in a new GitHub tab.")
+    setStatusMessage("Opened draft on GitHub.")
     playUi("send", textareaRef.current)
   }
 
@@ -105,55 +70,15 @@ export function HomeFeedback() {
     if (!message.trim()) {
       event.preventDefault()
       setValidationError(true)
-      setStatusMessage("Write a short note first, or open GitHub Issues directly.")
+      setStatusMessage("Write a short note first.")
       textareaRef.current?.focus()
       playUi("error", event)
       return
     }
 
     setValidationError(false)
-    setStatusMessage("Opened draft in a new GitHub tab.")
+    setStatusMessage("Opened draft on GitHub.")
     playUi("send", event)
-  }
-
-  async function handleCopy(event: MouseEvent<HTMLButtonElement>) {
-    const target = event.currentTarget
-    if (!message.trim()) {
-      setValidationError(true)
-      setStatusMessage("Write a short note before copying.")
-      textareaRef.current?.focus()
-      playUi("error", target)
-      return
-    }
-
-    try {
-      await navigator.clipboard.writeText(formatFeedbackNote(activeTopic, message))
-      clearCopyTimer()
-      setCopied(true)
-      setValidationError(false)
-      setStatusMessage("Copied feedback note to clipboard.")
-      playUi("success", target)
-      copyTimerRef.current = window.setTimeout(() => {
-        setCopied(false)
-        copyTimerRef.current = undefined
-      }, 2000)
-    } catch {
-      clearCopyTimer()
-      setCopied(false)
-      setValidationError(true)
-      setStatusMessage("Clipboard access was blocked. Copy your note from the field above.")
-      playUi("error", target)
-    }
-  }
-
-  function handleClear(event: MouseEvent<HTMLButtonElement>) {
-    setMessage("")
-    setValidationError(false)
-    clearCopyTimer()
-    setCopied(false)
-    setStatusMessage("")
-    textareaRef.current?.focus()
-    playUi("deselect", event)
   }
 
   return (
@@ -161,10 +86,10 @@ export function HomeFeedback() {
       <SectionHeader
         headingId="home-feedback-heading"
         title="Feedback."
-        description="Have a sound idea, found a bug, or want to share a quick thought? Draft a note to open on GitHub or reach out directly on X."
+        description="Share a sound idea, report a bug, or leave a note."
       />
 
-      <Surface variant="muted" padding="md" className="mt-7 grid gap-3">
+      <Surface variant="muted" padding="md" className="mt-7">
         <Surface variant="default" padding="md" radius="xl">
           <div role="group" aria-label="Feedback topic" className="flex flex-wrap gap-2">
             {feedbackTopics.map((topic) => (
@@ -207,11 +132,11 @@ export function HomeFeedback() {
             onKeyDown={handleMessageKeyDown}
             placeholder={activeTopic.placeholder}
             invalid={validationError}
-            aria-describedby="home-feedback-status"
+            aria-describedby={statusMessage ? "home-feedback-status" : undefined}
             className="mt-2"
           />
 
-          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <Button asChild variant="default" size="md" className="group">
               <a
                 href={issueUrl}
@@ -224,45 +149,21 @@ export function HomeFeedback() {
               </a>
             </Button>
 
-            <Button variant="secondary" size="md" onClick={handleCopy}>
-              {copied ? (
-                <Check className="size-3.5 text-foreground" aria-hidden="true" />
-              ) : (
-                <Copy className="size-3.5 text-muted-foreground" aria-hidden="true" />
-              )}
-              <span>{copied ? "Copied" : "Copy note"}</span>
-            </Button>
-
-            {message.length > 0 && (
-              <Button variant="ghost" size="md" onClick={handleClear} className="px-3">
-                Clear
-              </Button>
-            )}
+            <ExternalLink href={SITE_X_URL} variant="muted" size="md">
+              Message {SITE_X_HANDLE} on X
+            </ExternalLink>
           </div>
 
-          <p
-            id="home-feedback-status"
-            role="status"
-            aria-live="polite"
-            className={cn("mt-3", validationError ? "text-foreground" : "text-muted-foreground")}
-          >
-            {statusMessage || DEFAULT_STATUS_TEXT}
-          </p>
-        </Surface>
-
-        <Surface
-          variant="default"
-          padding="bar"
-          radius="xl"
-          className="flex flex-wrap items-center gap-x-5 gap-y-2"
-        >
-          <ExternalLink href={SITE_GITHUB_ISSUES_URL} size="md">
-            GitHub Issues
-          </ExternalLink>
-
-          <ExternalLink href={SITE_X_URL} variant="muted" size="md">
-            Message {SITE_X_HANDLE} on X
-          </ExternalLink>
+          {statusMessage && (
+            <p
+              id="home-feedback-status"
+              role="status"
+              aria-live="polite"
+              className={cn("mt-3", validationError ? "text-foreground" : "text-muted-foreground")}
+            >
+              {statusMessage}
+            </p>
+          )}
         </Surface>
       </Surface>
     </PageSection>

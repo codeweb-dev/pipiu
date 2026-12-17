@@ -3,10 +3,8 @@
 import { useState, type MouseEvent } from "react"
 import { usePipiu } from "@pipiu/react"
 import {
-  Chip,
   Code2,
   Download,
-  InfoTooltip,
   PageSection,
   SectionHeader,
   SegmentedControl,
@@ -17,10 +15,9 @@ import {
   TooltipTrigger,
   cn,
 } from "@pipiu/ui"
-import type { SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { spatialFromEvent } from "../lib/spatial"
-import { SoundLink } from "./sound-link"
+import { FrameworkDock } from "./framework-dock"
 
 const spatialPoints = [
   { id: "left", name: "Left channel", label: "L 85%", x: -0.85 },
@@ -48,71 +45,6 @@ const mixerPresets = [
 
 const wavPreviewHeights = [8, 16, 22, 18, 12, 9, 5] as const
 
-const supportedFrameworks: readonly {
-  id: string
-  name: string
-  pkg: string
-  snippet: string
-  cue: SoundId
-  pitch: number
-  href: string
-}[] = [
-  {
-    id: "react",
-    name: "React",
-    pkg: "@pipiu/react",
-    snippet: 'usePipiu().play("click")',
-    cue: "click",
-    pitch: 1,
-    href: "/docs/#react",
-  },
-  {
-    id: "nextjs",
-    name: "Next.js",
-    pkg: "@pipiu/next",
-    snippet: "<PipiuAppProvider>{children}</PipiuAppProvider>",
-    cue: "tap",
-    pitch: 1.04,
-    href: "/docs/#nextjs",
-  },
-  {
-    id: "vue",
-    name: "Vue",
-    pkg: "@pipiu/vue",
-    snippet: 'usePipiu().play("pop")',
-    cue: "pop",
-    pitch: 1,
-    href: "/docs/#vue",
-  },
-  {
-    id: "nuxt",
-    name: "Nuxt",
-    pkg: "@pipiu/nuxt",
-    snippet: 'usePipiu().play("bubble")',
-    cue: "bubble",
-    pitch: 1.02,
-    href: "/docs/#nuxt",
-  },
-  {
-    id: "javascript",
-    name: "JS / TS",
-    pkg: "@pipiu/core",
-    snippet: 'await pipiu.play("sparkle")',
-    cue: "sparkle",
-    pitch: 1,
-    href: "/docs/#javascript",
-  },
-  {
-    id: "html",
-    name: "HTML / CDN",
-    pkg: "@pipiu/core/browser",
-    snippet: '<button data-pipiu-sound="click">',
-    cue: "select",
-    pitch: 1.06,
-    href: "/docs/#no-build-step",
-  },
-]
-
 export function HomeFeatures() {
   const { playCue, stop } = usePipiu()
   const { onIconHover } = useUiSound()
@@ -126,9 +58,6 @@ export function HomeFeatures() {
   const [presetIndex, setPresetIndex] = useState<0 | 1 | 2>(1)
   const [outputMode, setOutputMode] = useState<"code" | "wav">("code")
   const [outputPulse, setOutputPulse] = useState(0)
-
-  const [frameworkIndex, setFrameworkIndex] = useState(0)
-  const [frameworkPulse, setFrameworkPulse] = useState(0)
 
   function toggleWaveform(event: MouseEvent<HTMLButtonElement>) {
     const next = waveform === "sine" ? "triangle" : "sine"
@@ -171,34 +100,21 @@ export function HomeFeatures() {
     }).catch(() => {})
   }
 
-  function selectFramework(index: number, event: MouseEvent<HTMLButtonElement>) {
-    const item = supportedFrameworks[index]
-    if (!item) return
-    setFrameworkIndex(index)
-    setFrameworkPulse((count) => count + 1)
-    stop()
-    void playCue(item.cue, {
-      pitch: item.pitch,
-      spatial: spatialFromEvent(event, { distance: 0.28, intensity: 0.85 }),
-    }).catch(() => {})
-  }
-
   const activePoint = spatialPoints[panIndex]
   const activePreset = mixerPresets[presetIndex]
-  const activeFramework = supportedFrameworks[frameworkIndex] ?? supportedFrameworks[0]!
 
   return (
     <PageSection aria-labelledby="home-features-heading">
       <SectionHeader
         headingId="home-features-heading"
         title="Designed for living interfaces."
-        description="Everything runs natively in the browser with no external audio files to manage."
+        description="Runs natively in the browser with zero external audio files."
       />
 
       <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        <Surface asChild variant="muted" padding="lg" className="flex flex-col justify-between">
+        <Surface asChild variant="muted" padding="lg" className="flex flex-col">
           <article>
-            <div className="flex h-[136px] flex-col items-center justify-center">
+            <div className="flex h-[136px] shrink-0 flex-col items-center justify-center">
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
@@ -272,24 +188,17 @@ export function HomeFeatures() {
             </div>
 
             <div className="mt-4">
-              <div className="inline-flex items-center gap-1.5">
-                <h3 className="font-semibold text-foreground">Procedural synthesis</h3>
-                <InfoTooltip
-                  label="About procedural synthesis"
-                  content="Sounds are generated mathematically in your browser with the Web Audio API instead of loading external audio files."
-                />
-              </div>
+              <h3 className="font-semibold text-foreground">Procedural synthesis</h3>
               <p className="mt-1.5 text-muted-foreground">
-                All 24 cues are generated in real time with Web Audio. Zero files to bundle or
-                fetch.
+                All 24 cues synthesize in real time with Web Audio.
               </p>
             </div>
           </article>
         </Surface>
 
-        <Surface asChild variant="muted" padding="lg" className="flex flex-col justify-between">
+        <Surface asChild variant="muted" padding="lg" className="flex flex-col">
           <article>
-            <div className="flex h-[136px] flex-col items-center justify-center">
+            <div className="flex h-[136px] shrink-0 flex-col items-center justify-center">
               <div
                 className="relative flex w-full max-w-[208px] items-center justify-between"
                 role="group"
@@ -346,35 +255,23 @@ export function HomeFeatures() {
                 })}
               </div>
 
-              <div className="mt-2 inline-flex items-center gap-1.5">
-                <span className="font-code text-code text-muted-foreground tabular-nums">
-                  {activePoint.label}
-                </span>
-                <InfoTooltip
-                  label="About spatial positioning percentage"
-                  content="Shows how far left, right, or center the sound is panned relative to the listener."
-                />
-              </div>
+              <span className="mt-2 font-code text-code text-muted-foreground tabular-nums">
+                {activePoint.label}
+              </span>
             </div>
 
             <div className="mt-4">
-              <div className="inline-flex items-center gap-1.5">
-                <h3 className="font-semibold text-foreground">Native spatial audio</h3>
-                <InfoTooltip
-                  label="About native spatial audio"
-                  content="Positions each sound around the listener using Web Audio HRTF 3D panning, enabled by default."
-                />
-              </div>
+              <h3 className="font-semibold text-foreground">Native spatial audio</h3>
               <p className="mt-1.5 text-muted-foreground">
-                HRTF panning and subtle depth place each cue right where interactions happen.
+                HRTF panning places each cue where interactions happen.
               </p>
             </div>
           </article>
         </Surface>
 
-        <Surface asChild variant="muted" padding="lg" className="flex flex-col justify-between">
+        <Surface asChild variant="muted" padding="lg" className="flex flex-col">
           <article>
-            <div className="flex h-[136px] flex-col items-center justify-center">
+            <div className="flex h-[136px] shrink-0 flex-col items-center justify-center">
               <div
                 className="flex items-center justify-center gap-6"
                 role="group"
@@ -432,15 +329,15 @@ export function HomeFeatures() {
             <div className="mt-4">
               <h3 className="font-semibold text-foreground">Real-time customization</h3>
               <p className="mt-1.5 text-muted-foreground">
-                Shape pitch, duration, envelope, and 2D placement interactively in the Playground.
+                Tune pitch, duration, envelope, and 2D placement in the Playground.
               </p>
             </div>
           </article>
         </Surface>
 
-        <Surface asChild variant="muted" padding="lg" className="flex flex-col justify-between">
+        <Surface asChild variant="muted" padding="lg" className="flex flex-col">
           <article>
-            <div className="flex h-[136px] flex-col items-center justify-center">
+            <div className="flex h-[136px] shrink-0 flex-col items-center justify-center">
               <SegmentedControl variant="surface" size="md" aria-label="Output format">
                 <SegmentedControlItem
                   variant="solid"
@@ -489,85 +386,17 @@ export function HomeFeatures() {
             </div>
 
             <div className="mt-4">
-              <div className="inline-flex items-center gap-1.5">
-                <h3 className="font-semibold text-foreground">Code &amp; WAV output</h3>
-                <InfoTooltip
-                  label="About WAV output"
-                  content="Download the sound as an uncompressed 16-bit, 44.1 kHz WAV audio file rendered locally in your browser."
-                />
-              </div>
+              <h3 className="font-semibold text-foreground">Code &amp; WAV output</h3>
               <p className="mt-1.5 text-muted-foreground">
-                Trigger cues in any web framework or plain HTML, or export 16-bit, 44.1 kHz WAV
-                files locally.
+                Drop into any framework or export 16-bit WAV files locally.
               </p>
             </div>
           </article>
         </Surface>
 
-        <Surface
-          asChild
-          variant="muted"
-          padding="lg"
-          className="flex flex-col justify-between sm:col-span-2"
-        >
+        <Surface asChild variant="muted" padding="lg" className="sm:col-span-2">
           <article>
-            <div className="flex flex-col gap-3.5">
-              <div
-                className="flex flex-wrap items-center justify-center gap-1.5"
-                role="group"
-                aria-label="Supported frameworks"
-              >
-                {supportedFrameworks.map((item, index) => (
-                  <Chip
-                    key={item.id}
-                    variant="default"
-                    size="md"
-                    active={frameworkIndex === index}
-                    onClick={(event) => selectFramework(index, event)}
-                  >
-                    {item.name}
-                  </Chip>
-                ))}
-              </div>
-
-              <Surface
-                key={`${activeFramework.id}-${frameworkPulse}`}
-                variant="default"
-                padding="xs"
-                radius="xl"
-                className={cn(
-                  "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4",
-                  frameworkPulse > 0 && "feature-output-pop",
-                )}
-              >
-                <span className="font-code text-code text-muted-foreground">
-                  {activeFramework.pkg}
-                </span>
-                <code className="overflow-x-auto border-0 bg-transparent p-0 font-code text-code text-foreground">
-                  {activeFramework.snippet}
-                </code>
-              </Surface>
-            </div>
-
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h3 className="font-semibold text-foreground">Works with every framework</h3>
-                <p className="mt-1.5 text-muted-foreground">
-                  Zero-dependency core with SSR-safe adapters for React, Next.js, Vue, Nuxt,
-                  TypeScript, and plain HTML.
-                </p>
-              </div>
-              <SoundLink
-                cue="tap"
-                href={activeFramework.href}
-                stopOnNavigate
-                variant="default"
-                arrow="right"
-                className="shrink-0"
-              >
-                {activeFramework.name} docs
-              </SoundLink>
-            </div>
+            <FrameworkDock />
           </article>
         </Surface>
       </div>

@@ -63,10 +63,6 @@ export function buildFeedbackTitle(topic: FeedbackTopic, message: string): strin
   return `${topic.issuePrefix} ${truncated}…`
 }
 
-export function formatFeedbackNote(topic: FeedbackTopic, message: string): string {
-  return `Topic: ${topic.label}\n\n${message.trim()}`
-}
-
 export function buildFeedbackIssueUrl(topic: FeedbackTopic, message: string): string {
   const url = new URL(`${SITE_GITHUB_ISSUES_URL}/new`)
   const trimmed = message.trim()
