@@ -12,12 +12,14 @@ import {
   IconButton,
   InfoTooltip,
   LinkArrow,
+  Play,
   Popover,
   PopoverContent,
   PopoverTrigger,
   SegmentedControl,
   SegmentedControlItem,
   SlidersHorizontal,
+  Square,
   Surface,
   TextLink,
   Tooltip,
@@ -63,11 +65,34 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const [codeOpen, setCodeOpen] = useState(false)
   const [introCuePulse, setIntroCuePulse] = useState(0)
   const [introSpatialStep, setIntroSpatialStep] = useState(0)
+  const [isPlayingAll, setIsPlayingAll] = useState(false)
   const [pitchWaveform, setPitchWaveform] = useState<{ key: string; bars: number[] }>()
   const codeTriggerRef = useRef<HTMLButtonElement>(null)
+  const padRefs = useRef<Partial<Record<SoundId, HTMLButtonElement | null>>>({})
+  const sequenceRunRef = useRef(0)
+  const sequenceTimerRef = useRef<number | undefined>(undefined)
+  const sequenceCancelWaitRef = useRef<(() => void) | undefined>(undefined)
 
   const { play, playCue, stop, preview, configuration, configure } = usePipiu()
   const { playUi, onIconHover } = useUiSound()
+  const hoverHandler = isPlayingAll ? undefined : onIconHover
+
+  useEffect(() => {
+    if (!configuration.muted && configuration.volume > 0) return
+    sequenceCancelWaitRef.current?.()
+  }, [configuration.muted, configuration.volume])
+
+  useEffect(() => {
+    return () => {
+      sequenceRunRef.current += 1
+      if (sequenceTimerRef.current !== undefined) {
+        window.clearTimeout(sequenceTimerRef.current)
+        sequenceTimerRef.current = undefined
+      }
+      sequenceCancelWaitRef.current?.()
+      sequenceCancelWaitRef.current = undefined
+    }
+  }, [])
 
   const selectedIndex = Math.max(
     0,
@@ -122,7 +147,101 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     setPadPlayCounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }))
   }
 
+  function cancelPlayAll() {
+    sequenceRunRef.current += 1
+    if (sequenceTimerRef.current !== undefined) {
+      window.clearTimeout(sequenceTimerRef.current)
+      sequenceTimerRef.current = undefined
+    }
+    sequenceCancelWaitRef.current?.()
+    sequenceCancelWaitRef.current = undefined
+    setIsPlayingAll(false)
+  }
+
+  function stopPlayAll() {
+    cancelPlayAll()
+    stop()
+  }
+
+  function waitSequenceGap(ms: number, runId: number) {
+    return new Promise<boolean>((resolve) => {
+      const finish = (shouldContinue: boolean) => {
+        if (sequenceTimerRef.current !== undefined) {
+          window.clearTimeout(sequenceTimerRef.current)
+          sequenceTimerRef.current = undefined
+        }
+        sequenceCancelWaitRef.current = undefined
+        resolve(shouldContinue)
+      }
+      sequenceCancelWaitRef.current = () => finish(false)
+      sequenceTimerRef.current = window.setTimeout(() => {
+        finish(sequenceRunRef.current === runId)
+      }, ms)
+    })
+  }
+
+  async function playAllSounds() {
+    if (sounds.length === 0) return
+    cancelPlayAll()
+    setCodeOpen(false)
+
+    if (configuration.muted || configuration.volume === 0) {
+      void play(selected.id).catch(console.error)
+      return
+    }
+
+    const runId = sequenceRunRef.current
+    setIsPlayingAll(true)
+
+    try {
+      for (let index = 0; index < sounds.length; index++) {
+        if (sequenceRunRef.current !== runId) break
+        const sound = sounds[index]!
+        const coords = spatialFromEvent(padRefs.current[sound.id])
+
+        setSelected(sound)
+        setPitch(1)
+        bumpIcons(sound.id)
+        setLastCoords(coords)
+        setLastSpatial((prev) => ({
+          id: sound.id,
+          x: coords.x ?? 0,
+          seq: (prev?.seq ?? 0) + 1,
+        }))
+
+        const result = await play(sound.id, { spatial: coords })
+        if (sequenceRunRef.current !== runId) break
+        if (result.status !== "started") break
+
+        const endReason = await result.playback.finished
+        if (sequenceRunRef.current !== runId) break
+        if (endReason !== "ended") break
+
+        if (index < sounds.length - 1) {
+          const gapMs = Math.max(260, 440 - sound.defaults.duration)
+          const shouldContinue = await waitSequenceGap(gapMs, runId)
+          if (!shouldContinue) break
+        }
+      }
+    } catch (error) {
+      console.error(error)
+    } finally {
+      if (sequenceRunRef.current === runId) {
+        setIsPlayingAll(false)
+      }
+    }
+  }
+
+  function togglePlayAll() {
+    if (isPlayingAll) {
+      stopPlayAll()
+      return
+    }
+    void playAllSounds()
+  }
+
   function audition(sound: Preset, opts?: { pitch?: PitchOption; source?: SpatialSource }) {
+    cancelPlayAll()
     setCodeOpen(false)
     const nextPitch = opts?.pitch ?? (sound.id === selected.id ? pitch : 1)
     setSelected(sound)
@@ -156,6 +275,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   }
 
   function auditionIntroSpatial() {
+    cancelPlayAll()
     const panValues = [-0.85, 0, 0.85] as const
     const panX = panValues[introSpatialStep % panValues.length]!
     setIntroSpatialStep((count) => count + 1)
@@ -166,6 +286,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   }
 
   function turnSoundOn() {
+    cancelPlayAll()
     const nextVolume = configuration.volume > 0 ? configuration.volume : WEBSITE_DEFAULT_VOLUME
     configure({ muted: false, volume: nextVolume })
     savePreviewPreferences({ muted: false, volume: nextVolume })
@@ -199,7 +320,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     variant="subtle"
                     shape="compact"
                     aria-label="Play a random sound cue"
-                    onPointerEnter={onIconHover}
+                    onPointerEnter={hoverHandler}
                     onClick={auditionRandom}
                     className="bg-[#F5F5F5] hover:bg-[#EFEFEF]"
                   >
@@ -225,7 +346,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     variant="subtle"
                     size="xs"
                     aria-label="Hear native spatial audio pan"
-                    onPointerEnter={onIconHover}
+                    onPointerEnter={hoverHandler}
                     onClick={auditionIntroSpatial}
                     className="h-6 min-h-0 min-w-6 bg-[#F5F5F5] px-2 py-0 hover:bg-[#EFEFEF]"
                   >
@@ -321,7 +442,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                   preview={selectedPreview}
                   playId={stagePlayId}
                   duration={selected.defaults.duration}
-                  onPointerEnter={onIconHover}
+                  onPointerEnter={hoverHandler}
                   onPlay={(event) => audition(selected, { source: event })}
                 />
 
@@ -355,7 +476,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
               <PlayButton
                 sound={selected}
                 preview={selectedPreview}
-                onPointerEnter={onIconHover}
+                onPointerEnter={hoverHandler}
                 onPlay={(event) => audition(selected, { source: event })}
               />
 
@@ -439,6 +560,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
               <Popover
                 open={codeOpen}
                 onOpenChange={(nextOpen) => {
+                  if (nextOpen && isPlayingAll) stopPlayAll()
                   setCodeOpen(nextOpen)
                   playUi(nextOpen ? "pop" : "close", codeTriggerRef.current)
                 }}
@@ -484,11 +606,52 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           </div>
 
           <div className="bg-[#FAFAFA] px-4 py-3.5 sm:px-5 sm:py-4">
-            <div className="mb-2.5 flex items-center justify-between gap-3 text-muted-foreground">
-              <span>Sound bank</span>
-              <span className="tabular-nums">
-                {selectedIndex + 1} / {sounds.length}
-              </span>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-muted-foreground">
+              <div className="inline-flex items-center gap-2">
+                <span>Sound bank</span>
+                <span aria-hidden="true" className="text-black/20">
+                  ·
+                </span>
+                <span className="tabular-nums">
+                  {selectedIndex + 1} / {sounds.length}
+                </span>
+              </div>
+
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant={isPlayingAll ? "default" : "outline"}
+                    size="xs"
+                    aria-pressed={isPlayingAll}
+                    aria-label={
+                      isPlayingAll ? "Stop playing all sounds" : `Play all ${sounds.length} sounds`
+                    }
+                    onPointerEnter={hoverHandler}
+                    onClick={togglePlayAll}
+                    className={cn(
+                      "whitespace-nowrap",
+                      !isPlayingAll && "text-secondary-text hover:text-foreground",
+                    )}
+                  >
+                    {isPlayingAll ? (
+                      <>
+                        <Square className="size-2.5 fill-current" aria-hidden="true" />
+                        Stop
+                      </>
+                    ) : (
+                      <>
+                        <Play className="size-3 fill-current" aria-hidden="true" />
+                        Play all
+                      </>
+                    )}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent sideOffset={6}>
+                  {isPlayingAll
+                    ? "Stop sound sequence"
+                    : `Play all ${sounds.length} sounds in sequence`}
+                </TooltipContent>
+              </Tooltip>
             </div>
 
             <TooltipProvider delayDuration={120} skipDelayDuration={300}>
@@ -504,6 +667,9 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                     <Tooltip key={sound.id}>
                       <TooltipTrigger asChild>
                         <Button
+                          ref={(node) => {
+                            padRefs.current[sound.id] = node
+                          }}
                           variant="outline"
                           size="icon-md"
                           shape="square"
@@ -514,7 +680,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                           aria-label={playLabel(sound.name, current)}
                           aria-pressed={isSelected}
                           data-state={current?.state}
-                          onPointerEnter={onIconHover}
+                          onPointerEnter={hoverHandler}
                           onClick={(event) => audition(sound, { pitch: 1, source: event })}
                         >
                           <span className="home-tile-icon inline-flex items-center justify-center">
@@ -544,7 +710,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
         <div
           className="mt-3 flex min-h-7 flex-wrap items-center justify-between gap-3 text-muted-foreground"
           role="status"
-          aria-live="polite"
+          aria-live={isPlayingAll ? "off" : "polite"}
         >
           {isMutedState ? (
             <>
@@ -562,14 +728,14 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
                   key={lastSpatial.seq}
                   className="selection-reveal inline-flex items-center gap-2"
                 >
-                  {selectedPreview?.state === "playing" && (
+                  {(selectedPreview?.state === "playing" || isPlayingAll) && (
                     <span
                       aria-hidden="true"
                       className="playground-live-dot size-1.5 rounded-full bg-foreground"
                     />
                   )}
                   <span>
-                    Played{" "}
+                    {isPlayingAll ? "Playing" : "Played"}{" "}
                     <span className="font-code text-code text-foreground">{lastSpatial.id}</span> ·{" "}
                     {formatHorizontal(lastSpatial.x)}
                   </span>
@@ -590,7 +756,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
             </>
           ) : (
             <>
-              <span>Click any pad or the waveform to audition.</span>
+              <span>Click any pad, waveform, or Play all to audition.</span>
               <InfoTooltip
                 label="About playback status"
                 content="Shows playback status and left, right, or center spatial positioning when a sound plays."
