@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[3]
 BRAND_DIR = ROOT / "brand"
 GEIST_FONT = ROOT / "docs" / "components" / "fonts" / "Geist.woff2"
-MONO_FONT = ROOT / "docs" / "components" / "fonts" / "IBMPlexMono.woff2"
+MONO_FONT = ROOT / "docs" / "components" / "fonts" / "GeistMono.woff2"
 WAVEFORMS_JSON = ROOT / "apps" / "web" / "lib" / "waveforms.json"
 
 INK = (15, 15, 15, 255)          # #0F0F0F

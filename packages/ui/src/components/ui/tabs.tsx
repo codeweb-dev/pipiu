@@ -19,7 +19,7 @@ const tabsListVariants = cva("inline-flex max-w-full items-center text-muted-for
   variants: {
     variant: {
       default: "min-h-10 w-fit justify-center rounded-lg bg-muted p-[3px]",
-      pill: "min-h-9 w-fit flex-wrap justify-start rounded-full bg-[#F3F3F3] p-0.5",
+      pill: "min-h-9 w-fit flex-nowrap justify-start rounded-full bg-[#F3F3F3] p-0.5",
       rail: "min-h-9 w-max max-w-none flex-nowrap justify-start rounded-none bg-transparent p-0",
       minimal: "h-auto w-fit flex-wrap gap-3.5 bg-transparent p-0",
     },

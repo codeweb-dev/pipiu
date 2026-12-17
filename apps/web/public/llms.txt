@@ -38,6 +38,7 @@
   - Getting Started: `/docs/introduction.md`, `/docs/installation.md`, `/docs/quick-start.md`, `/docs/ai-integration.md`
   - Frameworks: `/docs/react.md`, `/docs/nextjs.md`, `/docs/vue.md`, `/docs/nuxt.md`, `/docs/javascript.md`, `/docs/typescript.md`, `/docs/no-build-step.md`
   - Audio: `/docs/sound-library.md`, `/docs/playback.md`, `/docs/spatial-audio.md`, `/docs/customization.md`, `/docs/global-preferences.md`, `/docs/wav-export.md`
+  - Guides: `/docs/examples.md`
   - Reference: `/docs/api-reference.md`, `/docs/typescript-types.md`, `/docs/browser-compatibility.md`, `/docs/troubleshooting.md`
   - Project: `/docs/license.md`, `/docs/contributing.md`, `/docs/changelog.md`, `/docs/github.md`
 - Markdown Docs in Repository:
@@ -54,5 +55,5 @@
 
 - Sound library source code (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) and technical documentation: MIT License (`LICENSE`).
 - Exported audio: Permitted for personal and commercial projects; standalone sound-pack redistribution/resale and audio attribution terms remain pending owner confirmation.
-- Brand & website visual assets (Pipiu name, logo, wordmark, sound mark icon, social cards, and the 24 custom animated website sound icons) and SIL OFL 1.1 fonts (`Geist`, `IBM Plex Mono`) have separate terms in `docs/LICENSING.md` (website visual asset exclusion terms pending owner confirmation).
+- Brand & website visual assets (Pipiu name, logo, wordmark, sound mark icon, social cards, and the 24 custom animated website sound icons) and SIL OFL 1.1 fonts (`Geist`, `Geist Mono`) have separate terms in `docs/LICENSING.md` (website visual asset exclusion terms pending owner confirmation).
 - Browser constraints: Web Audio unlocks only inside user gestures (autoplay policies); offline WAV rendering and pause/resume require `OfflineAudioContext`.

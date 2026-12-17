@@ -27,6 +27,17 @@ export { Checkbox } from "./components/ui/checkbox"
 export { Chip, chipVariants, type ChipProps } from "./components/ui/chip"
 export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./components/ui/collapsible"
 export {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandFooter,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandShortcut,
+} from "./components/ui/command"
+export {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -121,8 +132,11 @@ export {
   ChevronDown,
   ChevronRight,
   Copy,
+  CornerDownLeft,
+  FileText,
   FolderOpen,
   Folder,
+  Hash,
   ArrowLeft,
   Menu,
   MoveHorizontal,

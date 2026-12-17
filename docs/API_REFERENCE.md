@@ -133,6 +133,6 @@ Re-exports all `@pipiu/react` hooks/components plus SSR-safe providers:
 
 ## 5. Nuxt 3 / 4 (`@pipiu/nuxt`)
 
-- **`createPipiuNuxtPlugin(options?)`** & **`@pipiu/nuxt/plugin`**: SSR-safe Nuxt plugin that skips Web Audio and `localStorage` on server renders, hydrates preferences on client mount, and stops active sounds on route navigation.
-- **`pipiuNuxtModule`**: Nuxt module entry.
+- **`createPipiuNuxtPlugin(options?)`** & **`@pipiu/nuxt/plugin`**: SSR-safe Nuxt plugin that skips Web Audio and `localStorage` on server renders, hydrates preferences on client mount, and stops active sounds on route navigation. Register via `plugins/pipiu.ts` or `plugins: ["@pipiu/nuxt/plugin"]` in `nuxt.config.ts`.
+- **`pipiuNuxtModule`**: Metadata and `createPlugin()` helper object (direct `modules: ["@pipiu/nuxt"]` registration is not supported in `v0.1.0`).
 - Re-exports **`useSound`**, **`usePipiuControls`**, **`usePipiu`**, **`SoundButton`**, **`vSound`**, `isServer()`, and `isClient()`.

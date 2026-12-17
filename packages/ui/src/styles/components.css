@@ -213,6 +213,55 @@ input[type="range"].pipiu-slider::-moz-range-thumb {
       transform: translateY(0);
     }
   }
+
+  .pipiu-dialog-overlay[data-state="open"] {
+    animation: pipiu-overlay-in 150ms var(--motion-ease-out);
+  }
+  .pipiu-dialog-overlay[data-state="closed"] {
+    animation: pipiu-overlay-out 110ms var(--motion-ease-out);
+  }
+  .pipiu-dialog-content[data-state="open"] {
+    animation: pipiu-dialog-in 160ms var(--motion-ease-out);
+  }
+  .pipiu-dialog-content[data-state="closed"] {
+    animation: pipiu-dialog-out 110ms var(--motion-ease-out);
+  }
+  @keyframes pipiu-overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pipiu-overlay-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pipiu-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes pipiu-dialog-out {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
 }
 
 @media (pointer: coarse) {

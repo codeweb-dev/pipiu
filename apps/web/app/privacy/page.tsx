@@ -26,7 +26,7 @@ export const metadata = createPageMetadata({
 const summary = [
   "Pipiu is a static website with no user accounts, sign-in flows, or data-collection forms.",
   "The application sets no cookies and loads no analytics, advertising, or behavioral tracking scripts.",
-  "Only two localStorage keys (pipiu-preview and pipiu-playground) store your listening and Playground settings on your own device.",
+  "Only three localStorage keys (pipiu-preview, pipiu-playground, and pipiu-package-manager) store your listening, Playground, and documentation preferences on your own device.",
   "All 24 UI sounds, waveforms, and WAV exports are synthesized locally in your browser without uploading audio.",
 ] as const
 
@@ -100,13 +100,27 @@ const sections: readonly LegalSection[] = [
                 Schema <code>version</code> and validated sound parameter overrides
               </TableCell>
             </TableRow>
+            <TableRow className="border-black/[0.06] hover:bg-transparent">
+              <th
+                scope="row"
+                className="py-3 pr-3 pl-0 text-left align-top font-code text-code text-foreground"
+              >
+                pipiu-package-manager
+              </th>
+              <TableCell className="py-3 align-top">
+                Remembers your selected documentation package manager tab
+              </TableCell>
+              <TableCell className="py-3 pr-0 align-top">
+                <code>npm</code>, <code>pnpm</code>, <code>yarn</code>, or <code>bun</code>
+              </TableCell>
+            </TableRow>
           </TableBody>
         </Table>
         <p>
           If <code>localStorage</code> is blocked or unavailable, Pipiu falls back to temporary
           in-memory preferences for the current visit. You can clear saved sound edits per preset
           with the Playground <strong className="font-semibold text-foreground">Reset</strong>{" "}
-          button or clear both keys at any time through your browser&apos;s site-data settings.
+          button or clear all three keys at any time through your browser&apos;s site-data settings.
         </p>
       </>
     ),
@@ -126,7 +140,7 @@ const sections: readonly LegalSection[] = [
         </li>
         <li>
           <strong className="font-semibold text-foreground">Self-hosted fonts:</strong> The Geist
-          and IBM Plex Mono fonts are served directly from Pipiu&apos;s own static assets (
+          and Geist Mono fonts are served directly from Pipiu&apos;s own static assets (
           <code>/fonts/</code>), so loading pages does not contact external font providers.
         </li>
         <li>

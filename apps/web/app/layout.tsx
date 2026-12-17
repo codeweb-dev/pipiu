@@ -118,7 +118,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <link
           rel="preload"
-          href="/fonts/IBMPlexMono.woff2"
+          href="/fonts/GeistMono.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

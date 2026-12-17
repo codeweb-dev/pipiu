@@ -38,48 +38,45 @@ All five public sound packages below are published on npm at version `0.1.0` und
 | [`@pipiu/react`](https://www.npmjs.com/package/@pipiu/react) | [![npm](https://img.shields.io/npm/v/@pipiu/react?label=&color=111111)](https://www.npmjs.com/package/@pipiu/react) | [![downloads](https://img.shields.io/npm/dm/@pipiu/react?label=&color=111111)](https://www.npmjs.com/package/@pipiu/react) | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`              |
 | [`@pipiu/next`](https://www.npmjs.com/package/@pipiu/next)   | [![npm](https://img.shields.io/npm/v/@pipiu/next?label=&color=111111)](https://www.npmjs.com/package/@pipiu/next)   | [![downloads](https://img.shields.io/npm/dm/@pipiu/next?label=&color=111111)](https://www.npmjs.com/package/@pipiu/next)   | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                          |
 | [`@pipiu/vue`](https://www.npmjs.com/package/@pipiu/vue)     | [![npm](https://img.shields.io/npm/v/@pipiu/vue?label=&color=111111)](https://www.npmjs.com/package/@pipiu/vue)     | [![downloads](https://img.shields.io/npm/dm/@pipiu/vue?label=&color=111111)](https://www.npmjs.com/package/@pipiu/vue)     | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive                 |
-| [`@pipiu/nuxt`](https://www.npmjs.com/package/@pipiu/nuxt)   | [![npm](https://img.shields.io/npm/v/@pipiu/nuxt?label=&color=111111)](https://www.npmjs.com/package/@pipiu/nuxt)   | [![downloads](https://img.shields.io/npm/dm/@pipiu/nuxt?label=&color=111111)](https://www.npmjs.com/package/@pipiu/nuxt)   | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`                 |
+| [`@pipiu/nuxt`](https://www.npmjs.com/package/@pipiu/nuxt)   | [![npm](https://img.shields.io/npm/v/@pipiu/nuxt?label=&color=111111)](https://www.npmjs.com/package/@pipiu/nuxt)   | [![downloads](https://img.shields.io/npm/dm/@pipiu/nuxt?label=&color=111111)](https://www.npmjs.com/package/@pipiu/nuxt)   | `packages/nuxt`  | SSR-safe Nuxt 3/4 plugin (`createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`), composables, `SoundButton`, `v-sound`     |
 
 ---
 
 ## Installation
 
-Install `@pipiu/core` alone for JavaScript/TypeScript or pair it with your framework adapter:
+Install `@pipiu/core` alone for JavaScript/TypeScript or pair it with your framework adapter (switch `npm install` to `pnpm add`, `yarn add`, or `bun add` for your package manager):
 
 ### JavaScript / TypeScript
 
 ```sh
 npm install @pipiu/core
-# or: pnpm add @pipiu/core | yarn add @pipiu/core | bun add @pipiu/core
 ```
 
 ### React
 
 ```sh
 npm install @pipiu/core @pipiu/react
-# or: pnpm add @pipiu/core @pipiu/react | yarn add @pipiu/core @pipiu/react | bun add @pipiu/core @pipiu/react
 ```
 
 ### Next.js
 
 ```sh
 npm install @pipiu/core @pipiu/next
-# or: pnpm add @pipiu/core @pipiu/next | yarn add @pipiu/core @pipiu/next | bun add @pipiu/core @pipiu/next
 ```
 
 ### Vue 3
 
 ```sh
 npm install @pipiu/core @pipiu/vue
-# or: pnpm add @pipiu/core @pipiu/vue | yarn add @pipiu/core @pipiu/vue | bun add @pipiu/core @pipiu/vue
 ```
 
 ### Nuxt 3 / 4
 
 ```sh
 npm install @pipiu/core @pipiu/nuxt
-# or: pnpm add @pipiu/core @pipiu/nuxt | yarn add @pipiu/core @pipiu/nuxt | bun add @pipiu/core @pipiu/nuxt
 ```
+
+> In `v0.1.0`, register `@pipiu/nuxt` via a Nuxt plugin (`plugins/pipiu.ts` using `createPipiuNuxtPlugin` or `plugins: ["@pipiu/nuxt/plugin"]` in `nuxt.config.ts`) rather than `modules`.
 
 ### No-build HTML & CDN browser bundles
 
@@ -252,5 +249,5 @@ Pipiu is free and open source under the MIT License. If Pipiu improves your prod
 
 - **Sound library & documentation:** [MIT License](LICENSE) (`Copyright (c) 2026 Pipiu contributors`, pending final holder confirmation).
 - **Exported sounds:** Permitted for personal and commercial projects; see [docs/LICENSING.md](docs/LICENSING.md) for separate audio, brand, and font terms (standalone audio resale and attribution remain pending owner confirmation).
-- **Fonts:** Geist and IBM Plex Mono are self-hosted under the SIL Open Font License 1.1.
+- **Fonts:** Geist and Geist Mono are self-hosted under the SIL Open Font License 1.1.
 - **Brand & website visual assets:** The Pipiu name, primary logo, wordmark, sound mark icon, social cards, and the 24 custom animated website sound icons are website-specific assets excluded from public icon distribution (formal exclusion terms pending owner confirmation).

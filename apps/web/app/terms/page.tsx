@@ -59,9 +59,9 @@ const sections: readonly LegalSection[] = [
         <p>
           Third-party dependencies retain their own licenses. The website self-hosts the{" "}
           <strong className="font-semibold text-foreground">Geist</strong> and{" "}
-          <strong className="font-semibold text-foreground">IBM Plex Mono</strong> typefaces
-          unmodified under the SIL Open Font License 1.1 (with &ldquo;Plex&rdquo; as a reserved font
-          name); their respective license notices are preserved alongside the font files.
+          <strong className="font-semibold text-foreground">Geist Mono</strong> typefaces unmodified
+          under the SIL Open Font License 1.1; their respective license notices are preserved
+          alongside the font files.
         </p>
       </>
     ),

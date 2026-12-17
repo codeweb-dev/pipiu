@@ -16,6 +16,7 @@ export type DocPageId =
   | "customization"
   | "global-preferences"
   | "wav-export"
+  | "examples"
   | "api-reference"
   | "typescript-types"
   | "browser-compatibility"
@@ -73,6 +74,11 @@ export const docGroups: readonly DocGroup[] = [
     ],
   },
   {
+    id: "guides",
+    label: "Guides",
+    items: [{ id: "examples", label: "Real-World Examples" }],
+  },
+  {
     id: "reference",
     label: "Reference",
     items: [
@@ -114,21 +120,48 @@ const legacyHashAliases: Record<string, DocPageId> = {
   results: "api-reference",
   access: "introduction",
   agents: "ai-integration",
+  "real-world-examples": "examples",
+  patterns: "examples",
+  recipes: "examples",
+  "use-cases": "examples",
 }
 
 const validIds = new Set<string>(flatDocItems.map((item) => item.id))
 
+export function slugifyDocHeading(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+}
+
 export function resolveDocPageId(rawHash: string): DocPageId {
-  const normalized = rawHash.replace(/^#/, "").trim().toLowerCase()
+  const withoutHash = rawHash.replace(/^#/, "").trim()
+  const [pagePart = ""] = withoutHash.split("/")
+  const normalized = pagePart.trim().toLowerCase()
   if (validIds.has(normalized)) return normalized as DocPageId
   if (normalized in legacyHashAliases) return legacyHashAliases[normalized]!
   return "introduction"
+}
+
+export function parseDocHash(rawHash: string): { pageId: DocPageId; sectionId?: string } {
+  const withoutHash = rawHash.replace(/^#/, "").trim()
+  const [pagePart = "", sectionPart] = withoutHash.split("/")
+  const pageId = resolveDocPageId(pagePart)
+  const cleanSection = sectionPart?.trim().toLowerCase()
+  return cleanSection ? { pageId, sectionId: cleanSection } : { pageId }
+}
+
+export function formatDocHash(pageId: DocPageId, sectionId?: string): string {
+  return sectionId ? `#${pageId}/${sectionId}` : `#${pageId}`
 }
 
 export const DOCS_NAVIGATE_EVENT = "pipiu:docs-navigate"
 
 export type DocsNavigateDetail = {
   pageId: DocPageId
+  sectionId?: string
   clearHash?: boolean
 }
 

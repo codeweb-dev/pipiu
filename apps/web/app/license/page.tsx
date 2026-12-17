@@ -94,7 +94,7 @@ const sections: readonly LegalSection[] = [
               </th>
               <TableCell className="py-3 align-top">SIL OFL 1.1</TableCell>
               <TableCell className="py-3 pr-0 align-top">
-                Geist &amp; IBM Plex Mono (&ldquo;Plex&rdquo; is a reserved font name)
+                Geist &amp; Geist Mono (unmodified SIL Open Font License 1.1)
               </TableCell>
             </TableRow>
             <TableRow className="border-black/[0.06] hover:bg-transparent">
@@ -192,9 +192,9 @@ SOFTWARE.`}
           confirmation).
         </li>
         <li>
-          <strong className="font-semibold text-foreground">Fonts:</strong> Geist and IBM Plex Mono
-          are self-hosted unmodified under the SIL Open Font License 1.1 with their respective{" "}
-          <code>Geist-OFL.txt</code> and <code>IBMPlexMono-OFL.txt</code> license files preserved.
+          <strong className="font-semibold text-foreground">Fonts:</strong> Geist and Geist Mono are
+          self-hosted unmodified under the SIL Open Font License 1.1 with their respective{" "}
+          <code>Geist-OFL.txt</code> and <code>GeistMono-OFL.txt</code> license files preserved.
         </li>
       </ul>
     ),

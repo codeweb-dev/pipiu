@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEven
 import { usePipiu } from "@pipiu/react"
 import {
   Button,
+  Checkbox,
   Chip,
   InfoTooltip,
   Pause,
@@ -26,7 +27,8 @@ import { useUiSound } from "../../hooks/use-ui-sound"
 import { playCode } from "../../lib/sounds"
 import { formatHorizontal, formatPercent, spatialFromEvent } from "../../lib/spatial"
 import { SiteCopy } from "../site-copy"
-import { SoundIcon } from "../sound"
+import { SoundIcon, Waveform } from "../sound"
+import { HighlightedCodeBlock } from "./code-card"
 
 function DemoShell({
   title,
@@ -578,20 +580,45 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          <span className="font-semibold text-foreground">{selected.name}</span>{" "}
-          <span className="text-muted-foreground">
-            · {selected.category} · {selected.defaults.duration} ms · {selected.spatial.label}
-          </span>
+      <Surface
+        variant="default"
+        padding="xs"
+        radius="xl"
+        className="mt-4 flex flex-wrap items-center gap-3 px-3.5 py-2.5"
+      >
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <span className="font-semibold text-foreground">{selected.name}</span>
+            <code className="font-code text-code text-muted-foreground">{selected.id}</code>
+            <span className="text-muted-foreground">
+              · {selected.category} · {selected.defaults.duration} ms · {selected.spatial.label}
+            </span>
+          </div>
+          <p className="mt-0.5 text-muted-foreground">{selected.description}</p>
         </div>
+        <div className="flex w-full items-center gap-3 sm:w-44">
+          <Waveform
+            id={selected.id}
+            preview={preview?.id === selected.id ? preview : undefined}
+            duration={selected.defaults.duration}
+          />
+        </div>
+      </Surface>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-muted-foreground">Tree-shakeable import</span>
         <div className="docs-copy">
           <SiteCopy key={importLine} text={importLine} label="Copy import" />
         </div>
       </div>
-      <pre className="mt-2 overflow-x-auto rounded-xl border border-black/[0.06] bg-background px-3.5 py-2.5 font-code text-code text-foreground">
-        <code className="border-0 bg-transparent p-0">{importLine}</code>
-      </pre>
+      <div className="mt-1.5">
+        <HighlightedCodeBlock
+          code={importLine}
+          language="ts"
+          label={`Import example for ${selected.id}`}
+          className="bg-background"
+        />
+      </div>
     </DemoShell>
   )
 }
@@ -653,14 +680,19 @@ export function SpatialAudioDemo() {
   const snippet = `await pipiu.play("pop", {\n  spatial: { x: ${coords.x}, y: ${coords.y}, distance: ${coords.distance}, intensity: ${coords.intensity} },\n})`
 
   return (
-    <DemoShell title="2D spatial audition pad" meta={formatHorizontal(coords.x)}>
-      <div className="mb-2 flex items-center justify-end gap-1.5 text-muted-foreground">
-        <span>Drag or use arrow keys</span>
-        <InfoTooltip
-          label="About spatial pad"
-          content="Shows where the sound is positioned relative to the listener. Click or use arrow keys to test directions."
-          align="end"
-        />
+    <DemoShell title="2D spatial audition pad" meta={`sound: pop · ${formatHorizontal(coords.x)}`}>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-muted-foreground">
+        <span className="font-code text-code tabular-nums">
+          {`{ x: ${coords.x}, y: ${coords.y}, distance: ${coords.distance}, intensity: ${coords.intensity} }`}
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span>Click or use arrow keys</span>
+          <InfoTooltip
+            label="About spatial pad"
+            content="Positions the pop sound in 2D space relative to the listener. Click anywhere or press arrow keys to hear direction and elevation."
+            align="end"
+          />
+        </span>
       </div>
       <div
         ref={stageRef}
@@ -669,10 +701,34 @@ export function SpatialAudioDemo() {
         aria-label="Interactive spatial audio pad. Click or use arrow keys to position sound."
         onPointerDown={handlePointerDown}
         onKeyDown={handleKeyDown}
-        className="relative h-40 w-full cursor-crosshair overflow-hidden rounded-xl border border-black/[0.08] bg-background select-none"
+        className="relative h-44 w-full cursor-crosshair overflow-hidden rounded-xl border border-black/[0.08] bg-background select-none"
       >
         <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/[0.05]" />
         <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-black/[0.05]" />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 font-code text-[11px] text-[#666666]"
+        >
+          Up (+y)
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 font-code text-[11px] text-[#666666]"
+        >
+          Down (-y)
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-code text-[11px] text-[#666666]"
+        >
+          Left (-x)
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-code text-[11px] text-[#666666]"
+        >
+          Right (+x)
+        </span>
         <span
           style={{
             left: `${((coords.x + 1) / 2) * 100}%`,
@@ -714,7 +770,7 @@ export function SpatialAudioDemo() {
 }
 
 export function CustomizationDemo() {
-  const { play } = usePipiu()
+  const { play, preview } = usePipiu()
   const [pitch, setPitch] = useState(1.1)
   const [duration, setDuration] = useState(180)
   const [delay, setDelay] = useState(0)
@@ -731,7 +787,25 @@ export function CustomizationDemo() {
   const snippet = `await pipiu.play("bubble", ${JSON.stringify(options, null, 2)})`
 
   return (
-    <DemoShell title="Live Bubble customizer" meta={`${duration} ms · ${pitch}×`}>
+    <DemoShell title="Live Bubble customizer" meta={`sound: bubble · ${duration} ms · ${pitch}×`}>
+      <Surface
+        variant="default"
+        padding="xs"
+        radius="xl"
+        className="mb-4 flex items-center gap-3 px-3.5 py-2"
+      >
+        <span className="font-code text-code text-muted-foreground">bubble</span>
+        <div className="min-w-0 flex-1">
+          <Waveform
+            id="bubble"
+            preview={preview?.id === "bubble" ? preview : undefined}
+            duration={duration}
+          />
+        </div>
+        <span className="font-code text-code text-muted-foreground tabular-nums">
+          {duration} ms
+        </span>
+      </Surface>
       <div className="grid gap-4 sm:grid-cols-2">
         <SliderField
           id="docs-cust-pitch"
@@ -812,9 +886,14 @@ export function CustomizationDemo() {
           <SiteCopy key={snippet} text={snippet} label="Copy options" />
         </div>
       </div>
-      <pre className="mt-1.5 overflow-x-auto rounded-xl border border-black/[0.06] bg-background px-3.5 py-2.5 font-code text-code text-foreground">
-        <code className="border-0 bg-transparent p-0">{snippet}</code>
-      </pre>
+      <div className="mt-1.5">
+        <HighlightedCodeBlock
+          code={snippet}
+          language="ts"
+          label="Generated bubble sound options"
+          className="bg-background"
+        />
+      </div>
     </DemoShell>
   )
 }
@@ -880,7 +959,7 @@ export function PlaybackControlsDemo() {
           }}
         >
           <SoundIcon id="achievement" playId={pulse} duration={900} className="size-4" />
-          <span>Play (900 ms)</span>
+          <span>Play achievement (900 ms)</span>
         </Button>
 
         <Button variant="outline" size="md" disabled={state !== "playing"} onClick={pause}>
@@ -902,6 +981,189 @@ export function PlaybackControlsDemo() {
           <RotateCcw className="size-4" aria-hidden="true" />
           <span>Stop</span>
         </Button>
+      </div>
+    </DemoShell>
+  )
+}
+
+export function RealWorldPatternsDemo() {
+  const { play, stop, configuration } = usePipiu()
+  const [notificationsOn, setNotificationsOn] = useState(true)
+  const [termsChecked, setTermsChecked] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [shouldFail, setShouldFail] = useState(false)
+  const [lastPlayed, setLastPlayed] = useState<{
+    id: SoundId
+    context: string
+    x: number
+  } | null>(null)
+  const [pulses, setPulses] = useState<Partial<Record<SoundId, number>>>({})
+
+  function fire(
+    id: SoundId,
+    context: string,
+    event?: MouseEvent<HTMLElement> | HTMLElement | null,
+  ) {
+    stop()
+    const spatial = spatialFromEvent(event)
+    setPulses((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }))
+    setLastPlayed({ id, context, x: spatial.x ?? 0 })
+    void play(id, { spatial }).catch(() => {})
+  }
+
+  return (
+    <DemoShell
+      title="Interactive UI patterns"
+      meta={
+        configuration.muted ? "Muted" : lastPlayed ? `sound: ${lastPlayed.id}` : "Click any control"
+      }
+    >
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Surface variant="default" padding="sm" radius="xl" className="grid gap-2.5">
+          <span className="font-semibold text-foreground">Form &amp; async outcome</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="default"
+              size="sm"
+              onClick={(event) =>
+                fire(
+                  shouldFail ? "error" : "success",
+                  shouldFail ? "Validation failed" : "Saved changes",
+                  event,
+                )
+              }
+            >
+              <SoundIcon
+                id={shouldFail ? "error" : "success"}
+                playId={pulses[shouldFail ? "error" : "success"] ?? 0}
+                className="size-4"
+              />
+              <span>{shouldFail ? "Submit (Error)" : "Submit (Success)"}</span>
+            </Button>
+            <Chip
+              variant="subtle"
+              size="sm"
+              active={shouldFail}
+              onClick={(event) => {
+                const next = !shouldFail
+                setShouldFail(next)
+                fire(next ? "select" : "deselect", "Switched demo outcome", event)
+              }}
+            >
+              Simulate error
+            </Chip>
+          </div>
+        </Surface>
+
+        <Surface variant="default" padding="sm" radius="xl" className="grid gap-2.5">
+          <span className="font-semibold text-foreground">Switch &amp; checkbox</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <label
+              htmlFor="docs-rw-switch"
+              className="inline-flex cursor-pointer items-center gap-2 text-secondary-text"
+            >
+              <Switch
+                id="docs-rw-switch"
+                checked={notificationsOn}
+                onCheckedChange={(checked) => {
+                  setNotificationsOn(checked)
+                  fire(
+                    checked ? "toggle-on" : "toggle-off",
+                    checked ? "Alerts enabled" : "Alerts paused",
+                  )
+                }}
+              />
+              <span>Alerts</span>
+            </label>
+            <label
+              htmlFor="docs-rw-check"
+              className="inline-flex cursor-pointer items-center gap-2 text-secondary-text"
+            >
+              <Checkbox
+                id="docs-rw-check"
+                checked={termsChecked}
+                onCheckedChange={(checked) => {
+                  const next = checked === true
+                  setTermsChecked(next)
+                  fire(next ? "select" : "deselect", next ? "Selected option" : "Deselected option")
+                }}
+              />
+              <span>Confirm</span>
+            </label>
+          </div>
+        </Surface>
+
+        <Surface variant="default" padding="sm" radius="xl" className="grid gap-2.5">
+          <span className="font-semibold text-foreground">Dialog &amp; toast</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={(event) => {
+                const next = !menuOpen
+                setMenuOpen(next)
+                fire(next ? "open" : "close", next ? "Opened panel" : "Closed panel", event)
+              }}
+            >
+              <SoundIcon
+                id={menuOpen ? "close" : "open"}
+                playId={pulses[menuOpen ? "close" : "open"] ?? 0}
+                className="size-4"
+              />
+              <span>{menuOpen ? "Close panel" : "Open panel"}</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={(event) => fire("notification", "Incoming toast alert", event)}
+            >
+              <SoundIcon id="notification" playId={pulses.notification ?? 0} className="size-4" />
+              <span>Toast</span>
+            </Button>
+          </div>
+        </Surface>
+
+        <Surface variant="default" padding="sm" radius="xl" className="grid gap-2.5">
+          <span className="font-semibold text-foreground">Messaging &amp; AI reply</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={(event) => fire("send", "Prompt or message sent", event)}
+            >
+              <SoundIcon id="send" playId={pulses.send ?? 0} className="size-4" />
+              <span>Send</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={(event) => fire("receive", "Response arrived", event)}
+            >
+              <SoundIcon id="receive" playId={pulses.receive ?? 0} className="size-4" />
+              <span>Receive</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={(event) => fire("heart", "Favorited item", event)}
+            >
+              <SoundIcon id="heart" playId={pulses.heart ?? 0} className="size-4" />
+              <span>Like</span>
+            </Button>
+          </div>
+        </Surface>
+      </div>
+
+      <div
+        className="mt-3 font-code text-code text-muted-foreground tabular-nums"
+        role="status"
+        aria-live="polite"
+      >
+        {configuration.muted
+          ? "Sound is off — unmute using the header toggle to hear live cues."
+          : lastPlayed
+            ? `Played "${lastPlayed.id}" (${lastPlayed.context}) · ${formatHorizontal(lastPlayed.x)}`
+            : "Interact with any control above to hear its spatial sound cue and see its SoundId."}
       </div>
     </DemoShell>
   )

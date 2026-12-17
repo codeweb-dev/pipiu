@@ -3,6 +3,7 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 import {
+  Info,
   InfoTooltip,
   LinkArrow,
   Table,
@@ -12,22 +13,26 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  textLinkVariants,
+  TriangleAlert,
+  Zap,
   cn,
+  textLinkVariants,
 } from "@pipiu/ui"
 import type { Preset } from "@pipiu/core"
 import { useUiSound } from "../../hooks/use-ui-sound"
-import type {
-  DocBlock,
-  DocDemoId,
-  DocInline,
-  DocLinkItem,
-  DocPageDefinition,
-  DocSectionBlock,
+import {
+  getPageToc,
+  normalizeTableRow,
+  type DocDemoId,
+  type DocInline,
+  type DocLinkItem,
+  type DocPageDefinition,
+  type DocSectionBlock,
 } from "../../lib/docs-content"
-import type { DocPageId } from "../../lib/docs-navigation"
+import { formatDocHash, type DocPageId } from "../../lib/docs-navigation"
 import { AGENTS_GUIDE_PATH } from "../../lib/site"
 import { AiPromptCard } from "../ai-prompt-card"
+import { PackageManagerTabs } from "../package-manager-tabs"
 import { ExternalLink, SoundLink } from "../sound-link"
 import { DocCodeCard, DocCodeTabs } from "./code-card"
 import {
@@ -40,6 +45,7 @@ import {
   PlaybackControlsDemo,
   QuickStartDemo,
   ReactInteractiveDemo,
+  RealWorldPatternsDemo,
   SoundLibraryDemo,
   SpatialAudioDemo,
   VueInteractiveDemo,
@@ -49,6 +55,7 @@ type NavigateFn = (
   id: DocPageId,
   event?: React.MouseEvent<HTMLElement>,
   cue?: "tap" | "back",
+  sectionId?: string,
 ) => void
 
 type PlayUiFn = ReturnType<typeof useUiSound>["playUi"]
@@ -84,11 +91,12 @@ function renderInline(
   }
   if (node.docId) {
     const docId = node.docId
+    const sectionId = node.sectionId
     return (
       <button
         key={key}
         type="button"
-        onClick={(event) => onNavigate(docId, event, "tap")}
+        onClick={(event) => onNavigate(docId, event, "tap", sectionId)}
         className={cn(textLinkVariants({ variant: "default" }), "inline cursor-pointer")}
       >
         {node.label}
@@ -129,7 +137,7 @@ function renderLinkItems(
   topPadding?: boolean,
 ) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-4", topPadding && "pt-1")}>
+    <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-2.5", topPadding && "pt-1")}>
       {items.map((item) => {
         const arrow =
           item.arrow === "right" ? (
@@ -143,11 +151,12 @@ function renderLinkItems(
 
         if (item.docId) {
           const docId = item.docId
+          const sectionId = item.sectionId
           return (
             <button
-              key={item.href}
+              key={`${item.href}-${item.label}`}
               type="button"
-              onClick={(event) => onNavigate(docId, event, "tap")}
+              onClick={(event) => onNavigate(docId, event, "tap", sectionId)}
               className={cn(baseClass, "cursor-pointer")}
             >
               {item.label}
@@ -159,7 +168,7 @@ function renderLinkItems(
         if (item.external) {
           return (
             <ExternalLink
-              key={item.href}
+              key={`${item.href}-${item.label}`}
               href={item.href}
               variant={variant}
               arrow={item.arrow === "up-right"}
@@ -173,7 +182,7 @@ function renderLinkItems(
         if (item.rawFile) {
           return (
             <a
-              key={item.href}
+              key={`${item.href}-${item.label}`}
               href={item.href === "/agents.md" ? AGENTS_GUIDE_PATH : item.href}
               onClick={(event) => playUi("tap", event)}
               className={baseClass}
@@ -187,7 +196,7 @@ function renderLinkItems(
         if (item.useSoundLink) {
           return (
             <SoundLink
-              key={item.href}
+              key={`${item.href}-${item.label}`}
               cue="tap"
               href={item.href}
               variant={variant}
@@ -200,7 +209,7 @@ function renderLinkItems(
 
         return (
           <Link
-            key={item.href}
+            key={`${item.href}-${item.label}`}
             href={item.href}
             onClick={(event) => playUi("tap", event)}
             className={baseClass}
@@ -240,6 +249,8 @@ function renderDemo(id: DocDemoId, sounds: readonly Preset[]) {
       return <SpatialAudioDemo />
     case "customization":
       return <CustomizationDemo />
+    case "real-world-examples":
+      return <RealWorldPatternsDemo />
   }
 }
 
@@ -270,53 +281,118 @@ function renderSectionBlock(
           ))}
         </ul>
       )
+    case "install":
+      return <PackageManagerTabs key={key} packages={block.packages} ariaLabel={block.label} />
     case "code":
       return (
         <DocCodeCard
           key={key}
           title={block.title}
+          language={block.language}
           text={block.code}
+          highlightLines={block.highlightLines}
           {...(block.label ? { label: block.label } : {})}
         />
       )
     case "code-tabs":
       return <DocCodeTabs key={key} ariaLabel={block.ariaLabel} tabs={block.tabs} />
-    case "table":
+    case "callout": {
+      const Icon = block.tone === "warning" ? TriangleAlert : block.tone === "tip" ? Zap : Info
       return (
-        <Table key={key}>
-          <TableCaption className="sr-only">{block.caption}</TableCaption>
-          <TableHeader className="bg-transparent [&_tr]:border-black/[0.06]">
-            <TableRow className="border-black/[0.06] hover:bg-transparent">
-              <TableHead scope="col" className="pl-0 text-muted-foreground">
-                {block.columns[0]}
-              </TableHead>
-              <TableHead scope="col" className="text-muted-foreground">
-                {block.columns[1]}
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {block.rows.map(([col1, col2, tip]) => (
-              <TableRow key={col1} className="border-black/[0.06] hover:bg-transparent">
-                <th
-                  scope="row"
-                  className="py-2.5 pr-3 pl-0 text-left align-middle font-code text-code text-foreground"
-                >
-                  {tip ? (
-                    <div className="inline-flex items-center gap-1.5">
-                      <span>{col1}</span>
-                      <InfoTooltip label={`About ${col1}`} content={tip} align="start" />
-                    </div>
-                  ) : (
-                    col1
-                  )}
-                </th>
-                <TableCell>{col2}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+        <aside
+          key={key}
+          aria-label={block.title}
+          className={cn(
+            "flex items-start gap-3 rounded-xl border bg-[#FAFAFA] px-4 py-3.5",
+            block.tone === "warning" ? "border-black/[0.16]" : "border-black/[0.08]",
+          )}
+        >
+          <Icon className="mt-1 size-4 shrink-0 text-foreground" aria-hidden="true" />
+          <div className="min-w-0 grid gap-1">
+            <span className="font-semibold text-foreground">{block.title}</span>
+            <p className="text-secondary-text">
+              {renderInlines(block.content, onNavigate, playUi)}
+            </p>
+          </div>
+        </aside>
       )
+    }
+    case "table": {
+      const codeCols = new Set(block.codeColumns ?? [0])
+      const columnCount = block.columns.length
+      return (
+        <div key={key} className="overflow-x-auto">
+          <Table>
+            <TableCaption className="sr-only">{block.caption}</TableCaption>
+            <TableHeader className="bg-transparent [&_tr]:border-black/[0.06]">
+              <TableRow className="border-black/[0.06] hover:bg-transparent">
+                {block.columns.map((col, colIndex) => (
+                  <TableHead
+                    key={col}
+                    scope="col"
+                    className={cn(
+                      "whitespace-nowrap text-muted-foreground",
+                      colIndex === 0 && "pl-0",
+                      colIndex === columnCount - 1 && "pr-0",
+                    )}
+                  >
+                    {col}
+                  </TableHead>
+                ))}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {block.rows.map((rawRow, rowIndex) => {
+                const { cells, tooltip } = normalizeTableRow(rawRow, columnCount)
+                const firstCell = cells[0] ?? ""
+                return (
+                  <TableRow
+                    key={`${firstCell}-${rowIndex}`}
+                    className="border-black/[0.06] hover:bg-transparent"
+                  >
+                    <th
+                      scope="row"
+                      className={cn(
+                        "py-2.5 pr-3 pl-0 text-left align-top text-foreground",
+                        codeCols.has(0) ? "font-code text-code whitespace-nowrap" : "font-semibold",
+                      )}
+                    >
+                      {tooltip ? (
+                        <div className="inline-flex items-center gap-1.5">
+                          <span>{firstCell}</span>
+                          <InfoTooltip
+                            label={`About ${firstCell}`}
+                            content={tooltip}
+                            align="start"
+                          />
+                        </div>
+                      ) : (
+                        firstCell
+                      )}
+                    </th>
+                    {cells.slice(1).map((cell, offset) => {
+                      const colIndex = offset + 1
+                      return (
+                        <TableCell
+                          key={colIndex}
+                          className={cn(
+                            "py-2.5 align-top",
+                            colIndex === columnCount - 1 && "pr-0",
+                            codeCols.has(colIndex) && "font-code text-code text-foreground",
+                          )}
+                        >
+                          {cell}
+                        </TableCell>
+                      )
+                    })}
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        </div>
+      )
+    }
     case "links":
       return (
         <div key={key}>{renderLinkItems(block.items, onNavigate, playUi, block.topPadding)}</div>
@@ -326,74 +402,86 @@ function renderSectionBlock(
   }
 }
 
-function renderBlock(
-  block: DocBlock,
-  key: string,
-  sounds: readonly Preset[],
-  onNavigate: NavigateFn,
-  playUi: PlayUiFn,
-) {
-  switch (block.type) {
-    case "demo":
-      return <div key={key}>{renderDemo(block.id, sounds)}</div>
-    case "section":
-      return (
-        <section key={key} className="grid gap-3">
-          {block.headingTooltip ? (
-            <div className="inline-flex items-center gap-1.5">
-              <h2 className="text-foreground">{block.heading}</h2>
-              <InfoTooltip
-                label={`About ${block.heading}`}
-                content={block.headingTooltip}
-                align="start"
-              />
-            </div>
-          ) : (
-            <h2 className="text-foreground">{block.heading}</h2>
-          )}
-          {block.blocks.map((inner, index) =>
-            renderSectionBlock(inner, `${key}-${index}`, onNavigate, playUi),
-          )}
-        </section>
-      )
-    case "links":
-      return <div key={key}>{renderLinkItems(block.items, onNavigate, playUi)}</div>
-  }
-}
-
 export function DocPageRenderer({
   page,
   groupLabel,
   sounds,
   actions,
   onNavigate,
+  onSelectSection,
 }: {
   page: DocPageDefinition
   groupLabel: string
   sounds: readonly Preset[]
   actions: ReactNode
   onNavigate: NavigateFn
+  onSelectSection: (sectionId: string, event?: React.MouseEvent<HTMLElement>) => void
 }) {
   const { playUi } = useUiSound()
+  const toc = getPageToc(page)
+
+  let sectionIndex = 0
 
   return (
-    <div key={page.id} className="grid min-w-0 gap-7">
-      <header>
+    <div key={page.id} className="grid min-w-0 gap-8">
+      <header className="grid gap-2">
         <p className="text-muted-foreground">{groupLabel}</p>
-        <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
           <h1 tabIndex={-1} className="min-w-0 text-foreground">
             {page.title}
           </h1>
           {actions}
         </div>
-        <p className="mt-2 text-secondary-text">
-          {renderInlines(page.description, onNavigate, playUi)}
-        </p>
+        <p className="text-secondary-text">{renderInlines(page.description, onNavigate, playUi)}</p>
       </header>
 
-      {page.blocks.map((block, index) =>
-        renderBlock(block, `${page.id}-block-${index}`, sounds, onNavigate, playUi),
-      )}
+      {page.blocks.map((block, index) => {
+        const key = `${page.id}-block-${index}`
+        if (block.type === "demo") {
+          return <div key={key}>{renderDemo(block.id, sounds)}</div>
+        }
+        if (block.type === "links") {
+          return <div key={key}>{renderLinkItems(block.items, onNavigate, playUi)}</div>
+        }
+
+        const tocItem = toc[sectionIndex++]
+        const slug = tocItem?.id ?? `section-${index}`
+        const sectionHref = formatDocHash(page.id, slug)
+
+        return (
+          <section
+            key={key}
+            id={`section-${slug}`}
+            data-doc-section={slug}
+            className="grid scroll-mt-8 gap-3.5"
+          >
+            <div className="group/heading flex flex-wrap items-center gap-1.5">
+              <h2 className="text-foreground">{block.heading}</h2>
+              {block.headingTooltip && (
+                <InfoTooltip
+                  label={`About ${block.heading}`}
+                  content={block.headingTooltip}
+                  align="start"
+                />
+              )}
+              <a
+                href={sectionHref}
+                aria-label={`Direct link to ${block.heading}`}
+                onClick={(event) => {
+                  event.preventDefault()
+                  onSelectSection(slug, event)
+                }}
+                className="rounded px-1 font-code text-code text-muted-foreground/0 no-underline transition-colors group-hover/heading:text-muted-foreground hover:text-foreground focus-visible:text-foreground"
+              >
+                #
+              </a>
+            </div>
+            {block.blocks.map((inner, innerIndex) =>
+              renderSectionBlock(inner, `${key}-${innerIndex}`, onNavigate, playUi),
+            )}
+          </section>
+        )
+      })}
     </div>
   )
 }

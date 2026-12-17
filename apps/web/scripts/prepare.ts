@@ -86,8 +86,8 @@ function copyBrandFiles(directory: string, mapping: Record<string, string>) {
 copyFromDocs("components/fonts", "fonts", [
   "Geist.woff2",
   "Geist-OFL.txt",
-  "IBMPlexMono.woff2",
-  "IBMPlexMono-OFL.txt",
+  "GeistMono.woff2",
+  "GeistMono-OFL.txt",
 ])
 
 copyBrandFiles("brand", {

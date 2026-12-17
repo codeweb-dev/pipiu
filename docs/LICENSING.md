@@ -16,4 +16,4 @@ Pipiu is a UI sound library, not an animated icon library. The MIT grant exclude
 
 ## Fonts
 
-Geist and IBM Plex Mono are bundled unmodified under the SIL Open Font License 1.1. Preserve the [Geist](components/fonts/Geist-OFL.txt) and [IBM Plex Mono](components/fonts/IBMPlexMono-OFL.txt) notices. Plex is a reserved font name. No Apple fonts are bundled.
+Geist and Geist Mono are bundled unmodified under the SIL Open Font License 1.1. Preserve the [Geist](components/fonts/Geist-OFL.txt) and [Geist Mono](components/fonts/GeistMono-OFL.txt) notices. No Apple fonts are bundled.

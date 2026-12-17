@@ -27,21 +27,41 @@ This guide is for external developers and AI coding agents integrating **Pipiu**
 
 All five public sound packages below are published on npm at version `0.1.0` under the MIT License:
 
-| Package        | Version | npm                                        | Purpose & Peer Dependencies                                                                                                                                                  |
-| -------------- | ------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@pipiu/core`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/core  | Zero-dependency core engine, 24 sounds, spatializer, `@pipiu/core/sounds/<id>`, DOM helpers, WAV export, browser bundles (Peers: None)                                       |
-| `@pipiu/react` | `0.1.0` | https://www.npmjs.com/package/@pipiu/react | React hooks, provider & components (Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`)                                                                               |
-| `@pipiu/next`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/next  | SSR-safe Next.js App Router & Pages Router providers (Depends on `@pipiu/react@^0.1.0`; Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`, optional `next@>=14.0.0`) |
-| `@pipiu/vue`   | `0.1.0` | https://www.npmjs.com/package/@pipiu/vue   | Vue 3 plugin, composables, `v-sound` directive, `SoundButton` (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`)                                                                    |
-| `@pipiu/nuxt`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/nuxt  | SSR-safe Nuxt 3/4 plugin, module, composables & directive (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 \|\| ^4.0.0`)                                    |
+| Package        | Version | npm                                        | Purpose & Peer Dependencies                                                                                                                                                       |
+| -------------- | ------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@pipiu/core`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/core  | Zero-dependency core engine, 24 sounds, spatializer, `@pipiu/core/sounds/<id>`, DOM helpers, WAV export, browser bundles (Peers: None)                                            |
+| `@pipiu/react` | `0.1.0` | https://www.npmjs.com/package/@pipiu/react | React hooks, provider & components (Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`)                                                                                    |
+| `@pipiu/next`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/next  | SSR-safe Next.js App Router & Pages Router providers (Depends on `@pipiu/react@^0.1.0`; Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`, optional `next@>=14.0.0`)      |
+| `@pipiu/vue`   | `0.1.0` | https://www.npmjs.com/package/@pipiu/vue   | Vue 3 plugin, composables, `v-sound` directive, `SoundButton` (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`)                                                                         |
+| `@pipiu/nuxt`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/nuxt  | SSR-safe Nuxt 3/4 plugin (`createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`), composables & directive (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 \|\| ^4.0.0`) |
 
 ### Package installation commands
 
-- **JavaScript / TypeScript:** `npm install @pipiu/core` (`pnpm add @pipiu/core` / `yarn add @pipiu/core` / `bun add @pipiu/core`)
-- **React:** `npm install @pipiu/core @pipiu/react` (`pnpm add @pipiu/core @pipiu/react` / `yarn add @pipiu/core @pipiu/react` / `bun add @pipiu/core @pipiu/react`)
-- **Next.js:** `npm install @pipiu/core @pipiu/next` (`pnpm add @pipiu/core @pipiu/next` / `yarn add @pipiu/core @pipiu/next` / `bun add @pipiu/core @pipiu/next`)
-- **Vue 3:** `npm install @pipiu/core @pipiu/vue` (`pnpm add @pipiu/core @pipiu/vue` / `yarn add @pipiu/core @pipiu/vue` / `bun add @pipiu/core @pipiu/vue`)
-- **Nuxt 3 / 4:** `npm install @pipiu/core @pipiu/nuxt` (`pnpm add @pipiu/core @pipiu/nuxt` / `yarn add @pipiu/core @pipiu/nuxt` / `bun add @pipiu/core @pipiu/nuxt`)
+- **JavaScript / TypeScript:**
+  - npm: `npm install @pipiu/core`
+  - pnpm: `pnpm add @pipiu/core`
+  - yarn: `yarn add @pipiu/core`
+  - bun: `bun add @pipiu/core`
+- **React:**
+  - npm: `npm install @pipiu/core @pipiu/react`
+  - pnpm: `pnpm add @pipiu/core @pipiu/react`
+  - yarn: `yarn add @pipiu/core @pipiu/react`
+  - bun: `bun add @pipiu/core @pipiu/react`
+- **Next.js:**
+  - npm: `npm install @pipiu/core @pipiu/next`
+  - pnpm: `pnpm add @pipiu/core @pipiu/next`
+  - yarn: `yarn add @pipiu/core @pipiu/next`
+  - bun: `bun add @pipiu/core @pipiu/next`
+- **Vue 3:**
+  - npm: `npm install @pipiu/core @pipiu/vue`
+  - pnpm: `pnpm add @pipiu/core @pipiu/vue`
+  - yarn: `yarn add @pipiu/core @pipiu/vue`
+  - bun: `bun add @pipiu/core @pipiu/vue`
+- **Nuxt 3 / 4:**
+  - npm: `npm install @pipiu/core @pipiu/nuxt`
+  - pnpm: `pnpm add @pipiu/core @pipiu/nuxt`
+  - yarn: `yarn add @pipiu/core @pipiu/nuxt`
+  - bun: `bun add @pipiu/core @pipiu/nuxt`
 
 ### Browser bundles (no build step / verified CDN URLs)
 
@@ -122,7 +142,7 @@ All five public sound packages below are published on npm at version `0.1.0` und
 - **`@pipiu/react`:** `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger`
 - **`@pipiu/next`:** `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, `isServer`, `isBrowser`, plus React re-exports
 - **`@pipiu/vue`:** `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`
-- **`@pipiu/nuxt`:** `createPipiuNuxtPlugin`, `pipiuNuxtModule`, `@pipiu/nuxt/plugin`, `useSound`, `usePipiuControls`, `SoundButton`, `vSound`
+- **`@pipiu/nuxt`:** `createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`, `isServer`, `isClient`, `pipiuNuxtModule` (metadata/helper — in `v0.1.0`, register Pipiu via Nuxt `plugins`, not `modules`)
 
 ---
 
@@ -133,6 +153,7 @@ Every documentation page is also served as clean, raw Markdown:
 - **Getting Started:** `/docs/introduction.md`, `/docs/installation.md`, `/docs/quick-start.md`, `/docs/ai-integration.md`
 - **Frameworks:** `/docs/react.md`, `/docs/nextjs.md`, `/docs/vue.md`, `/docs/nuxt.md`, `/docs/javascript.md`, `/docs/typescript.md`, `/docs/no-build-step.md`
 - **Audio:** `/docs/sound-library.md`, `/docs/playback.md`, `/docs/spatial-audio.md`, `/docs/customization.md`, `/docs/global-preferences.md`, `/docs/wav-export.md`
+- **Guides:** `/docs/examples.md`
 - **Reference:** `/docs/api-reference.md`, `/docs/typescript-types.md`, `/docs/browser-compatibility.md`, `/docs/troubleshooting.md`
 - **Project:** `/docs/license.md`, `/docs/contributing.md`, `/docs/changelog.md`, `/docs/github.md`
 - **AI Summaries:** `/llms.txt` and `/llms-full.txt`

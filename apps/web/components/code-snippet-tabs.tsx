@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react"
 import {
-  CodeBlock,
   CodeFrame,
   ScrollableRail,
   Tabs,
@@ -13,13 +12,30 @@ import {
   cn,
 } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
+import { formatLanguageLabel } from "../lib/syntax-highlight"
+import { HighlightedCodeBlock } from "./docs/code-card"
 import { SiteCopy } from "./site-copy"
 
 export interface CodeSnippetTab {
   id: string
   label: string
   code: string
+  language?: string
+  filename?: string
+  highlightLines?: readonly number[]
   blockLabel?: string
+}
+
+function inferLanguageFromLabel(label: string, explicit?: string): string | undefined {
+  if (explicit) return explicit
+  const lower = label.toLowerCase()
+  if (lower.includes("tsx") || lower.includes("react") || lower.includes("next")) return "tsx"
+  if (lower.includes("typescript") || lower.endsWith(".ts")) return "ts"
+  if (lower.includes("javascript") || lower.includes("wav") || lower.endsWith(".js")) return "ts"
+  if (lower.includes("vue") || lower.includes("nuxt")) return "vue"
+  if (lower.includes("html")) return "html"
+  if (lower.includes("bash") || lower.includes("shell") || lower.includes("terminal")) return "sh"
+  return undefined
 }
 
 export function CodeSnippetTabs({
@@ -75,10 +91,12 @@ export function CodeSnippetTabs({
         </div>
         {tabs.map((tab) => (
           <TabsContent key={tab.id} value={tab.id}>
-            <CodeBlock
+            <HighlightedCodeBlock
+              code={tab.code}
+              language={inferLanguageFromLabel(tab.label, tab.language)}
+              highlightLines={tab.highlightLines}
               label={tab.blockLabel ?? `${tab.label} example`}
-              text={tab.code}
-              className="rounded-2xl border-black/[0.06] bg-[#F6F6F7] px-5 py-4"
+              className="rounded-2xl border-black/[0.06] bg-[#F6F6F7] py-4"
             />
           </TabsContent>
         ))}
@@ -90,42 +108,67 @@ export function CodeSnippetTabs({
     <Tabs value={activeTab.id} onValueChange={handleChange} className={className}>
       <CodeFrame
         header={
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {scrollable ? (
-              <ScrollableRail
-                ref={railRef}
-                fadeTone="muted"
-                className="max-w-[260px] flex-1 rounded-full bg-[#F3F3F3] sm:max-w-[340px]"
-                railClassName="p-0.5"
-              >
-                <TabsList ref={listRef} aria-label={ariaLabel} variant="rail">
-                  {tabs.map((tab) => (
-                    <TabsTrigger key={tab.id} value={tab.id} variant="pill">
-                      {tab.label}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-              </ScrollableRail>
-            ) : (
-              <TabsList ref={listRef} aria-label={ariaLabel} variant="pill">
-                {tabs.map((tab) => (
-                  <TabsTrigger key={tab.id} value={tab.id} variant="pill">
-                    {tab.label}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            )}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-1 items-center">
+              {scrollable ? (
+                <ScrollableRail
+                  ref={railRef}
+                  fadeTone="muted"
+                  className="w-fit max-w-full rounded-full bg-[#F3F3F3]"
+                  railClassName="p-0.5"
+                >
+                  <TabsList ref={listRef} aria-label={ariaLabel} variant="rail">
+                    {tabs.map((tab) => (
+                      <TabsTrigger key={tab.id} value={tab.id} variant="pill">
+                        {tab.label}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </ScrollableRail>
+              ) : (
+                <div className="max-w-full overflow-x-auto">
+                  <TabsList ref={listRef} aria-label={ariaLabel} variant="pill">
+                    {tabs.map((tab) => (
+                      <TabsTrigger key={tab.id} value={tab.id} variant="pill">
+                        {tab.label}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </div>
+              )}
+            </div>
             <div className={cn("flex shrink-0 flex-col items-end gap-1", copyWrapperClassName)}>
               <SiteCopy key={activeTab.code} text={activeTab.code} label={copyLabel} />
             </div>
           </div>
         }
       >
-        {tabs.map((tab) => (
-          <TabsContent key={tab.id} value={tab.id}>
-            <CodeBlock label={tab.blockLabel ?? `${tab.label} example`} text={tab.code} />
-          </TabsContent>
-        ))}
+        {tabs.map((tab) => {
+          const lang = inferLanguageFromLabel(tab.label, tab.language)
+          const langLabel = formatLanguageLabel(lang)
+          return (
+            <TabsContent key={tab.id} value={tab.id}>
+              {tab.filename && (
+                <div className="flex items-center justify-between gap-2 border-b border-black/[0.05] bg-[#F5F5F5]/70 px-4 py-1.5">
+                  <span className="truncate font-code text-[12px] leading-5 text-muted-foreground">
+                    {tab.filename}
+                  </span>
+                  {langLabel && (
+                    <span className="font-code text-[11px] leading-4 text-muted-foreground">
+                      {langLabel}
+                    </span>
+                  )}
+                </div>
+              )}
+              <HighlightedCodeBlock
+                code={tab.code}
+                language={lang}
+                highlightLines={tab.highlightLines}
+                label={tab.blockLabel ?? `${tab.label} example`}
+              />
+            </TabsContent>
+          )
+        })}
       </CodeFrame>
     </Tabs>
   )

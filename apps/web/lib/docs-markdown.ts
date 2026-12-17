@@ -1,5 +1,6 @@
 import {
   getDocPage,
+  normalizeTableRow,
   type DocBlock,
   type DocInline,
   type DocLinkItem,
@@ -17,6 +18,13 @@ export type DocSoundSummary = {
   }
 }
 
+const PACKAGE_MANAGER_PREFIXES = [
+  { id: "npm", prefix: "npm install" },
+  { id: "pnpm", prefix: "pnpm add" },
+  { id: "yarn", prefix: "yarn add" },
+  { id: "bun", prefix: "bun add" },
+] as const
+
 export function getDocMarkdownPath(pageId: DocPageId): string {
   return `/docs/${pageId}.md`
 }
@@ -25,10 +33,11 @@ function resolveHref(
   href: string,
   external: boolean | undefined,
   docId: DocPageId | undefined,
+  sectionId: string | undefined,
   siteUrl: string | undefined,
 ): string {
   if (external) return href
-  const path = docId ? `/docs/#${docId}` : href
+  const path = docId ? (sectionId ? `/docs/#${docId}/${sectionId}` : `/docs/#${docId}`) : href
   if (!siteUrl) return path
   try {
     return new URL(path, siteUrl).toString()
@@ -51,7 +60,7 @@ function renderInline(node: DocInline, siteUrl: string | undefined): string {
       typeof node.content === "string" ? node.content : renderInlines(node.content, siteUrl)
     return `**${inner}**`
   }
-  const resolved = resolveHref(node.href, node.external, node.docId, siteUrl)
+  const resolved = resolveHref(node.href, node.external, node.docId, node.sectionId, siteUrl)
   return `[${node.label}](${resolved})`
 }
 
@@ -66,11 +75,12 @@ function escapeTableCell(text: string): string {
 function renderLinks(items: readonly DocLinkItem[], siteUrl: string | undefined): string {
   if (items.length === 1) {
     const item = items[0]!
-    return `[${item.label}](${resolveHref(item.href, item.external, item.docId, siteUrl)})`
+    return `[${item.label}](${resolveHref(item.href, item.external, item.docId, item.sectionId, siteUrl)})`
   }
   return items
     .map(
-      (item) => `- [${item.label}](${resolveHref(item.href, item.external, item.docId, siteUrl)})`,
+      (item) =>
+        `- [${item.label}](${resolveHref(item.href, item.external, item.docId, item.sectionId, siteUrl)})`,
     )
     .join("\n")
 }
@@ -81,31 +91,63 @@ function renderCodeBlock(language: string, code: string): string {
   return `${fence}${lang}\n${code.trimEnd()}\n${fence}`
 }
 
+function renderInstallBlock(packages: readonly string[], label?: string): string {
+  const joined = packages.join(" ")
+  const commands = PACKAGE_MANAGER_PREFIXES.map(
+    (manager) => `# ${manager.id}\n${manager.prefix} ${joined}`,
+  ).join("\n\n")
+  const block = renderCodeBlock("sh", commands)
+  return label ? `${label}:\n\n${block}` : block
+}
+
+function shouldShowCodeTitle(title: string): boolean {
+  const lower = title.trim().toLowerCase()
+  return lower.length > 0 && lower !== "terminal" && lower !== "workspace" && lower !== "code"
+}
+
 function renderSectionBlock(block: DocSectionBlock, siteUrl: string | undefined): string {
   switch (block.type) {
     case "paragraph":
       return renderInlines(block.content, siteUrl)
     case "list":
       return block.items.map((item) => `- ${renderInlines(item, siteUrl)}`).join("\n")
-    case "code":
-      return renderCodeBlock(block.language, block.code)
+    case "install":
+      return renderInstallBlock(block.packages, block.label)
+    case "callout":
+      return `> **${block.title}:** ${renderInlines(block.content, siteUrl)}`
+    case "code": {
+      const codeBlock = renderCodeBlock(block.language, block.code)
+      return shouldShowCodeTitle(block.title)
+        ? `**${formatInlineCode(block.title)}**\n\n${codeBlock}`
+        : codeBlock
+    }
     case "code-tabs":
       return block.tabs
-        .map((tab) => `### ${tab.label}\n\n${renderCodeBlock(tab.language, tab.code)}`)
+        .map((tab) => {
+          const heading = tab.filename
+            ? `### ${tab.label} (${formatInlineCode(tab.filename)})`
+            : `### ${tab.label}`
+          return `${heading}\n\n${renderCodeBlock(tab.language, tab.code)}`
+        })
         .join("\n\n")
     case "table": {
-      const header = `| ${escapeTableCell(block.columns[0])} | ${escapeTableCell(block.columns[1])} |`
-      const divider = "| --- | --- |"
-      const rows = block.rows.map(
-        ([col1, col2]) =>
-          `| ${formatInlineCode(escapeTableCell(col1))} | ${escapeTableCell(col2)} |`,
-      )
+      const codeCols = new Set(block.codeColumns ?? [0])
+      const header = `| ${block.columns.map((col) => escapeTableCell(col)).join(" | ")} |`
+      const divider = `| ${block.columns.map(() => "---").join(" | ")} |`
+      const rows = block.rows.map((rawRow) => {
+        const { cells } = normalizeTableRow(rawRow, block.columns.length)
+        const formatted = block.columns.map((_, index) => {
+          const cell = escapeTableCell(cells[index] ?? "")
+          return codeCols.has(index) && cell.length > 0 ? formatInlineCode(cell) : cell
+        })
+        return `| ${formatted.join(" | ")} |`
+      })
       return [header, divider, ...rows].join("\n")
     }
     case "links":
       return renderLinks(block.items, siteUrl)
     case "ai-prompt-card": {
-      const guideUrl = resolveHref("/agents.md", false, undefined, siteUrl)
+      const guideUrl = resolveHref("/agents.md", false, undefined, undefined, siteUrl)
       return renderCodeBlock(
         "text",
         `Read ${guideUrl} and follow its instructions to install Pipiu and integrate spatial interaction sounds throughout this project.`,
@@ -114,31 +156,15 @@ function renderSectionBlock(block: DocSectionBlock, siteUrl: string | undefined)
   }
 }
 
-function renderSoundCatalogTable(sounds: readonly DocSoundSummary[]): string {
-  const header = "| ID | Name | Category | Default Duration | Description |"
-  const divider = "| --- | --- | --- | --- | --- |"
-  const rows = sounds.map(
-    (sound) =>
-      `| ${formatInlineCode(escapeTableCell(sound.id))} | ${escapeTableCell(sound.name)} | ${escapeTableCell(sound.category)} | ${sound.defaults.duration} ms | ${escapeTableCell(sound.description)} |`,
-  )
-  return `## All 24 sounds\n\n${[header, divider, ...rows].join("\n")}`
-}
-
-function renderBlock(
-  block: DocBlock,
-  siteUrl: string | undefined,
-  sounds: readonly DocSoundSummary[] | undefined,
-): string | null {
+function renderBlock(block: DocBlock, siteUrl: string | undefined): string | null {
   switch (block.type) {
     case "demo":
-      if (block.id === "sound-library" && sounds && sounds.length > 0) {
-        return renderSoundCatalogTable(sounds)
-      }
       return null
     case "section": {
       const parts = block.blocks
         .map((inner) => renderSectionBlock(inner, siteUrl))
         .filter((part) => part.length > 0)
+      if (parts.length === 0) return null
       return [`## ${block.heading}`, ...parts].join("\n\n")
     }
     case "links":
@@ -168,7 +194,7 @@ export function renderDocPageMarkdown(
   }
 
   for (const block of page.blocks) {
-    const rendered = renderBlock(block, siteUrl, options?.sounds)
+    const rendered = renderBlock(block, siteUrl)
     if (rendered) sections.push(rendered)
   }
 
