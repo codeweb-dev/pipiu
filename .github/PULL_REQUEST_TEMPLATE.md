@@ -12,4 +12,4 @@
 - [ ] Preserves all 24 existing sounds, native spatial audio, and internal website sound-demo icons
 - [ ] Keeps package imports SSR-safe (no `AudioContext`, `window`, or `localStorage` access on import/SSR)
 - [ ] Preserves keyboard accessibility, visible focus, status announcements, and `prefers-reduced-motion`
-- [ ] `pnpm docs:check`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, and `pnpm build` pass
+- [ ] `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, and `pnpm docs:check` pass

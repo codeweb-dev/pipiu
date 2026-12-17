@@ -10,6 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Hardened GitHub Actions CI (`.github/workflows/ci.yml`) and workspace build scripts:
+  - Scoped workflow triggers to `main` pushes, pull requests, and manual `workflow_dispatch`, added `concurrency` cancellation for superseded runs, added a `15`-minute job timeout, disabled Next.js telemetry in CI, and pinned `cache-dependency-path: pnpm-lock.yaml`.
+  - Eliminated duplicate public package builds in CI by composing `pnpm build:packages`, `pnpm docs:check`, `pnpm typecheck:workspace`, `pnpm build:web`, and `pnpm check:exports` with clear named steps.
+  - Eliminated a parallel `clean: true` race condition in `packages/core/tsup.config.ts` and expanded `apps/web/scripts/check-exports.ts` to guard `localStorage` and verify all five compiled packages plus key `apps/web/out` static export outputs.
 - Completed pre-launch repository cleanup and organization:
   - Moved canonical design tokens (`tokens.json`, `component-tokens.json`) and self-hosted `Geist` and `Geist Mono` font files into `packages/ui/src/tokens/` and `packages/ui/src/fonts/`, removing retired mascot tokens and legacy design handoff prototypes.
   - Updated `apps/web/scripts/generate-brand-assets.py` to generate favicons and app icons only so the redesigned 1200x630 Open Graph and Twitter masters in `brand/` are never overwritten.

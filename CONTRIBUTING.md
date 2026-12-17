@@ -40,9 +40,9 @@ pnpm dev
 Run the static verification checks locally:
 
 ```sh
-pnpm docs:check
 pnpm format:check
 pnpm lint
 pnpm typecheck
 pnpm build
+pnpm docs:check
 ```
