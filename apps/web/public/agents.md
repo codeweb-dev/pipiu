@@ -4,7 +4,7 @@
 > **Repository:** https://github.com/codeweb-dev/pipiu  
 > **Sponsors:** https://github.com/sponsors/codeweb-dev  
 > **Creator:** Allen Labrague (https://www.madebyallen.fun/, X: https://x.com/a11endev)  
-> **Status:** Version `0.1.0` prepared for initial public npm release (manual publication pending owner confirmation; website, `@pipiu/ui`, and internal animated icons remain private)
+> **Status:** Version `0.1.0` published on npm (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`); website, `@pipiu/ui`, and internal animated icons remain private
 
 This guide is for external developers and AI coding agents integrating **Pipiu** into another project. (Internal repository contributors should follow the separate root `AGENTS.md`.)
 
@@ -25,15 +25,15 @@ This guide is for external developers and AI coding agents integrating **Pipiu**
 
 ## 2. Public Sound Packages (`0.1.0`) & Installation
 
-The five sound packages below are configured for public npm release (`publishConfig.access: "public"`) at version `0.1.0` (manual publication to npm pending confirmation). If npm publication has not completed yet, build locally from the GitHub repository or install packed tarballs via `pnpm pack`.
+All five public sound packages below are published on npm at version `0.1.0` under the MIT License:
 
-| Package        | Version | Access | Purpose & Peer Dependencies                                                                                                                                                  |
-| -------------- | ------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@pipiu/core`  | `0.1.0` | Public | Zero-dependency core engine, 24 sounds, spatializer, `@pipiu/core/sounds/<id>`, DOM helpers, WAV export, browser bundles (Peers: None)                                       |
-| `@pipiu/react` | `0.1.0` | Public | React hooks, provider & components (Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`)                                                                               |
-| `@pipiu/next`  | `0.1.0` | Public | SSR-safe Next.js App Router & Pages Router providers (Depends on `@pipiu/react@^0.1.0`; Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`, optional `next@>=14.0.0`) |
-| `@pipiu/vue`   | `0.1.0` | Public | Vue 3 plugin, composables, `v-sound` directive, `SoundButton` (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`)                                                                    |
-| `@pipiu/nuxt`  | `0.1.0` | Public | SSR-safe Nuxt 3/4 plugin, module, composables & directive (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 \|\| ^4.0.0`)                                    |
+| Package        | Version | npm                                        | Purpose & Peer Dependencies                                                                                                                                                  |
+| -------------- | ------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@pipiu/core`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/core  | Zero-dependency core engine, 24 sounds, spatializer, `@pipiu/core/sounds/<id>`, DOM helpers, WAV export, browser bundles (Peers: None)                                       |
+| `@pipiu/react` | `0.1.0` | https://www.npmjs.com/package/@pipiu/react | React hooks, provider & components (Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`)                                                                               |
+| `@pipiu/next`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/next  | SSR-safe Next.js App Router & Pages Router providers (Depends on `@pipiu/react@^0.1.0`; Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`, optional `next@>=14.0.0`) |
+| `@pipiu/vue`   | `0.1.0` | https://www.npmjs.com/package/@pipiu/vue   | Vue 3 plugin, composables, `v-sound` directive, `SoundButton` (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`)                                                                    |
+| `@pipiu/nuxt`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/nuxt  | SSR-safe Nuxt 3/4 plugin, module, composables & directive (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 \|\| ^4.0.0`)                                    |
 
 ### Package installation commands
 
@@ -43,12 +43,24 @@ The five sound packages below are configured for public npm release (`publishCon
 - **Vue 3:** `npm install @pipiu/core @pipiu/vue` (`pnpm add @pipiu/core @pipiu/vue` / `yarn add @pipiu/core @pipiu/vue` / `bun add @pipiu/core @pipiu/vue`)
 - **Nuxt 3 / 4:** `npm install @pipiu/core @pipiu/nuxt` (`pnpm add @pipiu/core @pipiu/nuxt` / `yarn add @pipiu/core @pipiu/nuxt` / `bun add @pipiu/core @pipiu/nuxt`)
 
-### Browser bundles (no build step / CDN-ready)
+### Browser bundles (no build step / verified CDN URLs)
 
-`@pipiu/core` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`:
+`@pipiu/core@0.1.0` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`, served directly from jsDelivr and unpkg:
 
-- `dist/browser/pipiu.mjs` — Native browser ES module (`<script type="module">`)
-- `dist/browser/pipiu.global.js` — Classic IIFE bundle exposing `window.Pipiu` (also configured as `unpkg` and `jsdelivr` default entry for npm CDN delivery once `0.1.0` is published)
+- **Native ES module (`<script type="module">`):**
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+- **Global IIFE (`window.Pipiu`, `<script>`, also the default package entry on jsDelivr & unpkg):**
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
+  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
+
+```html
+<button data-pipiu-sound="pop">Pop</button>
+<script type="module">
+  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+  bindSounds(document)
+</script>
+```
 
 ---
 

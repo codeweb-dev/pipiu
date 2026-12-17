@@ -208,7 +208,7 @@ async function run() {
       }
       if (!pkg.private && content.includes('"private": true')) {
         errors.push(
-          `${docName} still mentions '"private": true' even though "${pkg.name}" is prepared for public release.`,
+          `${docName} still mentions '"private": true' even though "${pkg.name}" is a public npm package.`,
         )
       }
     }

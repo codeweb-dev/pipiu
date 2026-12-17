@@ -88,13 +88,13 @@ const { muted, toggleMute } = usePipiuControls()
     id: "HTML",
     label: "HTML",
     blockLabel: "HTML integration example",
-    code: `<!-- Copy dist/browser/pipiu.mjs from @pipiu/core (or load via npm CDN once 0.1.0 is published) -->
+    code: `<!-- Zero-build browser ES module via jsDelivr CDN -->
 <button data-pipiu-sound="pop" data-pipiu-pitch="1.1">
   Pop
 </button>
 
 <script type="module">
-  import { bindSounds } from "./pipiu.mjs"
+  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
 
   bindSounds(document)
 </script>`,

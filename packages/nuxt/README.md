@@ -1,6 +1,6 @@
 # @pipiu/nuxt
 
-SSR-safe Nuxt 3 and Nuxt 4 plugin, composables, directive, and components for the [`@pipiu/core`](https://github.com/codeweb-dev/pipiu) UI sound library.
+SSR-safe Nuxt 3 and Nuxt 4 plugin, composables, directive, and components for the [`@pipiu/core`](https://www.npmjs.com/package/@pipiu/core) UI sound library.
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with your own buttons, icon library, or custom Nuxt components.
 
@@ -78,6 +78,7 @@ const { muted, toggleMute } = usePipiuControls()
 
 ## Links & funding
 
+- **npm:** https://www.npmjs.com/package/@pipiu/nuxt
 - **Repository:** https://github.com/codeweb-dev/pipiu
 - **Issues:** https://github.com/codeweb-dev/pipiu/issues
 - **Sponsor Pipiu:** https://github.com/sponsors/codeweb-dev

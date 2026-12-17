@@ -307,7 +307,7 @@ export function NextjsInteractiveDemo() {
         >
           <SoundIcon id="achievement" playId={pulse} className="size-4" />
           <span>
-            {isLongPlaying ? "Playing (switch tab to stop)" : "Play Achievement (460 ms)"}
+            {isLongPlaying ? "Playing (switch tab to stop)" : "Play Achievement (470 ms)"}
           </span>
         </Button>
       </div>

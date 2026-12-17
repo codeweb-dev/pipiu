@@ -7,6 +7,7 @@ import {
   SITE_GITHUB_URL,
   SITE_LANGUAGE,
   SITE_NAME,
+  SITE_NPM_CORE_URL,
   SITE_X_URL,
   absoluteUrl,
   getSiteUrl,
@@ -51,6 +52,7 @@ export function buildRootJsonLd(): JsonLdObject {
         isAccessibleForFree: true,
         license: SITE_GITHUB_LICENSE_URL,
         codeRepository: SITE_GITHUB_URL,
+        downloadUrl: SITE_NPM_CORE_URL,
         author: { "@id": creatorId },
         creator: { "@id": creatorId },
         featureList: [

@@ -13,8 +13,18 @@
   - Communication: `notification`, `send`, `receive`, `message`
 - **Native Spatial Audio:** Enabled by default via Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks.
 - **Product Positioning:** Pipiu provides UI sounds, not icons. Developers pair Pipiu sounds with their own icons, buttons, and interface components; the animated icons on the Pipiu website are internal visual assets used solely to demonstrate each sound and are never published as a package.
-- **Framework Support:** Zero-dependency core (`@pipiu/core`, plus tree-shakeable `@pipiu/core/sounds/<id>` and standalone CDN-ready browser bundles `dist/browser/pipiu.mjs` / `dist/browser/pipiu.global.js`), `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`.
-- **Distribution Status:** Version `0.1.0` of the five public sound packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) is prepared for its initial public npm release (manual publication pending owner confirmation). The website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and workspace root remain private.
+- **Framework Support:** Zero-dependency core (`@pipiu/core`, plus tree-shakeable `@pipiu/core/sounds/<id>` and standalone browser bundles served on jsDelivr and unpkg at `dist/browser/pipiu.mjs` / `dist/browser/pipiu.global.js`), `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`.
+- **Distribution Status:** Version `0.1.0` of all five public sound packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) is published on npm. The website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and workspace root remain private.
+
+## Published npm Packages (`0.1.0`)
+
+- `@pipiu/core`: https://www.npmjs.com/package/@pipiu/core
+- `@pipiu/react`: https://www.npmjs.com/package/@pipiu/react
+- `@pipiu/next`: https://www.npmjs.com/package/@pipiu/next
+- `@pipiu/vue`: https://www.npmjs.com/package/@pipiu/vue
+- `@pipiu/nuxt`: https://www.npmjs.com/package/@pipiu/nuxt
+- **CDN (ESM):** `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs` (or `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`)
+- **CDN (Global `window.Pipiu`):** `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js` (or `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`)
 
 ## Documentation & Links
 
@@ -43,6 +53,6 @@
 ## Licensing & Limitations
 
 - Sound library source code (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) and technical documentation: MIT License (`LICENSE`).
-- Exported audio: Permitted for personal and commercial projects; standalone sound-pack redistribution/resale and audio attribution remain pending owner confirmation prior to public release.
+- Exported audio: Permitted for personal and commercial projects; standalone sound-pack redistribution/resale and audio attribution terms remain pending owner confirmation.
 - Brand & website visual assets (Pipiu name, logo, wordmark, sound mark icon, social cards, and the 24 custom animated website sound icons) and SIL OFL 1.1 fonts (`Geist`, `IBM Plex Mono`) have separate terms in `docs/LICENSING.md` (website visual asset exclusion terms pending owner confirmation).
 - Browser constraints: Web Audio unlocks only inside user gestures (autoplay policies); offline WAV rendering and pause/resume require `OfflineAudioContext`.

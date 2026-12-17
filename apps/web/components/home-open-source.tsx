@@ -5,10 +5,10 @@ import { usePipiu } from "@pipiu/react"
 import { Button, LinkArrow, PageSection, SectionHeader, Surface } from "@pipiu/ui"
 import type { SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
-import { SITE_GITHUB_URL } from "../lib/site"
+import { SITE_GITHUB_URL, SITE_NPM_CORE_URL } from "../lib/site"
 import { spatialFromEvent } from "../lib/spatial"
 import { SoundTileButton } from "./sound"
-import { SoundLink } from "./sound-link"
+import { ExternalLink, SoundLink } from "./sound-link"
 
 export function HomeOpenSource() {
   const { playCue, stop } = usePipiu()
@@ -94,6 +94,10 @@ export function HomeOpenSource() {
                 <LinkArrow direction="up-right" tone="on-primary" />
               </a>
             </Button>
+
+            <ExternalLink href={SITE_NPM_CORE_URL} variant="muted" size="md">
+              View on npm
+            </ExternalLink>
 
             <SoundLink cue="tap" href="/sponsor/" stopOnNavigate variant="muted">
               Sponsor Pipiu

@@ -101,7 +101,7 @@ export const sponsorSupportAreas: readonly SponsorSupportArea[] = [
     soundId: "complete",
     title: "Framework & browser upkeep",
     description:
-      "Keeping pipiu, @pipiu/react, @pipiu/next, @pipiu/vue, and @pipiu/nuxt lightweight, strictly typed, and SSR-safe.",
+      "Keeping @pipiu/core, @pipiu/react, @pipiu/next, @pipiu/vue, and @pipiu/nuxt lightweight, strictly typed, and SSR-safe.",
   },
   {
     id: "spatial-rd",

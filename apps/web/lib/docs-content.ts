@@ -178,23 +178,21 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
     description: [
       "Pipiu’s five public sound packages (",
       code("0.1.0"),
-      ") are prepared for initial public npm release (manual publication pending confirmation). Install ",
+      ") are published on npm. Install ",
       code("@pipiu/core"),
-      " alone for JavaScript/TypeScript, add your framework adapter, or use the standalone browser bundles for HTML projects without a bundler.",
+      " alone for JavaScript/TypeScript, add your framework adapter, or load the standalone browser bundles from jsDelivr or unpkg for HTML projects without a bundler.",
     ],
     blocks: [
       {
         type: "section",
         heading: "Install by framework",
         headingTooltip:
-          "Use @pipiu/core alone for vanilla JavaScript/TypeScript, or install the adapter package alongside @pipiu/core (0.1.0 prepared for initial npm release; manual publication pending confirmation).",
+          "Use @pipiu/core alone for vanilla JavaScript/TypeScript, or install a framework adapter alongside @pipiu/core from npm.",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "Install the core engine plus your framework adapter with npm, pnpm, yarn, or bun (available on npm once ",
-              code("0.1.0"),
-              " publication is confirmed):",
+              "Install the core engine plus your framework adapter with npm, pnpm, yarn, or bun:",
             ],
           },
           {
@@ -257,29 +255,76 @@ npm install @pipiu/core @pipiu/nuxt
       },
       {
         type: "section",
-        heading: "Browser bundles (no build step & CDN-ready)",
+        heading: "Official npm packages",
+        blocks: [
+          {
+            type: "links",
+            items: [
+              {
+                label: "@pipiu/core",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                emphasized: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/react",
+                href: "https://www.npmjs.com/package/@pipiu/react",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/next",
+                href: "https://www.npmjs.com/package/@pipiu/next",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/vue",
+                href: "https://www.npmjs.com/package/@pipiu/vue",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/nuxt",
+                href: "https://www.npmjs.com/package/@pipiu/nuxt",
+                external: true,
+                arrow: "up-right",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "section",
+        heading: "Browser bundles (no build step & CDN)",
         headingTooltip:
-          'Use dist/browser/pipiu.mjs for modern <script type="module"> imports, or dist/browser/pipiu.global.js (also configured as unpkg/jsdelivr default) to expose window.Pipiu in classic script tags.',
+          'Load dist/browser/pipiu.mjs for modern <script type="module"> imports, or dist/browser/pipiu.global.js (also the jsDelivr/unpkg default) to expose window.Pipiu in classic script tags.',
         blocks: [
           {
             type: "paragraph",
             content: [
-              "The ",
               code("@pipiu/core"),
-              " package includes two zero-dependency minified browser bundles in ",
+              " ships two zero-dependency minified browser bundles in ",
               code("dist/browser/"),
-              " (configured with ",
-              code("unpkg"),
+              ", served directly over ",
+              code("jsDelivr"),
               " and ",
-              code("jsdelivr"),
-              " entry points for npm CDN delivery once published):",
+              code("unpkg"),
+              ":",
             ],
           },
           {
             type: "code",
-            title: "@pipiu/core/dist/browser/",
+            title: "CDN URLs (@pipiu/core@0.1.0)",
             language: "text",
-            code: `dist/browser/pipiu.mjs         # Native ES module (<script type="module">)\ndist/browser/pipiu.global.js   # Global window.Pipiu IIFE (unpkg / jsdelivr default)`,
+            code: `# Native ES module (<script type="module">)
+https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs
+https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs
+
+# Global window.Pipiu IIFE (<script>, also package default on jsDelivr & unpkg)
+https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js
+https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`,
           },
         ],
       },
@@ -295,7 +340,7 @@ npm install @pipiu/core @pipiu/nuxt
                 "monorepo",
                 "A single repository containing the five publishable sound packages alongside the private website and internal tooling.",
               ),
-              " or testing locally before npm publication? Install and build all five sound packages from source:",
+              " or building from source? Install and build all five sound packages locally:",
             ],
           },
           {
@@ -431,10 +476,20 @@ import { SoundButton } from "@pipiu/vue"
             type: "list",
             items: [
               [
-                strong("Verified release status:"),
-                " documents that the five public sound packages are prepared for initial ",
+                strong("Published npm packages & CDN:"),
+                " documents all five live ",
                 code("0.1.0"),
-                " npm release (manual publication pending confirmation), with npm install commands plus local build, pack, and HTML bundle workflows.",
+                " npm packages (",
+                code("@pipiu/core"),
+                ", ",
+                code("@pipiu/react"),
+                ", ",
+                code("@pipiu/next"),
+                ", ",
+                code("@pipiu/vue"),
+                ", and ",
+                code("@pipiu/nuxt"),
+                "), package-manager install commands, and verified no-build CDN bundles.",
               ],
               [
                 strong("Meaningful sound mapping:"),
@@ -508,6 +563,23 @@ import { SoundButton } from "@pipiu/vue"
             title: "terminal",
             language: "sh",
             code: `npm install @pipiu/core @pipiu/react\n# pnpm add @pipiu/core @pipiu/react | yarn add @pipiu/core @pipiu/react | bun add @pipiu/core @pipiu/react`,
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "@pipiu/react on npm",
+                href: "https://www.npmjs.com/package/@pipiu/react",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/core on npm",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                arrow: "up-right",
+              },
+            ],
           },
         ],
       },
@@ -638,6 +710,23 @@ export function BubbleTrigger() {
             title: "terminal",
             language: "sh",
             code: `npm install @pipiu/core @pipiu/next\n# pnpm add @pipiu/core @pipiu/next | yarn add @pipiu/core @pipiu/next | bun add @pipiu/core @pipiu/next`,
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "@pipiu/next on npm",
+                href: "https://www.npmjs.com/package/@pipiu/next",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/core on npm",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                arrow: "up-right",
+              },
+            ],
           },
         ],
       },
@@ -773,6 +862,23 @@ export default function App({ Component, pageProps }: AppProps) {
             title: "src/main.ts",
             language: "ts",
             code: `import { createApp } from "vue"\nimport { createPipiuPlugin } from "@pipiu/vue"\nimport App from "./App.vue"\n\nconst app = createApp(App)\napp.use(createPipiuPlugin({ defaults: { volume: 0.45, spatial: true } }))\napp.mount("#app")`,
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "@pipiu/vue on npm",
+                href: "https://www.npmjs.com/package/@pipiu/vue",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/core on npm",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                arrow: "up-right",
+              },
+            ],
           },
         ],
       },
@@ -922,6 +1028,23 @@ export default defineNuxtPlugin(
               },
             ],
           },
+          {
+            type: "links",
+            items: [
+              {
+                label: "@pipiu/nuxt on npm",
+                href: "https://www.npmjs.com/package/@pipiu/nuxt",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/core on npm",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                arrow: "up-right",
+              },
+            ],
+          },
         ],
       },
       { type: "demo", id: "nuxt" },
@@ -978,6 +1101,17 @@ const { muted, toggleMute } = usePipiuControls()
             title: "terminal",
             language: "sh",
             code: `npm install @pipiu/core\n# pnpm add @pipiu/core | yarn add @pipiu/core | bun add @pipiu/core`,
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "@pipiu/core on npm",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                arrow: "up-right",
+              },
+            ],
           },
         ],
       },
@@ -1058,6 +1192,29 @@ await player.play("click")`,
     blocks: [
       {
         type: "section",
+        heading: "Setup",
+        blocks: [
+          {
+            type: "code",
+            title: "terminal",
+            language: "sh",
+            code: `npm install @pipiu/core\n# pnpm add @pipiu/core | yarn add @pipiu/core | bun add @pipiu/core`,
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "@pipiu/core on npm",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                arrow: "up-right",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "section",
         heading: "Typed playback & discriminated results",
         blocks: [
           {
@@ -1122,16 +1279,16 @@ await player.play("success", { pitch: 1.05 })`,
     id: "no-build-step",
     title: "No Build Step",
     description: [
-      "Use Pipiu in plain HTML files without npm or a bundler. Building ",
+      "Use Pipiu in plain HTML files without npm or a bundler. Load ",
       code("@pipiu/core"),
-      " outputs both a native browser ",
+      " directly from jsDelivr or unpkg as a native browser ",
       term(
         "ES module",
         'A standard JavaScript module loaded with <script type="module"> that supports import/export directly in browsers.',
       ),
       " (",
       code("pipiu.mjs"),
-      ") and a classic ",
+      ") or a classic ",
       term(
         "global script",
         "An IIFE bundle loaded with a regular <script> tag that attaches all exports to window.Pipiu.",
@@ -1143,31 +1300,46 @@ await player.play("success", { pitch: 1.05 })`,
     blocks: [
       {
         type: "section",
-        heading: "Browser & CDN-ready bundles",
+        heading: "Verified CDN bundles",
         blocks: [
           {
             type: "paragraph",
             content: [
-              "The ",
-              code("@pipiu/core"),
-              " package ships standalone minified browser bundles under ",
+              "Both standalone minified browser bundles are published inside ",
+              code("@pipiu/core@0.1.0"),
+              " under ",
               code("dist/browser/"),
-              " (with ",
+              " with zero external imports. ",
               code("unpkg"),
               " and ",
               code("jsdelivr"),
-              " package fields pointing to ",
+              " package fields also resolve directly to ",
               code("dist/browser/pipiu.global.js"),
-              " for npm CDN usage once ",
-              code("0.1.0"),
-              " is published). You can also build them locally and copy them beside your HTML page:",
+              ":",
             ],
           },
           {
             type: "code",
-            title: "terminal",
-            language: "sh",
-            code: `pnpm --filter @pipiu/core build\n# Outputs inside packages/core/dist/browser/ (shipped in @pipiu/core):\n# dist/browser/pipiu.mjs         # Native ES module\n# dist/browser/pipiu.global.js   # Global window.Pipiu IIFE`,
+            title: "CDN URLs (@pipiu/core@0.1.0)",
+            language: "text",
+            code: `# ES Module (<script type="module">)
+https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs
+https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs
+
+# Global window.Pipiu IIFE (<script>)
+https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js
+https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`,
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "@pipiu/core on npm",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                arrow: "up-right",
+              },
+            ],
           },
         ],
       },
@@ -1182,7 +1354,7 @@ await player.play("success", { pitch: 1.05 })`,
             tabs: [
               {
                 id: "esm",
-                label: "ES Module",
+                label: "ES Module (jsDelivr)",
                 language: "html",
                 code: `<!doctype html>
 <html lang="en">
@@ -1192,7 +1364,10 @@ await player.play("success", { pitch: 1.05 })`,
     <button id="custom">Play Sparkle</button>
 
     <script type="module">
-      import { bindSounds, sparkle } from "./pipiu.mjs"
+      import {
+        bindSounds,
+        sparkle,
+      } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
 
       bindSounds(document)
       document.getElementById("custom")?.addEventListener("click", () => {
@@ -1204,7 +1379,7 @@ await player.play("success", { pitch: 1.05 })`,
               },
               {
                 id: "iife",
-                label: "Global Script",
+                label: "Global Script (jsDelivr)",
                 language: "html",
                 code: `<!doctype html>
 <html lang="en">
@@ -1212,7 +1387,7 @@ await player.play("success", { pitch: 1.05 })`,
     <button id="btn">Click sound</button>
     <button id="mute">Mute</button>
 
-    <script src="./pipiu.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js"></script>
     <script>
       const { pipiu, attachSound, toggleMute } = window.Pipiu
 
@@ -1225,6 +1400,35 @@ await player.play("success", { pitch: 1.05 })`,
   </body>
 </html>`,
               },
+              {
+                id: "unpkg",
+                label: "ES Module (unpkg)",
+                language: "html",
+                code: `<!doctype html>
+<html lang="en">
+  <body>
+    <button data-pipiu-sound="bubble">Bubble</button>
+
+    <script type="module">
+      import { bindSounds } from "https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+
+      bindSounds(document)
+    </script>
+  </body>
+</html>`,
+              },
+            ],
+          },
+          {
+            type: "paragraph",
+            content: [
+              "Prefer self-hosting? Copy ",
+              code("dist/browser/pipiu.mjs"),
+              " or ",
+              code("dist/browser/pipiu.global.js"),
+              " from the installed ",
+              code("@pipiu/core"),
+              " package into your static assets directory and import it from a relative path.",
             ],
           },
         ],
@@ -1906,22 +2110,22 @@ if (result.status === "started") {
     id: "changelog",
     title: "Changelog",
     description: [
-      "Release notes and engineering milestones tracked in ",
+      "Official release notes and engineering milestones tracked in ",
       code("CHANGELOG.md"),
       ". Version ",
       code("0.1.0"),
-      " of the five public sound packages is prepared for initial public npm release (manual publication pending confirmation).",
+      " of all five public sound packages is published on npm.",
     ],
     blocks: [
       {
         type: "section",
-        heading: "0.1.0 — Prepared for initial public npm release",
+        heading: "0.1.0 — Official public npm release (2026-12-17)",
         blocks: [
           {
             type: "list",
             items: [
               [
-                "Prepared all five public sound packages (",
+                "Published all five public sound packages (",
                 code("@pipiu/core"),
                 ", ",
                 code("@pipiu/react"),
@@ -1931,14 +2135,16 @@ if (result.status === "started") {
                 code("@pipiu/vue"),
                 ", and ",
                 code("@pipiu/nuxt"),
-                ") with public npm access, MIT LICENSE files, GitHub Sponsors funding metadata, resolved semver peer ranges, and CDN-ready browser bundles (",
+                ") on npm at version ",
+                code("0.1.0"),
+                " under the MIT License, with GitHub Sponsors funding metadata and standalone CDN-ready browser bundles (",
                 code("dist/browser/pipiu.mjs"),
                 " and ",
                 code("dist/browser/pipiu.global.js"),
                 ").",
               ],
               [
-                "Re-voiced all 24 procedural presets with ASMR-inspired tactile sound design, colored noise, bandpass sweeps, and refined spatial room intimacy.",
+                "Voiced all 24 procedural presets with ASMR-inspired tactile sound design, colored noise, bandpass sweeps, and refined spatial room intimacy.",
               ],
               [
                 "Zero-dependency core Web Audio engine with 24 procedural presets, tree-shakeable ",
@@ -1949,8 +2155,45 @@ if (result.status === "started") {
                 "Interactive Playground with ADSR, waveform, 2D spatial pad, and offline 16-bit PCM WAV export at 44.1 kHz and 48 kHz.",
               ],
               [
-                "SSR-safe adapters for React, Next.js, Vue, Nuxt, TypeScript, and plain HTML, while keeping the website, internal UI, and website animated icons private.",
+                "SSR-safe adapters for React, Next.js, Vue, Nuxt, TypeScript, and plain HTML via jsDelivr and unpkg, while keeping the website, internal UI, and website animated icons private.",
               ],
+            ],
+          },
+          {
+            type: "links",
+            topPadding: true,
+            items: [
+              {
+                label: "@pipiu/core",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                emphasized: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/react",
+                href: "https://www.npmjs.com/package/@pipiu/react",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/next",
+                href: "https://www.npmjs.com/package/@pipiu/next",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/vue",
+                href: "https://www.npmjs.com/package/@pipiu/vue",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/nuxt",
+                href: "https://www.npmjs.com/package/@pipiu/nuxt",
+                external: true,
+                arrow: "up-right",
+              },
             ],
           },
         ],
@@ -1962,7 +2205,7 @@ if (result.status === "started") {
     id: "github",
     title: "GitHub",
     description: [
-      "Explore the Pipiu monorepo, inspect the synthesis recipes, build packages locally, or report an issue on GitHub.",
+      "Explore the Pipiu monorepo, inspect the synthesis recipes, browse the published npm packages, or report an issue on GitHub.",
     ],
     blocks: [
       {
@@ -1985,7 +2228,7 @@ apps/web          # Studio website, Sound Library, Playground, Docs & internal s
       },
       {
         type: "section",
-        heading: "Open repository",
+        heading: "Repository & npm packages",
         blocks: [
           {
             type: "links",
@@ -1995,6 +2238,36 @@ apps/web          # Studio website, Sound Library, Playground, Docs & internal s
                 href: "https://github.com/codeweb-dev/pipiu",
                 external: true,
                 emphasized: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/core on npm",
+                href: "https://www.npmjs.com/package/@pipiu/core",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/react on npm",
+                href: "https://www.npmjs.com/package/@pipiu/react",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/next on npm",
+                href: "https://www.npmjs.com/package/@pipiu/next",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/vue on npm",
+                href: "https://www.npmjs.com/package/@pipiu/vue",
+                external: true,
+                arrow: "up-right",
+              },
+              {
+                label: "@pipiu/nuxt on npm",
+                href: "https://www.npmjs.com/package/@pipiu/nuxt",
+                external: true,
                 arrow: "up-right",
               },
             ],

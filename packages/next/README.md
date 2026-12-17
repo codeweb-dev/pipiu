@@ -1,6 +1,6 @@
 # @pipiu/next
 
-SSR-safe Next.js integration for the [`@pipiu/core`](https://github.com/codeweb-dev/pipiu) UI sound library, designed for both App Router and Pages Router.
+SSR-safe Next.js integration for the [`@pipiu/core`](https://www.npmjs.com/package/@pipiu/core) UI sound library, designed for both App Router and Pages Router.
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with your own buttons, icon library, or custom Next.js components.
 
@@ -76,6 +76,7 @@ export function Toolbar() {
 
 ## Links & funding
 
+- **npm:** https://www.npmjs.com/package/@pipiu/next
 - **Repository:** https://github.com/codeweb-dev/pipiu
 - **Issues:** https://github.com/codeweb-dev/pipiu/issues
 - **Sponsor Pipiu:** https://github.com/sponsors/codeweb-dev

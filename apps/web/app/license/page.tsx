@@ -126,7 +126,7 @@ const sections: readonly LegalSection[] = [
           Pipiu&apos;s source code and technical documentation are governed by the{" "}
           <LegalExternalLink href={SITE_GITHUB_LICENSE_URL}>MIT License</LegalExternalLink> in the
           repository root (<code>Copyright (c) 2026 Pipiu contributors</code>, pending final holder
-          confirmation before public package release).
+          confirmation).
         </p>
         <pre className="overflow-x-auto rounded-2xl border border-black/[0.07] bg-[#FAFAFA] p-4 font-code text-code text-foreground">
           {`MIT License

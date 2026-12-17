@@ -1,6 +1,6 @@
 # Pipiu API Reference
 
-Complete reference for the actual implemented public APIs across all five publishable sound packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`). Version `0.1.0` is prepared for initial public npm release (manual publication pending owner confirmation; the website, `@pipiu/ui`, and internal animated icons remain private).
+Complete reference for the public APIs across all five published npm sound packages ([`@pipiu/core`](https://www.npmjs.com/package/@pipiu/core), [`@pipiu/react`](https://www.npmjs.com/package/@pipiu/react), [`@pipiu/next`](https://www.npmjs.com/package/@pipiu/next), [`@pipiu/vue`](https://www.npmjs.com/package/@pipiu/vue), and [`@pipiu/nuxt`](https://www.npmjs.com/package/@pipiu/nuxt)) at version `0.1.0`. The website (`apps/web`), `@pipiu/ui`, and internal animated icons remain private.
 
 > For external AI coding agents integrating Pipiu into another project, see [apps/web/public/agents.md](../apps/web/public/agents.md) (served at `/agents.md`).
 
@@ -92,8 +92,12 @@ Each `SoundModule` exposes: `id`, `name`, `description`, `category`, `tags`, `de
 
 ### Browser Bundles (`@pipiu/core/browser`, `@pipiu/core/browser/global`)
 
-- `dist/browser/pipiu.mjs`: Standalone minified browser ES module (`<script type="module">`).
-- `dist/browser/pipiu.global.js`: Classic minified IIFE exposing `window.Pipiu` (`<script>`, configured via `unpkg` and `jsdelivr` package fields for CDN usage once `0.1.0` is published).
+- `dist/browser/pipiu.mjs`: Standalone minified browser ES module (`<script type="module">`):
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+- `dist/browser/pipiu.global.js`: Classic minified IIFE exposing `window.Pipiu` (`<script>`, also resolved as the default entry via `jsdelivr` and `unpkg`):
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
+  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
 
 ---
 

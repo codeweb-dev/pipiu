@@ -6,7 +6,12 @@
 
 **Little sounds. Big feelings.**
 
-Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized sounds**, **native Web Audio spatial audio**, real-time customization, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
+[![@pipiu/core on npm](https://img.shields.io/npm/v/@pipiu/core?label=%40pipiu%2Fcore&color=111111)](https://www.npmjs.com/package/@pipiu/core)
+[![npm monthly downloads](https://img.shields.io/npm/dm/@pipiu/core?label=downloads&color=111111)](https://www.npmjs.com/package/@pipiu/core)
+[![MIT License](https://img.shields.io/npm/l/@pipiu/core?color=111111)](LICENSE)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-111111)](https://github.com/sponsors/codeweb-dev)
+
+Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized, ASMR-inspired sounds**, **native Web Audio spatial audio**, real-time customization, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with any icon library, button, or custom interface component. The animated sound icons on the Pipiu website are internal visual assets used solely to demonstrate each sound and are never published or distributed as a package.
 
@@ -25,21 +30,21 @@ Pipiu is a free, open-source UI sound library featuring **24 procedurally synthe
 
 ## Packages (`0.1.0`)
 
-> **Release status:** Version `0.1.0` of the five public sound packages below is prepared for its initial public npm release (manual publication pending confirmation; see [`NPM_RELEASE.md`](NPM_RELEASE.md)). The workspace root, website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and development tooling remain private (`"private": true`).
+All five public sound packages below are published on npm at version `0.1.0` under the MIT License. The workspace root, website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and development tooling remain strictly private (`"private": true`).
 
-| Package        | Version | Path             | Purpose                                                                                                             |
-| -------------- | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `@pipiu/core`  | `0.1.0` | `packages/core`  | Zero-dependency engine, 24 sounds, spatializer, `@pipiu/core/sounds/<id>`, DOM helpers, WAV export, browser bundles |
-| `@pipiu/react` | `0.1.0` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`              |
-| `@pipiu/next`  | `0.1.0` | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                          |
-| `@pipiu/vue`   | `0.1.0` | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive                 |
-| `@pipiu/nuxt`  | `0.1.0` | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`                 |
+| Package                                                      | Version                                                                                                             | Downloads                                                                                                                  | Path             | Purpose                                                                                                             |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
+| [`@pipiu/core`](https://www.npmjs.com/package/@pipiu/core)   | [![npm](https://img.shields.io/npm/v/@pipiu/core?label=&color=111111)](https://www.npmjs.com/package/@pipiu/core)   | [![downloads](https://img.shields.io/npm/dm/@pipiu/core?label=&color=111111)](https://www.npmjs.com/package/@pipiu/core)   | `packages/core`  | Zero-dependency engine, 24 sounds, spatializer, `@pipiu/core/sounds/<id>`, DOM helpers, WAV export, browser bundles |
+| [`@pipiu/react`](https://www.npmjs.com/package/@pipiu/react) | [![npm](https://img.shields.io/npm/v/@pipiu/react?label=&color=111111)](https://www.npmjs.com/package/@pipiu/react) | [![downloads](https://img.shields.io/npm/dm/@pipiu/react?label=&color=111111)](https://www.npmjs.com/package/@pipiu/react) | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`              |
+| [`@pipiu/next`](https://www.npmjs.com/package/@pipiu/next)   | [![npm](https://img.shields.io/npm/v/@pipiu/next?label=&color=111111)](https://www.npmjs.com/package/@pipiu/next)   | [![downloads](https://img.shields.io/npm/dm/@pipiu/next?label=&color=111111)](https://www.npmjs.com/package/@pipiu/next)   | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                          |
+| [`@pipiu/vue`](https://www.npmjs.com/package/@pipiu/vue)     | [![npm](https://img.shields.io/npm/v/@pipiu/vue?label=&color=111111)](https://www.npmjs.com/package/@pipiu/vue)     | [![downloads](https://img.shields.io/npm/dm/@pipiu/vue?label=&color=111111)](https://www.npmjs.com/package/@pipiu/vue)     | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive                 |
+| [`@pipiu/nuxt`](https://www.npmjs.com/package/@pipiu/nuxt)   | [![npm](https://img.shields.io/npm/v/@pipiu/nuxt?label=&color=111111)](https://www.npmjs.com/package/@pipiu/nuxt)   | [![downloads](https://img.shields.io/npm/dm/@pipiu/nuxt?label=&color=111111)](https://www.npmjs.com/package/@pipiu/nuxt)   | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`                 |
 
 ---
 
 ## Installation
 
-Once `0.1.0` is published to npm, install `@pipiu/core` alone for JavaScript/TypeScript or pair it with your framework adapter:
+Install `@pipiu/core` alone for JavaScript/TypeScript or pair it with your framework adapter:
 
 ### JavaScript / TypeScript
 
@@ -76,18 +81,33 @@ npm install @pipiu/core @pipiu/nuxt
 # or: pnpm add @pipiu/core @pipiu/nuxt | yarn add @pipiu/core @pipiu/nuxt | bun add @pipiu/core @pipiu/nuxt
 ```
 
-### No-build HTML & browser bundles
+### No-build HTML & CDN browser bundles
 
-`@pipiu/core` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`:
+`@pipiu/core@0.1.0` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`, served directly via **jsDelivr** and **unpkg**:
 
-- `dist/browser/pipiu.mjs` — Native ES module (`<script type="module">`)
-- `dist/browser/pipiu.global.js` — Global `window.Pipiu` IIFE bundle (`<script>`, also configured via `unpkg` and `jsdelivr` package fields for npm CDN delivery once published)
+- **Native ES module (`<script type="module">`):**
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+- **Global `window.Pipiu` IIFE (`<script>`, also package default on jsDelivr & unpkg):**
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
+  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
 
 ```html
 <button data-pipiu-sound="pop">Pop</button>
 <script type="module">
-  import { bindSounds } from "./pipiu.mjs"
+  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
   bindSounds(document)
+</script>
+```
+
+Or load the classic global bundle:
+
+```html
+<button id="click-btn">Click</button>
+<script src="https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js"></script>
+<script>
+  const { attachSound } = window.Pipiu
+  attachSound(document.getElementById("click-btn"), "click")
 </script>
 ```
 
@@ -201,9 +221,10 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 | [Contributing](CONTRIBUTING.md)                   | Workspace setup, conventions, and pull request workflow                                               |
 | [Security Policy](SECURITY.md)                    | Responsible vulnerability reporting                                                                   |
 | [Deployment Guide](docs/DEPLOYMENT.md)            | Environment variables, security headers, and static deployment                                        |
-| [npm Release Runbook](NPM_RELEASE.md)             | Exact manual publication commands, publishing order, and future release instructions                  |
-| [Release Checklist](docs/RELEASE.md)              | Pre-publication package checks and release gates                                                      |
-| [Changelog](CHANGELOG.md)                         | Version `0.1.0` release notes and engineering history                                                 |
+| [npm Release Runbook](NPM_RELEASE.md)             | Published `v0.1.0` registry record, GitHub Release notes, and future release workflow                 |
+| [Release Checklist](docs/RELEASE.md)              | Release status, verified CDN paths, and website launch gates                                          |
+| [Production Readiness](PRODUCTION_READINESS.md)   | Launch readiness summary, verification matrix, and manual launch checklist                            |
+| [Changelog](CHANGELOG.md)                         | Official `v0.1.0` release notes and engineering history                                               |
 
 ---
 
@@ -229,7 +250,7 @@ Pipiu is free and open source under the MIT License. If Pipiu improves your prod
 
 ## Licensing
 
-- **Sound library & documentation:** [MIT License](LICENSE) (`Copyright (c) 2026 Pipiu contributors`, pending final holder confirmation prior to public release).
+- **Sound library & documentation:** [MIT License](LICENSE) (`Copyright (c) 2026 Pipiu contributors`, pending final holder confirmation).
 - **Exported sounds:** Permitted for personal and commercial projects; see [docs/LICENSING.md](docs/LICENSING.md) for separate audio, brand, and font terms (standalone audio resale and attribution remain pending owner confirmation).
 - **Fonts:** Geist and IBM Plex Mono are self-hosted under the SIL Open Font License 1.1.
 - **Brand & website visual assets:** The Pipiu name, primary logo, wordmark, sound mark icon, social cards, and the 24 custom animated website sound icons are website-specific assets excluded from public icon distribution (formal exclusion terms pending owner confirmation).

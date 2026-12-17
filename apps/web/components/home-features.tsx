@@ -70,7 +70,7 @@ const supportedFrameworks: readonly {
     id: "nextjs",
     name: "Next.js",
     pkg: "@pipiu/next",
-    snippet: "<PipiuProvider>{children}</PipiuProvider>",
+    snippet: "<PipiuAppProvider>{children}</PipiuAppProvider>",
     cue: "tap",
     pitch: 1.04,
     href: "/docs/#nextjs",

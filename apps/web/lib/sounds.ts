@@ -104,11 +104,11 @@ const { play } = useSound(${preset}${inline("")})
     Play sound
   </button>
 </template>`,
-    HTML: `<!-- Copy dist/browser/pipiu.mjs from the @pipiu/core package (or load from an npm CDN once 0.1.0 is published) -->
+    HTML: `<!-- Zero-build browser ES module via jsDelivr CDN -->
 <button id="sound-button">Play sound</button>
 
 <script type="module">
-  import { pipiu } from "./pipiu.mjs"
+  import { pipiu } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
 
   document.querySelector("#sound-button")?.addEventListener("click", () => {
     void pipiu.play(${preset}${inline("    ")})

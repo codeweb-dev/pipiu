@@ -89,19 +89,23 @@ const unbind = bindSounds(document)
 <button data-pipiu-sound="hover" data-pipiu-event="pointerenter">Hover me</button>
 ```
 
-## No build step (HTML & browser bundles)
+## No build step (HTML & CDN browser bundles)
 
-The `@pipiu/core` package includes two standalone, zero-dependency minified browser bundles in `dist/browser/`:
+The `@pipiu/core@0.1.0` package includes two standalone, zero-dependency minified browser bundles in `dist/browser/`, served directly from **jsDelivr** and **unpkg**:
 
-- `dist/browser/pipiu.mjs` — Native ES module (`<script type="module">`)
-- `dist/browser/pipiu.global.js` — Global `window.Pipiu` IIFE script (`<script>`, also configured via `unpkg` and `jsdelivr` fields for npm CDN delivery)
+- **Native ES module (`<script type="module">`):**
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+- **Global `window.Pipiu` IIFE (`<script>`, also package default on jsDelivr & unpkg):**
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
+  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
 
 ### Native ES module
 
 ```html
 <button data-pipiu-sound="bubble">Play Bubble</button>
 <script type="module">
-  import { bindSounds } from "./dist/browser/pipiu.mjs"
+  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
   bindSounds(document)
 </script>
 ```
@@ -110,7 +114,7 @@ The `@pipiu/core` package includes two standalone, zero-dependency minified brow
 
 ```html
 <button id="click-btn">Click</button>
-<script src="./dist/browser/pipiu.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js"></script>
 <script>
   const { attachSound } = window.Pipiu
   attachSound(document.getElementById("click-btn"), "click")
@@ -141,13 +145,14 @@ const blob = new Blob([buffer], { type: "audio/wav" })
 
 ## Framework adapters
 
-- **React:** [`@pipiu/react`](https://github.com/codeweb-dev/pipiu/tree/main/packages/react) (`npm install @pipiu/core @pipiu/react`)
-- **Next.js:** [`@pipiu/next`](https://github.com/codeweb-dev/pipiu/tree/main/packages/next) (`npm install @pipiu/core @pipiu/next`)
-- **Vue 3:** [`@pipiu/vue`](https://github.com/codeweb-dev/pipiu/tree/main/packages/vue) (`npm install @pipiu/core @pipiu/vue`)
-- **Nuxt 3 / 4:** [`@pipiu/nuxt`](https://github.com/codeweb-dev/pipiu/tree/main/packages/nuxt) (`npm install @pipiu/core @pipiu/nuxt`)
+- **React:** [`@pipiu/react`](https://www.npmjs.com/package/@pipiu/react) (`npm install @pipiu/core @pipiu/react`)
+- **Next.js:** [`@pipiu/next`](https://www.npmjs.com/package/@pipiu/next) (`npm install @pipiu/core @pipiu/next`)
+- **Vue 3:** [`@pipiu/vue`](https://www.npmjs.com/package/@pipiu/vue) (`npm install @pipiu/core @pipiu/vue`)
+- **Nuxt 3 / 4:** [`@pipiu/nuxt`](https://www.npmjs.com/package/@pipiu/nuxt) (`npm install @pipiu/core @pipiu/nuxt`)
 
 ## Links & funding
 
+- **npm:** https://www.npmjs.com/package/@pipiu/core
 - **Repository:** https://github.com/codeweb-dev/pipiu
 - **Issues:** https://github.com/codeweb-dev/pipiu/issues
 - **Sponsor Pipiu:** https://github.com/sponsors/codeweb-dev

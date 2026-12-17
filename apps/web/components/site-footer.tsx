@@ -14,6 +14,7 @@ import {
   cn,
 } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
+import { SITE_GITHUB_URL, SITE_NPM_CORE_URL, SITE_X_URL } from "../lib/site"
 import { dispatchDocsNavigate, resolveDocPageId } from "./docs/navigation"
 import { PipiuLogo } from "./pipiu-logo"
 import { ExternalLink } from "./sound-link"
@@ -64,8 +65,9 @@ const columns: readonly FooterColumn[] = [
     links: [
       { label: "Sponsor", href: "/sponsor/" },
       { label: "Feedback", href: "/#feedback" },
-      { label: "GitHub", href: "https://github.com/codeweb-dev/pipiu", external: true },
-      { label: "X", href: "https://x.com/a11endev", external: true },
+      { label: "npm", href: SITE_NPM_CORE_URL, external: true },
+      { label: "GitHub", href: SITE_GITHUB_URL, external: true },
+      { label: "X", href: SITE_X_URL, external: true },
     ],
   },
   {

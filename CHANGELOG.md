@@ -2,32 +2,49 @@
 
 All notable changes and release milestones in this repository are documented in this file.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the five public sound packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) follow [Semantic Versioning](https://semver.org/).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the five public sound packages ([`@pipiu/core`](https://www.npmjs.com/package/@pipiu/core), [`@pipiu/react`](https://www.npmjs.com/package/@pipiu/react), [`@pipiu/next`](https://www.npmjs.com/package/@pipiu/next), [`@pipiu/vue`](https://www.npmjs.com/package/@pipiu/vue), and [`@pipiu/nuxt`](https://www.npmjs.com/package/@pipiu/nuxt)) follow [Semantic Versioning](https://semver.org/).
 
-> **Release status:** Version `0.1.0` is prepared for its initial public npm release (manual publication pending confirmation; see [`NPM_RELEASE.md`](NPM_RELEASE.md)). The workspace root, website (`apps/web`), internal UI (`packages/ui`), and internal website animated icons remain private.
+> **Release status:** Version `0.1.0` of all five public sound packages is published and live on npm (see [`NPM_RELEASE.md`](NPM_RELEASE.md)). The workspace root, website (`apps/web`), internal UI primitives (`packages/ui`), and internal website animated icons remain private.
 
 ## [Unreleased]
 
-- Ongoing post-`0.1.0` improvements and post-publication documentation confirmation.
+### Changed
 
-## [0.1.0] - 2026-12-17 (Prepared for initial public npm release)
+- Prepared the Pipiu website and documentation for official launch following confirmed `v0.1.0` npm publication:
+  - Removed all unpublished and release-pending package notices across `/docs/`, `/docs/<id>.md` (Copy Page, View as Markdown, Open in ChatGPT, Open in Claude), Home FAQ, Home Developer snippets, Playground code exports, `/agents.md`, `/llms.txt`, `/llms-full.txt`, `README.md`, `NPM_RELEASE.md`, and `PRODUCTION_READINESS.md`.
+  - Updated No Build Step HTML examples and Playground/Home HTML snippets to use verified live jsDelivr and unpkg CDN URLs (`dist/browser/pipiu.mjs` and `dist/browser/pipiu.global.js`).
+  - Added official npm package links across the website footer, Home open-source bar, Docs framework/installation/changelog/GitHub pages, structured data, and AI integration guides, plus dynamic npm version and download badges in `README.md`.
+  - Updated repository `packages/*/README.md` files with live CDN URLs and npm links (queued to appear on npmjs.com in a future `0.1.1` patch release).
 
-First official public release preparation for `@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`.
+### Noted for future patch release (`0.1.1`)
+
+- Publish updated `packages/*/README.md` files (live jsDelivr/unpkg CDN URLs and cross-linked npm URLs) to npmjs.com in the next patch release.
+- Consider adding a standard Nuxt Kit `setup()` hook to `pipiuNuxtModule` in `@pipiu/nuxt` for direct `modules: ["@pipiu/nuxt"]` registration alongside the existing `plugins: ["@pipiu/nuxt/plugin"]` and `createPipiuNuxtPlugin()` flows.
+
+## [0.1.0] - 2026-12-17
+
+First official public npm release of Pipiu's five scoped UI sound packages:
+
+- [`@pipiu/core@0.1.0`](https://www.npmjs.com/package/@pipiu/core)
+- [`@pipiu/react@0.1.0`](https://www.npmjs.com/package/@pipiu/react)
+- [`@pipiu/next@0.1.0`](https://www.npmjs.com/package/@pipiu/next)
+- [`@pipiu/vue@0.1.0`](https://www.npmjs.com/package/@pipiu/vue)
+- [`@pipiu/nuxt@0.1.0`](https://www.npmjs.com/package/@pipiu/nuxt)
 
 ### Added
 
-- **Public npm package distribution (`0.1.0`)**: Configured `@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` for public npm release (`publishConfig.access: "public"`), with MIT `LICENSE` files, `README.md` install guides, GitHub Sponsors funding metadata (`https://github.com/sponsors/codeweb-dev`), normalized repository URLs, `workspace:^` -> `^0.1.0` semver dependency resolution, CDN-ready `unpkg`/`jsdelivr` entries on `@pipiu/core`, and [`NPM_RELEASE.md`](NPM_RELEASE.md) manual publication runbook. Workspace root, `apps/web`, `packages/ui`, and internal animated icons remain `"private": true`.
+- **Public npm package distribution (`0.1.0`)**: Published `@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` to npm under the MIT License with GitHub Sponsors funding metadata (`https://github.com/sponsors/codeweb-dev`), normalized repository URLs, resolved `^0.1.0` semver dependencies/peers, and verified CDN browser bundles on jsDelivr (`https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`, `pipiu.global.js`) and unpkg (`https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`, `pipiu.global.js`). Workspace root, `apps/web`, `packages/ui`, and internal animated icons remain `"private": true`.
 - **Core sound engine (`@pipiu/core`)**: Zero-dependency Web Audio synthesizer, `AudioContext` lazy lifecycle with `webkitAudioContext` fallback, bounded voice management (`maxPolyphony`, `maxVoices`, replacement fades), `getAudioSupport()`, `createSoundPlayer()`, tree-shakeable `@pipiu/core/sounds/<id>` entry points, DOM helpers (`attachSound`, `bindSounds`, `spatialFromElement`, `spatialFromInteraction`), and standalone minified browser ESM/IIFE bundles (`dist/browser/pipiu.mjs`, `dist/browser/pipiu.global.js`).
-- **24 procedural sound presets**: Four original cues per category across `Interaction`, `Feedback`, `Navigation`, `Controls`, `Delight`, and `Communication`, voiced with ASMR-inspired tactile sound design, `white`/`pink`/`brown` noise coloring, `bandpass` filtering (`q`), time-varying filter sweeps, and balanced perceived loudness tiers.
+- **24 procedural ASMR-inspired sound presets**: Four original cues per category across `Interaction`, `Feedback`, `Navigation`, `Controls`, `Delight`, and `Communication`, voiced with tactile ASMR-inspired sound design, `white`/`pink`/`brown` noise coloring, `bandpass` filtering (`q`), time-varying filter sweeps, and balanced perceived loudness tiers.
 - **Native spatial audio**: Default-on spatial stage using Web Audio `HRTF` `PannerNode`, `StereoPannerNode` and equal-power matrix fallbacks, elevation shelving, distance air filtering, per-preset `room` intimacy, early stereo reflections, and 2-channel stereo offline WAV rendering.
 - **Offline WAV export**: Shared scheduler rendering at `44100` Hz and `48000` Hz into 16-bit PCM WAV (`renderSound`, `encodeWav`, `exportWav`).
 - **Framework integrations**: SSR-safe `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` with hydration-safe preferences, route-change audio cleanup, and self-contained TypeScript declarations.
-- **Website & developer docs (`apps/web`, private)**: Static Next.js App Router website with 24-sound Studio Sampler, Sound Library, Playground (ADSR, waveform, 2D spatial pad, WAV download, multi-framework code snippets), 25-page Docs with raw `/docs/<id>.md` endpoints and **Copy Page** AI actions, Sponsor page (`/sponsor/`) connected to GitHub Sponsors, Home FAQ (`/#faq`) and Feedback (`/#feedback`) sections, public AI integration guide (`/agents.md`, `/llms.txt`, `/llms-full.txt`), Terms of Use, Privacy Policy, License page, custom 404, `global-error.tsx`, and 24 internal bold rounded monochrome animated SVG icons synchronized to cue durations (`--pi-dur`) used exclusively on the website.
+- **Website & developer docs (`apps/web`, private)**: Static Next.js App Router website with 24-sound Studio Sampler (with Play all sequence control), Sound Library, Playground (ADSR, waveform, 2D spatial pad, WAV download, multi-framework code snippets), 25-page Docs with raw `/docs/<id>.md` endpoints and **Copy Page** / **View as Markdown** / **Open in ChatGPT** / **Open in Claude** AI actions, Sponsor page (`/sponsor/`) connected to GitHub Sponsors, Home FAQ (`/#faq`) and Feedback (`/#feedback`) sections, public AI integration guide (`/agents.md`, `/llms.txt`, `/llms-full.txt`), Terms of Use, Privacy Policy, License page, custom 404, `global-error.tsx`, and 24 internal bold rounded monochrome animated SVG icons synchronized to cue durations (`--pi-dur`) used exclusively on the website.
 - **Launch & SEO infrastructure**: Environment-driven metadata (`robots.ts`, `sitemap.ts`, `manifest.webmanifest`), JSON-LD structured data (`WebSite`, `SoftwareApplication`, `Person`, `BreadcrumbList`, `FAQPage`), brand kit (`brand/`), deterministic 1200×630 Open Graph / Twitter social cards, `vercel.json` security & cache headers, and `pnpm docs:check` (`tools/docs/sync-reference.ts`) reference validation.
 
 ### Changed
 
-- Renamed the core npm package from `pipiu` to `@pipiu/core` (and updated all adapter dependencies/peers, imports, exports, and docs) after npm rejected the unscoped `pipiu` name due to similarity with existing packages (`pinia`, `qiniu`).
+- Scoped the core npm package as `@pipiu/core` (updating all adapter dependencies/peers, imports, exports, and docs) so all five public packages share the consistent `@pipiu/*` namespace.
 - Replaced `@pipiu/nuxt`'s external `'nuxt'` type import with self-contained structural `PipiuNuxtApp` and `PipiuNuxtPlugin` declarations so published `.d.ts` files compile cleanly in Nuxt 3 and Nuxt 4 TypeScript projects.
 - Standardized `@pipiu/ui` primitives and shared `apps/web` composite components with consistent `xs | sm | md | lg` sizing and monochrome variants across all routes.
 - Upgraded all 24 procedural sound presets with ASMR-inspired tactile sound design, archiving the previous 24 presets internally in `packages/core/src/presets/legacy/` (excluded from published builds).
