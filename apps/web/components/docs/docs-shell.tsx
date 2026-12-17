@@ -422,7 +422,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
               variant="default"
               padding="none"
               radius="xl"
-              className="mb-6 grid gap-4 border-black/[0.08] p-4 md:hidden"
+              className="mb-6 grid grid-cols-1 gap-4 border-black/[0.08] p-4 md:hidden"
             >
               <nav id="docs-mobile-nav" aria-label="Documentation sections">
                 {renderNavGroups(true)}
@@ -454,7 +454,10 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
               }
             />
 
-            <nav aria-label="Documentation pagination" className="mt-12 grid gap-3 sm:grid-cols-2">
+            <nav
+              aria-label="Documentation pagination"
+              className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2"
+            >
               {prevItem ? (
                 <Surface
                   asChild
@@ -480,7 +483,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                   </a>
                 </Surface>
               ) : (
-                <div aria-hidden="true" />
+                <div aria-hidden="true" className="hidden sm:block" />
               )}
 
               {nextItem && (

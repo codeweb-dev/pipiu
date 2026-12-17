@@ -45,12 +45,12 @@ export function IntroQuickDemo({ sounds }: { sounds: readonly Preset[] }) {
   }
 
   return (
-    <Surface variant="subtle" padding="md">
+    <Surface variant="subtle" padding="md" className="@container w-full min-w-0">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold text-foreground">Live preview</span>
         <span className="text-muted-foreground">24 cues · native spatial</span>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 @[440px]:grid-cols-4">
         {featured.map((sound) => {
           const isPlaying = preview?.id === sound.id && preview.state === "playing"
           return (
@@ -62,7 +62,7 @@ export function IntroQuickDemo({ sounds }: { sounds: readonly Preset[] }) {
               onPointerEnter={onIconHover}
               onClick={(event) => trigger(sound, event)}
               className={cn(
-                "justify-start px-3 py-2.5 text-left shadow-none hover:bg-background",
+                "w-full min-w-0 justify-start px-3 py-2.5 text-left shadow-none hover:bg-background",
                 isPlaying && "border-black/[0.28] shadow-[0_1px_3px_rgba(0,0,0,0.06)]",
               )}
             >

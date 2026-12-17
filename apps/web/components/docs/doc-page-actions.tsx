@@ -144,7 +144,7 @@ export function DocPageActions({
   const menuItemClass = "gap-2 px-2 py-1.5 text-[13px] leading-5"
 
   return (
-    <div className="flex shrink-0 items-center gap-1">
+    <div className="flex max-w-full shrink-0 flex-wrap items-center gap-1">
       <div className="inline-flex items-stretch overflow-hidden rounded-lg border border-black/[0.08] bg-[#FAFAFA] transition-[border-color] duration-150 hover:border-black/[0.14]">
         <Tooltip>
           <TooltipTrigger asChild>

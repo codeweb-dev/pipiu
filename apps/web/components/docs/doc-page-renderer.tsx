@@ -316,7 +316,7 @@ function renderSectionBlock(
         <ul
           key={key}
           className={cn(
-            "grid list-disc pl-5 text-secondary-text",
+            "grid min-w-0 grid-cols-1 list-disc pl-5 text-secondary-text",
             block.gap === "relaxed" ? "gap-3" : "gap-2.5",
           )}
         >
@@ -352,7 +352,7 @@ function renderSectionBlock(
           )}
         >
           <Icon className="mt-1 size-4 shrink-0 text-foreground" aria-hidden="true" />
-          <div className="min-w-0 grid gap-1">
+          <div className="grid min-w-0 grid-cols-1 gap-1">
             <span className="font-semibold text-foreground">{block.title}</span>
             <p className="text-secondary-text">
               {renderInlines(block.content, onNavigate, playUi)}
@@ -365,7 +365,7 @@ function renderSectionBlock(
       const codeCols = new Set(block.codeColumns ?? [0])
       const columnCount = block.columns.length
       return (
-        <div key={key} className="overflow-x-auto">
+        <div key={key} className="min-w-0">
           <Table>
             <TableCaption className="sr-only">{block.caption}</TableCaption>
             <TableHeader className="bg-transparent [&_tr]:border-black/[0.06]">
@@ -422,6 +422,7 @@ function renderSectionBlock(
                           className={cn(
                             "py-3 align-top",
                             colIndex === columnCount - 1 && "pr-0",
+                            colIndex === columnCount - 1 && columnCount >= 4 && "min-w-[13rem]",
                             codeCols.has(colIndex) && "font-code text-code text-foreground",
                           )}
                         >
@@ -439,7 +440,9 @@ function renderSectionBlock(
     }
     case "links":
       return (
-        <div key={key}>{renderLinkItems(block.items, onNavigate, playUi, block.topPadding)}</div>
+        <div key={key} className="min-w-0">
+          {renderLinkItems(block.items, onNavigate, playUi, block.topPadding)}
+        </div>
       )
     case "ai-prompt-card":
       return <AiPromptCard key={key} />
@@ -467,8 +470,8 @@ export function DocPageRenderer({
   let sectionIndex = 0
 
   return (
-    <div key={page.id} className="grid min-w-0 gap-10">
-      <header className="grid gap-2.5 pb-1">
+    <div key={page.id} className="grid min-w-0 grid-cols-1 gap-10">
+      <header className="grid min-w-0 grid-cols-1 gap-2.5 pb-1">
         <p className="text-muted-foreground">{groupLabel}</p>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
           <h1 tabIndex={-1} className="min-w-0 text-foreground">
@@ -482,10 +485,18 @@ export function DocPageRenderer({
       {page.blocks.map((block, index) => {
         const key = `${page.id}-block-${index}`
         if (block.type === "demo") {
-          return <div key={key}>{renderDemo(block.id, sounds)}</div>
+          return (
+            <div key={key} className="min-w-0">
+              {renderDemo(block.id, sounds)}
+            </div>
+          )
         }
         if (block.type === "links") {
-          return <div key={key}>{renderLinkItems(block.items, onNavigate, playUi)}</div>
+          return (
+            <div key={key} className="min-w-0">
+              {renderLinkItems(block.items, onNavigate, playUi)}
+            </div>
+          )
         }
 
         const tocItem = toc[sectionIndex++]
@@ -497,7 +508,7 @@ export function DocPageRenderer({
             key={key}
             id={`section-${slug}`}
             data-doc-section={slug}
-            className="grid scroll-mt-8 gap-4"
+            className="grid min-w-0 grid-cols-1 scroll-mt-8 gap-4"
           >
             <div className="group/heading flex flex-wrap items-center gap-1.5">
               <h2 className="text-foreground">{block.heading}</h2>

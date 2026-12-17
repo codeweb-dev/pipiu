@@ -27,7 +27,7 @@ export const HighlightedCodeBlock = memo(function HighlightedCodeBlock({
       tabIndex={0}
       aria-label={label}
       className={cn(
-        "m-0 overflow-x-auto rounded-xl border border-black/[0.06] bg-[#FAFAFA] py-3.5 font-code text-code text-foreground",
+        "m-0 w-full max-w-full overflow-x-auto rounded-xl border border-black/[0.06] bg-[#FAFAFA] py-3.5 font-code text-code text-foreground",
         className,
       )}
     >

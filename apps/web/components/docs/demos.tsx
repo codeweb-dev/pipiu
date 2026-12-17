@@ -48,7 +48,7 @@ function DemoShell({
   children: React.ReactNode
 }) {
   return (
-    <Surface variant="subtle" padding="md">
+    <Surface variant="subtle" padding="md" className="@container w-full min-w-0">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold text-foreground">{title}</span>
         {meta && <span className="text-muted-foreground">{meta}</span>}
@@ -450,7 +450,7 @@ export function NoBuildInteractiveDemo() {
 
   return (
     <DemoShell title="Declarative attribute demo" meta="bindSounds(document)">
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 @[440px]:grid-cols-3">
         {items.map((item) => (
           <Button
             key={item.id}
@@ -465,7 +465,7 @@ export function NoBuildInteractiveDemo() {
                 item.pitch === 1 ? { spatial: coords } : { pitch: item.pitch, spatial: coords },
               ).catch(() => {})
             }}
-            className="justify-start px-3 py-2.5 text-left shadow-none hover:bg-background"
+            className="w-full min-w-0 justify-start px-3 py-2.5 text-left shadow-none hover:bg-background"
           >
             <SoundIcon
               id={item.id}
@@ -497,7 +497,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
 
   return (
     <DemoShell title="All 24 procedural cues" meta={`${sounds.length} sounds`}>
-      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
+      <div className="grid grid-cols-2 gap-1.5 @[300px]:grid-cols-3 @[440px]:grid-cols-4 @[440px]:gap-2 @[580px]:grid-cols-6">
         {sounds.map((sound) => {
           const isSelected = selected.id === sound.id
           const isPlaying = preview?.id === sound.id && preview.state === "playing"
@@ -515,7 +515,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
                 void play(sound.id, { spatial: spatialFromEvent(event) }).catch(() => {})
               }}
               className={cn(
-                "min-h-[44px] flex-col gap-1 px-2 py-2.5 shadow-none hover:bg-background",
+                "min-h-[44px] w-full min-w-0 flex-col gap-1 px-1.5 py-2.5 shadow-none hover:bg-background",
                 isSelected || isPlaying
                   ? "border-black/[0.28] shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
                   : "border-black/[0.06]",
@@ -527,7 +527,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
                 duration={sound.defaults.duration}
                 className="size-5 text-foreground"
               />
-              <span className="max-w-full truncate text-foreground">{sound.name}</span>
+              <span className="block w-full truncate text-foreground">{sound.name}</span>
             </Button>
           )
         })}
@@ -537,10 +537,10 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
         variant="default"
         padding="xs"
         radius="xl"
-        className="mt-4 flex flex-wrap items-center gap-3 px-3.5 py-2.5"
+        className="mt-4 flex flex-col gap-3 px-3.5 py-2.5 @[460px]:flex-row @[460px]:items-center"
       >
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline gap-x-2">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="font-semibold text-foreground">{selected.name}</span>
             <code className="font-code text-code text-muted-foreground">{selected.id}</code>
             <span className="text-muted-foreground">
@@ -549,7 +549,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
           </div>
           <p className="mt-0.5 text-muted-foreground">{selected.description}</p>
         </div>
-        <div className="flex w-full items-center gap-3 sm:w-44">
+        <div className="flex w-full min-w-0 items-center gap-3 @[460px]:w-44 @[460px]:shrink-0">
           <Waveform
             id={selected.id}
             preview={preview?.id === selected.id ? preview : undefined}
@@ -564,7 +564,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
           <SiteCopy key={importLine} text={importLine} label="Copy import" />
         </div>
       </div>
-      <div className="mt-1.5">
+      <div className="mt-1.5 min-w-0">
         <HighlightedCodeBlock
           code={importLine}
           language="ts"
@@ -760,7 +760,7 @@ export function CustomizationDemo() {
           {duration} ms
         </span>
       </Surface>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 @[440px]:grid-cols-2">
         <SliderField
           id="docs-cust-pitch"
           label="Pitch"
@@ -840,7 +840,7 @@ export function CustomizationDemo() {
           <SiteCopy key={snippet} text={snippet} label="Copy options" />
         </div>
       </div>
-      <div className="mt-1.5">
+      <div className="mt-1.5 min-w-0">
         <HighlightedCodeBlock
           code={snippet}
           language="ts"
@@ -861,7 +861,7 @@ export function PlaybackControlsDemo() {
 
   return (
     <DemoShell title="Transport & global controls" meta={`state: ${state}`}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 @[440px]:grid-cols-2">
         <SliderField
           id="docs-master-vol"
           label="Master volume"
@@ -1044,8 +1044,8 @@ export function RealWorldPatternsDemo() {
         configuration.muted ? "Muted" : playedLabel ? `sound: ${playedLabel}` : "Click any control"
       }
     >
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Surface variant="default" padding="sm" radius="xl" className="grid gap-2.5">
+      <div className="grid grid-cols-1 gap-3 @[440px]:grid-cols-2">
+        <Surface variant="default" padding="sm" radius="xl" className="grid grid-cols-1 gap-2.5">
           <span className="font-semibold text-foreground">Form &amp; chained outcome</span>
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -1071,7 +1071,7 @@ export function RealWorldPatternsDemo() {
           </div>
         </Surface>
 
-        <Surface variant="default" padding="sm" radius="xl" className="grid gap-2.5">
+        <Surface variant="default" padding="sm" radius="xl" className="grid grid-cols-1 gap-2.5">
           <span className="font-semibold text-foreground">Switch &amp; checkbox</span>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <label
@@ -1109,7 +1109,7 @@ export function RealWorldPatternsDemo() {
           </div>
         </Surface>
 
-        <Surface variant="default" padding="sm" radius="xl" className="grid gap-2.5">
+        <Surface variant="default" padding="sm" radius="xl" className="grid grid-cols-1 gap-2.5">
           <span className="font-semibold text-foreground">Dialog &amp; toast</span>
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -1139,7 +1139,7 @@ export function RealWorldPatternsDemo() {
           </div>
         </Surface>
 
-        <Surface variant="default" padding="sm" radius="xl" className="grid gap-2.5">
+        <Surface variant="default" padding="sm" radius="xl" className="grid grid-cols-1 gap-2.5">
           <span className="font-semibold text-foreground">Messaging &amp; AI reply</span>
           <div className="flex flex-wrap items-center gap-2">
             <Button

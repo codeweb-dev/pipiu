@@ -9,7 +9,7 @@ function Tabs({ className, ...props }: ComponentProps<typeof TabsPrimitive.Root>
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
-      className={cn("flex flex-col gap-0", className)}
+      className={cn("flex min-w-0 flex-col gap-0", className)}
       {...props}
     />
   )

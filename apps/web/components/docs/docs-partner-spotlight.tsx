@@ -18,7 +18,7 @@ export function DocsPartnerSpotlight() {
         </div>
 
         {partners.length > 0 ? (
-          <div className="mt-3 grid gap-2.5">
+          <div className="mt-3 grid grid-cols-1 gap-2.5">
             {partners.map((partner) => {
               const href = getSponsorHref(partner)
               return (
