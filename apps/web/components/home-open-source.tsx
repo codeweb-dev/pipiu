@@ -3,7 +3,7 @@
 import { useState, type MouseEvent } from "react"
 import { usePipiu } from "@pipiu/react"
 import { Button, LinkArrow, PageSection, SectionHeader, Surface } from "@pipiu/ui"
-import type { SoundId } from "pipiu"
+import type { SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { SITE_GITHUB_URL } from "../lib/site"
 import { spatialFromEvent } from "../lib/spatial"

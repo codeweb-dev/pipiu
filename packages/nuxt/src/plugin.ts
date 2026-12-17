@@ -1,5 +1,5 @@
 import type { App } from "vue"
-import type { Configuration } from "pipiu"
+import type { Configuration } from "@pipiu/core"
 import { SoundButton } from "./components"
 import { vSound } from "./directive"
 import { createNuxtStore, isClient, PIPIU_KEY } from "./store"

@@ -4,7 +4,7 @@ Pipiu runs as a static website and private ESM workspaces. The [README](../READM
 
 | Workspace                         | Responsibility                                                                                                           |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `packages/core` · `pipiu`         | Typed catalog, validated settings, browser lifecycle, signal scheduling and transport. Framework-independent.            |
+| `packages/core` · `@pipiu/core`   | Typed catalog, validated settings, browser lifecycle, signal scheduling and transport. Framework-independent.            |
 | `packages/react` · `@pipiu/react` | React 18/19 provider, hooks, and accessible sound triggers backed by `useSyncExternalStore`.                             |
 | `packages/next` · `@pipiu/next`   | SSR-safe Next.js App Router and Pages Router providers with route-change audio cleanup.                                  |
 | `packages/vue` · `@pipiu/vue`     | Vue 3 plugin, composables, `SoundButton`, and `v-sound` directive.                                                       |

@@ -18,7 +18,7 @@ import {
   TooltipTrigger,
   cn,
 } from "@pipiu/ui"
-import type { Preset, SoundOptions } from "pipiu"
+import type { Preset, SoundOptions } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 
 const fields = {

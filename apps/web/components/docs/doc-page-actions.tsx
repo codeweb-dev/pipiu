@@ -20,7 +20,7 @@ import {
   TooltipTrigger,
   cn,
 } from "@pipiu/ui"
-import type { Preset } from "pipiu"
+import type { Preset } from "@pipiu/core"
 import { useUiSound } from "../../hooks/use-ui-sound"
 import { copyTextToClipboard } from "../../lib/ai-integration"
 import {

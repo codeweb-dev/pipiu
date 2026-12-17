@@ -1,27 +1,27 @@
 # @pipiu/react
 
-React hooks, context provider, and accessible components for the [`pipiu`](https://github.com/codeweb-dev/pipiu) UI sound library.
+React hooks, context provider, and accessible components for the [`@pipiu/core`](https://github.com/codeweb-dev/pipiu) UI sound library.
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with your own buttons, icon library, or custom React components.
 
 ## Installation
 
-Peer dependencies: `pipiu` (`^0.1.0`) and `react` (`^18.0.0 || ^19.0.0`).
+Peer dependencies: `@pipiu/core` (`^0.1.0`) and `react` (`^18.0.0 || ^19.0.0`).
 
 ```sh
-npm install pipiu @pipiu/react
+npm install @pipiu/core @pipiu/react
 ```
 
 ```sh
-pnpm add pipiu @pipiu/react
+pnpm add @pipiu/core @pipiu/react
 ```
 
 ```sh
-yarn add pipiu @pipiu/react
+yarn add @pipiu/core @pipiu/react
 ```
 
 ```sh
-bun add pipiu @pipiu/react
+bun add @pipiu/core @pipiu/react
 ```
 
 ## Hooks and components
@@ -69,7 +69,7 @@ export function App() {
 ## Tree-shaking with individual sound modules
 
 ```tsx
-import { bubble } from "pipiu/sounds/bubble"
+import { bubble } from "@pipiu/core/sounds/bubble"
 import { useSound } from "@pipiu/react"
 
 function BubbleButton() {

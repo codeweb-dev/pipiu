@@ -19,7 +19,7 @@ import {
   X,
   cn,
 } from "@pipiu/ui"
-import type { SoundId } from "pipiu"
+import type { SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { formatHorizontal, spatialFromEvent, type SpatialSource } from "../lib/spatial"
 import { SoundIcon } from "./sound-icons"

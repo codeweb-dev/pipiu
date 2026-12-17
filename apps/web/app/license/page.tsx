@@ -68,8 +68,8 @@ const sections: readonly LegalSection[] = [
               </th>
               <TableCell className="py-3 align-top">MIT License</TableCell>
               <TableCell className="py-3 pr-0 align-top">
-                Covers <code>pipiu</code>, <code>@pipiu/react</code>, <code>@pipiu/next</code>,{" "}
-                <code>@pipiu/vue</code>, <code>@pipiu/nuxt</code>, and technical docs
+                Covers <code>@pipiu/core</code>, <code>@pipiu/react</code>, <code>@pipiu/next</code>
+                , <code>@pipiu/vue</code>, <code>@pipiu/nuxt</code>, and technical docs
               </TableCell>
             </TableRow>
             <TableRow className="border-black/[0.06] hover:bg-transparent">

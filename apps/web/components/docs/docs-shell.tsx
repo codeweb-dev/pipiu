@@ -14,7 +14,7 @@ import {
   Zap,
   cn,
 } from "@pipiu/ui"
-import type { Preset } from "pipiu"
+import type { Preset } from "@pipiu/core"
 import { useUiSound } from "../../hooks/use-ui-sound"
 import { getDocPage } from "../../lib/docs-content"
 import { DocPageActions } from "./doc-page-actions"

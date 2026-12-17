@@ -13,7 +13,7 @@ import {
   TooltipTrigger,
   cn,
 } from "@pipiu/ui"
-import { spatialBounds, spatialDefaults, type Preset, type SpatialOptions } from "pipiu"
+import { spatialBounds, spatialDefaults, type Preset, type SpatialOptions } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import {
   formatHorizontal,

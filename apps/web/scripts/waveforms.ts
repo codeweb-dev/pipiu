@@ -9,8 +9,8 @@ import {
   type NoiseColor,
   type SoundId,
   type SpatialProfile,
-} from "pipiu"
-import * as soundModules from "pipiu/sounds"
+} from "@pipiu/core"
+import * as soundModules from "@pipiu/core/sounds"
 
 const SAMPLE_RATE = 44100
 const definitions = new Map<string, Definition>()

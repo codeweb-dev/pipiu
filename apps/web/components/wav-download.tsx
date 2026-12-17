@@ -10,7 +10,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@pipiu/ui"
-import { encodeWav, type Preset, type SoundOptions } from "pipiu"
+import { encodeWav, type Preset, type SoundOptions } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { loadSoundBuffer } from "../lib/offline"
 

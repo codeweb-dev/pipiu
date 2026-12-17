@@ -21,7 +21,7 @@ import {
   VolumeX,
   cn,
 } from "@pipiu/ui"
-import type { Preset, SoundId, SoundOptions } from "pipiu"
+import type { Preset, SoundId, SoundOptions } from "@pipiu/core"
 import { useUiSound } from "../../hooks/use-ui-sound"
 import { playCode } from "../../lib/sounds"
 import { formatHorizontal, formatPercent, spatialFromEvent } from "../../lib/spatial"
@@ -111,7 +111,7 @@ export function QuickStartDemo() {
   const [playId, setPlayId] = useState(0)
   const { play } = usePipiu()
 
-  const snippet = `import { pipiu } from "pipiu"\n\n${playCode(soundId, pitch)}`
+  const snippet = `import { pipiu } from "@pipiu/core"\n\n${playCode(soundId, pitch)}`
 
   function audition(
     nextId: SoundId,
@@ -538,7 +538,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
   const [counts, setCounts] = useState<Partial<Record<SoundId, number>>>({})
 
   const camelName = selected.id.replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase())
-  const importLine = `import { ${camelName} } from "pipiu/sounds/${selected.id}"\nawait ${camelName}.play()`
+  const importLine = `import { ${camelName} } from "@pipiu/core/sounds/${selected.id}"\nawait ${camelName}.play()`
 
   return (
     <DemoShell title="All 24 procedural cues" meta={`${sounds.length} sounds`}>

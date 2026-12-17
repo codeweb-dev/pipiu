@@ -1,6 +1,6 @@
 # Pipiu Native Spatial Audio
 
-Spatial audio is part of Pipiu’s default sound experience (`configuration.spatial = true` in `pipiu` and 2-channel stereo spatial rendering in `renderSound()` / `exportWav()`).
+Spatial audio is part of Pipiu’s default sound experience (`configuration.spatial = true` in `@pipiu/core` and 2-channel stereo spatial rendering in `renderSound()` / `exportWav()`).
 
 ---
 
@@ -36,7 +36,7 @@ Every sound passes through `createSpatialStage()` (`packages/core/src/engine/spa
 ## 3. Automatic Pointer & Element Positioning
 
 ```ts
-import { pipiu, spatialFromElement, spatialFromInteraction, spatialFromScreen } from "pipiu"
+import { pipiu, spatialFromElement, spatialFromInteraction, spatialFromScreen } from "@pipiu/core"
 
 // 1. From any pointer or keyboard interaction
 button.addEventListener("click", (event) => {
@@ -71,7 +71,7 @@ void pipiu.play("swipe", {
 - **Mono opt-out (`spatial: false`)**: Bypasses the spatial stage and renders a **1-channel mono** 16-bit PCM WAV.
 
 ```ts
-import { exportWav } from "pipiu"
+import { exportWav } from "@pipiu/core"
 
 // Stereo spatial WAV
 const stereoWav = await exportWav("bubble", {

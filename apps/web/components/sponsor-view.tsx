@@ -12,7 +12,7 @@ import {
   cn,
   pageContainerVariants,
 } from "@pipiu/ui"
-import type { SoundId } from "pipiu"
+import type { SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { SITE_GITHUB_URL, SITE_X_URL } from "../lib/site"
 import { spatialFromEvent } from "../lib/spatial"

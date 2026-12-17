@@ -6,7 +6,7 @@ import {
   type PlayResult,
   type SoundId,
   type SoundOptions,
-} from "pipiu"
+} from "@pipiu/core"
 
 export type PreviewSettings = Readonly<Pick<Configuration, "volume" | "muted" | "spatial">>
 export type CueOptions = {

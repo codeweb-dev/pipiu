@@ -10,5 +10,5 @@ export default defineConfig({
   format: ["esm"],
   dts: true,
   clean: true,
-  external: ["vue", "nuxt", "#app", "pipiu"],
+  external: ["vue", "nuxt", "#app", "@pipiu/core"],
 })

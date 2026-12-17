@@ -65,8 +65,8 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
+    "@pipiu/core": "workspace:^",
     "next": ">=14.0.0",
-    "pipiu": "workspace:^",
     "react": "^18.0.0 || ^19.0.0"
   },
   "peerDependenciesMeta": {
@@ -78,8 +78,8 @@
     "@pipiu/react": "workspace:^"
   },
   "devDependencies": {
+    "@pipiu/core": "workspace:*",
     "next": "16.5.1",
-    "pipiu": "workspace:*",
     "react": "19.3.1"
   }
 }

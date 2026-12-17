@@ -15,7 +15,12 @@ for (const name of [
     },
   })
 }
-for (const name of ["pipiu", "pipiu/sounds", "pipiu/sounds/bubble", "@pipiu/react"]) {
+for (const name of [
+  "@pipiu/core",
+  "@pipiu/core/sounds",
+  "@pipiu/core/sounds/bubble",
+  "@pipiu/react",
+]) {
   await import(name)
 }
 for (const name of ["@pipiu/ui/styles.css"]) {

@@ -15,7 +15,7 @@ import {
   textLinkVariants,
   cn,
 } from "@pipiu/ui"
-import type { Preset } from "pipiu"
+import type { Preset } from "@pipiu/core"
 import { useUiSound } from "../../hooks/use-ui-sound"
 import type {
   DocBlock,

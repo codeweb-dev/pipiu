@@ -18,7 +18,7 @@ pnpm dev
 
 ## Workspace structure
 
-- `packages/core` (`pipiu`) — Framework-independent audio engine, 24 sound presets, spatializer, DOM helpers, WAV export, and browser bundles. Keep free of React or UI dependencies.
+- `packages/core` (`@pipiu/core`) — Framework-independent audio engine, 24 sound presets, spatializer, DOM helpers, WAV export, and browser bundles. Keep free of React or UI dependencies.
 - `packages/react` (`@pipiu/react`) — React 18/19 hooks, provider, and components.
 - `packages/next` (`@pipiu/next`) — SSR-safe Next.js providers and route cleanup.
 - `packages/vue` (`@pipiu/vue`) — Vue 3 plugin, composables, directive, and components.

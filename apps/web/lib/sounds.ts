@@ -1,4 +1,4 @@
-import type { Preset, SoundId, SoundOptions } from "pipiu"
+import type { Preset, SoundId, SoundOptions } from "@pipiu/core"
 
 export const playgroundHref = (id: SoundId) => `/playground/?sound=${id}`
 export function playCode(id: SoundId, pitchOrOptions?: number | SoundOptions) {
@@ -13,7 +13,7 @@ export function playCode(id: SoundId, pitchOrOptions?: number | SoundOptions) {
 const onClick = `document.querySelector("#sound-button")
   ?.addEventListener("click", play)`
 
-export const buttonCode = (id: SoundId, pitch = 1) => `import { pipiu } from "pipiu"
+export const buttonCode = (id: SoundId, pitch = 1) => `import { pipiu } from "@pipiu/core"
 
 async function play() {
   ${playCode(id, pitch)}
@@ -38,15 +38,15 @@ async function play() {
 
 ${onClick}`
   return {
-    JavaScript: `// npm install pipiu
-import { pipiu } from "pipiu"
+    JavaScript: `// npm install @pipiu/core
+import { pipiu } from "@pipiu/core"
 ${handler(preset + inline("    "))}`,
-    TypeScript: `// npm install pipiu
-import { pipiu, type SoundId${edited ? ", type SoundOptions" : ""} } from "pipiu"
+    TypeScript: `// npm install @pipiu/core
+import { pipiu, type SoundId${edited ? ", type SoundOptions" : ""} } from "@pipiu/core"
 
 const sound: SoundId = ${preset}
 ${edited ? `const options: SoundOptions = ${optionsCode}\n` : ""}${handler(edited ? "sound, options" : "sound")}`,
-    React: `// npm install pipiu @pipiu/react
+    React: `// npm install @pipiu/core @pipiu/react
 import { PipiuProvider, usePipiu } from "@pipiu/react"
 
 function SoundButton() {
@@ -66,7 +66,7 @@ export function App() {
 }`,
     "Next.js": `"use client"
 
-// npm install pipiu @pipiu/next
+// npm install @pipiu/core @pipiu/next
 import { SoundButton } from "@pipiu/next"
 
 export function PlayAction() {
@@ -80,7 +80,7 @@ export function PlayAction() {
     </SoundButton>
   )
 }`,
-    Vue: `<!-- npm install pipiu @pipiu/vue -->
+    Vue: `<!-- npm install @pipiu/core @pipiu/vue -->
 <script setup lang="ts">
 import { useSound } from "@pipiu/vue"
 
@@ -92,7 +92,7 @@ const { play } = useSound(${preset}${inline("")})
     Play sound
   </button>
 </template>`,
-    Nuxt: `<!-- npm install pipiu @pipiu/nuxt -->
+    Nuxt: `<!-- npm install @pipiu/core @pipiu/nuxt -->
 <script setup lang="ts">
 import { useSound } from "@pipiu/nuxt"
 
@@ -104,7 +104,7 @@ const { play } = useSound(${preset}${inline("")})
     Play sound
   </button>
 </template>`,
-    HTML: `<!-- Copy dist/browser/pipiu.mjs from the pipiu package (or load from an npm CDN once 0.1.0 is published) -->
+    HTML: `<!-- Copy dist/browser/pipiu.mjs from the @pipiu/core package (or load from an npm CDN once 0.1.0 is published) -->
 <button id="sound-button">Play sound</button>
 
 <script type="module">

@@ -1,6 +1,6 @@
 "use client"
 
-import type { SoundId, SoundOptions } from "pipiu"
+import type { SoundId, SoundOptions } from "@pipiu/core"
 import { integrationExamples } from "../lib/sounds"
 import { CodeSnippetTabs } from "./code-snippet-tabs"
 

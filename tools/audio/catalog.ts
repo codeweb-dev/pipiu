@@ -105,7 +105,7 @@ function settings() {
   shape.value = options().waveform ?? ""
   const args = Object.keys(options()).length ? ", " + JSON.stringify(options(), null, 2) : ""
   byId("code").textContent =
-    'import { pipiu } from "pipiu"\n\nbutton.addEventListener("click", async () => {\n  const result = await pipiu.play("' +
+    'import { pipiu } from "@pipiu/core"\n\nbutton.addEventListener("click", async () => {\n  const result = await pipiu.play("' +
     current.id +
     '"' +
     args.replaceAll("\n", "\n  ") +

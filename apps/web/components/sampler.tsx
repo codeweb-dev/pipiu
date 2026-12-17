@@ -28,7 +28,7 @@ import {
   TooltipTrigger,
   cn,
 } from "@pipiu/ui"
-import type { Preset, SoundId, SpatialOptions } from "pipiu"
+import type { Preset, SoundId, SpatialOptions } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { loadSoundBuffer } from "../lib/offline"
 import { AGENTS_GUIDE_PATH } from "../lib/site"

@@ -4,6 +4,7 @@ Manual release guide for publishing Pipiu's five public sound packages to npm un
 
 - **Release version:** `0.1.0`
 - **npm account:** `allenlabrague`
+- **npm scope:** `@pipiu`
 - **GitHub repository:** https://github.com/codeweb-dev/pipiu
 - **Funding URL:** https://github.com/sponsors/codeweb-dev
 - **Package manager:** `pnpm@12.29.0` (Node.js `22.18+`)
@@ -14,15 +15,15 @@ Manual release guide for publishing Pipiu's five public sound packages to npm un
 
 ## 1. Public vs. Private Workspace Boundary
 
-Only the five sound library packages below are configured for public npm publication (`"publishConfig": { "access": "public" }`, no `"private": true`).
+Only the five scoped sound library packages below are configured for public npm publication (`"publishConfig": { "access": "public" }`, no `"private": true`). The core package is scoped as `@pipiu/core` to keep the package family consistent under `@pipiu/*` and avoid npm's unscoped name-similarity rejections (`pinia`, `qiniu`).
 
-| Package        | Workspace Path   | Version | npm Visibility | Published Workspace Dependencies / Peers                                                                         |
-| -------------- | ---------------- | ------- | -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `pipiu`        | `packages/core`  | `0.1.0` | Public         | None (zero dependencies; ships `dist/browser/pipiu.mjs` and `dist/browser/pipiu.global.js` for CDN use)          |
-| `@pipiu/react` | `packages/react` | `0.1.0` | Public         | Peers: `pipiu@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`                                                              |
-| `@pipiu/next`  | `packages/next`  | `0.1.0` | Public         | Dependency: `@pipiu/react@^0.1.0`; Peers: `pipiu@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`, optional `next@>=14.0.0` |
-| `@pipiu/vue`   | `packages/vue`   | `0.1.0` | Public         | Peers: `pipiu@^0.1.0`, `vue@^3.3.0`                                                                              |
-| `@pipiu/nuxt`  | `packages/nuxt`  | `0.1.0` | Public         | Peers: `pipiu@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 \|\| ^4.0.0`                                          |
+| Package        | Workspace Path   | Version | npm Visibility | Published Workspace Dependencies / Peers                                                                               |
+| -------------- | ---------------- | ------- | -------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `@pipiu/core`  | `packages/core`  | `0.1.0` | Public         | None (zero dependencies; ships `dist/browser/pipiu.mjs` and `dist/browser/pipiu.global.js` for CDN use)                |
+| `@pipiu/react` | `packages/react` | `0.1.0` | Public         | Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`                                                              |
+| `@pipiu/next`  | `packages/next`  | `0.1.0` | Public         | Dependency: `@pipiu/react@^0.1.0`; Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`, optional `next@>=14.0.0` |
+| `@pipiu/vue`   | `packages/vue`   | `0.1.0` | Public         | Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`                                                                              |
+| `@pipiu/nuxt`  | `packages/nuxt`  | `0.1.0` | Public         | Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 \|\| ^4.0.0`                                          |
 
 The following remain strictly **`"private": true`** and are never published to npm:
 
@@ -43,9 +44,8 @@ Before publishing version `0.1.0` for the first time:
    npm whoami
    ```
    Confirm `npm whoami` prints `allenlabrague`.
-2. **Verify npm package name and scope ownership:**
-   - Ensure the unscoped `pipiu` package name is available or owned by `allenlabrague`.
-   - Ensure the `@pipiu` npm organization/scope exists and grants publish access to `allenlabrague` for `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`.
+2. **Verify `@pipiu` npm scope ownership:**
+   - Ensure the `@pipiu` npm organization/scope exists and grants publish access to `allenlabrague` for `@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`.
 3. **Commit release preparation changes cleanly on `main`** (pnpm checks git status before publishing unless `--no-git-checks` is passed).
 4. **Run final local verification and archive inspection** from the repository root:
    ```sh
@@ -59,7 +59,7 @@ Before publishing version `0.1.0` for the first time:
    ```
    Optional dry-run tarball preview (verifies `files` allowlist and resolved `package.json` without uploading):
    ```sh
-   pnpm --filter pipiu pack --dry-run
+   pnpm --filter @pipiu/core pack --dry-run
    pnpm --filter @pipiu/react pack --dry-run
    pnpm --filter @pipiu/next pack --dry-run
    pnpm --filter @pipiu/vue pack --dry-run
@@ -72,11 +72,11 @@ Before publishing version `0.1.0` for the first time:
 
 Publish in dependency order so downstream packages resolve already-published registry versions:
 
-1. **`pipiu`** (`packages/core`) — zero dependencies; peer dependency of all four adapters
-2. **`@pipiu/react`** (`packages/react`) — peer-depends on `pipiu`; runtime dependency of `@pipiu/next`
-3. **`@pipiu/next`** (`packages/next`) — depends on `@pipiu/react`, peer-depends on `pipiu`
-4. **`@pipiu/vue`** (`packages/vue`) — peer-depends on `pipiu`
-5. **`@pipiu/nuxt`** (`packages/nuxt`) — peer-depends on `pipiu`
+1. **`@pipiu/core`** (`packages/core`) — zero dependencies; peer dependency of all four adapters
+2. **`@pipiu/react`** (`packages/react`) — peer-depends on `@pipiu/core`; runtime dependency of `@pipiu/next`
+3. **`@pipiu/next`** (`packages/next`) — depends on `@pipiu/react`, peer-depends on `@pipiu/core`
+4. **`@pipiu/vue`** (`packages/vue`) — peer-depends on `@pipiu/core`
+5. **`@pipiu/nuxt`** (`packages/nuxt`) — peer-depends on `@pipiu/core`
 
 ---
 
@@ -92,7 +92,7 @@ npm whoami
 pnpm build:packages
 
 # 2. Publish core first
-pnpm --filter pipiu publish --access public
+pnpm --filter @pipiu/core publish --access public
 
 # 3. Publish React adapter before Next.js
 pnpm --filter @pipiu/react publish --access public
@@ -125,7 +125,7 @@ pnpm -r publish --access public
 ### 5.1 Verify packages on the npm registry
 
 ```sh
-npm view pipiu@0.1.0 name version license funding dist-tags dependencies peerDependencies
+npm view @pipiu/core@0.1.0 name version license funding dist-tags dependencies peerDependencies
 npm view @pipiu/react@0.1.0 name version license funding dist-tags dependencies peerDependencies
 npm view @pipiu/next@0.1.0 name version license funding dist-tags dependencies peerDependencies
 npm view @pipiu/vue@0.1.0 name version license funding dist-tags dependencies peerDependencies
@@ -144,17 +144,17 @@ Test installing from npm in a temporary directory outside this repository:
 ```sh
 mkdir -p /tmp/pipiu-verify && cd /tmp/pipiu-verify
 npm init -y
-npm install pipiu @pipiu/react @pipiu/next @pipiu/vue @pipiu/nuxt
-node -e 'import("pipiu").then((m) => console.log("catalog:", m.catalog.length))'
-node -e 'import("pipiu/sounds/bubble").then((m) => console.log("bubble:", m.bubble.id))'
+npm install @pipiu/core @pipiu/react @pipiu/next @pipiu/vue @pipiu/nuxt
+node -e 'import("@pipiu/core").then((m) => console.log("catalog:", m.catalog.length))'
+node -e 'import("@pipiu/core/sounds/bubble").then((m) => console.log("bubble:", m.bubble.id))'
 ```
 
-### 5.3 Verify CDN browser bundles (after `pipiu@0.1.0` is live)
+### 5.3 Verify CDN browser bundles (after `@pipiu/core@0.1.0` is live)
 
-Once `pipiu@0.1.0` is live on npm, standard npm CDNs serve the built browser bundles automatically:
+Once `@pipiu/core@0.1.0` is live on npm, standard npm CDNs serve the built browser bundles automatically:
 
-- **ESM module:** `pipiu@0.1.0/dist/browser/pipiu.mjs`
-- **Global IIFE (`window.Pipiu`):** `pipiu@0.1.0/dist/browser/pipiu.global.js` (also resolved via the `"jsdelivr"` and `"unpkg"` fields in `pipiu`'s `package.json`)
+- **ESM module:** `@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+- **Global IIFE (`window.Pipiu`):** `@pipiu/core@0.1.0/dist/browser/pipiu.global.js` (also resolved via the `"jsdelivr"` and `"unpkg"` fields in `@pipiu/core`'s `package.json`)
 
 ### 5.4 Tag `v0.1.0` and create the GitHub Release
 
@@ -183,21 +183,21 @@ Pipiu is a free, open-source UI sound library featuring **24 procedurally synthe
 
 ### Published npm Packages
 
-| Package        | Install                          |
-| -------------- | -------------------------------- |
-| `pipiu`        | `npm install pipiu`              |
-| `@pipiu/react` | `npm install pipiu @pipiu/react` |
-| `@pipiu/next`  | `npm install pipiu @pipiu/next`  |
-| `@pipiu/vue`   | `npm install pipiu @pipiu/vue`   |
-| `@pipiu/nuxt`  | `npm install pipiu @pipiu/nuxt`  |
+| Package        | Install                                |
+| -------------- | -------------------------------------- |
+| `@pipiu/core`  | `npm install @pipiu/core`              |
+| `@pipiu/react` | `npm install @pipiu/core @pipiu/react` |
+| `@pipiu/next`  | `npm install @pipiu/core @pipiu/next`  |
+| `@pipiu/vue`   | `npm install @pipiu/core @pipiu/vue`   |
+| `@pipiu/nuxt`  | `npm install @pipiu/core @pipiu/nuxt`  |
 
 ### Highlights
 
 - **24 procedural UI sounds** across 6 categories (`Interaction`, `Feedback`, `Navigation`, `Controls`, `Delight`, `Communication`) with ASMR-inspired tactile sound design and zero external audio files.
 - **Native spatial audio by default** via Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks, plus `spatialFromInteraction()`, `spatialFromElement()`, and `spatialFromScreen()`.
-- **Tree-shakeable single-sound imports** via `pipiu/sounds/<id>` and `createSoundPlayer()`.
+- **Tree-shakeable single-sound imports** via `@pipiu/core/sounds/<id>` and `createSoundPlayer()`.
 - **SSR-safe framework adapters** for React 18/19 (`@pipiu/react`), Next.js App & Pages Router (`@pipiu/next`), Vue 3 (`@pipiu/vue`), and Nuxt 3/4 (`@pipiu/nuxt`).
-- **Browser & CDN-ready bundles** inside `pipiu`: minified `dist/browser/pipiu.mjs` (ES module) and `dist/browser/pipiu.global.js` (`window.Pipiu` IIFE with `unpkg` and `jsdelivr` entry points).
+- **Browser & CDN-ready bundles** inside `@pipiu/core`: minified `dist/browser/pipiu.mjs` (ES module) and `dist/browser/pipiu.global.js` (`window.Pipiu` IIFE with `unpkg` and `jsdelivr` entry points).
 - **Offline 16-bit PCM WAV export** at `44.1 kHz` and `48 kHz` (`renderSound`, `encodeWav`, `exportWav`) sharing the exact same scheduler as live playback.
 
 ### Support Pipiu
@@ -211,7 +211,7 @@ If Pipiu improves your product, consider supporting development on [GitHub Spons
 
 ### Semantic Versioning Guide
 
-- **Patch (`0.1.x`)**: Bug fixes, acoustic polish without breaking APIs, TypeScript declaration fixes, or documentation updates. Because adapters peer-depend on `"pipiu": "^0.1.0"`, patch releases of `pipiu` remain compatible with existing `0.1.x` adapters.
+- **Patch (`0.1.x`)**: Bug fixes, acoustic polish without breaking APIs, TypeScript declaration fixes, or documentation updates. Because adapters peer-depend on `"@pipiu/core": "^0.1.0"`, patch releases of `@pipiu/core` remain compatible with existing `0.1.x` adapters.
 - **Minor (`0.x.0`)**: New sounds, new additive APIs/options, or pre-1.0 breaking changes. Bump all five public packages together when updating `0.x.0` so `"workspace:^"` resolves cleanly across the entire suite.
 - **Major (`1.0.0+`)**: Stable public API release or breaking changes after `1.0.0`.
 
@@ -234,7 +234,7 @@ If Pipiu improves your product, consider supporting development on [GitHub Spons
    pnpm build
    ```
    Inspect packed tarballs before publishing (`pnpm --filter <pkg> pack --dry-run`) to confirm no private files, secrets, internal docs, or unresolved `workspace:` ranges are included.
-4. **Commit changes** on `main` and publish with `pnpm` in dependency order (`pipiu` -> `@pipiu/react` -> `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) using `--access public`:
+4. **Commit changes** on `main` and publish with `pnpm` in dependency order (`@pipiu/core` -> `@pipiu/react` -> `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) using `--access public`:
    - For stable releases:
      ```sh
      pnpm -r publish --access public

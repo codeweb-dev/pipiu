@@ -18,7 +18,7 @@ const root = resolve(import.meta.dirname, "../../..")
 const publicDir = resolve(root, "apps/web/public")
 
 const workspaceDependencies: ReadonlyArray<readonly [pkg: string, outputs: readonly string[]]> = [
-  ["pipiu", ["packages/core/dist/index.js"]],
+  ["@pipiu/core", ["packages/core/dist/index.js"]],
   ["@pipiu/react", ["packages/react/dist/index.js"]],
 ]
 

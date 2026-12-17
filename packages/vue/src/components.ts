@@ -1,5 +1,5 @@
 import { defineComponent, h } from "vue"
-import type { SoundId, SoundModule, SoundOptions } from "pipiu"
+import type { SoundId, SoundModule, SoundOptions } from "@pipiu/core"
 import { useSound } from "./composables"
 
 export interface SoundButtonProps {

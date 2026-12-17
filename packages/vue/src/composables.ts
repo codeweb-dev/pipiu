@@ -8,7 +8,7 @@ import {
   type SoundModule,
   type SoundOptions,
   type SpatialInteractionSource,
-} from "pipiu"
+} from "@pipiu/core"
 import { getSharedVueStore, PIPIU_KEY, type PipiuVueStore } from "./store"
 
 export type UseSoundState =

@@ -27,7 +27,7 @@ import {
   cn,
 } from "@pipiu/ui"
 import { usePipiu } from "@pipiu/react"
-import { spatialDefaults, type Preset, type SoundOptions, type SpatialOptions } from "pipiu"
+import { spatialDefaults, type Preset, type SoundOptions, type SpatialOptions } from "@pipiu/core"
 import { usePlaygroundEdits } from "../hooks/playground-edits"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { playgroundHref } from "../lib/sounds"

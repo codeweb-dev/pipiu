@@ -1,4 +1,4 @@
-import { spatialFromScreen, type SpatialOptions } from "pipiu"
+import { spatialFromScreen, type SpatialOptions } from "@pipiu/core"
 
 export const previewStorageKey = "pipiu-preview"
 export const WEBSITE_DEFAULT_VOLUME = 1

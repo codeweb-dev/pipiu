@@ -9,8 +9,8 @@ const developerTabs: readonly CodeSnippetTab[] = [
     id: "JavaScript",
     label: "JavaScript",
     blockLabel: "JavaScript integration example",
-    code: `// npm install pipiu
-import { pipiu, spatialFromInteraction } from "pipiu"
+    code: `// npm install @pipiu/core
+import { pipiu, spatialFromInteraction } from "@pipiu/core"
 
 button.addEventListener("click", (event) => {
   void pipiu.play("click", {
@@ -22,7 +22,7 @@ button.addEventListener("click", (event) => {
     id: "React",
     label: "React",
     blockLabel: "React integration example",
-    code: `// npm install pipiu @pipiu/react
+    code: `// npm install @pipiu/core @pipiu/react
 import { useSound } from "@pipiu/react"
 
 function LikeButton() {
@@ -40,7 +40,7 @@ function LikeButton() {
     blockLabel: "Next.js integration example",
     code: `"use client"
 
-// npm install pipiu @pipiu/next
+// npm install @pipiu/core @pipiu/next
 import { SoundButton } from "@pipiu/next"
 
 export function SaveAction() {
@@ -55,7 +55,7 @@ export function SaveAction() {
     id: "Vue",
     label: "Vue",
     blockLabel: "Vue integration example",
-    code: `<!-- npm install pipiu @pipiu/vue -->
+    code: `<!-- npm install @pipiu/core @pipiu/vue -->
 <script setup lang="ts">
 import { useSound } from "@pipiu/vue"
 
@@ -72,7 +72,7 @@ const { play } = useSound("bubble", { pitch: 1.1 })
     id: "Nuxt",
     label: "Nuxt",
     blockLabel: "Nuxt integration example",
-    code: `<!-- npm install pipiu @pipiu/nuxt -->
+    code: `<!-- npm install @pipiu/core @pipiu/nuxt -->
 <script setup lang="ts">
 import { SoundButton, usePipiuControls } from "@pipiu/nuxt"
 
@@ -88,7 +88,7 @@ const { muted, toggleMute } = usePipiuControls()
     id: "HTML",
     label: "HTML",
     blockLabel: "HTML integration example",
-    code: `<!-- Copy dist/browser/pipiu.mjs from pipiu (or load via npm CDN once 0.1.0 is published) -->
+    code: `<!-- Copy dist/browser/pipiu.mjs from @pipiu/core (or load via npm CDN once 0.1.0 is published) -->
 <button data-pipiu-sound="pop" data-pipiu-pitch="1.1">
   Pop
 </button>
@@ -103,8 +103,8 @@ const { muted, toggleMute } = usePipiuControls()
     id: "WAV export",
     label: "WAV export",
     blockLabel: "WAV export integration example",
-    code: `// npm install pipiu
-import { exportWav } from "pipiu"
+    code: `// npm install @pipiu/core
+import { exportWav } from "@pipiu/core"
 
 const wav = await exportWav("bubble", { pitch: 1.15 })
 const file = new Blob([wav], { type: "audio/wav" })`,

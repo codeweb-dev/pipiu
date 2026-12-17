@@ -1,4 +1,4 @@
-import { catalog } from "pipiu"
+import { catalog } from "@pipiu/core"
 import { DocsShell } from "../../components/docs/docs-shell"
 import { JsonLd } from "../../components/json-ld"
 import { createPageMetadata } from "../../lib/site"

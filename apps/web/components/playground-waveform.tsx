@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import type { Preview } from "@pipiu/react"
 import { Button } from "@pipiu/ui"
-import type { SoundId, SoundOptions } from "pipiu"
+import type { SoundId, SoundOptions } from "@pipiu/core"
 import { Waveform } from "./sound"
 import { loadSoundBuffer } from "../lib/offline"
 import waveforms from "../lib/waveforms.json"

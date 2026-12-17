@@ -2,7 +2,7 @@
 
 import { useCallback, type PointerEvent } from "react"
 import { usePipiu } from "@pipiu/react"
-import type { SoundId } from "pipiu"
+import type { SoundId } from "@pipiu/core"
 import {
   WEBSITE_DEFAULT_VOLUME,
   savePreviewPreferences,

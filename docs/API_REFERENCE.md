@@ -1,12 +1,12 @@
 # Pipiu API Reference
 
-Complete reference for the actual implemented public APIs across all five publishable sound packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`). Version `0.1.0` is prepared for initial public npm release (manual publication pending owner confirmation; the website, `@pipiu/ui`, and internal animated icons remain private).
+Complete reference for the actual implemented public APIs across all five publishable sound packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`). Version `0.1.0` is prepared for initial public npm release (manual publication pending owner confirmation; the website, `@pipiu/ui`, and internal animated icons remain private).
 
 > For external AI coding agents integrating Pipiu into another project, see [apps/web/public/agents.md](../apps/web/public/agents.md) (served at `/agents.md`).
 
 ---
 
-## 1. Core Package (`pipiu`)
+## 1. Core Package (`@pipiu/core`)
 
 Zero runtime dependencies. Safe to import in Node.js, SSR, and browser contexts without initializing `AudioContext`.
 
@@ -44,10 +44,10 @@ Zero runtime dependencies. Safe to import in Node.js, SSR, and browser contexts 
 
 ### Tree-Shakeable Single-Sound Entry Points
 
-Import individual cues via `pipiu/sounds/<id>` (or `pipiu/sounds`):
+Import individual cues via `@pipiu/core/sounds/<id>` (or `@pipiu/core/sounds`):
 
 ```ts
-import { bubble } from "pipiu/sounds/bubble"
+import { bubble } from "@pipiu/core/sounds/bubble"
 
 await bubble.play({ pitch: 1.15 })
 const audioBuffer = await bubble.render({ duration: 180 }, 44100)
@@ -90,7 +90,7 @@ Each `SoundModule` exposes: `id`, `name`, `description`, `category`, `tags`, `de
 - **`PlayResult`**: `{ status: "started"; playback: Playback } | { status: "unavailable" | "blocked" | "failed" | "disposed" | "muted" | "cancelled" }`
 - **`Playback`**: `{ state, position, finished, stop(), replay(), pause(), resume() }`
 
-### Browser Bundles (`pipiu/browser`, `pipiu/browser/global`)
+### Browser Bundles (`@pipiu/core/browser`, `@pipiu/core/browser/global`)
 
 - `dist/browser/pipiu.mjs`: Standalone minified browser ES module (`<script type="module">`).
 - `dist/browser/pipiu.global.js`: Classic minified IIFE exposing `window.Pipiu` (`<script>`, configured via `unpkg` and `jsdelivr` package fields for CDN usage once `0.1.0` is published).

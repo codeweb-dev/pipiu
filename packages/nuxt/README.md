@@ -1,27 +1,27 @@
 # @pipiu/nuxt
 
-SSR-safe Nuxt 3 and Nuxt 4 plugin, composables, directive, and components for the [`pipiu`](https://github.com/codeweb-dev/pipiu) UI sound library.
+SSR-safe Nuxt 3 and Nuxt 4 plugin, composables, directive, and components for the [`@pipiu/core`](https://github.com/codeweb-dev/pipiu) UI sound library.
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with your own buttons, icon library, or custom Nuxt components.
 
 ## Installation
 
-Peer dependencies: `pipiu` (`^0.1.0`), `vue` (`^3.3.0`), and optional `nuxt` (`^3.0.0 || ^4.0.0`).
+Peer dependencies: `@pipiu/core` (`^0.1.0`), `vue` (`^3.3.0`), and optional `nuxt` (`^3.0.0 || ^4.0.0`).
 
 ```sh
-npm install pipiu @pipiu/nuxt
+npm install @pipiu/core @pipiu/nuxt
 ```
 
 ```sh
-pnpm add pipiu @pipiu/nuxt
+pnpm add @pipiu/core @pipiu/nuxt
 ```
 
 ```sh
-yarn add pipiu @pipiu/nuxt
+yarn add @pipiu/core @pipiu/nuxt
 ```
 
 ```sh
-bun add pipiu @pipiu/nuxt
+bun add @pipiu/core @pipiu/nuxt
 ```
 
 ## Features

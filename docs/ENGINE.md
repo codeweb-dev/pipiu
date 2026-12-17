@@ -1,11 +1,11 @@
 # Core sound engine
 
-The private `pipiu` workspace is dependency-free ESM. The [entry point](../packages/core/src/index.ts) exposes the catalog, playback, offline rendering, WAV encoding and their types. Run `pnpm audio` for [production review](http://127.0.0.1:4174/catalog.html). See [listening instructions](LISTENING.md) and [measurement tables](CATALOG.md).
+The `@pipiu/core` workspace is dependency-free ESM. The [entry point](../packages/core/src/index.ts) exposes the catalog, playback, offline rendering, WAV encoding and their types. Run `pnpm audio` for [production review](http://127.0.0.1:4174/catalog.html). See [listening instructions](LISTENING.md) and [measurement tables](CATALOG.md).
 
 ## Discover presets
 
 ```ts
-import { catalog, type Preset, type SoundId } from "pipiu"
+import { catalog, type Preset, type SoundId } from "@pipiu/core"
 
 const ids: SoundId[] = catalog.map((sound) => sound.id)
 const bubble: Preset | undefined = catalog.find((sound) => sound.id === "bubble")
@@ -32,7 +32,7 @@ Record browser, device, output, cue and settings when reporting clicks, abrupt l
 ## Call from an event handler
 
 ```ts
-import { pipiu } from "pipiu"
+import { pipiu } from "@pipiu/core"
 
 pipiu.configure({ volume: 0.4, muted: false, maxPolyphony: 4 })
 
@@ -104,7 +104,7 @@ Live sources feed filters, envelope gain, a [voice fader and master gain](../pac
 ## Offline rendering and WAV
 
 ```ts
-import { exportWav, renderSound, validateSoundOptions } from "pipiu"
+import { exportWav, renderSound, validateSoundOptions } from "@pipiu/core"
 
 const options = validateSoundOptions("bubble", { volume: 0.8, pitch: 1.2, duration: 150 })
 const signal = await renderSound("bubble", options) // mono AudioBuffer
@@ -117,7 +117,7 @@ const file = new Blob([await exportWav("bubble", options)], { type: "audio/wav" 
 
 ## Spatial audio
 
-`pipiu` enables native spatial audio by default via [spatial.ts](../packages/core/src/engine/spatial.ts). Each of the 24 presets pairs exponential pitch modulation and convex envelope shaping in [schedule.ts](../packages/core/src/engine/schedule.ts) with a tailored 3D trajectory and depth bias while preserving its original identity.
+`@pipiu/core` enables native spatial audio by default via [spatial.ts](../packages/core/src/engine/spatial.ts). Each of the 24 presets pairs exponential pitch modulation and convex envelope shaping in [schedule.ts](../packages/core/src/engine/schedule.ts) with a tailored 3D trajectory and depth bias while preserving its original identity.
 
 - **HRTF, elevation & reflections** — Live and offline schedules prefer `PannerNode` with `panningModel = "HRTF"` and inverse distance attenuation, paired with distance-coupled air absorption, psychoacoustic vertical elevation shelving, and duration-neutral zero-click stereo early reflections. When `PannerNode` is unavailable or throws, the stage falls back to `StereoPannerNode` (and to a `ChannelMergerNode` equal-power stereo matrix or mono distance gain if needed).
 - **Screen coordinates** — Call `spatialFromScreen({ clientX, clientY })` to map pointer or element coordinates to `{ x, y, distance }` options for `pipiu.play()`.
@@ -137,7 +137,7 @@ All 37 unit checks and 39 desktop browser checks passed locally. The production 
 | Brotli            |               4,096 |              6,081 |    1,985 |
 | Type declarations |               2,564 |              3,858 |    1,294 |
 
-The baseline below used the same toolchain. Measure the normal `pnpm build` outputs in `packages/core/dist`, then run `pnpm --filter pipiu exec tsup src/index.ts --platform neutral --format esm --minify --out-dir .cache/min`. Compress just the minified JS using Node zlib gzip at level 9 and Brotli defaults. No samples, diagnostic fixtures, review tools, React, website or maps enter these production sizes.
+The baseline below used the same toolchain. Measure the normal `pnpm build` outputs in `packages/core/dist`, then run `pnpm --filter @pipiu/core exec tsup src/index.ts --platform neutral --format esm --minify --out-dir .cache/min`. Compress just the minified JS using Node zlib gzip at level 9 and Brotli defaults. No samples, diagnostic fixtures, review tools, React, website or maps enter these production sizes.
 
 ## Phase 6 verification · 2026-12-14
 

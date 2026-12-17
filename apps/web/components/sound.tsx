@@ -13,7 +13,7 @@ import {
   cn,
 } from "@pipiu/ui"
 import type { Preview } from "@pipiu/react"
-import type { Preset, SoundId } from "pipiu"
+import type { Preset, SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { playCode, playgroundHref } from "../lib/sounds"
 import waveforms from "../lib/waveforms.json"

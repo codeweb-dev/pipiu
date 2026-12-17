@@ -1,5 +1,5 @@
 import { PageContainer } from "@pipiu/ui"
-import { catalog } from "pipiu"
+import { catalog } from "@pipiu/core"
 import { HomeAiIntegration } from "../components/home-ai-integration"
 import { HomeDeveloper } from "../components/home-developer"
 import { HomeExperience } from "../components/home-experience"

@@ -1,5 +1,5 @@
 import type { App, Plugin } from "vue"
-import type { Configuration } from "pipiu"
+import type { Configuration } from "@pipiu/core"
 import { SoundButton } from "./components"
 import { vSound } from "./directive"
 import { createVueStore, PIPIU_KEY, type PipiuVueStore } from "./store"

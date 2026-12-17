@@ -1,5 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react"
-import { catalog, validateSoundOptions, type SoundId, type SoundOptions } from "pipiu"
+import { catalog, validateSoundOptions, type SoundId, type SoundOptions } from "@pipiu/core"
 
 const storageKey = "pipiu-playground"
 const empty = Object.freeze({}) satisfies SoundOptions

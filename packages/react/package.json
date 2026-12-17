@@ -59,11 +59,11 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "pipiu": "workspace:^",
+    "@pipiu/core": "workspace:^",
     "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "pipiu": "workspace:*",
+    "@pipiu/core": "workspace:*",
     "react": "19.3.1"
   }
 }

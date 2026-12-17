@@ -1,4 +1,4 @@
-import { renderSound, type SoundId, type SoundOptions } from "pipiu"
+import { renderSound, type SoundId, type SoundOptions } from "@pipiu/core"
 
 const buffers = new Map<string, AudioBuffer>()
 let rendering = Promise.resolve()

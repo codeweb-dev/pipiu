@@ -1,5 +1,5 @@
 {
-  "name": "pipiu",
+  "name": "@pipiu/core",
   "version": "0.1.0",
   "description": "Framework-independent procedural UI sound library with 24 synthesized cues, native Web Audio spatialization, and offline WAV export.",
   "keywords": [

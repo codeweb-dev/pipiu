@@ -1,27 +1,27 @@
 # @pipiu/vue
 
-Vue 3 plugin, composables, directive, and components for the [`pipiu`](https://github.com/codeweb-dev/pipiu) UI sound library.
+Vue 3 plugin, composables, directive, and components for the [`@pipiu/core`](https://github.com/codeweb-dev/pipiu) UI sound library.
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with your own buttons, icon library, or custom Vue components.
 
 ## Installation
 
-Peer dependencies: `pipiu` (`^0.1.0`) and `vue` (`^3.3.0`).
+Peer dependencies: `@pipiu/core` (`^0.1.0`) and `vue` (`^3.3.0`).
 
 ```sh
-npm install pipiu @pipiu/vue
+npm install @pipiu/core @pipiu/vue
 ```
 
 ```sh
-pnpm add pipiu @pipiu/vue
+pnpm add @pipiu/core @pipiu/vue
 ```
 
 ```sh
-yarn add pipiu @pipiu/vue
+yarn add @pipiu/core @pipiu/vue
 ```
 
 ```sh
-bun add pipiu @pipiu/vue
+bun add @pipiu/core @pipiu/vue
 ```
 
 ## Features

@@ -9,10 +9,10 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@pipiu/core": "workspace:*",
     "@pipiu/react": "workspace:*",
     "@pipiu/ui": "workspace:*",
     "next": "16.5.1",
-    "pipiu": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

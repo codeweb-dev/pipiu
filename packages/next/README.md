@@ -1,27 +1,27 @@
 # @pipiu/next
 
-SSR-safe Next.js integration for the [`pipiu`](https://github.com/codeweb-dev/pipiu) UI sound library, designed for both App Router and Pages Router.
+SSR-safe Next.js integration for the [`@pipiu/core`](https://github.com/codeweb-dev/pipiu) UI sound library, designed for both App Router and Pages Router.
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with your own buttons, icon library, or custom Next.js components.
 
 ## Installation
 
-Peer dependencies: `pipiu` (`^0.1.0`), `react` (`^18.0.0 || ^19.0.0`), and optional `next` (`>=14.0.0`). `@pipiu/react` is installed automatically as a dependency.
+Peer dependencies: `@pipiu/core` (`^0.1.0`), `react` (`^18.0.0 || ^19.0.0`), and optional `next` (`>=14.0.0`). `@pipiu/react` is installed automatically as a dependency.
 
 ```sh
-npm install pipiu @pipiu/next
+npm install @pipiu/core @pipiu/next
 ```
 
 ```sh
-pnpm add pipiu @pipiu/next
+pnpm add @pipiu/core @pipiu/next
 ```
 
 ```sh
-yarn add pipiu @pipiu/next
+yarn add @pipiu/core @pipiu/next
 ```
 
 ```sh
-bun add pipiu @pipiu/next
+bun add @pipiu/core @pipiu/next
 ```
 
 ## Features

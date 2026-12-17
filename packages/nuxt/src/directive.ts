@@ -1,5 +1,5 @@
 import type { DirectiveBinding, ObjectDirective } from "vue"
-import { attachSound, type SoundId, type SoundModule, type SoundOptions } from "pipiu"
+import { attachSound, type SoundId, type SoundModule, type SoundOptions } from "@pipiu/core"
 import { getSharedNuxtStore, isServer } from "./store"
 
 export type SoundDirectiveValue =

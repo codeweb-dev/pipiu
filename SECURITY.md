@@ -2,7 +2,7 @@
 
 ## Scope
 
-Pipiu consists of client-side audio packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) and a static Next.js website (`apps/web`). The website has no server-side database, user authentication, or tracking endpoints, and synthesizes all audio and WAV exports locally in the browser.
+Pipiu consists of client-side audio packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) and a static Next.js website (`apps/web`). The website has no server-side database, user authentication, or tracking endpoints, and synthesizes all audio and WAV exports locally in the browser.
 
 ## Reporting a Vulnerability
 

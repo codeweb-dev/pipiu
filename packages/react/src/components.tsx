@@ -8,7 +8,7 @@ import type {
   PointerEvent,
   ReactNode,
 } from "react"
-import type { SoundId, SoundModule, SoundOptions } from "pipiu"
+import type { SoundId, SoundModule, SoundOptions } from "@pipiu/core"
 import { useSound } from "./use-sound"
 
 export interface SoundButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

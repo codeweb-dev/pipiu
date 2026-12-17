@@ -23,7 +23,7 @@ import {
   type ScrollableRailHandle,
   cn,
 } from "@pipiu/ui"
-import type { Preset, SoundId } from "pipiu"
+import type { Preset, SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { searchSounds } from "../lib/sounds"
 import { spatialFromEvent } from "../lib/spatial"

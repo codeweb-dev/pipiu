@@ -1,42 +1,42 @@
-# pipiu
+# @pipiu/core
 
 **Little sounds. Big feelings.**
 
-`pipiu` is a zero-dependency, framework-independent UI sound library with **24 procedurally synthesized cues**, **native Web Audio spatial audio** (HRTF with automatic stereo fallback), tree-shakeable sound modules, DOM event helpers, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
+`@pipiu/core` is a zero-dependency, framework-independent UI sound library with **24 procedurally synthesized cues**, **native Web Audio spatial audio** (HRTF with automatic stereo fallback), tree-shakeable sound modules, DOM event helpers, and offline **16-bit PCM WAV export**—created by [Allen Labrague](https://www.madebyallen.fun/).
 
 > Pipiu provides UI sounds, not icons. Pair Pipiu sounds with any icon library, button, or custom UI component.
 
 ## Installation
 
 ```sh
-npm install pipiu
+npm install @pipiu/core
 ```
 
 ```sh
-pnpm add pipiu
+pnpm add @pipiu/core
 ```
 
 ```sh
-yarn add pipiu
+yarn add @pipiu/core
 ```
 
 ```sh
-bun add pipiu
+bun add @pipiu/core
 ```
 
 ## Features
 
 - **24 procedural UI sounds** across Interaction, Feedback, Navigation, Controls, Delight, and Communication—synthesized mathematically with zero external audio files.
 - **Native spatial audio** enabled by default with HRTF `PannerNode`, distance air filtering, and automatic `StereoPannerNode` / equal-power matrix fallbacks.
-- **Tree-shakeable imports** via `pipiu/sounds/<id>` so bundlers keep only the sounds you import.
-- **SSR-safe by construction**: importing `pipiu` or any sound module never accesses `window`, `document`, or `AudioContext`.
+- **Tree-shakeable imports** via `@pipiu/core/sounds/<id>` so bundlers keep only the sounds you import.
+- **SSR-safe by construction**: importing `@pipiu/core` or any sound module never accesses `window`, `document`, or `AudioContext`.
 - **Playback customization**: adjust `pitch`, `duration`, `volume`, `delay`, `waveform`, `attack`, `decay`, `sustain`, `release`, and `spatial` per call.
 - **Browser & CDN-ready bundles**: ships minified `dist/browser/pipiu.mjs` (ES module) and `dist/browser/pipiu.global.js` (`window.Pipiu` IIFE, configured as `unpkg` and `jsdelivr` default entry).
 
 ## Quick start
 
 ```ts
-import { pipiu, spatialFromInteraction } from "pipiu"
+import { pipiu, spatialFromInteraction } from "@pipiu/core"
 
 const button = document.querySelector("#save-button")
 button?.addEventListener("click", (event) => {
@@ -51,8 +51,8 @@ button?.addEventListener("click", (event) => {
 Import only the sound modules you need:
 
 ```ts
-import { bubble } from "pipiu/sounds/bubble"
-import { setMuted } from "pipiu"
+import { bubble } from "@pipiu/core/sounds/bubble"
+import { setMuted } from "@pipiu/core"
 
 await bubble.play({ pitch: 1.15, delay: 40 })
 setMuted(true)
@@ -61,9 +61,9 @@ setMuted(true)
 Or create an isolated player containing only selected sounds:
 
 ```ts
-import { createSoundPlayer } from "pipiu"
-import { click } from "pipiu/sounds/click"
-import { toggleOn } from "pipiu/sounds/toggle-on"
+import { createSoundPlayer } from "@pipiu/core"
+import { click } from "@pipiu/core/sounds/click"
+import { toggleOn } from "@pipiu/core/sounds/toggle-on"
 
 const uiAudio = createSoundPlayer([click, toggleOn], { volume: 0.5 })
 await uiAudio.play("click")
@@ -72,7 +72,7 @@ await uiAudio.play("click")
 ## DOM event helpers
 
 ```ts
-import { attachSound, bindSounds } from "pipiu"
+import { attachSound, bindSounds } from "@pipiu/core"
 
 // Bind a single element with automatic pointer/element spatial positioning
 const detach = attachSound(button, "click", {
@@ -91,7 +91,7 @@ const unbind = bindSounds(document)
 
 ## No build step (HTML & browser bundles)
 
-The `pipiu` package includes two standalone, zero-dependency minified browser bundles in `dist/browser/`:
+The `@pipiu/core` package includes two standalone, zero-dependency minified browser bundles in `dist/browser/`:
 
 - `dist/browser/pipiu.mjs` — Native ES module (`<script type="module">`)
 - `dist/browser/pipiu.global.js` — Global `window.Pipiu` IIFE script (`<script>`, also configured via `unpkg` and `jsdelivr` fields for npm CDN delivery)
@@ -120,7 +120,7 @@ The `pipiu` package includes two standalone, zero-dependency minified browser bu
 ## Global playback controls
 
 ```ts
-import { pipiu, setMuted, toggleMute, setVolume, setSpatial, stopAllSounds } from "pipiu"
+import { pipiu, setMuted, toggleMute, setVolume, setSpatial, stopAllSounds } from "@pipiu/core"
 
 pipiu.configure({ volume: 0.6, overlap: true, maxPolyphony: 4, spatial: true })
 setVolume(0.5)
@@ -133,7 +133,7 @@ stopAllSounds()
 ## Offline WAV export
 
 ```ts
-import { exportWav } from "pipiu"
+import { exportWav } from "@pipiu/core"
 
 const buffer = await exportWav("bubble", { pitch: 1.1 }, 44100)
 const blob = new Blob([buffer], { type: "audio/wav" })
@@ -141,10 +141,10 @@ const blob = new Blob([buffer], { type: "audio/wav" })
 
 ## Framework adapters
 
-- **React:** [`@pipiu/react`](https://github.com/codeweb-dev/pipiu/tree/main/packages/react) (`npm install pipiu @pipiu/react`)
-- **Next.js:** [`@pipiu/next`](https://github.com/codeweb-dev/pipiu/tree/main/packages/next) (`npm install pipiu @pipiu/next`)
-- **Vue 3:** [`@pipiu/vue`](https://github.com/codeweb-dev/pipiu/tree/main/packages/vue) (`npm install pipiu @pipiu/vue`)
-- **Nuxt 3 / 4:** [`@pipiu/nuxt`](https://github.com/codeweb-dev/pipiu/tree/main/packages/nuxt) (`npm install pipiu @pipiu/nuxt`)
+- **React:** [`@pipiu/react`](https://github.com/codeweb-dev/pipiu/tree/main/packages/react) (`npm install @pipiu/core @pipiu/react`)
+- **Next.js:** [`@pipiu/next`](https://github.com/codeweb-dev/pipiu/tree/main/packages/next) (`npm install @pipiu/core @pipiu/next`)
+- **Vue 3:** [`@pipiu/vue`](https://github.com/codeweb-dev/pipiu/tree/main/packages/vue) (`npm install @pipiu/core @pipiu/vue`)
+- **Nuxt 3 / 4:** [`@pipiu/nuxt`](https://github.com/codeweb-dev/pipiu/tree/main/packages/nuxt) (`npm install @pipiu/core @pipiu/nuxt`)
 
 ## Links & funding
 

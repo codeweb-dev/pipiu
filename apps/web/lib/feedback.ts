@@ -1,4 +1,4 @@
-import type { SoundId } from "pipiu"
+import type { SoundId } from "@pipiu/core"
 import { SITE_GITHUB_ISSUES_URL } from "./site"
 
 export const FEEDBACK_MAX_LENGTH = 1200

@@ -17,7 +17,7 @@ Pipiu is a free, open-source UI sound library featuring **24 procedurally synthe
 - **24 procedural UI sounds** across 6 categories (`Interaction`, `Feedback`, `Navigation`, `Controls`, `Delight`, `Communication`)—synthesized mathematically with zero external audio files.
 - **Native spatial audio** enabled by default using Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks.
 - **Pair with any UI or icon library:** Framework-independent hooks, components, directives, and DOM helpers attach sounds to your existing buttons, custom SVGs, or third-party icon libraries.
-- **Framework-independent core** (`pipiu`) with SSR-safe integrations for **React**, **Next.js**, **Vue**, **Nuxt**, **JavaScript**, **TypeScript**, and **no-build HTML** (`dist/browser/pipiu.mjs` & `dist/browser/pipiu.global.js`).
+- **Framework-independent core** (`@pipiu/core`) with SSR-safe integrations for **React**, **Next.js**, **Vue**, **Nuxt**, **JavaScript**, **TypeScript**, and **no-build HTML** (`dist/browser/pipiu.mjs` & `dist/browser/pipiu.global.js`).
 - **Offline WAV export** (`44.1 kHz` / `48 kHz`, 16-bit PCM, stereo spatial or mono) shared with the live scheduler.
 - **Accessible by design**: lazy audio unlock inside user gestures, global mute/volume controls, keyboard navigation, and zero reliance on sound as the sole feedback channel.
 
@@ -27,58 +27,58 @@ Pipiu is a free, open-source UI sound library featuring **24 procedurally synthe
 
 > **Release status:** Version `0.1.0` of the five public sound packages below is prepared for its initial public npm release (manual publication pending confirmation; see [`NPM_RELEASE.md`](NPM_RELEASE.md)). The workspace root, website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and development tooling remain private (`"private": true`).
 
-| Package        | Version | Path             | Purpose                                                                                                       |
-| -------------- | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
-| `pipiu`        | `0.1.0` | `packages/core`  | Zero-dependency engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, WAV export, browser bundles |
-| `@pipiu/react` | `0.1.0` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`        |
-| `@pipiu/next`  | `0.1.0` | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                    |
-| `@pipiu/vue`   | `0.1.0` | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive           |
-| `@pipiu/nuxt`  | `0.1.0` | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`           |
+| Package        | Version | Path             | Purpose                                                                                                             |
+| -------------- | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `@pipiu/core`  | `0.1.0` | `packages/core`  | Zero-dependency engine, 24 sounds, spatializer, `@pipiu/core/sounds/<id>`, DOM helpers, WAV export, browser bundles |
+| `@pipiu/react` | `0.1.0` | `packages/react` | React 18/19 `PipiuProvider`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `SoundTrigger`              |
+| `@pipiu/next`  | `0.1.0` | `packages/next`  | SSR-safe Next.js `PipiuAppProvider`, `PipiuNextProvider`, storage hydration, route cleanup                          |
+| `@pipiu/vue`   | `0.1.0` | `packages/vue`   | Vue 3 `PipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `v-sound` directive                 |
+| `@pipiu/nuxt`  | `0.1.0` | `packages/nuxt`  | SSR-safe Nuxt 3/4 `createPipiuNuxtPlugin`, `pipiuNuxtModule`, composables, `SoundButton`, `v-sound`                 |
 
 ---
 
 ## Installation
 
-Once `0.1.0` is published to npm, install `pipiu` alone for JavaScript/TypeScript or pair it with your framework adapter:
+Once `0.1.0` is published to npm, install `@pipiu/core` alone for JavaScript/TypeScript or pair it with your framework adapter:
 
 ### JavaScript / TypeScript
 
 ```sh
-npm install pipiu
-# or: pnpm add pipiu | yarn add pipiu | bun add pipiu
+npm install @pipiu/core
+# or: pnpm add @pipiu/core | yarn add @pipiu/core | bun add @pipiu/core
 ```
 
 ### React
 
 ```sh
-npm install pipiu @pipiu/react
-# or: pnpm add pipiu @pipiu/react | yarn add pipiu @pipiu/react | bun add pipiu @pipiu/react
+npm install @pipiu/core @pipiu/react
+# or: pnpm add @pipiu/core @pipiu/react | yarn add @pipiu/core @pipiu/react | bun add @pipiu/core @pipiu/react
 ```
 
 ### Next.js
 
 ```sh
-npm install pipiu @pipiu/next
-# or: pnpm add pipiu @pipiu/next | yarn add pipiu @pipiu/next | bun add pipiu @pipiu/next
+npm install @pipiu/core @pipiu/next
+# or: pnpm add @pipiu/core @pipiu/next | yarn add @pipiu/core @pipiu/next | bun add @pipiu/core @pipiu/next
 ```
 
 ### Vue 3
 
 ```sh
-npm install pipiu @pipiu/vue
-# or: pnpm add pipiu @pipiu/vue | yarn add pipiu @pipiu/vue | bun add pipiu @pipiu/vue
+npm install @pipiu/core @pipiu/vue
+# or: pnpm add @pipiu/core @pipiu/vue | yarn add @pipiu/core @pipiu/vue | bun add @pipiu/core @pipiu/vue
 ```
 
 ### Nuxt 3 / 4
 
 ```sh
-npm install pipiu @pipiu/nuxt
-# or: pnpm add pipiu @pipiu/nuxt | yarn add pipiu @pipiu/nuxt | bun add pipiu @pipiu/nuxt
+npm install @pipiu/core @pipiu/nuxt
+# or: pnpm add @pipiu/core @pipiu/nuxt | yarn add @pipiu/core @pipiu/nuxt | bun add @pipiu/core @pipiu/nuxt
 ```
 
 ### No-build HTML & browser bundles
 
-`pipiu` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`:
+`@pipiu/core` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`:
 
 - `dist/browser/pipiu.mjs` — Native ES module (`<script type="module">`)
 - `dist/browser/pipiu.global.js` — Global `window.Pipiu` IIFE bundle (`<script>`, also configured via `unpkg` and `jsdelivr` package fields for npm CDN delivery once published)
@@ -98,7 +98,7 @@ npm install pipiu @pipiu/nuxt
 ### JavaScript / TypeScript
 
 ```ts
-import { pipiu, spatialFromInteraction } from "pipiu"
+import { pipiu, spatialFromInteraction } from "@pipiu/core"
 
 button.addEventListener("click", async (event) => {
   const result = await pipiu.play("bubble", {
@@ -114,7 +114,7 @@ button.addEventListener("click", async (event) => {
 ### Tree-shakeable single sound
 
 ```ts
-import { bubble } from "pipiu/sounds/bubble"
+import { bubble } from "@pipiu/core/sounds/bubble"
 
 button.addEventListener("click", () => {
   void bubble.play({ pitch: 1.15 })
@@ -191,19 +191,19 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 
 ## Documentation & brand resources
 
-| Resource                                          | Description                                                                                     |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [API Reference](docs/API_REFERENCE.md)            | Complete exports across `pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` |
-| [AI Integration Guide](apps/web/public/agents.md) | Public external developer and AI coding agent guide served at `/agents.md`                      |
-| [Spatial Audio Guide](docs/SPATIAL_AUDIO.md)      | Native HRTF panning, fallbacks, coordinate helpers, and stereo WAV rendering                    |
-| [Brand Guidelines](brand/BRAND_GUIDELINES.md)     | Logo usage, typography, monochrome color palette, spacing, animation, and sound identity        |
-| [Architecture](docs/ARCHITECTURE.md)              | Package boundaries, browser constraints, and audio lifecycle                                    |
-| [Contributing](CONTRIBUTING.md)                   | Workspace setup, conventions, and pull request workflow                                         |
-| [Security Policy](SECURITY.md)                    | Responsible vulnerability reporting                                                             |
-| [Deployment Guide](docs/DEPLOYMENT.md)            | Environment variables, security headers, and static deployment                                  |
-| [npm Release Runbook](NPM_RELEASE.md)             | Exact manual publication commands, publishing order, and future release instructions            |
-| [Release Checklist](docs/RELEASE.md)              | Pre-publication package checks and release gates                                                |
-| [Changelog](CHANGELOG.md)                         | Version `0.1.0` release notes and engineering history                                           |
+| Resource                                          | Description                                                                                           |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [API Reference](docs/API_REFERENCE.md)            | Complete exports across `@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` |
+| [AI Integration Guide](apps/web/public/agents.md) | Public external developer and AI coding agent guide served at `/agents.md`                            |
+| [Spatial Audio Guide](docs/SPATIAL_AUDIO.md)      | Native HRTF panning, fallbacks, coordinate helpers, and stereo WAV rendering                          |
+| [Brand Guidelines](brand/BRAND_GUIDELINES.md)     | Logo usage, typography, monochrome color palette, spacing, animation, and sound identity              |
+| [Architecture](docs/ARCHITECTURE.md)              | Package boundaries, browser constraints, and audio lifecycle                                          |
+| [Contributing](CONTRIBUTING.md)                   | Workspace setup, conventions, and pull request workflow                                               |
+| [Security Policy](SECURITY.md)                    | Responsible vulnerability reporting                                                                   |
+| [Deployment Guide](docs/DEPLOYMENT.md)            | Environment variables, security headers, and static deployment                                        |
+| [npm Release Runbook](NPM_RELEASE.md)             | Exact manual publication commands, publishing order, and future release instructions                  |
+| [Release Checklist](docs/RELEASE.md)              | Pre-publication package checks and release gates                                                      |
+| [Changelog](CHANGELOG.md)                         | Version `0.1.0` release notes and engineering history                                                 |
 
 ---
 

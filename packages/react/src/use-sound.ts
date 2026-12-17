@@ -11,7 +11,7 @@ import {
   type SoundModule,
   type SoundOptions,
   type SpatialInteractionSource,
-} from "pipiu"
+} from "@pipiu/core"
 import { useOptionalPipiuStore } from "./context"
 
 export type UseSoundState =

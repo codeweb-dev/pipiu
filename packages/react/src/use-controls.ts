@@ -1,7 +1,13 @@
 "use client"
 
 import { useCallback, useSyncExternalStore } from "react"
-import { configurePipiu, pipiu, stopAllSounds, subscribePipiu, type Configuration } from "pipiu"
+import {
+  configurePipiu,
+  pipiu,
+  stopAllSounds,
+  subscribePipiu,
+  type Configuration,
+} from "@pipiu/core"
 import { useOptionalPipiuStore } from "./context"
 
 const serverConfig: Readonly<Configuration> = Object.freeze({

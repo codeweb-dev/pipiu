@@ -2,7 +2,7 @@
 
 ## Reusable sound library and code
 
-The [MIT license](../LICENSE) covers Pipiu’s reusable sound library source code (the core audio engine `pipiu`, framework adapters `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`) and its accompanying technical documentation. Keep the notice with copies or substantial portions. Third-party dependencies retain their own licenses.
+The [MIT license](../LICENSE) covers Pipiu’s reusable sound library source code (the core audio engine `@pipiu/core`, framework adapters `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`) and its accompanying technical documentation. Keep the notice with copies or substantial portions. Third-party dependencies retain their own licenses.
 
 ## Exported sounds
 

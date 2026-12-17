@@ -9,7 +9,7 @@ import {
   type SoundId,
   type SoundModule,
   type SoundOptions,
-} from "pipiu"
+} from "@pipiu/core"
 
 export {
   PipiuProvider,

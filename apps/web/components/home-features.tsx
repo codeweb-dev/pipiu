@@ -17,7 +17,7 @@ import {
   TooltipTrigger,
   cn,
 } from "@pipiu/ui"
-import type { SoundId } from "pipiu"
+import type { SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { spatialFromEvent } from "../lib/spatial"
 import { SoundLink } from "./sound-link"
@@ -96,7 +96,7 @@ const supportedFrameworks: readonly {
   {
     id: "javascript",
     name: "JS / TS",
-    pkg: "pipiu",
+    pkg: "@pipiu/core",
     snippet: 'await pipiu.play("sparkle")',
     cue: "sparkle",
     pitch: 1,
@@ -105,7 +105,7 @@ const supportedFrameworks: readonly {
   {
     id: "html",
     name: "HTML / CDN",
-    pkg: "pipiu/browser",
+    pkg: "@pipiu/core/browser",
     snippet: '<button data-pipiu-sound="click">',
     cue: "select",
     pitch: 1.06,

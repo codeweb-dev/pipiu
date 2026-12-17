@@ -10,7 +10,7 @@ export default defineConfig({
   format: ["esm"],
   dts: true,
   clean: true,
-  external: ["react", "react-dom", "next", "next/navigation", "pipiu", "@pipiu/react"],
+  external: ["react", "react-dom", "next", "next/navigation", "@pipiu/core", "@pipiu/react"],
   banner: {
     js: '"use client";',
   },

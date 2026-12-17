@@ -1,5 +1,5 @@
 import { Suspense } from "react"
-import { catalog } from "pipiu"
+import { catalog } from "@pipiu/core"
 import { JsonLd } from "../../components/json-ld"
 import { Playground, PlaygroundView } from "../../components/playground"
 import { createPageMetadata } from "../../lib/site"

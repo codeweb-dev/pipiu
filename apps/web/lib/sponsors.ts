@@ -1,4 +1,4 @@
-import type { SoundId } from "pipiu"
+import type { SoundId } from "@pipiu/core"
 import type { FaqItem } from "./faq"
 import { SITE_GITHUB_SPONSORS_URL } from "./site"
 

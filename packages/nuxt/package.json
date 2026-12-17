@@ -66,8 +66,8 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
+    "@pipiu/core": "workspace:^",
     "nuxt": "^3.0.0 || ^4.0.0",
-    "pipiu": "workspace:^",
     "vue": "^3.3.0"
   },
   "peerDependenciesMeta": {
@@ -76,6 +76,6 @@
     }
   },
   "devDependencies": {
-    "pipiu": "workspace:*"
+    "@pipiu/core": "workspace:*"
   }
 }

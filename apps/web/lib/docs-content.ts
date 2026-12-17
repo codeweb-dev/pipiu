@@ -101,7 +101,7 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
             type: "paragraph",
             content: [
               "The zero-dependency core package (",
-              code("pipiu"),
+              code("@pipiu/core"),
               ") runs in plain JavaScript, TypeScript, and browser ESM scripts without initializing audio on import or during SSR. Thin adapters bring idiomatic ergonomics to React, Next.js, Vue, and Nuxt while sharing the exact same 24 sound recipes and spatializer.",
             ],
           },
@@ -121,7 +121,7 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
                   " sounds:",
                 ]),
                 " import a single cue from ",
-                code("pipiu/sounds/bubble"),
+                code("@pipiu/core/sounds/bubble"),
                 " without bundling unused definitions.",
               ],
               [
@@ -179,7 +179,7 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
       "Pipiu’s five public sound packages (",
       code("0.1.0"),
       ") are prepared for initial public npm release (manual publication pending confirmation). Install ",
-      code("pipiu"),
+      code("@pipiu/core"),
       " alone for JavaScript/TypeScript, add your framework adapter, or use the standalone browser bundles for HTML projects without a bundler.",
     ],
     blocks: [
@@ -187,7 +187,7 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
         type: "section",
         heading: "Install by framework",
         headingTooltip:
-          "Use pipiu alone for vanilla JavaScript/TypeScript, or install the adapter package alongside pipiu (0.1.0 prepared for initial npm release; manual publication pending confirmation).",
+          "Use @pipiu/core alone for vanilla JavaScript/TypeScript, or install the adapter package alongside @pipiu/core (0.1.0 prepared for initial npm release; manual publication pending confirmation).",
         blocks: [
           {
             type: "paragraph",
@@ -206,50 +206,50 @@ export const docPages: Record<DocPageId, DocPageDefinition> = {
                 label: "Core (JS / TS)",
                 language: "sh",
                 code: `# Core engine, 24 sounds, spatializer, DOM helpers, WAV export
-npm install pipiu
-# pnpm add pipiu
-# yarn add pipiu
-# bun add pipiu`,
+npm install @pipiu/core
+# pnpm add @pipiu/core
+# yarn add @pipiu/core
+# bun add @pipiu/core`,
               },
               {
                 id: "react",
                 label: "React",
                 language: "sh",
                 code: `# React 18/19 hooks, PipiuProvider, SoundButton, SoundTrigger
-npm install pipiu @pipiu/react
-# pnpm add pipiu @pipiu/react
-# yarn add pipiu @pipiu/react
-# bun add pipiu @pipiu/react`,
+npm install @pipiu/core @pipiu/react
+# pnpm add @pipiu/core @pipiu/react
+# yarn add @pipiu/core @pipiu/react
+# bun add @pipiu/core @pipiu/react`,
               },
               {
                 id: "next",
                 label: "Next.js",
                 language: "sh",
                 code: `# SSR-safe App Router & Pages Router provider + hooks (@pipiu/react included)
-npm install pipiu @pipiu/next
-# pnpm add pipiu @pipiu/next
-# yarn add pipiu @pipiu/next
-# bun add pipiu @pipiu/next`,
+npm install @pipiu/core @pipiu/next
+# pnpm add @pipiu/core @pipiu/next
+# yarn add @pipiu/core @pipiu/next
+# bun add @pipiu/core @pipiu/next`,
               },
               {
                 id: "vue",
                 label: "Vue",
                 language: "sh",
                 code: `# Vue 3 plugin, composables, v-sound directive, SoundButton
-npm install pipiu @pipiu/vue
-# pnpm add pipiu @pipiu/vue
-# yarn add pipiu @pipiu/vue
-# bun add pipiu @pipiu/vue`,
+npm install @pipiu/core @pipiu/vue
+# pnpm add @pipiu/core @pipiu/vue
+# yarn add @pipiu/core @pipiu/vue
+# bun add @pipiu/core @pipiu/vue`,
               },
               {
                 id: "nuxt",
                 label: "Nuxt",
                 language: "sh",
                 code: `# SSR-safe Nuxt 3/4 plugin, module, composables, and directive
-npm install pipiu @pipiu/nuxt
-# pnpm add pipiu @pipiu/nuxt
-# yarn add pipiu @pipiu/nuxt
-# bun add pipiu @pipiu/nuxt`,
+npm install @pipiu/core @pipiu/nuxt
+# pnpm add @pipiu/core @pipiu/nuxt
+# yarn add @pipiu/core @pipiu/nuxt
+# bun add @pipiu/core @pipiu/nuxt`,
               },
             ],
           },
@@ -265,7 +265,7 @@ npm install pipiu @pipiu/nuxt
             type: "paragraph",
             content: [
               "The ",
-              code("pipiu"),
+              code("@pipiu/core"),
               " package includes two zero-dependency minified browser bundles in ",
               code("dist/browser/"),
               " (configured with ",
@@ -277,7 +277,7 @@ npm install pipiu @pipiu/nuxt
           },
           {
             type: "code",
-            title: "pipiu/dist/browser/",
+            title: "@pipiu/core/dist/browser/",
             language: "text",
             code: `dist/browser/pipiu.mjs         # Native ES module (<script type="module">)\ndist/browser/pipiu.global.js   # Global window.Pipiu IIFE (unpkg / jsdelivr default)`,
           },
@@ -334,7 +334,7 @@ npm install pipiu @pipiu/nuxt
                 id: "js",
                 label: "JavaScript",
                 language: "ts",
-                code: `import { pipiu, spatialFromInteraction } from "pipiu"
+                code: `import { pipiu, spatialFromInteraction } from "@pipiu/core"
 
 document.querySelector("#sound-button")?.addEventListener("click", (event) => {
   void pipiu.play("bubble", {
@@ -346,7 +346,7 @@ document.querySelector("#sound-button")?.addEventListener("click", (event) => {
                 id: "tree",
                 label: "Tree-shaken",
                 language: "ts",
-                code: `import { bubble } from "pipiu/sounds/bubble"
+                code: `import { bubble } from "@pipiu/core/sounds/bubble"
 
 button.addEventListener("click", () => {
   void bubble.play({ pitch: 1.15 })
@@ -491,13 +491,13 @@ import { SoundButton } from "@pipiu/vue"
         type: "section",
         heading: "Setup",
         headingTooltip:
-          "Requires React 18 or 19 alongside pipiu. Wrap your root component in PipiuProvider so hooks and SoundButton share one audio runtime.",
+          "Requires React 18 or 19 alongside @pipiu/core. Wrap your root component in PipiuProvider so hooks and SoundButton share one audio runtime.",
         blocks: [
           {
             type: "paragraph",
             content: [
               "Install ",
-              code("pipiu"),
+              code("@pipiu/core"),
               " and ",
               code("@pipiu/react"),
               " (React 18 or 19 peer dependency):",
@@ -507,7 +507,7 @@ import { SoundButton } from "@pipiu/vue"
             type: "code",
             title: "terminal",
             language: "sh",
-            code: `npm install pipiu @pipiu/react\n# pnpm add pipiu @pipiu/react | yarn add pipiu @pipiu/react | bun add pipiu @pipiu/react`,
+            code: `npm install @pipiu/core @pipiu/react\n# pnpm add @pipiu/core @pipiu/react | yarn add @pipiu/core @pipiu/react | bun add @pipiu/core @pipiu/react`,
           },
         ],
       },
@@ -577,7 +577,7 @@ export function Actions() {
                 id: "treeshake",
                 label: "Single Sound",
                 language: "tsx",
-                code: `import { bubble } from "pipiu/sounds/bubble"
+                code: `import { bubble } from "@pipiu/core/sounds/bubble"
 import { useSound } from "@pipiu/react"
 
 export function BubbleTrigger() {
@@ -625,7 +625,7 @@ export function BubbleTrigger() {
               "Install ",
               code("@pipiu/next"),
               " alongside ",
-              code("pipiu"),
+              code("@pipiu/core"),
               " (",
               code("@pipiu/react"),
               " is included automatically) and mount ",
@@ -637,7 +637,7 @@ export function BubbleTrigger() {
             type: "code",
             title: "terminal",
             language: "sh",
-            code: `npm install pipiu @pipiu/next\n# pnpm add pipiu @pipiu/next | yarn add pipiu @pipiu/next | bun add pipiu @pipiu/next`,
+            code: `npm install @pipiu/core @pipiu/next\n# pnpm add @pipiu/core @pipiu/next | yarn add @pipiu/core @pipiu/next | bun add @pipiu/core @pipiu/next`,
           },
         ],
       },
@@ -752,7 +752,7 @@ export default function App({ Component, pageProps }: AppProps) {
             type: "paragraph",
             content: [
               "Install ",
-              code("pipiu"),
+              code("@pipiu/core"),
               " and ",
               code("@pipiu/vue"),
               " (peer dependency ",
@@ -766,7 +766,7 @@ export default function App({ Component, pageProps }: AppProps) {
             type: "code",
             title: "terminal",
             language: "sh",
-            code: `npm install pipiu @pipiu/vue\n# pnpm add pipiu @pipiu/vue | yarn add pipiu @pipiu/vue | bun add pipiu @pipiu/vue`,
+            code: `npm install @pipiu/core @pipiu/vue\n# pnpm add @pipiu/core @pipiu/vue | yarn add @pipiu/core @pipiu/vue | bun add @pipiu/core @pipiu/vue`,
           },
           {
             type: "code",
@@ -835,7 +835,7 @@ import { SoundButton } from "@pipiu/vue"
                 label: "Single Sound",
                 language: "vue",
                 code: `<script setup lang="ts">
-import { bubble } from "pipiu/sounds/bubble"
+import { bubble } from "@pipiu/core/sounds/bubble"
 import { useSound } from "@pipiu/vue"
 
 const { play } = useSound(bubble)
@@ -879,7 +879,7 @@ const { play } = useSound(bubble)
             type: "paragraph",
             content: [
               "Install ",
-              code("pipiu"),
+              code("@pipiu/core"),
               " and ",
               code("@pipiu/nuxt"),
               ", then create a Nuxt plugin or enable the built-in plugin entry in ",
@@ -891,7 +891,7 @@ const { play } = useSound(bubble)
             type: "code",
             title: "terminal",
             language: "sh",
-            code: `npm install pipiu @pipiu/nuxt\n# pnpm add pipiu @pipiu/nuxt | yarn add pipiu @pipiu/nuxt | bun add pipiu @pipiu/nuxt`,
+            code: `npm install @pipiu/core @pipiu/nuxt\n# pnpm add @pipiu/core @pipiu/nuxt | yarn add @pipiu/core @pipiu/nuxt | bun add @pipiu/core @pipiu/nuxt`,
           },
           {
             type: "code-tabs",
@@ -963,7 +963,7 @@ const { muted, toggleMute } = usePipiuControls()
     title: "JavaScript",
     description: [
       "Use ",
-      code("pipiu"),
+      code("@pipiu/core"),
       " directly in vanilla JavaScript or TypeScript with zero framework dependencies. Attach listeners to individual elements or bind entire containers with ",
       code("bindSounds"),
       ".",
@@ -977,7 +977,7 @@ const { muted, toggleMute } = usePipiuControls()
             type: "code",
             title: "terminal",
             language: "sh",
-            code: `npm install pipiu\n# pnpm add pipiu | yarn add pipiu | bun add pipiu`,
+            code: `npm install @pipiu/core\n# pnpm add @pipiu/core | yarn add @pipiu/core | bun add @pipiu/core`,
           },
         ],
       },
@@ -994,7 +994,7 @@ const { muted, toggleMute } = usePipiuControls()
                 id: "direct",
                 label: "Direct API",
                 language: "ts",
-                code: `import { pipiu, spatialFromInteraction } from "pipiu"
+                code: `import { pipiu, spatialFromInteraction } from "@pipiu/core"
 
 const button = document.querySelector("#save")
 button?.addEventListener("click", async (event) => {
@@ -1011,7 +1011,7 @@ button?.addEventListener("click", async (event) => {
                 id: "attach",
                 label: "attachSound & bindSounds",
                 language: "ts",
-                code: `import { attachSound, bindSounds, setMuted } from "pipiu"
+                code: `import { attachSound, bindSounds, setMuted } from "@pipiu/core"
 
 // 1. Attach to a specific element (returns cleanup function)
 const detach = attachSound(saveButton, "click", {
@@ -1030,8 +1030,8 @@ setMuted(false)`,
                 id: "treeshake",
                 label: "Tree-shaken",
                 language: "ts",
-                code: `import { click } from "pipiu/sounds/click"
-import { createSoundPlayer } from "pipiu"
+                code: `import { click } from "@pipiu/core/sounds/click"
+import { createSoundPlayer } from "@pipiu/core"
 
 // Play directly via shared runtime
 await click.play({ volume: 0.45 })
@@ -1074,7 +1074,7 @@ await player.play("click")`,
   type PlayResult,
   type SoundId,
   type SoundOptions,
-} from "pipiu"
+} from "@pipiu/core"
 
 const cue: SoundId = "bubble"
 const options: SoundOptions = {
@@ -1102,9 +1102,9 @@ export async function triggerCue(event: PointerEvent): Promise<PlayResult> {
                 id: "module",
                 label: "Tree-shaken SoundModule",
                 language: "ts",
-                code: `import { createSoundPlayer, type SoundModule } from "pipiu"
-import { click } from "pipiu/sounds/click"
-import { success } from "pipiu/sounds/success"
+                code: `import { createSoundPlayer, type SoundModule } from "@pipiu/core"
+import { click } from "@pipiu/core/sounds/click"
+import { success } from "@pipiu/core/sounds/success"
 
 const modules: readonly SoundModule[] = [click, success]
 const player = createSoundPlayer(modules, { volume: 0.45, spatial: true })
@@ -1123,7 +1123,7 @@ await player.play("success", { pitch: 1.05 })`,
     title: "No Build Step",
     description: [
       "Use Pipiu in plain HTML files without npm or a bundler. Building ",
-      code("pipiu"),
+      code("@pipiu/core"),
       " outputs both a native browser ",
       term(
         "ES module",
@@ -1149,7 +1149,7 @@ await player.play("success", { pitch: 1.05 })`,
             type: "paragraph",
             content: [
               "The ",
-              code("pipiu"),
+              code("@pipiu/core"),
               " package ships standalone minified browser bundles under ",
               code("dist/browser/"),
               " (with ",
@@ -1167,7 +1167,7 @@ await player.play("success", { pitch: 1.05 })`,
             type: "code",
             title: "terminal",
             language: "sh",
-            code: `pnpm --filter pipiu build\n# Outputs inside packages/core/dist/browser/ (shipped in pipiu):\n# dist/browser/pipiu.mjs         # Native ES module\n# dist/browser/pipiu.global.js   # Global window.Pipiu IIFE`,
+            code: `pnpm --filter @pipiu/core build\n# Outputs inside packages/core/dist/browser/ (shipped in @pipiu/core):\n# dist/browser/pipiu.mjs         # Native ES module\n# dist/browser/pipiu.global.js   # Global window.Pipiu IIFE`,
           },
         ],
       },
@@ -1248,7 +1248,7 @@ await player.play("success", { pitch: 1.05 })`,
             type: "code",
             title: "individual-sounds.ts",
             language: "ts",
-            code: `import { bubble } from "pipiu/sounds/bubble"\nimport { toggleOn } from "pipiu/sounds/toggle-on"\nimport { catalog } from "pipiu"\n\n// Play a single imported module\nawait bubble.play()\n\n// Or inspect metadata without initializing audio\nconsole.log(catalog.length) // 24`,
+            code: `import { bubble } from "@pipiu/core/sounds/bubble"\nimport { toggleOn } from "@pipiu/core/sounds/toggle-on"\nimport { catalog } from "@pipiu/core"\n\n// Play a single imported module\nawait bubble.play()\n\n// Or inspect metadata without initializing audio\nconsole.log(catalog.length) // 24`,
           },
           {
             type: "links",
@@ -1287,9 +1287,9 @@ await player.play("success", { pitch: 1.05 })`,
             type: "code",
             title: "controls.ts",
             language: "ts",
-            code: `import { pipiu, setMuted, toggleMute, setVolume, stopAllSounds } from "pipiu"
+            code: `import { pipiu, setMuted, toggleMute, setVolume, stopAllSounds } from "@pipiu/core"
 
-// Global runtime helpers (work with both pipiu and pipiu/sounds/*)
+// Global runtime helpers (work with both pipiu and @pipiu/core/sounds/*)
 setVolume(0.5)
 setMuted(false)
 const nowMuted = toggleMute()
@@ -1339,7 +1339,7 @@ if (result.status === "started") {
             type: "code",
             title: "spatial.ts",
             language: "ts",
-            code: `import { pipiu, spatialFromElement, spatialFromScreen } from "pipiu"
+            code: `import { pipiu, spatialFromElement, spatialFromScreen } from "@pipiu/core"
 
 // 1. Derive coordinates from pointer events
 button.addEventListener("click", (event) => {
@@ -1425,7 +1425,7 @@ await pipiu.play("success", { spatial: false })`,
             type: "code",
             title: "export-wav.ts",
             language: "ts",
-            code: `import { exportWav } from "pipiu"\n\nconst wav = await exportWav("bubble", { pitch: 1.1, duration: 180 }, 44100)\nconst file = new Blob([wav], { type: "audio/wav" })`,
+            code: `import { exportWav } from "@pipiu/core"\n\nconst wav = await exportWav("bubble", { pitch: 1.1, duration: 180 }, 44100)\nconst file = new Blob([wav], { type: "audio/wav" })`,
           },
           {
             type: "links",
@@ -1458,7 +1458,7 @@ await pipiu.play("success", { spatial: false })`,
             type: "code",
             title: "preferences.ts",
             language: "ts",
-            code: `import { configurePipiu, pipiu, setMuted, setVolume, subscribePipiu } from "pipiu"
+            code: `import { configurePipiu, pipiu, setMuted, setVolume, subscribePipiu } from "@pipiu/core"
 
 const STORAGE_KEY = "pipiu-preferences"
 
@@ -1474,7 +1474,7 @@ if (typeof window !== "undefined") {
   }
 }
 
-// Subscribe to global updates (both pipiu and pipiu/sounds/* share this state)
+// Subscribe to global updates (both pipiu and @pipiu/core/sounds/* share this state)
 const unsubscribe = subscribePipiu((config) => {
   try {
     window.localStorage.setItem(
@@ -1528,7 +1528,7 @@ unsubscribe()`,
             type: "code",
             title: "wav-download.ts",
             language: "ts",
-            code: `import { encodeWav, exportWav, renderSound } from "pipiu"
+            code: `import { encodeWav, exportWav, renderSound } from "@pipiu/core"
 
 // 1. Direct WAV ArrayBuffer (44.1 kHz, 16-bit stereo spatial PCM)
 const wavBuffer = await exportWav("bubble", {
@@ -1563,7 +1563,7 @@ setTimeout(() => URL.revokeObjectURL(url), 1000)`,
     blocks: [
       {
         type: "section",
-        heading: "Core exports (pipiu)",
+        heading: "Core exports (@pipiu/core)",
         blocks: [
           {
             type: "table",
@@ -1572,7 +1572,7 @@ setTimeout(() => URL.revokeObjectURL(url), 1000)`,
             rows: [
               ["pipiu / createPipiu()", "Play, configure, mute, stop, and dispose audio engines"],
               [
-                "pipiu/sounds/<id>",
+                "@pipiu/core/sounds/<id>",
                 "Tree-shakeable single SoundModule (.play, .render, .exportWav)",
                 "Import just one sound so bundlers exclude the other 23 presets.",
               ],
@@ -1669,7 +1669,7 @@ if (result.status === "started") {
     title: "TypeScript Types",
     description: [
       "Core interfaces and union types exported by ",
-      code("pipiu"),
+      code("@pipiu/core"),
       " for strict TypeScript applications.",
     ],
     blocks: [
@@ -1692,7 +1692,7 @@ if (result.status === "started") {
   SoundModule,
   SoundOptions,
   SpatialOptions,
-} from "pipiu"`,
+} from "@pipiu/core"`,
           },
         ],
       },
@@ -1834,7 +1834,7 @@ if (result.status === "started") {
               [
                 strong("Sound library & adapters (MIT):"),
                 " the ",
-                code("pipiu"),
+                code("@pipiu/core"),
                 " engine, framework adapters (",
                 code("@pipiu/react"),
                 ", ",
@@ -1922,7 +1922,7 @@ if (result.status === "started") {
             items: [
               [
                 "Prepared all five public sound packages (",
-                code("pipiu"),
+                code("@pipiu/core"),
                 ", ",
                 code("@pipiu/react"),
                 ", ",
@@ -1942,7 +1942,7 @@ if (result.status === "started") {
               ],
               [
                 "Zero-dependency core Web Audio engine with 24 procedural presets, tree-shakeable ",
-                code("pipiu/sounds/<id>"),
+                code("@pipiu/core/sounds/<id>"),
                 " modules, and native HRTF spatial audio.",
               ],
               [
