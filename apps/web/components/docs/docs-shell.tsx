@@ -14,6 +14,9 @@ import {
 } from "@pipiu/ui"
 import type { Preset } from "pipiu"
 import { useUiSound } from "../../hooks/use-ui-sound"
+import { getDocPage } from "../../lib/docs-content"
+import { DocPageActions } from "./doc-page-actions"
+import { DocPageRenderer } from "./doc-page-renderer"
 import {
   DOCS_NAVIGATE_EVENT,
   docGroups,
@@ -22,10 +25,6 @@ import {
   type DocPageId,
   type DocsNavigateDetail,
 } from "./navigation"
-import { AudioPage, type AudioPageId } from "./pages-audio"
-import { FrameworkPage, type FrameworkPageId } from "./pages-frameworks"
-import { GettingStartedPage } from "./pages-getting-started"
-import { ResourcePage, type ResourcePageId } from "./pages-resources"
 
 const docGroupIcons: Record<string, typeof Zap> = {
   "getting-started": Zap,
@@ -107,10 +106,14 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
     }
   }, [])
 
-  function selectPage(id: DocPageId, event?: React.MouseEvent<HTMLElement>) {
+  function selectPage(
+    id: DocPageId,
+    event?: React.MouseEvent<HTMLElement>,
+    cue: "tap" | "back" = "tap",
+  ) {
     setActiveId(id)
     setMobileOpen(false)
-    playUi("tap", event)
+    playUi(cue, event)
     window.history.replaceState(null, "", `#${id}`)
     scrollWindowToTop("smooth")
     window.requestAnimationFrame(() => {
@@ -123,6 +126,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
     flatDocItems.findIndex((item) => item.id === activeId),
   )
   const currentMeta = flatDocItems[currentIndex] ?? flatDocItems[0]!
+  const currentPage = getDocPage(activeId)
   const ActiveGroupIcon = docGroupIcons[currentMeta.groupId] ?? FolderOpen
   const prevItem = currentIndex > 0 ? flatDocItems[currentIndex - 1] : undefined
   const nextItem =
@@ -261,43 +265,23 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
           </p>
 
           <article ref={articleRef} className="developer docs-content min-w-0 max-w-[640px]">
-            {(activeId === "introduction" ||
-              activeId === "installation" ||
-              activeId === "quick-start") && (
-              <GettingStartedPage
-                pageId={activeId}
-                sounds={sounds}
-                onNavigate={(id) => selectPage(id)}
-              />
-            )}
-
-            {(activeId === "react" ||
-              activeId === "nextjs" ||
-              activeId === "vue" ||
-              activeId === "nuxt" ||
-              activeId === "javascript" ||
-              activeId === "typescript" ||
-              activeId === "no-build-step") && (
-              <FrameworkPage pageId={activeId as FrameworkPageId} />
-            )}
-
-            {(activeId === "sound-library" ||
-              activeId === "playback" ||
-              activeId === "spatial-audio" ||
-              activeId === "customization" ||
-              activeId === "global-preferences" ||
-              activeId === "wav-export") && (
-              <AudioPage pageId={activeId as AudioPageId} sounds={sounds} />
-            )}
-
-            {(activeId === "api-reference" ||
-              activeId === "typescript-types" ||
-              activeId === "browser-compatibility" ||
-              activeId === "troubleshooting" ||
-              activeId === "license" ||
-              activeId === "contributing" ||
-              activeId === "changelog" ||
-              activeId === "github") && <ResourcePage pageId={activeId as ResourcePageId} />}
+            <DocPageRenderer
+              page={currentPage}
+              groupLabel={currentMeta.groupLabel}
+              sounds={sounds}
+              onNavigate={selectPage}
+              actions={
+                <DocPageActions
+                  key={activeId}
+                  pageId={activeId}
+                  pageTitle={currentPage.title}
+                  prevItem={prevItem}
+                  nextItem={nextItem}
+                  onNavigate={selectPage}
+                  sounds={sounds}
+                />
+              }
+            />
 
             <nav aria-label="Documentation pagination" className="mt-12 grid gap-3 sm:grid-cols-2">
               {prevItem ? (
@@ -305,7 +289,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                   href={`#${prevItem.id}`}
                   onClick={(event) => {
                     event.preventDefault()
-                    selectPage(prevItem.id, event)
+                    selectPage(prevItem.id, event, "back")
                   }}
                   className="group flex min-h-14 flex-col justify-center rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-4 py-3 no-underline transition-[border-color,background-color] duration-150 hover:border-black/[0.16] hover:bg-background"
                 >
@@ -324,7 +308,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                   href={`#${nextItem.id}`}
                   onClick={(event) => {
                     event.preventDefault()
-                    selectPage(nextItem.id, event)
+                    selectPage(nextItem.id, event, "tap")
                   }}
                   className="group flex min-h-14 flex-col items-end justify-center rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-4 py-3 text-right no-underline transition-[border-color,background-color] duration-150 hover:border-black/[0.16] hover:bg-background"
                 >

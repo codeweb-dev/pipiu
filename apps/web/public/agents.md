@@ -1,0 +1,112 @@
+# Pipiu — Public AI Coding Agent Integration Guide
+
+> **Product:** Pipiu ("Little sounds. Big feelings.")  
+> **Repository:** https://github.com/codeweb-dev/pipiu  
+> **Creator:** Allen Labrague (https://www.madebyallen.fun/, X: https://x.com/a11endev)  
+> **Status:** Open-source monorepo (`0.1.0`; all workspace packages currently remain `"private": true` pending owner npm release authorization)
+
+This guide is for external developers and AI coding agents integrating **Pipiu** into another project. (Internal repository contributors should follow the separate root `AGENTS.md`.)
+
+---
+
+## 1. Product Boundaries & Integration Principles
+
+1. **UI Sound Library Only (Not an Icon Library):** Pipiu provides procedural UI sounds and Web Audio adapters. Preserve the host project's existing UI, typography, layout, and icon library (or native controls). Never copy Pipiu's brand assets or the 24 internal website animated icons.
+2. **Meaningful Interaction Mapping:** Add sounds only to intentional user actions and clear outcomes (button clicks, toggles, selections, modal open/close, async `success`/`error` completions). Keep continuous scrolling, streaming tokens, background timers, and passive renders silent.
+3. **Native Spatial Audio by Default:** Spatialization is enabled natively (`spatial: true`). Pass `spatialFromInteraction(event)` (or `spatialFromScreen` / `spatialFromElement`) so cues pan naturally from the interacted control, or pass `spatial: false` to opt out.
+4. **SSR, Autoplay & Accessibility:**
+   - Never initialize `AudioContext` or read `window`, `document`, or `localStorage` on module import, SSR, or initial render.
+   - Call `play()` directly inside active user gesture handlers (`click`, `keydown`, `pointerdown`). `play()` never throws on autoplay blocks—inspect `result.status`.
+   - Always pair sound cues with visible UI feedback and provide a persistent mute / Sound on/off control.
+   - Respect `prefers-reduced-motion` and keep `getAudioSupport()` checks before exposing `OfflineAudioContext` features like WAV export.
+
+---
+
+## 2. Verified Workspace Packages (`0.1.0`, `"private": true`)
+
+All five packages are currently `"private": true` at `0.1.0` in the monorepo pending public npm publication. Install and build from a local checkout, pack tarballs with `pnpm pack`, or copy the standalone browser bundles:
+
+| Package        | Version | Private           | Purpose & Peers                                                                                                                  |
+| -------------- | ------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `pipiu`        | `0.1.0` | `"private": true` | Zero-dependency core engine, 24 sounds, spatializer, `pipiu/sounds/<id>`, DOM helpers, WAV export, browser bundles (Peers: None) |
+| `@pipiu/react` | `0.1.0` | `"private": true` | React hooks & components (`react@^18.0.0                                                                                         |     | ^19.0.0`)                |
+| `@pipiu/next`  | `0.1.0` | `"private": true` | SSR-safe Next.js App Router & Pages Router providers (`next@^15.0.0                                                              |     | ^16.0.0`, `react@^18.0.0 |     | ^19.0.0`) |
+| `@pipiu/vue`   | `0.1.0` | `"private": true` | Vue 3 plugin, composables, `v-sound` directive, `SoundButton` (`vue@^3.3.0`)                                                     |
+| `@pipiu/nuxt`  | `0.1.0` | `"private": true` | SSR-safe Nuxt 3/4 plugin, module, composables, and directive (`nuxt@^3.12.0                                                      |     | ^4.0.0`, `vue@^3.3.0`)   |
+
+Standalone browser bundles (no bundler required): `packages/core/dist/browser/pipiu.mjs` (ESM) and `packages/core/dist/browser/pipiu.global.js` (`window.Pipiu` IIFE).
+
+---
+
+## 3. All 24 Procedural Sounds (`SoundId`)
+
+| ID             | Name         | Category      | Default Duration | Description                                  | Spatial Profile    |
+| -------------- | ------------ | ------------- | ---------------- | -------------------------------------------- | ------------------ |
+| `click`        | Click        | Interaction   | 55 ms            | A soft, crisp mechanical switch click        | Close switch       |
+| `tap`          | Tap          | Interaction   | 75 ms            | A soft, cushioned silicone tap               | Soft touch         |
+| `hover`        | Hover        | Interaction   | 42 ms            | A delicate, barely audible tactile tick      | Intimate tick      |
+| `pop`          | Pop          | Interaction   | 105 ms           | A rounded, buoyant bubble pop                | Buoyant pop        |
+| `success`      | Success      | Feedback      | 270 ms           | A warm, harmonious two-note confirmation     | Warm bloom         |
+| `error`        | Error        | Feedback      | 195 ms           | A soft, muted double wood knock              | Muted knock        |
+| `warning`      | Warning      | Feedback      | 220 ms           | A gentle, hollow two-beat pulse              | Rhythmic sway      |
+| `complete`     | Complete     | Feedback      | 350 ms           | A three-note sequence with a clean finish    | Resolving arc      |
+| `open`         | Open         | Navigation    | 165 ms           | A smooth, airy unfolding rise                | Airy unfold        |
+| `close`        | Close        | Navigation    | 140 ms           | A soft, cushioned closing glide              | Cushioned tuck     |
+| `back`         | Back         | Navigation    | 130 ms           | A subtle reverse pull and soft settle        | Reverse glide      |
+| `swipe`        | Swipe        | Navigation    | 155 ms           | A silky, directional air sweep               | Silky sweep        |
+| `toggle-on`    | Toggle On    | Controls      | 95 ms            | A crisp, springy mechanical snap on          | Rightward snap     |
+| `toggle-off`   | Toggle Off   | Controls      | 90 ms            | A soft, cushioned mechanical release off     | Leftward release   |
+| `select`       | Select       | Controls      | 82 ms            | A delicate, crystalline selection tick       | Precision tick     |
+| `deselect`     | Deselect     | Controls      | 75 ms            | A gentle, soft release tick                  | Gentle release     |
+| `sparkle`      | Sparkle      | Delight       | 320 ms           | Soft, shimmering glass particles in sequence | Glass shimmer      |
+| `bubble`       | Bubble       | Delight       | 145 ms           | A natural, rounded water droplet             | Droplet ripple     |
+| `heart`        | Heart        | Delight       | 260 ms           | A warm, gentle double heartbeat              | Intimate pulse     |
+| `achievement`  | Achievement  | Delight       | 470 ms           | A rich, uplifting harmonic progression       | Uplifting bloom    |
+| `notification` | Notification | Communication | 285 ms           | A delicate, resonant glass chime             | Floating chime     |
+| `send`         | Send         | Communication | 165 ms           | A smooth, lightweight rising glide           | Lightweight launch |
+| `receive`      | Receive      | Communication | 185 ms           | A soft, cushioned incoming landing           | Cushioned arrival  |
+| `message`      | Message      | Communication | 225 ms           | A playful, warm double bubble pop            | Playful bounce     |
+
+---
+
+## 4. Public API Reference & Default Configuration
+
+### Default Engine Configuration
+
+```ts
+{
+  volume: 0.4,
+  muted: false,
+  maxPolyphony: 4,
+  overlap: false,
+  spatial: true,
+}
+```
+
+### Core Exports (`pipiu` & `pipiu/sounds/<id>`)
+
+- **Engines & Catalog:** `pipiu`, `createPipiu`, `createSoundPlayer`, `catalog`, `getSound`
+- **Global Controls:** `configurePipiu`, `setMuted`, `toggleMute`, `setVolume`, `setSpatial`, `stopAllSounds`, `subscribePipiu`
+- **Spatial & DOM Helpers:** `spatialBounds`, `spatialDefaults`, `spatialFromScreen`, `spatialFromElement`, `spatialFromInteraction`, `attachSound`, `bindSounds`
+- **Single-Sound & Support Helpers:** `playSound`, `available`, `getAudioSupport`
+- **Offline Rendering & WAV Export:** `validateSoundOptions`, `renderSound`, `exportWav`, `encodeWav`
+
+### Framework Adapter Exports
+
+- **`@pipiu/react`:** `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger`
+- **`@pipiu/next`:** `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, `isServer`, `isBrowser`, plus React re-exports
+- **`@pipiu/vue`:** `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`
+- **`@pipiu/nuxt`:** `createPipiuNuxtPlugin`, `pipiuNuxtModule`, `@pipiu/nuxt/plugin`, `useSound`, `usePipiuControls`, `SoundButton`, `vSound`
+
+---
+
+## 5. Raw Markdown Documentation Pages (`/docs/<id>.md`)
+
+Every documentation page is also served as clean, raw Markdown:
+
+- **Getting Started:** `/docs/introduction.md`, `/docs/installation.md`, `/docs/quick-start.md`, `/docs/ai-integration.md`
+- **Frameworks:** `/docs/react.md`, `/docs/nextjs.md`, `/docs/vue.md`, `/docs/nuxt.md`, `/docs/javascript.md`, `/docs/typescript.md`, `/docs/no-build-step.md`
+- **Audio:** `/docs/sound-library.md`, `/docs/playback.md`, `/docs/spatial-audio.md`, `/docs/customization.md`, `/docs/global-preferences.md`, `/docs/wav-export.md`
+- **Reference:** `/docs/api-reference.md`, `/docs/typescript-types.md`, `/docs/browser-compatibility.md`, `/docs/troubleshooting.md`
+- **Project:** `/docs/license.md`, `/docs/contributing.md`, `/docs/changelog.md`, `/docs/github.md`
+- **AI Summaries:** `/llms.txt` and `/llms-full.txt`

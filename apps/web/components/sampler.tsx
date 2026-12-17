@@ -31,6 +31,8 @@ import {
   type SpatialSource,
 } from "../lib/spatial"
 import waveforms from "../lib/waveforms.json"
+import { AGENTS_GUIDE_PATH } from "../lib/site"
+import { AgentsCopyButton } from "./agents-copy-button"
 import { SiteCopy } from "./site-copy"
 import { PlayButton, SoundIcon, SoundStageButton, Waveform, playLabel, playbackText } from "./sound"
 import { SoundLink } from "./sound-link"
@@ -266,7 +268,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           >
             live controls
           </a>
-          , or export{" "}
+          , export{" "}
           <a
             href="#home-developer-heading"
             onClick={(event) => playUi("tap", event)}
@@ -274,7 +276,20 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           >
             code &amp; WAV
           </a>
-          .
+          , or add with{" "}
+          <span className="whitespace-nowrap">
+            <span className="inline-flex items-center gap-1.5">
+              <a
+                href={AGENTS_GUIDE_PATH}
+                onClick={(event) => playUi("tap", event)}
+                className="font-medium text-foreground underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-foreground"
+              >
+                agents.md
+              </a>
+              <AgentsCopyButton />
+            </span>
+            .
+          </span>
         </p>
       </section>
 

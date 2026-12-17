@@ -3,6 +3,8 @@
 > **Product:** Pipiu ("Little sounds. Big feelings.")  
 > **Creator:** Allen Labrague (https://www.madebyallen.fun/, https://x.com/a11endev)  
 > **Repository:** https://github.com/codeweb-dev/pipiu  
+> **AI Integration Guide:** `/agents.md` (`apps/web/public/agents.md`) for external coding agents integrating Pipiu into another project  
+> **Per-Page Markdown Docs:** `/docs/<id>.md` (e.g., `/docs/introduction.md`, `/docs/ai-integration.md`, `/docs/react.md`, `/docs/api-reference.md`)  
 > **Status:** Open-source monorepo (`0.1.0`, packages marked `"private": true` pending owner npm release authorization)
 
 Pipiu is a framework-independent UI sound library of 24 procedurally synthesized Web Audio cues with native spatial audio, interactive sound shaping, and offline 16-bit PCM WAV export. Pipiu provides UI sounds (not an animated icon library)—developers can pair Pipiu with any icon library or custom UI, while the Pipiu website uses internal animated icons solely to visually demonstrate each sound.

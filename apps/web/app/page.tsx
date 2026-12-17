@@ -1,4 +1,5 @@
 import { catalog } from "pipiu"
+import { HomeAiIntegration } from "../components/home-ai-integration"
 import { HomeDeveloper } from "../components/home-developer"
 import { HomeExperience } from "../components/home-experience"
 import { HomeFaq } from "../components/home-faq"
@@ -30,6 +31,7 @@ export default function Home() {
         <HomeFeatures />
         <HomeExperience />
         <HomeDeveloper />
+        <HomeAiIntegration />
         <HomeOpenSource />
         <HomeUpdates entries={releases} posts={blogPosts} />
         <HomeFaq items={homeFaqItems} />

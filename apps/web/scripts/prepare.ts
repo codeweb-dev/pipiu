@@ -9,7 +9,10 @@ import {
   writeFileSync,
 } from "node:fs"
 import { resolve } from "node:path"
+import { pathToFileURL } from "node:url"
 import { tokenCss } from "../../../packages/ui/src/tokens/generate.ts"
+import { renderDocPageMarkdown, type DocSoundSummary } from "../lib/docs-markdown.ts"
+import { flatDocItems } from "../lib/docs-navigation.ts"
 
 const root = resolve(import.meta.dirname, "../../..")
 const publicDir = resolve(root, "apps/web/public")
@@ -23,6 +26,38 @@ for (const [pkg, outputs] of workspaceDependencies) {
   if (outputs.some((file) => !existsSync(resolve(root, file)))) {
     execFileSync("pnpm", ["--filter", pkg, "build"], { cwd: root, stdio: "inherit" })
   }
+}
+
+function resolveConfiguredSiteUrl(): string | undefined {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim()
+  if (!raw) return undefined
+  try {
+    const parsed = new URL(raw)
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return undefined
+    return parsed.toString().replace(/\/+$/, "")
+  } catch {
+    return undefined
+  }
+}
+
+const coreEntryUrl = pathToFileURL(resolve(root, "packages/core/dist/index.js")).href
+const coreModule = (await import(coreEntryUrl)) as { catalog: readonly DocSoundSummary[] }
+const configuredSiteUrl = resolveConfiguredSiteUrl()
+
+const docsPublicDir = resolve(publicDir, "docs")
+mkdirSync(docsPublicDir, { recursive: true })
+const expectedDocFilenames = new Set(flatDocItems.map((item) => `${item.id}.md`))
+for (const existing of readdirSync(docsPublicDir)) {
+  if (!expectedDocFilenames.has(existing) && existing.endsWith(".md")) {
+    unlinkSync(resolve(docsPublicDir, existing))
+  }
+}
+for (const item of flatDocItems) {
+  const markdown = renderDocPageMarkdown(item.id, {
+    siteUrl: configuredSiteUrl,
+    sounds: coreModule.catalog,
+  })
+  writeFileSync(resolve(docsPublicDir, `${item.id}.md`), markdown)
 }
 
 const generatedTokensPath = resolve(root, "packages/ui/src/tokens/generated.css")
@@ -85,6 +120,7 @@ copyBrandFiles("", {
 for (const requiredAsset of [
   "apps/web/styles/sound-icons.css",
   "packages/ui/src/tokens/generated.css",
+  "apps/web/public/docs/introduction.md",
 ]) {
   const assetPath = resolve(root, requiredAsset)
   if (!existsSync(assetPath)) {

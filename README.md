@@ -114,32 +114,48 @@ Run `pnpm --filter pipiu build` to emit standalone browser bundles in `packages/
 
 ---
 
+## AI coding agent integration (`agents.md`)
+
+External developers and AI coding agents integrating Pipiu into another project should read the public integration guide at [apps/web/public/agents.md](apps/web/public/agents.md) (served as readable Markdown at `/agents.md` on the website).
+
+Prompt any AI coding agent (such as Codex, Claude Code, Cursor, or Antigravity) with your deployed `/agents.md` URL:
+
+```text
+Read <your-site-origin>/agents.md and follow its instructions to install Pipiu and integrate spatial interaction sounds throughout this project.
+```
+
+> Root [AGENTS.md](AGENTS.md) remains strictly for internal contributors working inside this repository.
+
+---
+
 ## Commands
 
-| Command                                   | Result                                                                            |
-| ----------------------------------------- | --------------------------------------------------------------------------------- |
-| `pnpm dev`                                | Prepare brand/font/token assets and start the local Next.js server                |
-| `pnpm build:packages`                     | Build all 5 workspace library packages and browser bundles                        |
-| `pnpm build`                              | Build all packages, statically export `apps/web/out`, and verify Node SSR imports |
-| `pnpm lint`                               | Run ESLint across source, scripts, and tooling (`--max-warnings=0`)               |
-| `pnpm typecheck`                          | Run strict TypeScript type checking across workspaces                             |
-| `pnpm format:check`                       | Check Prettier formatting                                                         |
-| `python3 docs/components/sync.py --check` | Verify design proof sync against canonical tokens                                 |
+| Command                                   | Result                                                                               |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ |
+| `pnpm dev`                                | Prepare brand/font/token assets and start the local Next.js server                   |
+| `pnpm build:packages`                     | Build all 5 workspace library packages and browser bundles                           |
+| `pnpm build`                              | Build all packages, statically export `apps/web/out`, and verify Node SSR imports    |
+| `pnpm docs:check`                         | Verify `agents.md`, `llms.txt`, `llms-full.txt`, and `API_REFERENCE.md` match source |
+| `pnpm lint`                               | Run ESLint across source, scripts, and tooling (`--max-warnings=0`)                  |
+| `pnpm typecheck`                          | Run strict TypeScript type checking across workspaces                                |
+| `pnpm format:check`                       | Check Prettier formatting                                                            |
+| `python3 docs/components/sync.py --check` | Verify design proof sync against canonical tokens                                    |
 
 ---
 
 ## Documentation & brand resources
 
-| Resource                                      | Description                                                                                     |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [API Reference](docs/API_REFERENCE.md)        | Complete exports across `pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` |
-| [Spatial Audio Guide](docs/SPATIAL_AUDIO.md)  | Native HRTF panning, fallbacks, coordinate helpers, and stereo WAV rendering                    |
-| [Brand Guidelines](brand/BRAND_GUIDELINES.md) | Logo usage, typography, monochrome color palette, spacing, animation, and sound identity        |
-| [Architecture](docs/ARCHITECTURE.md)          | Package boundaries, browser constraints, and audio lifecycle                                    |
-| [Contributing](CONTRIBUTING.md)               | Workspace setup, conventions, and pull request workflow                                         |
-| [Security Policy](SECURITY.md)                | Responsible vulnerability reporting                                                             |
-| [Deployment Guide](docs/DEPLOYMENT.md)        | Environment variables, security headers, and static deployment                                  |
-| [Release Checklist](docs/RELEASE.md)          | Pre-publication package checks and release process                                              |
+| Resource                                          | Description                                                                                     |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [API Reference](docs/API_REFERENCE.md)            | Complete exports across `pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt` |
+| [AI Integration Guide](apps/web/public/agents.md) | Public external developer and AI coding agent guide served at `/agents.md`                      |
+| [Spatial Audio Guide](docs/SPATIAL_AUDIO.md)      | Native HRTF panning, fallbacks, coordinate helpers, and stereo WAV rendering                    |
+| [Brand Guidelines](brand/BRAND_GUIDELINES.md)     | Logo usage, typography, monochrome color palette, spacing, animation, and sound identity        |
+| [Architecture](docs/ARCHITECTURE.md)              | Package boundaries, browser constraints, and audio lifecycle                                    |
+| [Contributing](CONTRIBUTING.md)                   | Workspace setup, conventions, and pull request workflow                                         |
+| [Security Policy](SECURITY.md)                    | Responsible vulnerability reporting                                                             |
+| [Deployment Guide](docs/DEPLOYMENT.md)            | Environment variables, security headers, and static deployment                                  |
+| [Release Checklist](docs/RELEASE.md)              | Pre-publication package checks and release process                                              |
 
 ---
 

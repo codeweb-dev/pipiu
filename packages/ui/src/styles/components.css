@@ -118,8 +118,11 @@ input[type="range"].pipiu-slider::-moz-range-thumb {
 
   .pipiu-popover-content {
     transform-origin: var(
-      --radix-popover-content-transform-origin,
-      var(--radix-select-content-transform-origin, center top)
+      --radix-dropdown-menu-content-transform-origin,
+      var(
+        --radix-popover-content-transform-origin,
+        var(--radix-select-content-transform-origin, center top)
+      )
     );
   }
   .pipiu-popover-content[data-state="open"] {

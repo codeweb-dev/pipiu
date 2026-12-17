@@ -48,6 +48,30 @@ export function absoluteAssetUrl(assetPath: string): string {
   return new URL(cleanAsset, base).toString()
 }
 
+export const AGENTS_GUIDE_PATH = "/agents.md"
+
+export function getAgentsGuideUrl(originFallback?: string): string {
+  const configured = getSiteUrl()
+  if (configured) {
+    return new URL(AGENTS_GUIDE_PATH, configured).toString()
+  }
+  if (originFallback) {
+    try {
+      const parsed = new URL(originFallback)
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return new URL(AGENTS_GUIDE_PATH, parsed).toString()
+      }
+    } catch {
+      /* Ignore invalid fallback origin. */
+    }
+  }
+  return AGENTS_GUIDE_PATH
+}
+
+export function buildAiIntegrationPrompt(originFallback?: string): string {
+  return `Read ${getAgentsGuideUrl(originFallback)} and follow its instructions to install Pipiu and integrate spatial interaction sounds throughout this project.`
+}
+
 export function isIndexingEnabled(): boolean {
   if (!getSiteUrl()) return false
   if (process.env.NODE_ENV !== "production") return false

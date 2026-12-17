@@ -22,6 +22,6 @@ The [component review](components/README.md) and [four-page prototype](pages/REA
 
 ## Boundaries
 
-The first release is a static website and a browser sound library. Custom creation means shaping an existing preset. No arbitrary graph editor, saved collections, account, cloud storage, subscription, MCP server, community sharing or native SDK. No backend, paid API or tracking service is required.
+The first release is a static website and a browser sound library. Custom creation means shaping an existing preset. No arbitrary graph editor, saved collections, account, cloud storage, subscription, MCP server, community sharing or native SDK. No backend, paid API or tracking service is required. A static public `/agents.md` guide (`apps/web/public/agents.md`) documents integration for external AI coding agents without altering the static architecture or product boundaries.
 
 Validate by observing a developer complete P1 → P2 → P7 and a designer complete P2 → P4 → P5. Record points of confusion, listen for fatigue and repeat the tasks with mute enabled. See the [roadmap](ROADMAP.md) for technical gates.

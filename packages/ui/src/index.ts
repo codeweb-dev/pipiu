@@ -15,6 +15,16 @@ export {
   CardTitle,
 } from "./components/ui/card"
 export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./components/ui/collapsible"
+export {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "./components/ui/dropdown-menu"
 export { Input } from "./components/ui/input"
 export { NativeSelect, NativeSelectOption } from "./components/ui/native-select"
 export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "./components/ui/popover"

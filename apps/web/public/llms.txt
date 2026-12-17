@@ -18,17 +18,25 @@
 
 ## Documentation & Links
 
-- Website Routes: `/` (Studio Sampler), `/sounds/` (Sound Library), `/playground/` (Live Editor & WAV Export), `/docs/` (Developer Docs), `/releases/` (Releases & Changelog), `/blog/` (Blog), `/terms/`, `/privacy/`, `/license/`
+- Website Routes: `/` (Studio Sampler), `/sounds/` (Sound Library), `/playground/` (Live Editor & WAV Export), `/docs/` (Developer Docs), `/releases/` (Releases & Changelog), `/blog/` (Blog), `/agents.md` (Public AI Integration Guide), `/terms/`, `/privacy/`, `/license/`
 - Repository: https://github.com/codeweb-dev/pipiu
 - Creator: Allen Labrague (https://www.madebyallen.fun/, X: https://x.com/a11endev)
+- Public AI Integration Guide (for external projects): `/agents.md`
 - Full AI Reference: `/llms-full.txt`
+- Documentation Pages (Raw Markdown):
+  - Getting Started: `/docs/introduction.md`, `/docs/installation.md`, `/docs/quick-start.md`, `/docs/ai-integration.md`
+  - Frameworks: `/docs/react.md`, `/docs/nextjs.md`, `/docs/vue.md`, `/docs/nuxt.md`, `/docs/javascript.md`, `/docs/typescript.md`, `/docs/no-build-step.md`
+  - Audio: `/docs/sound-library.md`, `/docs/playback.md`, `/docs/spatial-audio.md`, `/docs/customization.md`, `/docs/global-preferences.md`, `/docs/wav-export.md`
+  - Reference: `/docs/api-reference.md`, `/docs/typescript-types.md`, `/docs/browser-compatibility.md`, `/docs/troubleshooting.md`
+  - Project: `/docs/license.md`, `/docs/contributing.md`, `/docs/changelog.md`, `/docs/github.md`
 - Markdown Docs in Repository:
+  - `apps/web/public/agents.md` (public external AI coding agent integration guide served at `/agents.md`)
   - `README.md`
   - `docs/API_REFERENCE.md`
   - `docs/SPATIAL_AUDIO.md`
   - `brand/BRAND_GUIDELINES.md`
   - `docs/LICENSING.md`
-  - `AGENTS.md`
+  - `AGENTS.md` (internal repository contributor guide)
 
 ## Licensing & Limitations
 

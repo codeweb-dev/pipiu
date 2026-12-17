@@ -13,7 +13,7 @@
 - Canonical design & brand files:
   - Edit design tokens in `docs/foundations/` and `docs/components/`. Run `python3 docs/components/sync.py --check` to verify proof sync.
   - Edit brand masters in `brand/` and regenerate raster icons/social cards via `python3 apps/web/scripts/generate-brand-assets.py`.
-  - Never edit generated CSS (`packages/ui/src/tokens/generated.css`), `apps/web/public/{brand,branding,fonts,*.png,*.ico,icon.svg}`, or build output by hand (`apps/web/scripts/prepare.ts` syncs them).
+  - Never edit generated CSS (`packages/ui/src/tokens/generated.css`), `apps/web/public/{brand,branding,docs,fonts,*.png,*.ico,icon.svg}`, or build output by hand (`apps/web/scripts/prepare.ts` syncs them).
 - SEO & domain rules:
   - Never hardcode or invent a production domain. Read `NEXT_PUBLIC_SITE_URL` via `apps/web/lib/site.ts`. Keep indexing disabled unless `NEXT_PUBLIC_SITE_URL` is configured in production (and not preview/`NEXT_PUBLIC_NOINDEX=true`).
   - Never fabricate verification codes, CDN URLs, ratings, download counts, or unapproved license permissions.

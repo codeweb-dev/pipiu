@@ -12,6 +12,7 @@
     "waveforms": "node apps/web/scripts/waveforms.ts",
     "build:packages": "pnpm --filter pipiu --filter @pipiu/react --filter @pipiu/next --filter @pipiu/vue --filter @pipiu/nuxt build",
     "build": "pnpm -r build && node apps/web/scripts/check-exports.ts",
+    "docs:check": "node tools/docs/sync-reference.ts --check",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "pnpm build:packages && pnpm -r typecheck && tsc -p tsconfig.json",
     "test": "pnpm build:packages && vitest run packages",

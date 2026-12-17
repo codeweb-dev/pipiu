@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 import { blogPosts } from "../lib/blog"
-import { absoluteUrl, getSiteUrl } from "../lib/site"
+import { AGENTS_GUIDE_PATH, absoluteAssetUrl, absoluteUrl, getSiteUrl } from "../lib/site"
 
 export const dynamic = "force-static"
 
@@ -47,5 +47,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ]
   })
 
-  return [...staticEntries, ...blogEntries]
+  const agentsGuideUrl = absoluteAssetUrl(AGENTS_GUIDE_PATH)
+  const guideEntries = agentsGuideUrl.startsWith("http")
+    ? [
+        {
+          url: agentsGuideUrl,
+          lastModified,
+          changeFrequency: "weekly" as const,
+          priority: 0.8,
+        },
+      ]
+    : []
+
+  return [...staticEntries, ...guideEntries, ...blogEntries]
 }

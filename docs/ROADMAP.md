@@ -88,6 +88,7 @@ Implemented [24 original procedural presets](CATALOG.md), four per category. The
 ## [ ] 10. Developer documentation
 
 - Write all P8 topics using the real API. Include accessible visual feedback, a custom variant, a React button and verified package names. Update README.
+- Added the public `/agents.md` AI integration guide (`apps/web/public/agents.md`), homepage/nav/docs/footer entry points, and `pnpm docs:check` (`tools/docs/sync-reference.ts`) single-source-of-truth verification.
 - **Exit** — P7–P8 pass with packed artifacts in clean JS, strict TS and React consumers. Generated snippets compile and play on interaction. Check every link.
 
 ## [ ] 11. Testing and accessibility review

@@ -21,6 +21,7 @@ type FooterLink = {
   label: string
   href: string
   external?: boolean
+  rawFile?: boolean
 }
 
 type FooterColumn = {
@@ -50,6 +51,8 @@ const columns: readonly FooterColumn[] = [
       { label: "Docs", href: "/docs/" },
       { label: "Installation", href: "/docs/#installation" },
       { label: "Quick start", href: "/docs/#quick-start" },
+      { label: "AI integration", href: "/docs/#ai-integration" },
+      { label: "agents.md", href: "/agents.md", rawFile: true },
       { label: "Playback", href: "/docs/#playback" },
       { label: "Releases", href: "/releases/" },
     ],
@@ -206,6 +209,20 @@ export function SiteFooter() {
                                 className="size-3 opacity-60 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
                                 aria-hidden="true"
                               />
+                            </a>
+                          </li>
+                        )
+                      }
+
+                      if (item.rawFile) {
+                        return (
+                          <li key={item.href}>
+                            <a
+                              href={item.href}
+                              onClick={(event) => playUi("tap", event)}
+                              className="inline-flex w-fit items-center py-0.5 text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+                            >
+                              {item.label}
                             </a>
                           </li>
                         )

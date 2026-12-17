@@ -2,6 +2,8 @@
 
 Complete reference for the actual implemented public APIs across all five workspace sound packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`). All packages remain `"private": true` at `0.1.0` prior to public npm publication.
 
+> For external AI coding agents integrating Pipiu into another project, see [apps/web/public/agents.md](../apps/web/public/agents.md) (served at `/agents.md`).
+
 ---
 
 ## 1. Core Package (`pipiu`)
@@ -52,10 +54,11 @@ const audioBuffer = await bubble.render({ duration: 180 }, 44100)
 const wavBuffer = await bubble.exportWav({ pitch: 0.9 }, 48000)
 ```
 
-Each `SoundModule` exposes: `id`, `preset`, `play(options?)`, `render(options?, sampleRate?)`, `exportWav(options?, sampleRate?)`.
+Each `SoundModule` exposes: `id`, `name`, `description`, `category`, `tags`, `defaults`, `spatial`, `definition`, `play(options?)`, `render(options?, sampleRate?)`, `exportWav(options?, sampleRate?)`. You can also pass a `SoundModule` or raw `Definition` directly to `playSound(sound, options?)`.
 
 ### Spatial & DOM Helpers
 
+- `spatialBounds` (`x`, `y` in `[-1, 1]`; `distance`, `intensity` in `[0, 1]`) and `spatialDefaults` (`{ enabled: true, x: 0, y: 0, distance: 0.35, intensity: 0.75 }`)
 - `spatialFromScreen(point: ScreenPoint, options?: Pick<SpatialOptions, "distance" | "intensity">): SpatialOptions`
 - `spatialFromElement(element: Element, options?: Pick<SpatialOptions, "distance" | "intensity">): SpatialOptions`
 - `spatialFromInteraction(source?: SpatialInteractionSource, options?: Pick<SpatialOptions, "distance" | "intensity">): SpatialOptions | undefined`
