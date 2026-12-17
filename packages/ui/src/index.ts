@@ -1,4 +1,3 @@
-export { animate, motion, useMotionValue, useReducedMotion } from "motion/react"
 export { cn } from "./lib/utils"
 export { IconButton, type IconButtonProps } from "./components/actions"
 export { CodeCopy, CodeFrame } from "./components/copy"
@@ -34,7 +33,6 @@ export {
   type PageContainerProps,
   type PageSectionProps,
 } from "./components/ui/layout"
-export { Popover, PopoverContent, PopoverTrigger } from "./components/ui/popover"
 export { ScrollableRail, type ScrollableRailHandle } from "./components/ui/scrollable-rail"
 export {
   SegmentedControl,
@@ -49,7 +47,6 @@ export {
   SelectTrigger,
   SelectValue,
 } from "./components/ui/select"
-export { Slider } from "./components/ui/slider"
 export { SliderField, type SliderFieldProps } from "./components/ui/slider-field"
 export { Surface, type SurfaceProps } from "./components/ui/surface"
 export { Switch } from "./components/ui/switch"

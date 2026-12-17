@@ -1,7 +1,5 @@
-"use client"
-
-import { Button, cn } from "@pipiu/ui"
-import { useUiSound } from "../hooks/use-ui-sound"
+import { cn } from "@pipiu/ui"
+import { ScrollTopButton } from "./interactive-primitives"
 import { SoundLink } from "./sound-link"
 
 export function PageEndNav({
@@ -15,8 +13,6 @@ export function PageEndNav({
   bordered?: boolean
   className?: string
 }) {
-  const { playUi } = useUiSound()
-
   return (
     <div
       className={cn(
@@ -29,17 +25,7 @@ export function PageEndNav({
         {label}
       </SoundLink>
 
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={(event) => {
-          playUi("back", event)
-          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
-        }}
-      >
-        Back to top
-      </Button>
+      <ScrollTopButton />
     </div>
   )
 }

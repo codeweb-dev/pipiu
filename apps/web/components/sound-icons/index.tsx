@@ -1,11 +1,14 @@
-import type { CSSProperties, ReactNode, SVGProps } from "react"
+"use client"
+
+import { memo, type ReactNode, type SVGProps } from "react"
 import { MessageIcon, NotificationIcon, ReceiveIcon, SendIcon } from "./communication"
 import { DeselectIcon, SelectIcon, ToggleOffIcon, ToggleOnIcon } from "./controls"
 import { AchievementIcon, BubbleIcon, HeartIcon, SparkleIcon } from "./delight"
 import { CompleteIcon, ErrorIcon, SuccessIcon, WarningIcon } from "./feedback"
 import { ClickIcon, HoverIcon, PopIcon, TapIcon } from "./interaction"
 import { BackIcon, CloseIcon, OpenIcon, SwipeIcon } from "./navigation"
-import { getSoundIconDuration, type SoundIconId } from "./timing"
+import { SoundIconShell } from "./shell"
+import type { SoundIconId } from "./timing"
 
 export {
   defaultSoundDurations,
@@ -15,6 +18,8 @@ export {
   type IconTimingConfig,
   type SoundIconId,
 } from "./timing"
+
+export { SoundIconShell, type SoundIconShellProps } from "./shell"
 
 export {
   AchievementIcon,
@@ -78,37 +83,6 @@ export interface SoundIconProps extends Omit<SVGProps<SVGSVGElement>, "id"> {
   title?: string
 }
 
-export function SoundIcon({
-  id,
-  playId = 0,
-  duration,
-  animated = true,
-  title,
-  className,
-  style,
-  ...rest
-}: SoundIconProps) {
-  const Artwork = icons[id]
-  const visualDuration = getSoundIconDuration(id, duration)
-  const shouldAnimate = animated && playId > 0
-
-  return (
-    <svg
-      key={shouldAnimate ? playId : undefined}
-      viewBox="0 0 32 32"
-      overflow="visible"
-      aria-hidden={title ? undefined : true}
-      role={title ? "img" : undefined}
-      aria-label={title}
-      focusable="false"
-      data-icon={id}
-      data-animate={shouldAnimate ? "true" : undefined}
-      style={{ "--pi-dur": `${visualDuration}ms`, ...style } as CSSProperties}
-      className={className ? `pipiu-sound-icon ${className}` : "pipiu-sound-icon"}
-      {...rest}
-    >
-      {title ? <title>{title}</title> : null}
-      <Artwork />
-    </svg>
-  )
-}
+export const SoundIcon = memo(function SoundIcon({ id, ...rest }: SoundIconProps) {
+  return <SoundIconShell id={id} artwork={icons[id]} {...rest} />
+})

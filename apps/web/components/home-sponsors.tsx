@@ -1,5 +1,3 @@
-"use client"
-
 import { PageSection, SectionHeader, Surface, pageContainerVariants } from "@pipiu/ui"
 import { SPONSOR_CONFIG, getVisibleSponsors, type SponsorRecord } from "../lib/sponsors"
 import { SoundLink } from "./sound-link"

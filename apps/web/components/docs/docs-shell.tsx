@@ -1,5 +1,6 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { useCallback, useEffect, useRef, useState } from "react"
 import {
   ArrowLeft,
@@ -19,11 +20,17 @@ import {
 } from "@pipiu/ui"
 import type { Preset } from "@pipiu/core"
 import { useUiSound } from "../../hooks/use-ui-sound"
-import { getDocPage } from "../../lib/docs-content"
+import { getLoadedDocPage, loadDocPage, prefetchDocPage } from "../../lib/docs-loader"
+import { introductionPage } from "../../lib/docs/introduction"
+import type { DocPageDefinition } from "../../lib/docs/types"
 import { DocPageActions } from "./doc-page-actions"
 import { DocPageRenderer } from "./doc-page-renderer"
-import { DocsCommandSearch } from "./docs-command-search"
 import { DocsPartnerSpotlight } from "./docs-partner-spotlight"
+
+const loadCommandSearch = () => import("./docs-command-search")
+const DocsCommandSearch = dynamic(() => loadCommandSearch().then((mod) => mod.DocsCommandSearch), {
+  ssr: false,
+})
 import {
   DOCS_NAVIGATE_EVENT,
   docGroups,
@@ -63,6 +70,7 @@ function scrollToSectionElement(sectionId: string, mode: "auto" | "smooth"): boo
 
 export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
   const [activeId, setActiveId] = useState<DocPageId>("introduction")
+  const [loadedPage, setLoadedPage] = useState<DocPageDefinition>(introductionPage)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [commandOpen, setCommandOpen] = useState(false)
 
@@ -70,12 +78,23 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
   const pendingSectionRef = useRef<{ id: string; mode: "auto" | "smooth" } | null>(null)
   const { playUi } = useUiSound()
 
+  useEffect(() => {
+    if (getLoadedDocPage(activeId)) return
+    let cancelled = false
+    void loadDocPage(activeId).then((page) => {
+      if (!cancelled) setLoadedPage(page)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [activeId])
+
   const currentIndex = Math.max(
     0,
     flatDocItems.findIndex((item) => item.id === activeId),
   )
   const currentMeta = flatDocItems[currentIndex] ?? flatDocItems[0]!
-  const currentPage = getDocPage(activeId)
+  const currentPage = getLoadedDocPage(activeId) ?? loadedPage
   const ActiveGroupIcon = docGroupIcons[currentMeta.groupId] ?? FolderOpen
   const prevItem = currentIndex > 0 ? flatDocItems[currentIndex - 1] : undefined
   const nextItem =
@@ -144,6 +163,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
 
   // Scroll to a deferred section target after page change renders
   useEffect(() => {
+    if (currentPage.id !== activeId) return
     const pending = pendingSectionRef.current
     if (!pending) return
     pendingSectionRef.current = null
@@ -151,7 +171,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
       scrollToSectionElement(pending.id, pending.mode)
     })
     return () => window.cancelAnimationFrame(rafId)
-  }, [activeId])
+  }, [activeId, currentPage.id])
 
   // Sync URL hash and custom navigation events
   useEffect(() => {
@@ -296,6 +316,8 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                   <a
                     href={`#${item.id}`}
                     aria-current={isCurrent ? "page" : undefined}
+                    onPointerEnter={() => prefetchDocPage(item.id)}
+                    onFocus={() => prefetchDocPage(item.id)}
                     onClick={(event) => {
                       event.preventDefault()
                       selectPage(item.id, event)
@@ -326,6 +348,8 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
           <div className="grid gap-5 p-1 pr-3 pb-8">
             <button
               type="button"
+              onPointerEnter={() => void loadCommandSearch()}
+              onFocus={() => void loadCommandSearch()}
               onClick={openCommand}
               aria-label="Search documentation (Command+K)"
               className="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-black/[0.08] bg-[#FAFAFA] px-3 py-1.5 text-left text-muted-foreground transition-[border-color,background-color,color] duration-150 hover:border-black/[0.15] hover:bg-background hover:text-foreground"
@@ -441,6 +465,8 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                 >
                   <a
                     href={`#${prevItem.id}`}
+                    onPointerEnter={() => prefetchDocPage(prevItem.id)}
+                    onFocus={() => prefetchDocPage(prevItem.id)}
                     onClick={(event) => {
                       event.preventDefault()
                       selectPage(prevItem.id, event, "back")
@@ -467,6 +493,8 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                 >
                   <a
                     href={`#${nextItem.id}`}
+                    onPointerEnter={() => prefetchDocPage(nextItem.id)}
+                    onFocus={() => prefetchDocPage(nextItem.id)}
                     onClick={(event) => {
                       event.preventDefault()
                       selectPage(nextItem.id, event, "tap")
@@ -487,12 +515,14 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
         </div>
       </div>
 
-      <DocsCommandSearch
-        open={commandOpen}
-        activeId={activeId}
-        onOpenChange={handleCommandOpenChange}
-        onSelect={(pageId, sectionId, event) => selectPage(pageId, event, "tap", sectionId)}
-      />
+      {commandOpen && (
+        <DocsCommandSearch
+          open={commandOpen}
+          activeId={activeId}
+          onOpenChange={handleCommandOpenChange}
+          onSelect={(pageId, sectionId, event) => selectPage(pageId, event, "tap", sectionId)}
+        />
+      )}
     </PageContainer>
   )
 }

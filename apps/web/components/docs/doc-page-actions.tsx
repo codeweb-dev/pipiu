@@ -26,10 +26,10 @@ import { copyTextToClipboard } from "../../lib/ai-integration"
 import {
   AI_PROVIDERS,
   buildAiDocsPrompt,
+  getDocMarkdownPath,
   getDocMarkdownUrl,
   type AiProviderId,
 } from "../../lib/docs-ai"
-import { getDocMarkdownPath, renderDocPageMarkdown } from "../../lib/docs-markdown"
 import type { DocItem, DocPageId } from "../../lib/docs-navigation"
 import { getSiteUrl } from "../../lib/site"
 import { ChatGptIcon, ClaudeIcon, MarkdownIcon } from "./doc-action-icons"
@@ -68,6 +68,7 @@ export function DocPageActions({
 
   async function handleCopyPage() {
     const siteUrl = getSiteUrl()?.origin ?? window.location.origin
+    const { renderDocPageMarkdown } = await import("../../lib/docs-markdown")
     const markdown = renderDocPageMarkdown(pageId, { siteUrl, sounds })
     const ok = await copyTextToClipboard(markdown)
     if (ok) {

@@ -35,6 +35,7 @@ import { playCode } from "../../lib/sounds"
 import { formatHorizontal, formatPercent, spatialFromEvent } from "../../lib/spatial"
 import { SiteCopy } from "../site-copy"
 import { SoundIcon, Waveform } from "../sound"
+import { useWebAudioActions } from "../providers"
 import { HighlightedCodeBlock } from "./code-card"
 
 function DemoShell({
@@ -57,68 +58,13 @@ function DemoShell({
   )
 }
 
-export function IntroQuickDemo({ sounds }: { sounds: readonly Preset[] }) {
-  const featuredIds: readonly SoundId[] = ["click", "bubble", "success", "sparkle"]
-  const featured = featuredIds
-    .map((id) => sounds.find((item) => item.id === id))
-    .filter((item): item is Preset => item !== undefined)
-  const { play, preview } = usePipiu()
-  const { onIconHover } = useUiSound()
-  const [counts, setCounts] = useState<Partial<Record<SoundId, number>>>({})
-  const [lastInfo, setLastInfo] = useState("Click any pad to hear live synthesis")
-
-  function trigger(sound: Preset, event: MouseEvent<HTMLButtonElement>) {
-    const coords = spatialFromEvent(event)
-    setCounts((prev) => ({ ...prev, [sound.id]: (prev[sound.id] ?? 0) + 1 }))
-    setLastInfo(
-      `${sound.name} · ${sound.defaults.duration} ms · ${formatHorizontal(coords.x ?? 0)}`,
-    )
-    void play(sound.id, { spatial: coords }).catch(() => {})
-  }
-
-  return (
-    <DemoShell title="Live preview" meta="24 cues · native spatial">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {featured.map((sound) => {
-          const isPlaying = preview?.id === sound.id && preview.state === "playing"
-          return (
-            <Button
-              key={sound.id}
-              variant="outline"
-              size="lg"
-              shape="rounded"
-              onPointerEnter={onIconHover}
-              onClick={(event) => trigger(sound, event)}
-              className={cn(
-                "justify-start px-3 py-2.5 text-left shadow-none hover:bg-background",
-                isPlaying && "border-black/[0.28] shadow-[0_1px_3px_rgba(0,0,0,0.06)]",
-              )}
-            >
-              <SoundIcon
-                id={sound.id}
-                playId={counts[sound.id] ?? 0}
-                duration={sound.defaults.duration}
-                className="size-5 shrink-0 text-foreground"
-              />
-              <span className="truncate font-medium text-foreground">{sound.name}</span>
-            </Button>
-          )
-        })}
-      </div>
-      <div className="mt-3 text-muted-foreground tabular-nums" role="status" aria-live="polite">
-        {lastInfo}
-      </div>
-    </DemoShell>
-  )
-}
-
 export function QuickStartDemo() {
   const quickSounds: readonly SoundId[] = ["bubble", "click", "success", "pop"]
   const pitches = [0.85, 1, 1.25] as const
   const [soundId, setSoundId] = useState<SoundId>("bubble")
   const [pitch, setPitch] = useState<(typeof pitches)[number]>(1)
   const [playId, setPlayId] = useState(0)
-  const { play } = usePipiu()
+  const { play } = useWebAudioActions()
 
   const snippet = `import { pipiu } from "@pipiu/core"\n\n${playCode(soundId, pitch)}`
 
@@ -389,7 +335,7 @@ export function NuxtInteractiveDemo() {
   const [mode, setMode] = useState<"server" | "client">("client")
   const [pulse, setPulse] = useState(0)
   const [status, setStatus] = useState("Client hydrated · Web Audio ready on gesture")
-  const { play } = usePipiu()
+  const { play } = useWebAudioActions()
   const { playUi } = useUiSound()
 
   return (
@@ -449,7 +395,7 @@ export function NuxtInteractiveDemo() {
 }
 
 export function JavaScriptInteractiveDemo() {
-  const { play } = usePipiu()
+  const { play } = useWebAudioActions()
   const [pulse, setPulse] = useState(0)
   const [coords, setCoords] = useState({ x: 0, y: 0, distance: 0.35 })
 
@@ -499,7 +445,7 @@ export function NoBuildInteractiveDemo() {
     },
     { id: "sparkle" as const, pitch: 1, attr: 'data-pipiu-sound="sparkle"' },
   ]
-  const { play } = usePipiu()
+  const { play } = useWebAudioActions()
   const [counts, setCounts] = useState<Partial<Record<SoundId, number>>>({})
 
   return (
@@ -631,7 +577,7 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
 }
 
 export function SpatialAudioDemo() {
-  const { play } = usePipiu()
+  const { play } = useWebAudioActions()
   const stageRef = useRef<HTMLDivElement>(null)
   const [coords, setCoords] = useState({ x: 0, y: 0, distance: 0.35, intensity: 0.9 })
   const [pulse, setPulse] = useState(0)
@@ -738,12 +684,13 @@ export function SpatialAudioDemo() {
         </span>
         <span
           style={{
-            left: `${((coords.x + 1) / 2) * 100}%`,
-            top: `${((1 - coords.y) / 2) * 100}%`,
+            transform: `translate3d(${((coords.x + 1) / 2) * 100}%, ${((1 - coords.y) / 2) * 100}%, 0)`,
           }}
-          className="pointer-events-none absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.16] bg-[#FAFAFA] shadow-xs transition-[left,top] duration-150"
+          className="pointer-events-none absolute inset-0 transition-transform duration-150 motion-reduce:transition-none"
         >
-          <SoundIcon id="pop" playId={pulse} className="size-4 text-foreground" />
+          <span className="absolute top-0 left-0 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.16] bg-[#FAFAFA] shadow-xs">
+            <SoundIcon id="pop" playId={pulse} className="size-4 text-foreground" />
+          </span>
         </span>
       </div>
 

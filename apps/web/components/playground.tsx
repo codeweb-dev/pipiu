@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useLayoutEffect, useRef, useState } from "react"
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,6 +33,7 @@ import { useUiSound } from "../hooks/use-ui-sound"
 import { playgroundHref } from "../lib/sounds"
 import { Frameworks } from "./frameworks"
 import { PlaygroundSettings } from "./playground-settings"
+import { useWebAudioActions } from "./providers"
 import { PlaygroundWaveform } from "./playground-waveform"
 import { PlayButton, SoundIcon, SoundStageButton, playbackText } from "./sound"
 import { SpatialPreview, type SpatialValues } from "./spatial-preview"
@@ -41,7 +42,7 @@ import { WavDownload } from "./wav-download"
 export function Playground({ sounds, fallback }: { sounds: readonly Preset[]; fallback: Preset }) {
   const params = useSearchParams()
   const router = useRouter()
-  const { stop } = usePipiu()
+  const { stop } = useWebAudioActions()
   const id = params.get("sound")
   const selected = sounds.find((sound) => sound.id === id)
   const previous = useRef(id)
@@ -73,7 +74,7 @@ export function PlaygroundView({
   unknown?: boolean
   choose?: (id: Preset["id"]) => void
 }) {
-  const { stop } = usePipiu()
+  const { stop } = useWebAudioActions()
   const { playUi } = useUiSound()
   const soundTriggerRef = useRef<HTMLButtonElement>(null)
   const soundJustSelectedRef = useRef(false)
@@ -215,19 +216,35 @@ export function PlaygroundView({
   )
 }
 
+const EMPTY_EDITOR_OPTIONS: SoundOptions = Object.freeze({})
+
 function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
   const { play, pause, resume, stop, preview, configuration } = usePipiu()
   const { playUi, onIconHover } = useUiSound()
   const [edits, update] = usePlaygroundEdits(sound.id)
-  const options = ready ? edits : {}
-  const { spatial: savedSpatial, ...baseEdits } = options
-  const spatialObject = savedSpatial && typeof savedSpatial === "object" ? savedSpatial : undefined
-  const spatialValues: SpatialValues = {
-    x: spatialObject?.x ?? spatialDefaults.x,
-    y: spatialObject?.y ?? spatialDefaults.y,
-    distance: spatialObject?.distance ?? spatialDefaults.distance,
-    intensity: spatialObject?.intensity ?? spatialDefaults.intensity,
-  }
+  const options = ready ? edits : EMPTY_EDITOR_OPTIONS
+  const { savedSpatial, baseEdits, spatialValues } = useMemo(() => {
+    const { spatial, ...rest } = options
+    const spatialObject = spatial && typeof spatial === "object" ? spatial : undefined
+    return {
+      savedSpatial: spatial,
+      baseEdits: rest,
+      spatialValues: {
+        x: spatialObject?.x ?? spatialDefaults.x,
+        y: spatialObject?.y ?? spatialDefaults.y,
+        distance: spatialObject?.distance ?? spatialDefaults.distance,
+        intensity: spatialObject?.intensity ?? spatialDefaults.intensity,
+      } satisfies SpatialValues,
+    }
+  }, [options])
+
+  const baseEditsRef = useRef(baseEdits)
+  const savedSpatialRef = useRef(savedSpatial)
+  useLayoutEffect(() => {
+    baseEditsRef.current = baseEdits
+    savedSpatialRef.current = savedSpatial
+  }, [baseEdits, savedSpatial])
+
   const hasCustomSpatial =
     spatialValues.x !== spatialDefaults.x ||
     spatialValues.y !== spatialDefaults.y ||
@@ -250,40 +267,56 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
     previous.current = key
   }, [key, stop])
 
-  function listen(toOriginal = false) {
-    setOriginal(toOriginal)
-    setIconPlayId((count) => count + 1)
-    void play(sound.id, toOriginal ? {} : options).catch(() => {})
-  }
+  const listen = useCallback(
+    (toOriginal = false) => {
+      setOriginal(toOriginal)
+      setIconPlayId((count) => count + 1)
+      void play(sound.id, toOriginal ? {} : options).catch(() => {})
+    },
+    [options, play, sound.id],
+  )
 
-  function changeSettings(nextBase: SoundOptions) {
+  const changeSettings = useCallback(
+    (nextBase: SoundOptions) => {
+      stop()
+      const cleaned = { ...nextBase }
+      delete cleaned.spatial
+      const existingSpatial = savedSpatialRef.current
+      update(existingSpatial ? { ...cleaned, spatial: existingSpatial } : cleaned)
+    },
+    [stop, update],
+  )
+
+  const changeSpatial = useCallback(
+    (nextSpatial: SpatialOptions) => {
+      stop()
+      update({ ...baseEditsRef.current, spatial: nextSpatial })
+    },
+    [stop, update],
+  )
+
+  const resetSpatial = useCallback(() => {
     stop()
-    const cleaned = { ...nextBase }
-    delete cleaned.spatial
-    update(savedSpatial ? { ...cleaned, spatial: savedSpatial } : cleaned)
-  }
+    update(baseEditsRef.current)
+  }, [stop, update])
 
-  function changeSpatial(nextSpatial: SpatialOptions) {
-    stop()
-    update({ ...baseEdits, spatial: nextSpatial })
-  }
+  const resetAll = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      stop()
+      update({})
+      playUi("click", event)
+    },
+    [playUi, stop, update],
+  )
 
-  function resetSpatial() {
-    stop()
-    update(baseEdits)
-  }
-
-  function resetAll(event: React.MouseEvent<HTMLButtonElement>) {
-    stop()
-    update({})
-    playUi("click", event)
-  }
-
-  function previewAt(coords: SpatialOptions) {
-    setOriginal(false)
-    setIconPlayId((count) => count + 1)
-    void play(sound.id, { ...baseEdits, spatial: coords }).catch(() => {})
-  }
+  const previewAt = useCallback(
+    (coords: SpatialOptions) => {
+      setOriginal(false)
+      setIconPlayId((count) => count + 1)
+      void play(sound.id, { ...baseEditsRef.current, spatial: coords }).catch(() => {})
+    },
+    [play, sound.id],
+  )
 
   return (
     <>

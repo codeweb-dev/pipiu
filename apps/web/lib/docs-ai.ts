@@ -1,4 +1,3 @@
-import { getDocMarkdownPath } from "./docs-markdown"
 import type { DocPageId } from "./docs-navigation"
 import { getSiteUrl } from "./site"
 
@@ -9,6 +8,10 @@ export type AiProviderConfig = {
   label: string
   supportsPrefill: boolean
   buildUrl: (prompt: string) => string
+}
+
+export function getDocMarkdownPath(pageId: DocPageId): string {
+  return `/docs/${pageId}.md`
 }
 
 export function getDocMarkdownUrl(pageId: DocPageId, runtimeOrigin?: string): string {

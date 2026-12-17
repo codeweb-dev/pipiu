@@ -1,5 +1,3 @@
-"use client"
-
 import { PageSection, SectionHeader } from "@pipiu/ui"
 import { SITE_CDN_ESM_URL } from "../lib/site"
 import { CodeSnippetTabs, type CodeSnippetTab } from "./code-snippet-tabs"

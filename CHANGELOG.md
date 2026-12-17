@@ -10,6 +10,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Completed a production performance optimization pass across `apps/web`, `packages/ui`, and brand assets (keeping all five published `v0.1.0` public packages untouched):
+  - Removed the `motion` (`framer-motion` / `motion-dom` / `motion-utils`) dependency from `@pipiu/ui`, replacing `FrameworkDock` spring drag with a lightweight native Pointer Events + damped spring controller writing `translate3d(...)` directly.
+  - Enabled `experimental.optimizePackageImports` for `@pipiu/ui` and `radix-ui` in `apps/web/next.config.ts`, migrated `InfoTooltip` from Radix `Popover` to the root-bundled Radix `Tooltip` primitive, deduplicated `ErrorView` across route boundaries via `React.lazy` and a slim single-icon shell, and converted 11 non-interactive sections and pages to Server Components.
+  - Code-split `/docs/` content (`apps/web/lib/docs-loader.ts`), 12 non-intro interactive demos, doc code blocks, `DocsCommandSearch`, and `docs-markdown` export on demand, while keeping static `/docs/<id>.md` endpoints and all AI features intact.
+  - Eliminated app-wide preview-state re-renders via a stable `WebAudioBridge` (`useWebAudioActions`, `useIsPreviewPlaying`) in `apps/web/components/providers.tsx`, skipped spatial geometry reads when muted, debounced Playground `localStorage` persistence (`250ms` with `pagehide`/`visibilitychange` flush), added bounded LRU waveform bar caching in `apps/web/lib/offline.ts`, and moved Playground playhead, spatial pad, and waveform playhead animations to composite-only `transform`.
+  - Optimized all 24 internal animated SVG icons (`apps/web/components/sound-icons/shell.tsx`) with persistent `<svg>` nodes, zero-reflow rapid restart via `getAnimations({ subtree: true })`, shared `IntersectionObserver` + `visibilitychange` off-screen/background cleanup, and cached `prefers-reduced-motion` checks.
+  - Optimized `ScrollBlur` to cache scroll bounds outside scroll events and disable stacked `backdrop-filter` blur layers on mobile/coarse-pointer viewports, removed unnecessary `GeistMono.woff2` `<head>` preloading, added metric-matched `Geist Fallback` and `Geist Mono Fallback` `@font-face` rules, losslessly optimized brand SVGs, and re-encoded monochrome raster favicons/app icons as 8-bit grayscale (`L`/`LA`) PNGs (preserving all five canonical `1200×630` OG/Twitter PNGs untouched).
+
 - Hardened GitHub Actions CI (`.github/workflows/ci.yml`) and workspace build scripts:
   - Scoped workflow triggers to `main` pushes, pull requests, and manual `workflow_dispatch`, added `concurrency` cancellation for superseded runs, added a `15`-minute job timeout, disabled Next.js telemetry in CI, and pinned `cache-dependency-path: pnpm-lock.yaml`.
   - Eliminated duplicate public package builds in CI by composing `pnpm build:packages`, `pnpm docs:check`, `pnpm typecheck:workspace`, `pnpm build:web`, and `pnpm check:exports` with clear named steps.
@@ -31,6 +39,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Publish updated `packages/*/README.md` files (live jsDelivr/unpkg CDN URLs and cross-linked npm URLs) to npmjs.com in the next patch release.
 - Consider adding a standard Nuxt Kit `setup()` hook to `pipiuNuxtModule` in `@pipiu/nuxt` for direct `modules: ["@pipiu/nuxt"]` registration alongside the existing `plugins: ["@pipiu/nuxt/plugin"]` and `createPipiuNuxtPlugin()` flows.
+- Package-level performance improvements audited for `0.1.1` (without changing `0.1.0` public APIs):
+  - `@pipiu/core`: Merge dual `tsup` configs to eliminate duplicated core engine chunks across main and subpath imports; decouple offline `render`/`exportWav` helpers from `defineSound()` for smaller per-sound tree-shaking; cache deterministic noise `AudioBuffer`s per `BaseAudioContext`; configure `AudioListener` once per context via a `WeakSet`; cache normalized frozen trajectories and bypass no-op elevation filters when elevation is zero; add `O(1)` `Map` lookup in `getSound()`; consider optional idle `AudioContext` auto-suspend.
+  - `@pipiu/react` & `@pipiu/next`: Add an action-only hook (`usePipiuActions`) decoupled from preview state transitions, avoid preview subscriptions in `SoundButton`/`SoundTrigger` and `NextLifecycleBridge`, and avoid eager full-catalog import in `@pipiu/next`.
+  - `@pipiu/vue` & `@pipiu/nuxt`: Replace redundant `computed(() => state.value)` wrappers with `readonly(state)` and share adapter internals between `@pipiu/nuxt` and `@pipiu/vue`.
 
 ## [0.1.0] - 2026-12-17
 

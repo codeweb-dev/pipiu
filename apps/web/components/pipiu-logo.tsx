@@ -1,3 +1,8 @@
+"use client"
+
+import { memo } from "react"
+import { useIsPreviewPlaying } from "./providers"
+
 function PipiuMark() {
   return (
     <svg
@@ -40,7 +45,7 @@ function PipiuMark() {
   )
 }
 
-export function PipiuLogo({ playing }: { playing?: boolean }) {
+export const PipiuLogo = memo(function PipiuLogo({ playing }: { playing?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2" data-playing={playing || undefined}>
       <PipiuMark />
@@ -49,4 +54,9 @@ export function PipiuLogo({ playing }: { playing?: boolean }) {
       </span>
     </span>
   )
+})
+
+export function LivePipiuLogo() {
+  const playing = useIsPreviewPlaying()
+  return <PipiuLogo playing={playing} />
 }

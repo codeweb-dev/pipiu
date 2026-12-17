@@ -167,3 +167,7 @@ export function createPageMetadata({
     },
   }
 }
+
+export const AI_INTEGRATION_HEADING = "Add Pipiu with one prompt."
+export const AI_INTEGRATION_DESCRIPTION =
+  "Paste one prompt into Codex, Claude Code, Cursor, or Antigravity to install and wire Pipiu automatically."

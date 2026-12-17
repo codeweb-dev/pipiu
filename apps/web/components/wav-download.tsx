@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { memo, useEffect, useRef, useState } from "react"
 import {
   Button,
   Check,
@@ -23,14 +23,21 @@ type Props = {
   disabled?: boolean
 }
 
-export function WavDownload(props: Props) {
-  return <DownloadButton key={JSON.stringify([props.sound.id, props.options])} {...props} />
-}
-
-function DownloadButton({ sound, options = defaults, iconOnly = false, disabled = false }: Props) {
+export const WavDownload = memo(function WavDownload({
+  sound,
+  options = defaults,
+  iconOnly = false,
+  disabled = false,
+}: Props) {
   const filename = `pipiu-${sound.id}.wav`
+  const optionsKey = JSON.stringify([sound.id, options])
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const task = useRef<{ controller: AbortController; url?: string; pending?: boolean }>(null)
+  const task = useRef<{
+    key: string
+    controller: AbortController
+    url?: string
+    pending?: boolean
+  }>({ key: optionsKey, controller: new AbortController() })
   const [current, setResult] = useState<{ message: string; url?: string }>()
   const [downloaded, setDownloaded] = useState(false)
   const { playUi } = useUiSound()
@@ -42,18 +49,32 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
     return () => window.clearTimeout(timer)
   }, [downloaded])
 
-  useLayoutEffect(() => {
-    const work: NonNullable<typeof task.current> = { controller: new AbortController() }
-    task.current = work
+  // Revoke any stale Blob URL or abort in-flight work when sound/options change, without remounting.
+  useEffect(() => {
+    const prev = task.current
+    if (prev.key === optionsKey) return
+    prev.controller.abort()
+    if (prev.url) URL.revokeObjectURL(prev.url)
+    task.current = { key: optionsKey, controller: new AbortController() }
+    setResult((existing) => (existing ? undefined : existing))
+    setDownloaded((existing) => (existing ? false : existing))
+  }, [optionsKey])
+
+  // Clean up on unmount.
+  useEffect(() => {
     return () => {
-      work.controller.abort()
-      if (work.url) URL.revokeObjectURL(work.url)
+      const active = task.current
+      active.controller.abort()
+      if (active.url) {
+        URL.revokeObjectURL(active.url)
+        active.url = undefined
+      }
     }
   }, [])
 
   async function download() {
     const work = task.current
-    if (!work || work.pending) return
+    if (work.pending) return
     const { signal } = work.controller
     work.pending = true
     try {
@@ -143,4 +164,4 @@ function DownloadButton({ sound, options = defaults, iconOnly = false, disabled 
       </div>
     </>
   )
-}
+})

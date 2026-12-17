@@ -1,11 +1,12 @@
 "use client"
 
+import { memo } from "react"
 import { CodeFrame, cn } from "@pipiu/ui"
 import { SYNTAX_TOKEN_CLASSES, formatLanguageLabel, tokenizeCode } from "../../lib/syntax-highlight"
 import { CodeSnippetTabs, type CodeSnippetTab } from "../code-snippet-tabs"
 import { SiteCopy } from "../site-copy"
 
-export function HighlightedCodeBlock({
+export const HighlightedCodeBlock = memo(function HighlightedCodeBlock({
   code,
   language,
   label,
@@ -56,9 +57,9 @@ export function HighlightedCodeBlock({
       </code>
     </pre>
   )
-}
+})
 
-export function DocCodeCard({
+export const DocCodeCard = memo(function DocCodeCard({
   title,
   text,
   language,
@@ -104,7 +105,7 @@ export function DocCodeCard({
       />
     </CodeFrame>
   )
-}
+})
 
 type DocCodeTab = Pick<
   CodeSnippetTab,

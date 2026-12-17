@@ -1,6 +1,10 @@
 "use client"
 
-import { ErrorView } from "../components/error-view"
+import { Suspense, lazy } from "react"
+
+const ErrorView = lazy(() =>
+  import("../components/error-view").then((mod) => ({ default: mod.ErrorView })),
+)
 
 export default function ErrorPage({
   reset,
@@ -9,11 +13,13 @@ export default function ErrorPage({
   reset: () => void
 }) {
   return (
-    <ErrorView
-      code="500"
-      title="Something went wrong"
-      description="An unexpected error interrupted this page. Try reloading or return home."
-      onReset={reset}
-    />
+    <Suspense fallback={null}>
+      <ErrorView
+        code="500"
+        title="Something went wrong"
+        description="An unexpected error interrupted this page. Try reloading or return home."
+        onReset={reset}
+      />
+    </Suspense>
   )
 }

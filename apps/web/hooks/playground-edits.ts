@@ -1,29 +1,25 @@
-import { useMemo, useSyncExternalStore } from "react"
+import { useCallback, useSyncExternalStore } from "react"
 import { catalog, validateSoundOptions, type SoundId, type SoundOptions } from "@pipiu/core"
 
 const storageKey = "pipiu-playground"
-const empty = Object.freeze({}) satisfies SoundOptions
-let memory: string | undefined
+const PERSIST_DEBOUNCE_MS = 250
+const empty: SoundOptions = Object.freeze({})
+const serverEdits: Readonly<Partial<Record<SoundId, SoundOptions>>> = Object.freeze({})
 
-function subscribe(update: () => void) {
-  window.addEventListener("storage", update)
-  window.addEventListener(storageKey, update)
-  return () => {
-    window.removeEventListener("storage", update)
-    window.removeEventListener(storageKey, update)
-  }
+let initialized = false
+let cachedEdits: Partial<Record<SoundId, SoundOptions>> = {}
+let persistTimer: number | undefined
+let pendingValue: string | undefined
+let lifecycleBound = false
+const listeners = new Set<() => void>()
+
+function emit() {
+  for (const listener of listeners) listener()
 }
 
-function read() {
-  try {
-    return memory ?? localStorage.getItem(storageKey) ?? ""
-  } catch {
-    return ""
-  }
-}
-
-function restore(raw: string) {
+function parseRaw(raw: string): Partial<Record<SoundId, SoundOptions>> {
   const edits: Partial<Record<SoundId, SoundOptions>> = {}
+  if (!raw) return edits
   try {
     const saved = JSON.parse(raw)
     if (saved?.version !== 1 || !saved.edits || typeof saved.edits !== "object") return edits
@@ -42,24 +38,88 @@ function restore(raw: string) {
   return edits
 }
 
-export function usePlaygroundEdits(id: SoundId): [SoundOptions, (next: SoundOptions) => void] {
-  const raw = useSyncExternalStore(subscribe, read, () => "")
-  const options = useMemo(() => restore(raw)[id] ?? empty, [raw, id])
-
-  function update(next: SoundOptions) {
-    const overrides = validateSoundOptions(id, next)
-    const edits = restore(read())
-    if (Object.keys(overrides).length) edits[id] = overrides
-    else delete edits[id]
-    const value = JSON.stringify({ version: 1, edits })
-    try {
-      localStorage.setItem(storageKey, value)
-      memory = undefined
-    } catch {
-      memory = value
-    }
-    window.dispatchEvent(new Event(storageKey))
+function flushPendingPersist() {
+  if (persistTimer !== undefined) {
+    window.clearTimeout(persistTimer)
+    persistTimer = undefined
   }
+  if (pendingValue === undefined) return
+  const toWrite = pendingValue
+  pendingValue = undefined
+  try {
+    localStorage.setItem(storageKey, toWrite)
+  } catch {
+    /* Edits remain in memory for this visit. */
+  }
+}
+
+function ensureLifecycleListeners() {
+  if (lifecycleBound || typeof window === "undefined") return
+  lifecycleBound = true
+  window.addEventListener("pagehide", flushPendingPersist)
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushPendingPersist()
+  })
+  window.addEventListener("storage", (event) => {
+    if (event.key !== storageKey) return
+    pendingValue = undefined
+    if (persistTimer !== undefined) {
+      window.clearTimeout(persistTimer)
+      persistTimer = undefined
+    }
+    cachedEdits = parseRaw(event.newValue ?? "")
+    initialized = true
+    emit()
+  })
+}
+
+function getEditsSnapshot(): Readonly<Partial<Record<SoundId, SoundOptions>>> {
+  if (!initialized && typeof window !== "undefined") {
+    initialized = true
+    ensureLifecycleListeners()
+    try {
+      cachedEdits = parseRaw(localStorage.getItem(storageKey) ?? "")
+    } catch {
+      cachedEdits = {}
+    }
+  }
+  return cachedEdits
+}
+
+function subscribe(listener: () => void) {
+  ensureLifecycleListeners()
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+function getServerEditsSnapshot() {
+  return serverEdits
+}
+
+export function usePlaygroundEdits(id: SoundId): [SoundOptions, (next: SoundOptions) => void] {
+  const allEdits = useSyncExternalStore(subscribe, getEditsSnapshot, getServerEditsSnapshot)
+  const options = allEdits[id] ?? empty
+
+  const update = useCallback(
+    (next: SoundOptions) => {
+      const overrides = validateSoundOptions(id, next)
+      const current = getEditsSnapshot()
+      const nextEdits: Partial<Record<SoundId, SoundOptions>> = { ...current }
+      if (Object.keys(overrides).length) nextEdits[id] = overrides
+      else delete nextEdits[id]
+      cachedEdits = nextEdits
+      emit()
+
+      if (typeof window !== "undefined") {
+        pendingValue = JSON.stringify({ version: 1, edits: nextEdits })
+        if (persistTimer !== undefined) window.clearTimeout(persistTimer)
+        persistTimer = window.setTimeout(flushPendingPersist, PERSIST_DEBOUNCE_MS)
+      }
+    },
+    [id],
+  )
 
   return [options, update]
 }

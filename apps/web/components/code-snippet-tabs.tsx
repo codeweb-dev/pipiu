@@ -91,13 +91,15 @@ export function CodeSnippetTabs({
         </div>
         {tabs.map((tab) => (
           <TabsContent key={tab.id} value={tab.id}>
-            <HighlightedCodeBlock
-              code={tab.code}
-              language={inferLanguageFromLabel(tab.label, tab.language)}
-              highlightLines={tab.highlightLines}
-              label={tab.blockLabel ?? `${tab.label} example`}
-              className="rounded-2xl border-black/[0.06] bg-[#F6F6F7] py-4"
-            />
+            {tab.id === activeTab.id && (
+              <HighlightedCodeBlock
+                code={tab.code}
+                language={inferLanguageFromLabel(tab.label, tab.language)}
+                highlightLines={tab.highlightLines}
+                label={tab.blockLabel ?? `${tab.label} example`}
+                className="rounded-2xl border-black/[0.06] bg-[#F6F6F7] py-4"
+              />
+            )}
           </TabsContent>
         ))}
       </Tabs>
@@ -144,28 +146,33 @@ export function CodeSnippetTabs({
         }
       >
         {tabs.map((tab) => {
-          const lang = inferLanguageFromLabel(tab.label, tab.language)
-          const langLabel = formatLanguageLabel(lang)
+          const isCurrent = tab.id === activeTab.id
+          const lang = isCurrent ? inferLanguageFromLabel(tab.label, tab.language) : undefined
+          const langLabel = isCurrent ? formatLanguageLabel(lang) : undefined
           return (
             <TabsContent key={tab.id} value={tab.id}>
-              {tab.filename && (
-                <div className="flex items-center justify-between gap-2 border-b border-black/[0.05] bg-[#F5F5F5]/70 px-4 py-1.5">
-                  <span className="truncate font-code text-[12px] leading-5 text-muted-foreground">
-                    {tab.filename}
-                  </span>
-                  {langLabel && (
-                    <span className="font-code text-[11px] leading-4 text-muted-foreground">
-                      {langLabel}
-                    </span>
+              {isCurrent && (
+                <>
+                  {tab.filename && (
+                    <div className="flex items-center justify-between gap-2 border-b border-black/[0.05] bg-[#F5F5F5]/70 px-4 py-1.5">
+                      <span className="truncate font-code text-[12px] leading-5 text-muted-foreground">
+                        {tab.filename}
+                      </span>
+                      {langLabel && (
+                        <span className="font-code text-[11px] leading-4 text-muted-foreground">
+                          {langLabel}
+                        </span>
+                      )}
+                    </div>
                   )}
-                </div>
+                  <HighlightedCodeBlock
+                    code={tab.code}
+                    language={lang}
+                    highlightLines={tab.highlightLines}
+                    label={tab.blockLabel ?? `${tab.label} example`}
+                  />
+                </>
               )}
-              <HighlightedCodeBlock
-                code={tab.code}
-                language={lang}
-                highlightLines={tab.highlightLines}
-                label={tab.blockLabel ?? `${tab.label} example`}
-              />
             </TabsContent>
           )
         })}

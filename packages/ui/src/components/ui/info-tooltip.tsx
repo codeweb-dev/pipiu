@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Info } from "lucide-react"
 import { cn } from "../../lib/utils"
-import { Popover, PopoverContent, PopoverTrigger } from "./popover"
-import { tooltipSurfaceClass } from "./tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
 
 export interface InfoTooltipProps {
   content: ReactNode
@@ -24,122 +23,111 @@ export function InfoTooltip({
   contentClassName,
 }: InfoTooltipProps) {
   const [open, setOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const pinnedRef = useRef(false)
-  const pointerDownRef = useRef(false)
-  const openTimerRef = useRef<number | undefined>(undefined)
-  const closeTimerRef = useRef<number | undefined>(undefined)
+  const pointerDownOnTriggerRef = useRef(false)
+  const wasPinnedOnPointerDownRef = useRef(false)
+  const releaseTimerRef = useRef<number | undefined>(undefined)
 
-  function clearTimers() {
-    if (openTimerRef.current !== undefined) {
-      window.clearTimeout(openTimerRef.current)
-      openTimerRef.current = undefined
+  useEffect(() => {
+    return () => {
+      if (releaseTimerRef.current !== undefined) {
+        window.clearTimeout(releaseTimerRef.current)
+      }
     }
-    if (closeTimerRef.current !== undefined) {
-      window.clearTimeout(closeTimerRef.current)
-      closeTimerRef.current = undefined
+  }, [])
+
+  function clearReleaseTimer() {
+    if (releaseTimerRef.current !== undefined) {
+      window.clearTimeout(releaseTimerRef.current)
+      releaseTimerRef.current = undefined
     }
   }
 
-  useEffect(() => {
-    return clearTimers
-  }, [])
-
   function handleOpenChange(nextOpen: boolean) {
-    clearTimers()
-    pinnedRef.current = nextOpen
+    if (!nextOpen && (pinnedRef.current || pointerDownOnTriggerRef.current)) {
+      return
+    }
     setOpen(nextOpen)
   }
 
   return (
-    <Popover open={open} onOpenChange={handleOpenChange}>
-      <PopoverTrigger asChild>
+    <Tooltip
+      open={open}
+      onOpenChange={handleOpenChange}
+      delayDuration={120}
+      disableHoverableContent={false}
+    >
+      <TooltipTrigger asChild>
         <button
+          ref={triggerRef}
           type="button"
           aria-label={label}
+          aria-expanded={open}
           onPointerDown={() => {
-            pointerDownRef.current = true
-          }}
-          onPointerEnter={(event) => {
-            if (event.pointerType !== "mouse") return
-            clearTimers()
-            if (!open) {
-              openTimerRef.current = window.setTimeout(() => {
-                openTimerRef.current = undefined
-                setOpen(true)
-              }, 120)
-            }
-          }}
-          onPointerLeave={(event) => {
-            if (event.pointerType !== "mouse" || pinnedRef.current) return
-            clearTimers()
-            closeTimerRef.current = window.setTimeout(() => {
-              closeTimerRef.current = undefined
-              setOpen(false)
-            }, 120)
-          }}
-          onFocus={() => {
-            if (pointerDownRef.current) {
-              pointerDownRef.current = false
-              return
-            }
-            clearTimers()
-            setOpen(true)
-          }}
-          onBlur={() => {
-            if (pinnedRef.current) return
-            clearTimers()
-            closeTimerRef.current = window.setTimeout(() => {
-              closeTimerRef.current = undefined
-              setOpen(false)
-            }, 80)
+            clearReleaseTimer()
+            pointerDownOnTriggerRef.current = true
+            wasPinnedOnPointerDownRef.current = pinnedRef.current
+            window.addEventListener(
+              "pointerup",
+              () => {
+                releaseTimerRef.current = window.setTimeout(() => {
+                  releaseTimerRef.current = undefined
+                  pointerDownOnTriggerRef.current = false
+                }, 0)
+              },
+              { once: true },
+            )
           }}
           onClick={(event) => {
             event.stopPropagation()
-            pointerDownRef.current = false
-            clearTimers()
-            if (open && !pinnedRef.current) {
-              event.preventDefault()
+            clearReleaseTimer()
+            const fromPointer = pointerDownOnTriggerRef.current
+            pointerDownOnTriggerRef.current = false
+            const shouldClose = fromPointer ? wasPinnedOnPointerDownRef.current : pinnedRef.current
+            if (shouldClose) {
+              pinnedRef.current = false
+              setOpen(false)
+            } else {
               pinnedRef.current = true
               setOpen(true)
             }
           }}
           className={cn(
-            "pipiu-info-trigger relative inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full align-middle text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:text-foreground data-[state=open]:text-foreground motion-reduce:transition-none",
+            "pipiu-info-trigger relative inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full align-middle text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:text-foreground motion-reduce:transition-none",
+            open && "text-foreground",
             className,
           )}
         >
           <Info className="size-[15px]" strokeWidth={1.75} aria-hidden="true" />
         </button>
-      </PopoverTrigger>
-      <PopoverContent
+      </TooltipTrigger>
+      <TooltipContent
         side={side}
         align={align}
         sideOffset={8}
         collisionPadding={12}
         avoidCollisions
-        onOpenAutoFocus={(event) => event.preventDefault()}
-        onCloseAutoFocus={(event) => event.preventDefault()}
-        onPointerEnter={(event) => {
-          if (event.pointerType !== "mouse") return
-          clearTimers()
+        onPointerDownOutside={(event) => {
+          if (triggerRef.current?.contains(event.target as Node)) {
+            event.preventDefault()
+            return
+          }
+          pinnedRef.current = false
+          setOpen(false)
         }}
-        onPointerLeave={(event) => {
-          if (event.pointerType !== "mouse" || pinnedRef.current) return
-          clearTimers()
-          closeTimerRef.current = window.setTimeout(() => {
-            closeTimerRef.current = undefined
-            setOpen(false)
-          }, 120)
+        onEscapeKeyDown={() => {
+          pinnedRef.current = false
+          setOpen(false)
         }}
         onClick={(event) => event.stopPropagation()}
         className={cn(
-          tooltipSurfaceClass,
           "w-fit max-w-[min(300px,calc(100vw-24px))] rounded-xl border-0 bg-black px-4 py-2.5 text-white select-text",
           contentClassName,
         )}
       >
         {content}
-      </PopoverContent>
-    </Popover>
+      </TooltipContent>
+    </Tooltip>
   )
 }

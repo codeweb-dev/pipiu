@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
+import { memo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 import {
   Button,
   Chip,
@@ -78,7 +78,7 @@ function snap(value: number, min: number, max: number) {
   return Math.round(clamped * 20) / 20
 }
 
-export function SpatialPreview({
+export const SpatialPreview = memo(function SpatialPreview({
   sound,
   spatial,
   isPlaying,
@@ -111,6 +111,7 @@ export function SpatialPreview({
     startX: number
     startY: number
     moved: boolean
+    rect: DOMRect
   } | null>(null)
 
   function emitPreview(coords: SpatialOptions) {
@@ -124,8 +125,7 @@ export function SpatialPreview({
     onPreview(coords)
   }
 
-  function coordsFromPointer(clientX: number, clientY: number) {
-    const rect = stageRef.current?.getBoundingClientRect()
+  function coordsFromRect(rect: DOMRect | undefined, clientX: number, clientY: number) {
     if (!rect || rect.width <= 0 || rect.height <= 0) return { x: spatial.x, y: spatial.y }
     const x = snap(((clientX - rect.left) / rect.width) * 2 - 1, -1, 1)
     const y = snap(1 - ((clientY - rect.top) / rect.height) * 2, -1, 1)
@@ -134,15 +134,18 @@ export function SpatialPreview({
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (disabled || (event.pointerType === "mouse" && event.button !== 0)) return
+    const rect = stageRef.current?.getBoundingClientRect()
+    if (!rect) return
     event.currentTarget.setPointerCapture(event.pointerId)
     setIsDragging(true)
-    const nextCoords = coordsFromPointer(event.clientX, event.clientY)
+    const nextCoords = coordsFromRect(rect, event.clientX, event.clientY)
     const next: SpatialOptions = { ...spatial, ...nextCoords }
     dragRef.current = {
       pointerId: event.pointerId,
       startX: nextCoords.x,
       startY: nextCoords.y,
       moved: false,
+      rect,
     }
     onChange(next)
     emitPreview(next)
@@ -151,7 +154,7 @@ export function SpatialPreview({
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     const drag = dragRef.current
     if (!drag || drag.pointerId !== event.pointerId) return
-    const nextCoords = coordsFromPointer(event.clientX, event.clientY)
+    const nextCoords = coordsFromRect(drag.rect, event.clientX, event.clientY)
     if (nextCoords.x === spatial.x && nextCoords.y === spatial.y) return
     if (
       Math.abs(nextCoords.x - drag.startX) >= 0.08 ||
@@ -171,7 +174,7 @@ export function SpatialPreview({
       event.currentTarget.releasePointerCapture(event.pointerId)
     }
     if (drag.moved) {
-      const nextCoords = coordsFromPointer(event.clientX, event.clientY)
+      const nextCoords = coordsFromRect(drag.rect, event.clientX, event.clientY)
       const next: SpatialOptions = { ...spatial, ...nextCoords }
       onChange(next)
       emitPreview(next)
@@ -333,44 +336,48 @@ export function SpatialPreview({
           {ripple.seq > 0 && (
             <span
               key={ripple.seq}
-              style={{ left: `${ripple.left}%`, top: `${ripple.top}%` }}
-              className="spatial-ripple pointer-events-none absolute size-8 rounded-full border border-black/45"
+              style={{ transform: `translate3d(${ripple.left}%, ${ripple.top}%, 0)` }}
+              className="pointer-events-none absolute inset-0"
               aria-hidden="true"
-            />
+            >
+              <span className="spatial-ripple absolute top-0 left-0 size-8 rounded-full border border-black/45" />
+            </span>
           )}
 
           <span
-            style={{
-              left: `${leftPercent}%`,
-              top: `${topPercent}%`,
-              opacity: 0.08 + spatial.intensity * 0.14,
-              transform: `translate(-50%, -50%) scale(${auraScale})`,
-            }}
+            style={{ transform: `translate3d(${leftPercent}%, ${topPercent}%, 0)` }}
             className={cn(
-              "pointer-events-none absolute size-7 rounded-full border border-foreground/40 motion-reduce:transition-none",
+              "pointer-events-none absolute inset-0 motion-reduce:transition-none",
               isDragging
                 ? "transition-none"
-                : "transition-[left,top,transform,opacity] duration-150 ease-[var(--motion-ease-out)]",
-            )}
-            aria-hidden="true"
-          />
-
-          <span
-            data-playing={isPlaying ? "true" : undefined}
-            style={{
-              left: `${leftPercent}%`,
-              top: `${topPercent}%`,
-              transform: `translate(-50%, -50%) scale(${puckScale})`,
-            }}
-            className={cn(
-              "spatial-puck pointer-events-none absolute flex size-6 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] motion-reduce:transition-none",
-              isDragging
-                ? "transition-none"
-                : "transition-[left,top,transform] duration-150 ease-[var(--motion-ease-out)]",
+                : "transition-transform duration-150 ease-[var(--motion-ease-out)]",
             )}
             aria-hidden="true"
           >
-            <span className="size-2 rounded-full bg-primary-foreground" />
+            <span
+              style={{
+                opacity: 0.08 + spatial.intensity * 0.14,
+                transform: `translate(-50%, -50%) scale(${auraScale})`,
+              }}
+              className={cn(
+                "absolute top-0 left-0 size-7 rounded-full border border-foreground/40 motion-reduce:transition-none",
+                isDragging
+                  ? "transition-none"
+                  : "transition-[transform,opacity] duration-150 ease-[var(--motion-ease-out)]",
+              )}
+            />
+            <span
+              data-playing={isPlaying ? "true" : undefined}
+              style={{ transform: `translate(-50%, -50%) scale(${puckScale})` }}
+              className={cn(
+                "spatial-puck absolute top-0 left-0 flex size-6 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground shadow-[0_2px_6px_rgba(0,0,0,0.12)] motion-reduce:transition-none",
+                isDragging
+                  ? "transition-none"
+                  : "transition-transform duration-150 ease-[var(--motion-ease-out)]",
+              )}
+            >
+              <span className="size-2 rounded-full bg-primary-foreground" />
+            </span>
           </span>
         </div>
 
@@ -443,4 +450,4 @@ export function SpatialPreview({
       </section>
     </Surface>
   )
-}
+})

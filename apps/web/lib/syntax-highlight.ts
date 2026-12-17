@@ -94,6 +94,21 @@ const LANGUAGE_LABELS: Record<string, string> = {
   css: "CSS",
 }
 
+const RE_WS = /\s/
+const RE_SHELL_DELIM = /[\s"'|&;]/
+const RE_ALPHA = /[A-Za-z]/
+const RE_TAG_CHAR = /[A-Za-z0-9._-]/
+const RE_DIGIT = /[0-9]/
+const RE_WORD_PREV = /[A-Za-z0-9_$]/
+const RE_NUM_CHAR = /[0-9._xXa-fA-F]/
+const RE_IDENT_START = /[A-Za-z_$@:]/
+const RE_IDENT_CHAR = /[A-Za-z0-9_$-]/
+const RE_PASCAL = /^[A-Z][A-Za-z0-9_]*$/
+const RE_PUNCT = /[{}()[\].,:;?+\-*/=<>!&|]/
+
+const MAX_TOKEN_CACHE = 160
+const tokenCache = new Map<string, readonly (readonly SyntaxToken[])[]>()
+
 function normalizeLanguage(language?: string): HighlightLanguage {
   const key = (language ?? "text").trim().toLowerCase()
   switch (key) {
@@ -142,6 +157,12 @@ function pushToken(tokens: SyntaxToken[], kind: SyntaxTokenKind, value: string) 
   }
 }
 
+function nextNonSpaceChar(line: string, from: number): string {
+  let k = from
+  while (k < line.length && RE_WS.test(line[k]!)) k++
+  return k < line.length ? line[k]! : ""
+}
+
 function tokenizeShellLine(line: string): SyntaxToken[] {
   const tokens: SyntaxToken[] = []
   let i = 0
@@ -150,14 +171,14 @@ function tokenizeShellLine(line: string): SyntaxToken[] {
   while (i < line.length) {
     const ch = line[i]!
 
-    if (ch === "#" && (i === 0 || /\s/.test(line[i - 1]!))) {
+    if (ch === "#" && (i === 0 || RE_WS.test(line[i - 1]!))) {
       pushToken(tokens, "comment", line.slice(i))
       break
     }
 
-    if (/\s/.test(ch)) {
+    if (RE_WS.test(ch)) {
       let j = i + 1
-      while (j < line.length && /\s/.test(line[j]!)) j++
+      while (j < line.length && RE_WS.test(line[j]!)) j++
       pushToken(tokens, "plain", line.slice(i, j))
       i = j
       continue
@@ -185,7 +206,7 @@ function tokenizeShellLine(line: string): SyntaxToken[] {
     }
 
     let j = i
-    while (j < line.length && !/[\s"'|&;]/.test(line[j]!)) j++
+    while (j < line.length && !RE_SHELL_DELIM.test(line[j]!)) j++
     const word = line.slice(i, j)
 
     if (!seenWord && SHELL_COMMANDS.has(word)) {
@@ -287,14 +308,14 @@ function tokenizeCodeLine(
     if (
       allowHtmlTags &&
       ch === "<" &&
-      (line[i + 1] === "/" || line[i + 1] === "!" || /[A-Za-z]/.test(line[i + 1] ?? ""))
+      (next === "/" || next === "!" || (next !== undefined && RE_ALPHA.test(next)))
     ) {
-      const isClose = line[i + 1] === "/"
-      const isDoctype = line[i + 1] === "!"
+      const isClose = next === "/"
+      const isDoctype = next === "!"
       pushToken(tokens, "punctuation", isClose ? "</" : isDoctype ? "<!" : "<")
       i += isClose || isDoctype ? 2 : 1
       let j = i
-      while (j < line.length && /[A-Za-z0-9._-]/.test(line[j]!)) j++
+      while (j < line.length && RE_TAG_CHAR.test(line[j]!)) j++
       if (j > i) {
         pushToken(tokens, "tag", line.slice(i, j))
         i = j
@@ -302,31 +323,30 @@ function tokenizeCodeLine(
       continue
     }
 
-    if (/[0-9]/.test(ch) && (i === 0 || !/[A-Za-z0-9_$]/.test(line[i - 1]!))) {
+    if (RE_DIGIT.test(ch) && (i === 0 || !RE_WORD_PREV.test(line[i - 1]!))) {
       let j = i + 1
-      while (j < line.length && /[0-9._xXa-fA-F]/.test(line[j]!)) j++
+      while (j < line.length && RE_NUM_CHAR.test(line[j]!)) j++
       pushToken(tokens, "number", line.slice(i, j))
       i = j
       continue
     }
 
-    if (/[A-Za-z_$@:]/.test(ch)) {
+    if (RE_IDENT_START.test(ch)) {
       let j = i + 1
-      while (j < line.length && /[A-Za-z0-9_$-]/.test(line[j]!)) {
-        // Keep hyphenated attributes (like data-pipiu-sound or v-sound) together in markup contexts
+      while (j < line.length && RE_IDENT_CHAR.test(line[j]!)) {
         if (line[j] === "-" && !allowHtmlTags) break
         j++
       }
       const word = line.slice(i, j)
-      const after = line.slice(j)
+      const following = nextNonSpaceChar(line, j)
 
       if (JS_KEYWORDS.has(word)) {
         pushToken(tokens, "keyword", word)
-      } else if (allowHtmlTags && /^\s*=/.test(after)) {
+      } else if (allowHtmlTags && following === "=") {
         pushToken(tokens, "attr", word)
-      } else if (/^\s*\(/.test(after)) {
+      } else if (following === "(") {
         pushToken(tokens, "function", word)
-      } else if (/^[A-Z][A-Za-z0-9_]*$/.test(word)) {
+      } else if (RE_PASCAL.test(word)) {
         pushToken(tokens, "type", word)
       } else {
         pushToken(tokens, "plain", word)
@@ -336,14 +356,14 @@ function tokenizeCodeLine(
       continue
     }
 
-    if (/[{}()[\].,:;?+\-*/=<>!&|]/.test(ch)) {
+    if (RE_PUNCT.test(ch)) {
       pushToken(tokens, "punctuation", ch)
       i++
       continue
     }
 
     let j = i + 1
-    while (j < line.length && /\s/.test(line[j]!)) j++
+    while (j < line.length && RE_WS.test(line[j]!)) j++
     pushToken(tokens, "plain", line.slice(i, j))
     i = j
   }
@@ -351,23 +371,36 @@ function tokenizeCodeLine(
   return tokens
 }
 
-export function tokenizeCode(code: string, language?: string): SyntaxToken[][] {
+export function tokenizeCode(code: string, language?: string): readonly (readonly SyntaxToken[])[] {
   const normalized = normalizeLanguage(language)
-  const lines = code.replace(/\r\n/g, "\n").split("\n")
+  const cacheKey = `${normalized}\0${code}`
+  const cached = tokenCache.get(cacheKey)
+  if (cached) {
+    tokenCache.delete(cacheKey)
+    tokenCache.set(cacheKey, cached)
+    return cached
+  }
+
+  const lines = code.includes("\r") ? code.replace(/\r\n/g, "\n").split("\n") : code.split("\n")
+  let result: SyntaxToken[][]
 
   if (normalized === "text") {
-    return lines.map((line) => (line ? [{ kind: "plain", value: line }] : []))
+    result = lines.map((line) => (line ? [{ kind: "plain", value: line }] : []))
+  } else if (normalized === "sh") {
+    result = lines.map((line) => tokenizeShellLine(line))
+  } else {
+    const state = { inBlockComment: false, inHtmlComment: false }
+    const allowHtmlTags =
+      normalized === "html" || normalized === "vue" || normalized === "tsx" || normalized === "jsx"
+    result = lines.map((line) => tokenizeCodeLine(line, state, allowHtmlTags))
   }
 
-  if (normalized === "sh") {
-    return lines.map((line) => tokenizeShellLine(line))
+  if (tokenCache.size >= MAX_TOKEN_CACHE) {
+    const oldest = tokenCache.keys().next().value
+    if (oldest !== undefined) tokenCache.delete(oldest)
   }
-
-  const state = { inBlockComment: false, inHtmlComment: false }
-  const allowHtmlTags =
-    normalized === "html" || normalized === "vue" || normalized === "tsx" || normalized === "jsx"
-
-  return lines.map((line) => tokenizeCodeLine(line, state, allowHtmlTags))
+  tokenCache.set(cacheKey, result)
+  return result
 }
 
 export const SYNTAX_TOKEN_CLASSES: Record<SyntaxTokenKind, string> = {

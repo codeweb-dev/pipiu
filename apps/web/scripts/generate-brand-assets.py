@@ -78,25 +78,31 @@ def main() -> None:
     ico_16 = render_icon(16)
     ico_32 = render_icon(32)
     ico_48 = render_icon(48)
-    ico_16.save(BRAND_DIR / "favicon-16x16.png", format="PNG", optimize=True)
-    ico_32.save(BRAND_DIR / "favicon-32x32.png", format="PNG", optimize=True)
+    ico_16.convert("LA").save(
+        BRAND_DIR / "favicon-16x16.png", format="PNG", optimize=True, compress_level=9
+    )
+    ico_32.convert("LA").save(
+        BRAND_DIR / "favicon-32x32.png", format="PNG", optimize=True, compress_level=9
+    )
     ico_48.save(
         BRAND_DIR / "favicon.ico",
         format="ICO",
         sizes=[(16, 16), (32, 32), (48, 48)],
     )
 
-    apple_icon = render_icon(180, background=WHITE, padding_ratio=0.1)
-    apple_icon.save(BRAND_DIR / "apple-icon.png", format="PNG", optimize=True)
+    apple_icon = render_icon(180, background=WHITE, padding_ratio=0.1).convert("L")
+    apple_icon.save(BRAND_DIR / "apple-icon.png", format="PNG", optimize=True, compress_level=9)
 
-    icon_192 = render_icon(192, background=WHITE, padding_ratio=0.08)
-    icon_192.save(BRAND_DIR / "icon-192.png", format="PNG", optimize=True)
+    icon_192 = render_icon(192, background=WHITE, padding_ratio=0.08).convert("L")
+    icon_192.save(BRAND_DIR / "icon-192.png", format="PNG", optimize=True, compress_level=9)
 
-    icon_512 = render_icon(512, background=WHITE, padding_ratio=0.08)
-    icon_512.save(BRAND_DIR / "icon-512.png", format="PNG", optimize=True)
+    icon_512 = render_icon(512, background=WHITE, padding_ratio=0.08).convert("L")
+    icon_512.save(BRAND_DIR / "icon-512.png", format="PNG", optimize=True, compress_level=9)
 
-    icon_maskable = render_icon(512, background=WHITE, padding_ratio=0.2)
-    icon_maskable.save(BRAND_DIR / "icon-maskable-512.png", format="PNG", optimize=True)
+    icon_maskable = render_icon(512, background=WHITE, padding_ratio=0.2).convert("L")
+    icon_maskable.save(
+        BRAND_DIR / "icon-maskable-512.png", format="PNG", optimize=True, compress_level=9
+    )
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { memo, useMemo, useRef, useState } from "react"
 import {
   Button,
   ChevronRight,
@@ -114,7 +114,7 @@ function buildEnvelopePoints({
   return { line, area, peakPt: pts[1]!, holdPt: pts[2]! }
 }
 
-export function PlaygroundSettings({
+export const PlaygroundSettings = memo(function PlaygroundSettings({
   sound,
   options,
   change,
@@ -164,13 +164,24 @@ export function PlaygroundSettings({
 
   const shapes = sound.parameters.waveform
   const activeShape = options.waveform ?? "preset"
-  const envelopeCurve = buildEnvelopePoints({
-    duration: options.duration ?? sound.defaults.duration,
-    attack: options.attack ?? sound.defaults.attack,
-    decay: options.decay ?? sound.defaults.decay,
-    sustain: options.sustain ?? sound.defaults.sustain,
-    release: options.release ?? sound.defaults.release,
-  })
+  const durationVal = options.duration ?? sound.defaults.duration
+  const attackVal = options.attack ?? sound.defaults.attack
+  const decayVal = options.decay ?? sound.defaults.decay
+  const sustainVal = options.sustain ?? sound.defaults.sustain
+  const releaseVal = options.release ?? sound.defaults.release
+  const envelopeCurve = useMemo(
+    () =>
+      advancedOpen
+        ? buildEnvelopePoints({
+            duration: durationVal,
+            attack: attackVal,
+            decay: decayVal,
+            sustain: sustainVal,
+            release: releaseVal,
+          })
+        : null,
+    [advancedOpen, attackVal, decayVal, durationVal, releaseVal, sustainVal],
+  )
 
   return (
     <Surface asChild variant="subtle" padding="md" className="editor-settings mt-5 grid gap-4">
@@ -304,34 +315,43 @@ export function PlaygroundSettings({
                 </span>
                 <span className="text-muted-foreground tabular-nums">ADSR</span>
               </div>
-              <svg
-                viewBox="0 0 240 52"
-                className="h-[52px] w-full overflow-visible"
-                aria-hidden="true"
-              >
-                <line x1="6" y1="45" x2="234" y2="45" stroke="rgba(15,15,15,0.1)" strokeWidth="1" />
-                <path d={envelopeCurve.area} fill="rgba(15,15,15,0.05)" />
-                <path
-                  d={envelopeCurve.line}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <circle
-                  cx={envelopeCurve.peakPt[0]}
-                  cy={envelopeCurve.peakPt[1]}
-                  r="2.5"
-                  fill="currentColor"
-                />
-                <circle
-                  cx={envelopeCurve.holdPt[0]}
-                  cy={envelopeCurve.holdPt[1]}
-                  r="2.5"
-                  fill="currentColor"
-                />
-              </svg>
+              {envelopeCurve && (
+                <svg
+                  viewBox="0 0 240 52"
+                  className="h-[52px] w-full overflow-visible"
+                  aria-hidden="true"
+                >
+                  <line
+                    x1="6"
+                    y1="45"
+                    x2="234"
+                    y2="45"
+                    stroke="rgba(15,15,15,0.1)"
+                    strokeWidth="1"
+                  />
+                  <path d={envelopeCurve.area} fill="rgba(15,15,15,0.05)" />
+                  <path
+                    d={envelopeCurve.line}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle
+                    cx={envelopeCurve.peakPt[0]}
+                    cy={envelopeCurve.peakPt[1]}
+                    r="2.5"
+                    fill="currentColor"
+                  />
+                  <circle
+                    cx={envelopeCurve.holdPt[0]}
+                    cy={envelopeCurve.holdPt[1]}
+                    r="2.5"
+                    fill="currentColor"
+                  />
+                </svg>
+              )}
 
               <div className="mt-3 grid gap-4 sm:grid-cols-2 sm:gap-x-6">
                 {advanced.map(control)}
@@ -346,4 +366,4 @@ export function PlaygroundSettings({
       </section>
     </Surface>
   )
-}
+})

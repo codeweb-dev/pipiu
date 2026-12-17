@@ -1,8 +1,18 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useRef, useState, type MouseEvent } from "react"
-import { usePipiu } from "@pipiu/react"
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEventHandler,
+} from "react"
+import { usePipiu, type Preview } from "@pipiu/react"
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,7 +35,7 @@ import {
 } from "@pipiu/ui"
 import type { Preset, SoundId, SpatialOptions } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
-import { loadSoundBuffer } from "../lib/offline"
+import { getCachedWaveformBars, loadSoundWaveformBars } from "../lib/offline"
 import { AGENTS_GUIDE_PATH } from "../lib/site"
 import { playgroundHref } from "../lib/sounds"
 import {
@@ -48,6 +58,57 @@ const pitchOptions = [
 
 type PitchOption = (typeof pitchOptions)[number]["value"]
 
+const SamplerPad = memo(function SamplerPad({
+  sound,
+  current,
+  isSelected,
+  playCount,
+  onPointerEnter,
+  onAudition,
+  registerRef,
+}: {
+  sound: Preset
+  current?: Preview
+  isSelected: boolean
+  playCount: number
+  onPointerEnter?: PointerEventHandler<HTMLButtonElement>
+  onAudition: (sound: Preset, event: MouseEvent<HTMLButtonElement>) => void
+  registerRef: (id: SoundId, node: HTMLButtonElement | null) => void
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          ref={(node) => registerRef(sound.id, node)}
+          variant="outline"
+          size="icon-md"
+          shape="square"
+          className={cn(
+            "studio-pad relative aspect-square h-auto w-full border-black/[0.06] bg-background hover:border-black/[0.15] hover:bg-background hover:shadow-[0_2px_5px_rgba(0,0,0,0.04)]",
+            isSelected && "border-black/[0.28] shadow-[0_1px_3px_rgba(0,0,0,0.06)]",
+          )}
+          aria-label={playLabel(sound.name, current)}
+          aria-pressed={isSelected}
+          data-state={current?.state}
+          onPointerEnter={onPointerEnter}
+          onClick={(event) => onAudition(sound, event)}
+        >
+          <span className="home-tile-icon inline-flex items-center justify-center">
+            <SoundIcon id={sound.id} playId={playCount} duration={sound.defaults.duration} />
+          </span>
+          {isSelected && (
+            <span
+              aria-hidden="true"
+              className="absolute top-2 right-2 size-1.5 rounded-full bg-foreground"
+            />
+          )}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent sideOffset={6}>{sound.name}</TooltipContent>
+    </Tooltip>
+  )
+})
+
 export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const defaultSound = sounds.find((sound) => sound.id === "receive") ?? sounds[0]!
   const [selected, setSelected] = useState<Preset>(defaultSound)
@@ -59,7 +120,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
   const [introCuePulse, setIntroCuePulse] = useState(0)
   const [introSpatialStep, setIntroSpatialStep] = useState(0)
   const [isPlayingAll, setIsPlayingAll] = useState(false)
-  const [pitchWaveform, setPitchWaveform] = useState<{ key: string; bars: number[] }>()
+  const [pitchWaveform, setPitchWaveform] = useState<{ key: string; bars: readonly number[] }>()
   const padRefs = useRef<Partial<Record<SoundId, HTMLButtonElement | null>>>({})
   const sequenceRunRef = useRef(0)
   const sequenceTimerRef = useRef<number | undefined>(undefined)
@@ -86,10 +147,11 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     }
   }, [])
 
-  const selectedIndex = Math.max(
-    0,
-    sounds.findIndex((sound) => sound.id === selected.id),
+  const soundIndexMap = useMemo(
+    () => new Map(sounds.map((sound, index) => [sound.id, index])),
+    [sounds],
   )
+  const selectedIndex = soundIndexMap.get(selected.id) ?? 0
   const selectedPreview = preview?.id === selected.id ? preview : undefined
   const isMutedState =
     selectedPreview?.state === "muted" || configuration.muted || configuration.volume === 0
@@ -101,31 +163,24 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     selectedPreview?.state === "disposed"
 
   const pitchKey = `${selected.id}:${pitch}`
+  const cachedPitchBars =
+    pitch !== 1 ? getCachedWaveformBars(selected.id, { pitch }, "normalized") : undefined
   const activeBars =
-    pitch !== 1 && pitchWaveform?.key === pitchKey
-      ? pitchWaveform.bars
+    pitch !== 1
+      ? (cachedPitchBars ??
+        (pitchWaveform?.key === pitchKey ? pitchWaveform.bars : waveforms[selected.id].bars))
       : waveforms[selected.id].bars
 
   useEffect(() => {
     if (pitch === 1) return
+    if (getCachedWaveformBars(selected.id, { pitch }, "normalized")) return
+    const key = `${selected.id}:${pitch}`
     const controller = new AbortController()
     const { signal } = controller
-    const key = `${selected.id}:${pitch}`
 
-    void loadSoundBuffer(selected.id, { pitch }, signal)
-      .then((buffer) => {
-        if (signal.aborted) return
-        const peaks = Array<number>(40).fill(0)
-        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
-          const samples = buffer.getChannelData(channel)
-          for (let i = 0; i < samples.length; i++) {
-            const bin = Math.floor((i * peaks.length) / samples.length)
-            peaks[bin] = Math.max(peaks[bin]!, Math.abs(samples[i]!))
-          }
-        }
-        const maxPeak = Math.max(...peaks, 0)
-        const bars = peaks.map((peak) => (maxPeak > 0 ? Math.round((peak / maxPeak) * 100) : 0))
-        setPitchWaveform({ key, bars })
+    void loadSoundWaveformBars(selected.id, { pitch }, "normalized", signal)
+      .then((bars) => {
+        if (!signal.aborted) setPitchWaveform({ key, bars })
       })
       .catch(() => {})
 
@@ -231,6 +286,13 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     void playAllSounds()
   }
 
+  const registerPadRef = useCallback((id: SoundId, node: HTMLButtonElement | null) => {
+    padRefs.current[id] = node
+  }, [])
+
+  const auditionRef =
+    useRef<(sound: Preset, opts?: { pitch?: PitchOption; source?: SpatialSource }) => void>(null)
+
   function audition(sound: Preset, opts?: { pitch?: PitchOption; source?: SpatialSource }) {
     cancelPlayAll()
     const nextPitch = opts?.pitch ?? (sound.id === selected.id ? pitch : 1)
@@ -251,6 +313,14 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
       nextPitch === 1 ? { spatial: coords } : { pitch: nextPitch, spatial: coords },
     ).catch(() => {})
   }
+
+  useLayoutEffect(() => {
+    auditionRef.current = audition
+  })
+
+  const handlePadAudition = useCallback((sound: Preset, event: MouseEvent<HTMLButtonElement>) => {
+    auditionRef.current?.(sound, { pitch: 1, source: event })
+  }, [])
 
   function stepSound(delta: -1 | 1, event: MouseEvent<HTMLButtonElement>) {
     const nextIndex = (selectedIndex + delta + sounds.length) % sounds.length
@@ -580,44 +650,17 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
               >
                 {sounds.map((sound) => {
                   const current = preview?.id === sound.id ? preview : undefined
-                  const isSelected = selected.id === sound.id
                   return (
-                    <Tooltip key={sound.id}>
-                      <TooltipTrigger asChild>
-                        <Button
-                          ref={(node) => {
-                            padRefs.current[sound.id] = node
-                          }}
-                          variant="outline"
-                          size="icon-md"
-                          shape="square"
-                          className={cn(
-                            "studio-pad relative aspect-square h-auto w-full border-black/[0.06] bg-background hover:border-black/[0.15] hover:bg-background hover:shadow-[0_2px_5px_rgba(0,0,0,0.04)]",
-                            isSelected && "border-black/[0.28] shadow-[0_1px_3px_rgba(0,0,0,0.06)]",
-                          )}
-                          aria-label={playLabel(sound.name, current)}
-                          aria-pressed={isSelected}
-                          data-state={current?.state}
-                          onPointerEnter={hoverHandler}
-                          onClick={(event) => audition(sound, { pitch: 1, source: event })}
-                        >
-                          <span className="home-tile-icon inline-flex items-center justify-center">
-                            <SoundIcon
-                              id={sound.id}
-                              playId={padPlayCounts[sound.id] ?? 0}
-                              duration={sound.defaults.duration}
-                            />
-                          </span>
-                          {isSelected && (
-                            <span
-                              aria-hidden="true"
-                              className="absolute top-2 right-2 size-1.5 rounded-full bg-foreground"
-                            />
-                          )}
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent sideOffset={6}>{sound.name}</TooltipContent>
-                    </Tooltip>
+                    <SamplerPad
+                      key={sound.id}
+                      sound={sound}
+                      current={current}
+                      isSelected={selected.id === sound.id}
+                      playCount={padPlayCounts[sound.id] ?? 0}
+                      onPointerEnter={hoverHandler}
+                      onAudition={handlePadAudition}
+                      registerRef={registerPadRef}
+                    />
                   )
                 })}
               </div>

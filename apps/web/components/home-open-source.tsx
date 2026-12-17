@@ -1,36 +1,10 @@
-"use client"
-
-import { useState, type MouseEvent } from "react"
-import { usePipiu } from "@pipiu/react"
 import { Button, LinkArrow, PageSection, SectionHeader, Surface } from "@pipiu/ui"
-import type { SoundId } from "@pipiu/core"
-import { useUiSound } from "../hooks/use-ui-sound"
 import { SITE_GITHUB_URL, SITE_NPM_CORE_URL } from "../lib/site"
-import { spatialFromEvent } from "../lib/spatial"
-import { SoundTileButton } from "./sound"
+import { AuditionTileButton } from "./audition-tile-button"
+import { SoundAnchor } from "./interactive-primitives"
 import { ExternalLink, SoundLink } from "./sound-link"
 
 export function HomeOpenSource() {
-  const { playCue, stop } = usePipiu()
-  const { playUi } = useUiSound()
-  const [codePulse, setCodePulse] = useState(0)
-  const [audioPulse, setAudioPulse] = useState(0)
-
-  function auditionCard(
-    id: Extract<SoundId, "success" | "sparkle">,
-    event: MouseEvent<HTMLElement>,
-  ) {
-    if (id === "success") {
-      setCodePulse((count) => count + 1)
-    } else {
-      setAudioPulse((count) => count + 1)
-    }
-    stop()
-    void playCue(id, {
-      spatial: spatialFromEvent(event, { distance: 0.28, intensity: 0.85 }),
-    }).catch(() => {})
-  }
-
   return (
     <PageSection aria-labelledby="home-open-source-heading">
       <SectionHeader
@@ -43,12 +17,10 @@ export function HomeOpenSource() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Surface variant="default" padding="none" radius="xl" className="p-4">
             <div className="flex items-center justify-between gap-2">
-              <SoundTileButton
+              <AuditionTileButton
                 soundId="success"
                 label="Play success cue for MIT-licensed code"
-                playId={codePulse}
                 size="sm"
-                onClick={(event) => auditionCard("success", event)}
               />
             </div>
 
@@ -60,12 +32,10 @@ export function HomeOpenSource() {
 
           <Surface variant="default" padding="none" radius="xl" className="p-4">
             <div className="flex items-center justify-between gap-2">
-              <SoundTileButton
+              <AuditionTileButton
                 soundId="sparkle"
                 label="Play sparkle cue for exported audio"
-                playId={audioPulse}
                 size="sm"
-                onClick={(event) => auditionCard("sparkle", event)}
               />
             </div>
 
@@ -78,15 +48,15 @@ export function HomeOpenSource() {
 
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5 px-1">
           <Button asChild variant="default" size="md" className="group">
-            <a
+            <SoundAnchor
+              cue="click"
               href={SITE_GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={(event) => playUi("click", event)}
             >
               View on GitHub
               <LinkArrow direction="up-right" tone="on-primary" />
-            </a>
+            </SoundAnchor>
           </Button>
 
           <ExternalLink href={SITE_NPM_CORE_URL} variant="muted" size="md">

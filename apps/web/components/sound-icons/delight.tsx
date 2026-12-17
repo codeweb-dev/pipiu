@@ -1,16 +1,20 @@
 import { Sparkle, boldSparklePath } from "./primitives"
 
+const SPARKLE_PATH_1 = boldSparklePath(12.2, 17.2, 10.6)
+const SPARKLE_PATH_2 = boldSparklePath(23.6, 8.4, 6)
+const SPARKLE_PATH_3 = boldSparklePath(23.8, 22.8, 4.4)
+
 export function SparkleIcon() {
   return (
     <>
       <g className="pi-sparkle-1" style={{ transformOrigin: "12.2px 17.2px" }}>
-        <path d={boldSparklePath(12.2, 17.2, 10.6)} />
+        <path d={SPARKLE_PATH_1} />
       </g>
       <g className="pi-sparkle-2" style={{ transformOrigin: "23.6px 8.4px" }}>
-        <path d={boldSparklePath(23.6, 8.4, 6)} />
+        <path d={SPARKLE_PATH_2} />
       </g>
       <g className="pi-sparkle-3" style={{ transformOrigin: "23.8px 22.8px" }}>
-        <path d={boldSparklePath(23.8, 22.8, 4.4)} />
+        <path d={SPARKLE_PATH_3} />
       </g>
     </>
   )

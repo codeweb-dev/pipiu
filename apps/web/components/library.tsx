@@ -1,6 +1,14 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react"
 import { usePipiu } from "@pipiu/react"
 import {
   Badge,
@@ -25,9 +33,9 @@ import {
 } from "@pipiu/ui"
 import type { Preset, SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
-import { searchSounds } from "../lib/sounds"
 import { spatialFromEvent } from "../lib/spatial"
-import { playbackText, SoundCard, SoundIcon } from "./sound"
+import { playbackText, SoundIcon } from "./sound"
+import { SoundCard } from "./sound-card"
 
 const categorySoundIcons: Record<string, SoundId> = {
   Interaction: "click",
@@ -54,13 +62,44 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
   } | null>(null)
   const { play, preview, configuration, stop } = usePipiu()
   const { playUi } = useUiSound()
-  const categories = ["", ...new Set(sounds.map((sound) => sound.category))]
-  const options = categories.map((value) => ({
-    value,
-    name: value || "All",
-    count: sounds.filter((sound) => !value || sound.category === value).length,
-  }))
-  const matches = searchSounds(sounds, query, category)
+  const deferredQuery = useDeferredValue(query)
+
+  const { options, indexedSounds } = useMemo(() => {
+    const counts = new Map<string, number>()
+    const indexed = sounds.map((sound) => {
+      counts.set(sound.category, (counts.get(sound.category) ?? 0) + 1)
+      return {
+        sound,
+        haystack: [sound.id, sound.name, sound.description, sound.category, ...sound.tags]
+          .join("\0")
+          .toLowerCase(),
+      }
+    })
+    const opts = [
+      { value: "", name: "All", count: sounds.length },
+      ...Array.from(counts, ([value, count]) => ({ value, name: value, count })),
+    ]
+    return { options: opts, indexedSounds: indexed }
+  }, [sounds])
+
+  const matches = useMemo(() => {
+    const term = deferredQuery.trim().toLowerCase()
+    if (!category && !term) return sounds
+    const filtered: Preset[] = []
+    for (const entry of indexedSounds) {
+      if (category && entry.sound.category !== category) continue
+      if (term && !entry.haystack.includes(term)) continue
+      filtered.push(entry.sound)
+    }
+    return filtered
+  }, [category, deferredQuery, indexedSounds, sounds])
+
+  const handleCardPlay = useCallback(
+    (soundId: SoundId, event: MouseEvent<HTMLElement>) => {
+      void play(soundId, { spatial: spatialFromEvent(event) }).catch(() => {})
+    },
+    [play],
+  )
   const trimmedQuery = query.trim()
   const hasActiveFilters = category !== "" || trimmedQuery !== ""
   const activeCategoryIcon = category ? categorySoundIcons[category] : undefined
@@ -441,9 +480,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
               sound={sound}
               preview={current}
               status={playbackText(current, configuration.volume)}
-              onPlay={(event) => {
-                void play(sound.id, { spatial: spatialFromEvent(event) }).catch(() => {})
-              }}
+              onPlay={handleCardPlay}
             />
           )
         })}

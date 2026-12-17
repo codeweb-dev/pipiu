@@ -1,13 +1,7 @@
-"use client"
-
-import { useState, type MouseEvent } from "react"
-import { usePipiu } from "@pipiu/react"
 import { Button, Check, LinkArrow, cn } from "@pipiu/ui"
-import type { SoundId } from "@pipiu/core"
-import { useUiSound } from "../hooks/use-ui-sound"
-import { spatialFromEvent } from "../lib/spatial"
 import { SPONSOR_CONFIG, getTierCheckoutUrl, sponsorTiers } from "../lib/sponsors"
-import { SoundTileButton } from "./sound"
+import { AuditionTileButton } from "./audition-tile-button"
+import { SoundAnchor } from "./interactive-primitives"
 
 export const sponsorTiersContainerClass =
   "mx-auto w-full max-w-[640px] px-5 sm:px-6 min-[900px]:max-w-[1120px]"
@@ -19,23 +13,9 @@ export function SponsorTiersGrid({
   sponsorUrl?: string
   className?: string
 }) {
-  const [playCounts, setPlayCounts] = useState<Record<string, number>>({})
-
-  const { playCue, stop } = usePipiu()
-  const { playUi, onIconHover } = useUiSound()
-
-  function auditionTier(key: string, soundId: SoundId, event: MouseEvent<HTMLButtonElement>) {
-    setPlayCounts((counts) => ({ ...counts, [key]: (counts[key] ?? 0) + 1 }))
-    stop()
-    void playCue(soundId, {
-      spatial: spatialFromEvent(event, { distance: 0.28, intensity: 0.85 }),
-    }).catch(() => {})
-  }
-
   return (
     <div className={cn("grid grid-cols-1 gap-5 min-[900px]:grid-cols-3", className)}>
       {sponsorTiers.map((tier) => {
-        const key = `tier:${tier.id}`
         const checkoutHref = getTierCheckoutUrl(tier, sponsorUrl)
         const isPartner = tier.id === "partner"
 
@@ -50,18 +30,16 @@ export function SponsorTiersGrid({
             )}
           >
             <div className="flex items-center justify-between gap-3">
-              <SoundTileButton
+              <AuditionTileButton
                 soundId={tier.soundId}
                 label={`Play ${tier.soundId} cue for ${tier.name} tier`}
-                playId={playCounts[key] ?? 0}
                 size="sm"
+                hoverSound
                 className={
                   isPartner
                     ? "border-white/[0.15] bg-white/[0.08] text-white shadow-none hover:border-white/[0.3] hover:bg-white/[0.14] hover:shadow-none"
                     : "bg-background"
                 }
-                onPointerEnter={onIconHover}
-                onClick={(event) => auditionTier(key, tier.soundId, event)}
               />
 
               {isPartner && (
@@ -136,16 +114,16 @@ export function SponsorTiersGrid({
                     : "bg-background",
                 )}
               >
-                <a
+                <SoundAnchor
+                  cue="click"
+                  hoverSound
                   href={checkoutHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onPointerEnter={onIconHover}
-                  onClick={(event) => playUi("click", event)}
                 >
                   {tier.ctaLabel}
                   <LinkArrow direction="up-right" tone={isPartner ? "inherit" : "muted"} />
-                </a>
+                </SoundAnchor>
               </Button>
             </div>
           </div>

@@ -1,13 +1,11 @@
-"use client"
-
 import { Badge, LinkArrow, Surface } from "@pipiu/ui"
-import { useUiSound } from "../hooks/use-ui-sound"
 import {
   getSponsorHref,
   getVisibleSponsors,
   sponsorTierLabels,
   type SponsorRecord,
 } from "../lib/sponsors"
+import { SoundAnchor } from "./interactive-primitives"
 import { ExternalLink, SoundLink } from "./sound-link"
 
 export function SponsorShowcase({
@@ -19,8 +17,6 @@ export function SponsorShowcase({
   slotHref?: string
   slotExternal?: boolean
 }) {
-  const { playUi } = useUiSound()
-
   const partners = getVisibleSponsors(sponsors, "partner")
   const backers = getVisibleSponsors(sponsors, "backer")
   const supporters = getVisibleSponsors(sponsors, "supporter")
@@ -193,17 +189,17 @@ export function SponsorShowcase({
                   size="lg"
                   className="group no-underline hover:border-black/[0.16]"
                 >
-                  <a
+                  <SoundAnchor
+                    cue="click"
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    onClick={(event) => playUi("click", event)}
                   >
                     <span className={sponsor.github ? "font-code text-code" : undefined}>
                       {label}
                     </span>
                     <LinkArrow direction="up-right" tone="muted" />
-                  </a>
+                  </SoundAnchor>
                 </Badge>
               ) : (
                 <Badge key={sponsor.id} variant="outline" size="lg">

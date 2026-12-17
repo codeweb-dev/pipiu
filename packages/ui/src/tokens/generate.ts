@@ -17,7 +17,10 @@ export function tokenCss() {
 
   for (const [key, t] of Object.entries(base.type)) {
     const name = kebab(key)
-    const fallback = key === "code" ? "ui-monospace,monospace" : "system-ui,sans-serif"
+    const fallback =
+      key === "code"
+        ? '"Geist Mono Fallback",ui-monospace,monospace'
+        : '"Geist Fallback",system-ui,sans-serif'
     vars.set("font-" + name, `"${t.family}",${fallback}`)
     vars.set("text-" + name, t.size / 16 + "rem")
     vars.set("text-" + name + "--font-weight", t.weight)
@@ -62,8 +65,8 @@ export function tokenCss() {
     }
   }
   const shadcn: Record<string, string> = {
-    "font-sans": '"Geist", system-ui, sans-serif',
-    "font-mono": '"Geist Mono", ui-monospace, monospace',
+    "font-sans": '"Geist", "Geist Fallback", system-ui, sans-serif',
+    "font-mono": '"Geist Mono", "Geist Mono Fallback", ui-monospace, monospace',
     "color-foreground": "var(--neutral-n100)",
     "color-card": "var(--neutral-n1100)",
     "color-card-foreground": "var(--neutral-n100)",

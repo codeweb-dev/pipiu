@@ -24,6 +24,7 @@ interface SearchEntry {
   titleLower: string
   sectionLower: string
   bodyLower: string
+  searchText: string
 }
 
 let cachedEntries: SearchEntry[] | undefined
@@ -48,6 +49,8 @@ function getSearchEntries(): readonly SearchEntry[] {
       titleLower: `${page.title} ${item.groupLabel} ${page.id}`.toLowerCase(),
       sectionLower: "",
       bodyLower: `${descText} ${keywordText}`.toLowerCase(),
+      searchText:
+        `${page.title} ${item.groupLabel} ${page.id} ${descText} ${keywordText}`.toLowerCase(),
     })
 
     const toc = getPageToc(page)
@@ -86,6 +89,8 @@ function getSearchEntries(): readonly SearchEntry[] {
         titleLower: `${page.title} ${item.groupLabel}`.toLowerCase(),
         sectionLower: `${tocItem.heading} ${tocItem.id}`.toLowerCase(),
         bodyLower: `${fullSectionText} ${keywordText}`.toLowerCase(),
+        searchText:
+          `${page.title} ${item.groupLabel} ${tocItem.heading} ${tocItem.id} ${fullSectionText} ${keywordText}`.toLowerCase(),
       })
     }
   }
@@ -102,8 +107,7 @@ export function searchDocs(rawQuery: string, limit = 10): readonly DocSearchResu
   const results: DocSearchResult[] = []
 
   for (const entry of getSearchEntries()) {
-    const combined = `${entry.titleLower} ${entry.sectionLower} ${entry.bodyLower}`
-    if (!terms.every((t) => combined.includes(t))) continue
+    if (!terms.every((t) => entry.searchText.includes(t))) continue
 
     let score = 0
     if (!entry.sectionId) {

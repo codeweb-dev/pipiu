@@ -1,21 +1,11 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
-import { usePipiu } from "@pipiu/react"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-  animate,
-  cn,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-} from "@pipiu/ui"
+import { memo, useCallback, useEffect, useRef, useState, type PointerEvent } from "react"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, cn } from "@pipiu/ui"
 import type { SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { spatialFromEvent } from "../lib/spatial"
+import { useWebAudioActions } from "./providers"
 import { SoundLink } from "./sound-link"
 
 type FrameworkId = "react" | "nextjs" | "vue" | "nuxt" | "typescript" | "html"
@@ -87,7 +77,36 @@ const stickers: readonly FrameworkStickerSpec[] = [
   },
 ] as const
 
-function StickerArtwork({ id, animating }: { id: FrameworkId; animating: boolean }) {
+const DRAG_THRESHOLD_PX = 4
+const DRAG_ELASTIC = 0.18
+const SPRING_STIFFNESS = 360
+const SPRING_DAMPING = 26
+
+function rubberBand(value: number, min: number, max: number): number {
+  if (value < min) return min + (value - min) * DRAG_ELASTIC
+  if (value > max) return max + (value - max) * DRAG_ELASTIC
+  return value
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value))
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
+const StickerArtwork = memo(function StickerArtwork({
+  id,
+  animating,
+}: {
+  id: FrameworkId
+  animating: boolean
+}) {
   switch (id) {
     case "react":
       return (
@@ -239,9 +258,9 @@ function StickerArtwork({ id, animating }: { id: FrameworkId; animating: boolean
         </svg>
       )
   }
-}
+})
 
-function DraggableSticker({
+const DraggableSticker = memo(function DraggableSticker({
   item,
   stageRef,
   isSelected,
@@ -260,77 +279,227 @@ function DraggableSticker({
   onMove: () => void
   onBringToFront: (id: FrameworkId) => void
 }) {
-  const { playCue, stop } = usePipiu()
+  const { playCue, stop } = useWebAudioActions()
   const { onIconHover } = useUiSound()
-  const prefersReducedMotion = useReducedMotion()
 
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const didDragRef = useRef(false)
+  const posRef = useRef({ x: 0, y: 0 })
+  const springRafRef = useRef(0)
+  const dragStateRef = useRef<{
+    pointerId: number
+    startClientX: number
+    startClientY: number
+    originX: number
+    originY: number
+    lastClientX: number
+    lastClientY: number
+    lastTime: number
+    vx: number
+    vy: number
+    minX: number
+    maxX: number
+    minY: number
+    maxY: number
+    dragging: boolean
+  } | null>(null)
+  const suppressClickRef = useRef(false)
+
   const [isDragging, setIsDragging] = useState(false)
+  const [isPressed, setIsPressed] = useState(false)
   const [tipOpen, setTipOpen] = useState(false)
   const [animPulse, setAnimPulse] = useState(0)
 
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
+  const applyPosition = useCallback((x: number, y: number) => {
+    posRef.current.x = x
+    posRef.current.y = y
+    if (buttonRef.current) {
+      buttonRef.current.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`
+    }
+  }, [])
+
+  const stopSpring = useCallback(() => {
+    if (springRafRef.current !== 0) {
+      window.cancelAnimationFrame(springRafRef.current)
+      springRafRef.current = 0
+    }
+  }, [])
+
+  const animateSpringTo = useCallback(
+    (targetX: number, targetY: number, initialVx = 0, initialVy = 0) => {
+      stopSpring()
+      if (prefersReducedMotion()) {
+        applyPosition(targetX, targetY)
+        return
+      }
+
+      let x = posRef.current.x
+      let y = posRef.current.y
+      let vx = initialVx
+      let vy = initialVy
+      let lastTs = performance.now()
+
+      const step = (now: number) => {
+        const dt = Math.min(0.032, Math.max(0.004, (now - lastTs) / 1000))
+        lastTs = now
+
+        const ax = (targetX - x) * SPRING_STIFFNESS - vx * SPRING_DAMPING
+        const ay = (targetY - y) * SPRING_STIFFNESS - vy * SPRING_DAMPING
+        vx += ax * dt
+        vy += ay * dt
+        x += vx * dt
+        y += vy * dt
+
+        if (
+          Math.abs(targetX - x) < 0.25 &&
+          Math.abs(targetY - y) < 0.25 &&
+          Math.abs(vx) < 2 &&
+          Math.abs(vy) < 2
+        ) {
+          springRafRef.current = 0
+          applyPosition(targetX, targetY)
+          return
+        }
+
+        applyPosition(x, y)
+        springRafRef.current = window.requestAnimationFrame(step)
+      }
+
+      springRafRef.current = window.requestAnimationFrame(step)
+    },
+    [applyPosition, stopSpring],
+  )
+
+  useEffect(() => {
+    return stopSpring
+  }, [stopSpring])
 
   useEffect(() => {
     if (resetSignal === 0) return
-    const transition = prefersReducedMotion
-      ? { duration: 0.12 }
-      : { type: "spring" as const, duration: 0.36, bounce: 0 }
-    animate(x, 0, transition)
-    animate(y, 0, transition)
-  }, [prefersReducedMotion, resetSignal, x, y])
+    animateSpringTo(0, 0)
+  }, [animateSpringTo, resetSignal])
 
-  const baseRotate = prefersReducedMotion ? 0 : item.tilt
+  function handlePointerDown(event: PointerEvent<HTMLButtonElement>) {
+    if (event.pointerType === "mouse" && event.button !== 0) return
+    const button = buttonRef.current
+    const stage = stageRef.current
+    if (!button || !stage) return
+
+    stopSpring()
+    suppressClickRef.current = false
+    setIsPressed(true)
+    onBringToFront(item.id)
+
+    const stageRect = stage.getBoundingClientRect()
+    const btnRect = button.getBoundingClientRect()
+    const restLeft = btnRect.left - posRef.current.x
+    const restTop = btnRect.top - posRef.current.y
+
+    const minX = stageRect.left - restLeft
+    const maxX = stageRect.right - (restLeft + btnRect.width)
+    const minY = stageRect.top - restTop
+    const maxY = stageRect.bottom - (restTop + btnRect.height)
+
+    button.setPointerCapture(event.pointerId)
+    dragStateRef.current = {
+      pointerId: event.pointerId,
+      startClientX: event.clientX,
+      startClientY: event.clientY,
+      originX: posRef.current.x,
+      originY: posRef.current.y,
+      lastClientX: event.clientX,
+      lastClientY: event.clientY,
+      lastTime: performance.now(),
+      vx: 0,
+      vy: 0,
+      minX: Math.min(minX, maxX),
+      maxX: Math.max(minX, maxX),
+      minY: Math.min(minY, maxY),
+      maxY: Math.max(minY, maxY),
+      dragging: false,
+    }
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLButtonElement>) {
+    const drag = dragStateRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+
+    const dx = event.clientX - drag.startClientX
+    const dy = event.clientY - drag.startClientY
+
+    if (!drag.dragging) {
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return
+      drag.dragging = true
+      suppressClickRef.current = true
+      setIsDragging(true)
+      setTipOpen(false)
+      onMove()
+      const spatial = spatialFromEvent(buttonRef.current, { distance: 0.24, intensity: 0.9 })
+      stop()
+      void playCue("tap", { pitch: 1.12, volume: 0.65, spatial }).catch(() => {})
+    }
+
+    const now = performance.now()
+    const dt = Math.max(4, now - drag.lastTime) / 1000
+    const instVx = (event.clientX - drag.lastClientX) / dt
+    const instVy = (event.clientY - drag.lastClientY) / dt
+    drag.vx = drag.vx * 0.6 + instVx * 0.4
+    drag.vy = drag.vy * 0.6 + instVy * 0.4
+    drag.lastClientX = event.clientX
+    drag.lastClientY = event.clientY
+    drag.lastTime = now
+
+    const rawX = drag.originX + dx
+    const rawY = drag.originY + dy
+    applyPosition(rubberBand(rawX, drag.minX, drag.maxX), rubberBand(rawY, drag.minY, drag.maxY))
+  }
+
+  function finishPointer(event: PointerEvent<HTMLButtonElement>) {
+    const drag = dragStateRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    dragStateRef.current = null
+    setIsPressed(false)
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+
+    if (!drag.dragging) return
+    setIsDragging(false)
+
+    const reduced = prefersReducedMotion()
+    const throwX = reduced ? 0 : clamp(drag.vx * 0.12, -80, 80)
+    const throwY = reduced ? 0 : clamp(drag.vy * 0.12, -60, 60)
+    const targetX = clamp(posRef.current.x + throwX, drag.minX, drag.maxX)
+    const targetY = clamp(posRef.current.y + throwY, drag.minY, drag.maxY)
+    animateSpringTo(targetX, targetY, clamp(drag.vx, -900, 900), clamp(drag.vy, -900, 900))
+
+    setAnimPulse((count) => count + 1)
+    onSelect(item, buttonRef.current)
+  }
+
+  const poseTransform = isDragging
+    ? "rotate(0deg) scale(1.14)"
+    : isPressed
+      ? `rotate(${item.tilt}deg) scale(0.94)`
+      : `rotate(${item.tilt}deg) scale(1)`
 
   return (
     <Tooltip open={!isDragging && tipOpen} onOpenChange={setTipOpen}>
       <TooltipTrigger asChild>
-        <motion.button
+        <button
           ref={buttonRef}
           type="button"
-          drag
-          dragConstraints={stageRef}
-          dragElastic={0.18}
-          dragMomentum={!prefersReducedMotion}
-          dragTransition={{ bounceStiffness: 360, bounceDamping: 26 }}
-          style={{ x, y, zIndex }}
-          initial={false}
-          animate={{
-            rotate: isDragging ? 0 : baseRotate,
-            scale: isDragging ? 1.14 : 1,
-          }}
-          whileTap={{ scale: 0.94 }}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0.1 }
-              : { type: "spring", duration: 0.32, bounce: 0.22 }
-          }
+          style={{ zIndex }}
           aria-label={`${item.name} (${item.pkg}), click to audition or drag to move`}
           aria-pressed={isSelected}
           data-dragging={isDragging || undefined}
           onPointerEnter={isDragging ? undefined : onIconHover}
-          onPointerDown={() => {
-            didDragRef.current = false
-            onBringToFront(item.id)
-          }}
-          onDragStart={() => {
-            didDragRef.current = true
-            setIsDragging(true)
-            onMove()
-            const spatial = spatialFromEvent(buttonRef.current, { distance: 0.24, intensity: 0.9 })
-            stop()
-            void playCue("tap", { pitch: 1.12, volume: 0.65, spatial }).catch(() => {})
-          }}
-          onDragEnd={() => {
-            setIsDragging(false)
-            setAnimPulse((count) => count + 1)
-            onSelect(item, buttonRef.current)
-          }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishPointer}
+          onPointerCancel={finishPointer}
           onClick={() => {
-            if (didDragRef.current) {
-              didDragRef.current = false
+            if (suppressClickRef.current) {
+              suppressClickRef.current = false
               return
             }
             setAnimPulse((count) => count + 1)
@@ -341,18 +510,26 @@ function DraggableSticker({
             isDragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
-          <span key={animPulse} className="fw-sticker-art inline-flex items-center justify-center">
-            <StickerArtwork id={item.id} animating={animPulse > 0} />
+          <span
+            className="inline-flex items-center justify-center transition-transform duration-200 ease-[var(--motion-spring-ease)] motion-reduce:transform-none motion-reduce:transition-none"
+            style={{ transform: poseTransform }}
+          >
+            <span
+              key={animPulse}
+              className="fw-sticker-art inline-flex items-center justify-center"
+            >
+              <StickerArtwork id={item.id} animating={animPulse > 0} />
+            </span>
           </span>
-        </motion.button>
+        </button>
       </TooltipTrigger>
       <TooltipContent sideOffset={6}>{item.name}</TooltipContent>
     </Tooltip>
   )
-}
+})
 
 export function FrameworkDock() {
-  const { playCue, stop } = usePipiu()
+  const { playCue, stop } = useWebAudioActions()
   const { playUi } = useUiSound()
 
   const stageRef = useRef<HTMLDivElement>(null)
@@ -377,6 +554,10 @@ export function FrameworkDock() {
     zCounterRef.current += 1
     const nextZ = zCounterRef.current
     setZOrders((prev) => ({ ...prev, [id]: nextZ }))
+  }, [])
+
+  const handleMove = useCallback(() => {
+    setHasMoved(true)
   }, [])
 
   const handleSelect = useCallback(
@@ -418,7 +599,7 @@ export function FrameworkDock() {
                 zIndex={zOrders[item.id]}
                 resetSignal={resetSignal}
                 onSelect={handleSelect}
-                onMove={() => setHasMoved(true)}
+                onMove={handleMove}
                 onBringToFront={handleBringToFront}
               />
             ))}

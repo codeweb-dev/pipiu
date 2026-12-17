@@ -2,9 +2,9 @@
 
 import Link from "next/link"
 import type { ComponentProps, MouseEvent, ReactNode } from "react"
-import { usePipiu } from "@pipiu/react"
 import { LinkArrow, textLinkVariants, type TextLinkProps, cn } from "@pipiu/ui"
 import { useUiSound, type UiSoundKind } from "../hooks/use-ui-sound"
+import { useWebAudioActions } from "./providers"
 
 export function SoundLink({
   cue = "tap",
@@ -27,7 +27,7 @@ export function SoundLink({
   size?: TextLinkProps["size"]
   arrow?: "none" | "right" | "left"
 }) {
-  const { stop } = usePipiu()
+  const { stop } = useWebAudioActions()
   const { playUi, onIconHover } = useUiSound()
 
   return (

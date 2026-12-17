@@ -2,12 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { usePipiu } from "@pipiu/react"
 import { Button, cn, pageContainerVariants } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { dispatchDocsNavigate } from "./docs/navigation"
 import { PreviewPreferencesSync, SoundToggle } from "./monitor"
-import { PipiuLogo } from "./pipiu-logo"
+import { LivePipiuLogo } from "./pipiu-logo"
+import { useWebAudioActions } from "./providers"
 
 const routes = [
   ["Sounds", "/sounds/"],
@@ -18,7 +18,7 @@ const routes = [
 
 export function Header() {
   const path = usePathname()
-  const { stop, preview } = usePipiu()
+  const { stop } = useWebAudioActions()
   const { playUi } = useUiSound()
 
   const cleanPath = path.replace(/\/$/, "")
@@ -45,7 +45,7 @@ export function Header() {
           isDocs && "pl-2.5",
         )}
       >
-        <PipiuLogo playing={preview?.state === "playing"} />
+        <LivePipiuLogo />
       </Link>
       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <nav id="main-nav-home" aria-label="Main" className="flex flex-wrap items-center gap-0.5">

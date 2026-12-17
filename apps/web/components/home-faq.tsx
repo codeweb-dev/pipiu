@@ -1,5 +1,3 @@
-"use client"
-
 import { PageSection, SectionHeader } from "@pipiu/ui"
 import { homeFaqItems, type FaqItem } from "../lib/faq"
 import { FaqAccordion } from "./faq-accordion"

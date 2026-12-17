@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
-import { usePipiu } from "@pipiu/react"
+import { usePipiuControls } from "@pipiu/react"
 import {
   Badge,
   Button,
@@ -21,6 +21,7 @@ import {
 import type { SoundId } from "@pipiu/core"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { formatHorizontal, spatialFromEvent, type SpatialSource } from "../lib/spatial"
+import { useWebAudioActions } from "./providers"
 import { SoundIcon } from "./sound-icons"
 
 type SettingItem = {
@@ -82,9 +83,10 @@ export function HomeExperience() {
   const sendOutcomeTimerRef = useRef<number | undefined>(undefined)
   const sendResetTimerRef = useRef<number | undefined>(undefined)
 
-  const { playCue, stop, configuration } = usePipiu()
+  const { playCue, stop } = useWebAudioActions()
+  const { muted, volume } = usePipiuControls()
   const { onIconHover, toggleSound } = useUiSound()
-  const isMuted = configuration.muted || configuration.volume === 0
+  const isMuted = muted || volume === 0
 
   function clearSendTimers() {
     if (sendOutcomeTimerRef.current !== undefined) {
@@ -513,9 +515,11 @@ export function HomeExperience() {
                 <span className="h-[2px] w-full rounded-full bg-black/[0.1]" />
                 <span className="absolute top-0.5 bottom-0.5 left-1/2 w-px -translate-x-1/2 bg-black/[0.15]" />
                 <span
-                  className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground transition-[left] duration-150 ease-[var(--motion-ease-out)] motion-reduce:transition-none"
-                  style={{ left: `${panPercent}%` }}
-                />
+                  className="pointer-events-none absolute inset-0 transition-transform duration-150 ease-[var(--motion-ease-out)] motion-reduce:transition-none"
+                  style={{ transform: `translate3d(${panPercent}%, 0, 0)` }}
+                >
+                  <span className="absolute top-1/2 left-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground" />
+                </span>
               </span>
             </div>
           </>

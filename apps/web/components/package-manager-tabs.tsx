@@ -59,19 +59,18 @@ export function PackageManagerTabs({
           </div>
         }
       >
-        {PACKAGE_MANAGERS.map((pm) => {
-          const command = formatInstallCommand(pm, packages)
-          return (
-            <TabsContent key={pm} value={pm}>
+        {PACKAGE_MANAGERS.map((pm) => (
+          <TabsContent key={pm} value={pm}>
+            {pm === manager && (
               <HighlightedCodeBlock
-                code={command}
+                code={activeCommand}
                 language="sh"
                 label={`${pm} install command for ${packages.join(" ")}`}
                 className={cn("py-3.5")}
               />
-            </TabsContent>
-          )
-        })}
+            )}
+          </TabsContent>
+        ))}
       </CodeFrame>
     </Tabs>
   )

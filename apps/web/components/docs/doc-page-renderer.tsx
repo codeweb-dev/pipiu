@@ -1,6 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
+import dynamic from "next/dynamic"
 import Link from "next/link"
 import {
   Info,
@@ -28,28 +29,71 @@ import {
   type DocLinkItem,
   type DocPageDefinition,
   type DocSectionBlock,
-} from "../../lib/docs-content"
+} from "../../lib/docs/types"
 import { formatDocHash, type DocPageId } from "../../lib/docs-navigation"
 import { AGENTS_GUIDE_PATH } from "../../lib/site"
-import { AiPromptCard } from "../ai-prompt-card"
-import { PackageManagerTabs } from "../package-manager-tabs"
 import { ExternalLink, SoundLink } from "../sound-link"
-import { DocCodeCard, DocCodeTabs } from "./code-card"
-import {
-  CustomizationDemo,
-  IntroQuickDemo,
-  JavaScriptInteractiveDemo,
-  NextjsInteractiveDemo,
-  NoBuildInteractiveDemo,
-  NuxtInteractiveDemo,
-  PlaybackControlsDemo,
-  QuickStartDemo,
-  ReactInteractiveDemo,
-  RealWorldPatternsDemo,
-  SoundLibraryDemo,
-  SpatialAudioDemo,
-  VueInteractiveDemo,
-} from "./demos"
+
+const AiPromptCard = dynamic(() => import("../ai-prompt-card").then((mod) => mod.AiPromptCard))
+const PackageManagerTabs = dynamic(() =>
+  import("../package-manager-tabs").then((mod) => mod.PackageManagerTabs),
+)
+const DocCodeCard = dynamic(() => import("./code-card").then((mod) => mod.DocCodeCard))
+const DocCodeTabs = dynamic(() => import("./code-card").then((mod) => mod.DocCodeTabs))
+import { IntroQuickDemo } from "./intro-quick-demo"
+
+function DemoPlaceholder() {
+  return (
+    <div
+      aria-hidden="true"
+      className="min-h-[148px] rounded-2xl border border-black/[0.06] bg-[#FAFAFA] p-4"
+    />
+  )
+}
+
+const QuickStartDemo = dynamic(() => import("./demos").then((mod) => mod.QuickStartDemo), {
+  loading: DemoPlaceholder,
+})
+const ReactInteractiveDemo = dynamic(
+  () => import("./demos").then((mod) => mod.ReactInteractiveDemo),
+  { loading: DemoPlaceholder },
+)
+const NextjsInteractiveDemo = dynamic(
+  () => import("./demos").then((mod) => mod.NextjsInteractiveDemo),
+  { loading: DemoPlaceholder },
+)
+const VueInteractiveDemo = dynamic(() => import("./demos").then((mod) => mod.VueInteractiveDemo), {
+  loading: DemoPlaceholder,
+})
+const NuxtInteractiveDemo = dynamic(
+  () => import("./demos").then((mod) => mod.NuxtInteractiveDemo),
+  { loading: DemoPlaceholder },
+)
+const JavaScriptInteractiveDemo = dynamic(
+  () => import("./demos").then((mod) => mod.JavaScriptInteractiveDemo),
+  { loading: DemoPlaceholder },
+)
+const NoBuildInteractiveDemo = dynamic(
+  () => import("./demos").then((mod) => mod.NoBuildInteractiveDemo),
+  { loading: DemoPlaceholder },
+)
+const SoundLibraryDemo = dynamic(() => import("./demos").then((mod) => mod.SoundLibraryDemo), {
+  loading: DemoPlaceholder,
+})
+const PlaybackControlsDemo = dynamic(
+  () => import("./demos").then((mod) => mod.PlaybackControlsDemo),
+  { loading: DemoPlaceholder },
+)
+const SpatialAudioDemo = dynamic(() => import("./demos").then((mod) => mod.SpatialAudioDemo), {
+  loading: DemoPlaceholder,
+})
+const CustomizationDemo = dynamic(() => import("./demos").then((mod) => mod.CustomizationDemo), {
+  loading: DemoPlaceholder,
+})
+const RealWorldPatternsDemo = dynamic(
+  () => import("./demos").then((mod) => mod.RealWorldPatternsDemo),
+  { loading: DemoPlaceholder },
+)
 
 type NavigateFn = (
   id: DocPageId,

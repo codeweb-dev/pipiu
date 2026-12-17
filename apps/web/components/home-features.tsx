@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, type MouseEvent } from "react"
-import { usePipiu } from "@pipiu/react"
 import {
   Code2,
   Download,
@@ -18,6 +17,7 @@ import {
 import { useUiSound } from "../hooks/use-ui-sound"
 import { spatialFromEvent } from "../lib/spatial"
 import { FrameworkDock } from "./framework-dock"
+import { useWebAudioActions } from "./providers"
 
 const spatialPoints = [
   { id: "left", name: "Left channel", label: "L 85%", x: -0.85 },
@@ -46,7 +46,7 @@ const mixerPresets = [
 const wavPreviewHeights = [8, 16, 22, 18, 12, 9, 5] as const
 
 export function HomeFeatures() {
-  const { playCue, stop } = usePipiu()
+  const { playCue, stop } = useWebAudioActions()
   const { onIconHover } = useUiSound()
 
   const [waveform, setWaveform] = useState<"sine" | "triangle">("sine")

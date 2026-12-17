@@ -2,13 +2,14 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react"
 import { usePathname } from "next/navigation"
-import { usePipiu } from "@pipiu/react"
+import { usePipiuControls } from "@pipiu/react"
 import { Toggle, Tooltip, TooltipContent, TooltipTrigger, Volume2, VolumeX, cn } from "@pipiu/ui"
 import { readPreviewPreferences } from "../lib/spatial"
 import { useUiSound } from "../hooks/use-ui-sound"
+import { useWebAudioActions } from "./providers"
 
 export function PreviewPreferencesSync() {
-  const { configure, stop } = usePipiu()
+  const { configure, stop } = useWebAudioActions()
   const path = usePathname()
   const previous = useRef(path)
   useLayoutEffect(() => {
@@ -30,9 +31,7 @@ export function PreviewPreferencesSync() {
 }
 
 export function SoundToggle() {
-  const {
-    configuration: { muted, volume },
-  } = usePipiu()
+  const { muted, volume } = usePipiuControls()
   const { toggleSound, onIconHover } = useUiSound()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const soundOn = !muted && volume > 0

@@ -1,8 +1,8 @@
 "use client"
 
 import { useCallback, type PointerEvent } from "react"
-import { usePipiu } from "@pipiu/react"
 import type { SoundId } from "@pipiu/core"
+import { useWebAudioActions } from "../components/providers"
 import {
   WEBSITE_DEFAULT_VOLUME,
   savePreviewPreferences,
@@ -59,10 +59,13 @@ let lastCueKind: UiSoundKind | undefined
 let lastCueAt = 0
 
 export function useUiSound() {
-  const { playCue, setMutedWithCue, configuration } = usePipiu()
+  const { playCue, setMutedWithCue, getConfiguration } = useWebAudioActions()
 
   const playUi = useCallback(
     (kind: UiSoundKind, source?: SpatialSource) => {
+      const cfg = getConfiguration()
+      if (cfg.muted || cfg.volume === 0) return
+
       const now = Date.now()
       if (kind === lastCueKind && now - lastCueAt < SAME_CUE_COOLDOWN_MS) return
       lastCueKind = kind
@@ -76,12 +79,15 @@ export function useUiSound() {
       })
       void playCue(kind, { volume: profile.volume, spatial }).catch(() => {})
     },
-    [playCue],
+    [getConfiguration, playCue],
   )
 
   const onIconHover = useCallback(
     (event: PointerEvent<HTMLElement>) => {
       if (event.pointerType && event.pointerType !== "mouse") return
+      const cfg = getConfiguration()
+      if (cfg.muted || cfg.volume === 0) return
+
       const target = event.currentTarget
       const now = Date.now()
       if (now - lastHoverAt < HOVER_COOLDOWN_MS) return
@@ -100,17 +106,18 @@ export function useUiSound() {
         () => {},
       )
     },
-    [playCue],
+    [getConfiguration, playCue],
   )
 
   const toggleSound = useCallback(
     (nextOn: boolean, source?: SpatialSource) => {
       lastActionAt = Date.now()
+      const currentVolume = getConfiguration().volume
       const nextVolume = nextOn
-        ? configuration.volume > 0
-          ? configuration.volume
+        ? currentVolume > 0
+          ? currentVolume
           : WEBSITE_DEFAULT_VOLUME
-        : configuration.volume
+        : currentVolume
       savePreviewPreferences({ muted: !nextOn, volume: nextVolume })
       const profile = nextOn ? uiProfiles["toggle-on"] : uiProfiles["toggle-off"]
       const spatial = spatialFromEvent(source, {
@@ -119,7 +126,7 @@ export function useUiSound() {
       })
       void setMutedWithCue(!nextOn, { volume: profile.volume, spatial }).catch(() => {})
     },
-    [configuration.volume, setMutedWithCue],
+    [getConfiguration, setMutedWithCue],
   )
 
   return { playUi, onIconHover, toggleSound }

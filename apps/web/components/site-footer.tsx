@@ -2,12 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { usePipiu } from "@pipiu/react"
 import { AudioLines, Button, Code2, LinkArrow, Lock, MessageCircle, PageContainer } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { SITE_GITHUB_URL, SITE_NPM_CORE_URL, SITE_X_URL } from "../lib/site"
 import { dispatchDocsNavigate, resolveDocPageId } from "./docs/navigation"
-import { PipiuLogo } from "./pipiu-logo"
+import { LivePipiuLogo } from "./pipiu-logo"
+import { useWebAudioActions } from "./providers"
 import { ExternalLink } from "./sound-link"
 
 type FooterLink = {
@@ -91,7 +91,7 @@ function scrollWindowToTop() {
 
 export function SiteFooter() {
   const path = usePathname()
-  const { preview, stop } = usePipiu()
+  const { stop } = useWebAudioActions()
   const { playUi } = useUiSound()
 
   const cleanPath = path.replace(/\/$/, "")
@@ -145,7 +145,7 @@ export function SiteFooter() {
                 onClick={(event) => handleInternalLinkClick("/", event, "tap")}
                 className="group inline-flex min-h-[36px] items-center rounded-full text-foreground no-underline transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
               >
-                <PipiuLogo playing={preview?.state === "playing"} />
+                <LivePipiuLogo />
               </Link>
               <p className="mt-1.5 text-muted-foreground">Little sounds. Big feelings.</p>
             </div>

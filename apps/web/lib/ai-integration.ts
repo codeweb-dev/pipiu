@@ -1,11 +1,15 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
-import { buildAiIntegrationPrompt, getAgentsGuideUrl, getSiteUrl } from "./site"
+import {
+  AI_INTEGRATION_DESCRIPTION,
+  AI_INTEGRATION_HEADING,
+  buildAiIntegrationPrompt,
+  getAgentsGuideUrl,
+  getSiteUrl,
+} from "./site"
 
-export const AI_INTEGRATION_HEADING = "Add Pipiu with one prompt."
-export const AI_INTEGRATION_DESCRIPTION =
-  "Paste one prompt into Codex, Claude Code, Cursor, or Antigravity to install and wire Pipiu automatically."
+export { AI_INTEGRATION_DESCRIPTION, AI_INTEGRATION_HEADING }
 
 const noopSubscribe = () => () => {}
 

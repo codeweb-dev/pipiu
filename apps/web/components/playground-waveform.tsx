@@ -1,18 +1,28 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { memo, useEffect, useRef, useState } from "react"
 import type { Preview } from "@pipiu/react"
 import { Button } from "@pipiu/ui"
 import type { SoundId, SoundOptions } from "@pipiu/core"
-import { Waveform } from "./sound"
-import { loadSoundBuffer } from "../lib/offline"
+import { getCachedWaveformBars, loadSoundWaveformBars } from "../lib/offline"
 import waveforms from "../lib/waveforms.json"
+import { Waveform } from "./sound"
 
 function displayPeak(peak: number) {
   return Math.min(100, Math.sqrt(peak) * 100)
 }
 
-export function PlaygroundWaveform({
+const presetDisplayBarsCache = new Map<SoundId, readonly number[]>()
+function getPresetDisplayBars(id: SoundId): readonly number[] {
+  const cached = presetDisplayBarsCache.get(id)
+  if (cached) return cached
+  const { peak, bars } = waveforms[id]
+  const computed = bars.map((bar) => displayPeak((bar * peak) / 100))
+  presetDisplayBarsCache.set(id, computed)
+  return computed
+}
+
+export const PlaygroundWaveform = memo(function PlaygroundWaveform({
   id,
   options,
   preview,
@@ -27,35 +37,28 @@ export function PlaygroundWaveform({
 }) {
   const key = JSON.stringify([id, options])
   const edited = Object.keys(options).length > 0
-  const [result, setResult] = useState<{ key: string; bars?: number[] }>()
-  const [position, setPosition] = useState<{ request: number; percent: number }>()
+  const [result, setResult] = useState<{ key: string; bars?: readonly number[] }>()
   const [attempt, retry] = useState(0)
-  const { peak, bars: presetBars } = waveforms[id]
+  const playheadRef = useRef<HTMLSpanElement>(null)
+  const progressRef = useRef<HTMLSpanElement>(null)
+
+  const cachedCustomBars =
+    edited && !original ? getCachedWaveformBars(id, options, "amplitude") : undefined
   const bars =
     edited && !original
-      ? result?.key === key
-        ? result.bars
-        : undefined
-      : presetBars.map((bar) => displayPeak((bar * peak) / 100))
-  const loading = edited && !original && result?.key !== key
+      ? (cachedCustomBars ?? (result?.key === key ? result.bars : undefined))
+      : getPresetDisplayBars(id)
+  const loading = edited && !original && !cachedCustomBars && result?.key !== key
 
   useEffect(() => {
     if (!edited) return
+    if (getCachedWaveformBars(id, options, "amplitude")) return
     const controller = new AbortController()
     const { signal } = controller
     const timer = window.setTimeout(async () => {
       try {
-        const buffer = await loadSoundBuffer(id, options, signal)
-        if (signal.aborted) return
-        const peaks = Array<number>(40).fill(0)
-        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
-          const samples = buffer.getChannelData(channel)
-          for (let i = 0; i < samples.length; i++) {
-            const bin = Math.floor((i * peaks.length) / samples.length)
-            peaks[bin] = Math.max(peaks[bin]!, Math.abs(samples[i]!))
-          }
-        }
-        setResult({ key, bars: peaks.map(displayPeak) })
+        const computed = await loadSoundWaveformBars(id, options, "amplitude", signal)
+        if (!signal.aborted) setResult({ key, bars: computed })
       } catch {
         if (!signal.aborted) setResult({ key })
       }
@@ -66,28 +69,38 @@ export function PlaygroundWaveform({
     }
   }, [attempt, edited, id, key, options])
 
+  // Drive playhead directly via composite-only transform inside rAF with zero React re-renders.
+  const hasClock = Boolean(preview?.clock)
   useEffect(() => {
     const clock = preview?.clock
     if (!clock) return
-    let frame = requestAnimationFrame(function tick() {
-      setPosition({
-        request: preview.request,
-        percent: Math.min(100, (clock.position / duration) * 100),
-      })
-      if (preview.state === "playing") frame = requestAnimationFrame(tick)
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [duration, preview])
 
-  const progress = preview?.clock
-    ? position && position.request === preview.request
-      ? position.percent
-      : 0
-    : undefined
+    let frame = 0
+    let lastAria = -1
+    const syncPlayhead = () => {
+      const percent = Math.min(100, Math.max(0, (clock.position / duration) * 100))
+      if (playheadRef.current) {
+        playheadRef.current.style.transform = `translate3d(${percent.toFixed(2)}%, 0, 0)`
+      }
+      const rounded = Math.round(percent)
+      if (rounded !== lastAria && progressRef.current) {
+        lastAria = rounded
+        progressRef.current.setAttribute("aria-valuenow", String(rounded))
+      }
+      if (preview.state === "playing") {
+        frame = window.requestAnimationFrame(syncPlayhead)
+      }
+    }
+
+    frame = window.requestAnimationFrame(syncPlayhead)
+    return () => window.cancelAnimationFrame(frame)
+  }, [duration, preview])
 
   return (
     <div className="editor-wave">
-      {bars && <Waveform id={id} bars={bars} position={progress} />}
+      {bars && (
+        <Waveform id={id} bars={bars} playheadRef={playheadRef} showPositionedPlayhead={hasClock} />
+      )}
       <span className={bars ? "sr-only" : "wave-missing"} role="status">
         {loading ? "Rendering waveform…" : !bars ? "Waveform unavailable." : ""}
       </span>
@@ -103,14 +116,15 @@ export function PlaygroundWaveform({
           Retry waveform
         </Button>
       )}
-      {progress !== undefined && (
+      {hasClock && (
         <span
+          ref={progressRef}
           className="sr-only"
           role="progressbar"
           aria-label="Playback progress"
-          aria-valuenow={Math.round(progress)}
+          aria-valuenow={0}
         />
       )}
     </div>
   )
-}
+})

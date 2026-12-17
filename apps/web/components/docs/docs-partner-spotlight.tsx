@@ -1,5 +1,3 @@
-"use client"
-
 import { Surface } from "@pipiu/ui"
 import { getSponsorHref, getVisibleSponsors, sponsors } from "../../lib/sponsors"
 import { ExternalLink, SoundLink } from "../sound-link"
