@@ -44,7 +44,7 @@ export const feedbackTopics: readonly FeedbackTopic[] = [
 
 const MAX_TITLE_SUMMARY_LENGTH = 72
 
-export function buildFeedbackTitle(topic: FeedbackTopic, message: string): string {
+function buildFeedbackTitle(topic: FeedbackTopic, message: string): string {
   const firstLine = message
     .split(/\r?\n/)
     .map((line) => line.trim())

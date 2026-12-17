@@ -4,8 +4,6 @@ node_modules/
 out/
 dist/
 coverage/
-playwright-report/
-test-results/
 *.tsbuildinfo
 next-env.d.ts
 .cache/
@@ -17,10 +15,8 @@ next-env.d.ts
 .vscode/
 *.local
 apps/web/public/brand/
-apps/web/public/branding/
 apps/web/public/docs/
 apps/web/public/fonts/
-apps/web/public/mascot/
 apps/web/public/icon.svg
 apps/web/public/favicon.ico
 apps/web/public/favicon-16x16.png

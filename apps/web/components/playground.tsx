@@ -253,7 +253,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
   function listen(toOriginal = false) {
     setOriginal(toOriginal)
     setIconPlayId((count) => count + 1)
-    void play(sound.id, toOriginal ? {} : options).catch(console.error)
+    void play(sound.id, toOriginal ? {} : options).catch(() => {})
   }
 
   function changeSettings(nextBase: SoundOptions) {
@@ -282,7 +282,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
   function previewAt(coords: SpatialOptions) {
     setOriginal(false)
     setIconPlayId((count) => count + 1)
-    void play(sound.id, { ...baseEdits, spatial: coords }).catch(console.error)
+    void play(sound.id, { ...baseEdits, spatial: coords }).catch(() => {})
   }
 
   return (

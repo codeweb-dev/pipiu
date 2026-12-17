@@ -13,7 +13,7 @@ export function AiPromptCard({ className }: { className?: string }) {
       header={
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-code text-code text-muted-foreground">agents.md</span>
-          <div className="home-dev-copy flex shrink-0 flex-col items-end gap-1">
+          <div className="flex shrink-0 flex-col items-end gap-1">
             <SiteCopy text={prompt} label="Copy prompt" />
           </div>
         </div>

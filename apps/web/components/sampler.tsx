@@ -185,7 +185,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     setCodeOpen(false)
 
     if (configuration.muted || configuration.volume === 0) {
-      void play(selected.id).catch(console.error)
+      void play(selected.id).catch(() => {})
       return
     }
 
@@ -222,8 +222,8 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
           if (!shouldContinue) break
         }
       }
-    } catch (error) {
-      console.error(error)
+    } catch {
+      /* Preview state surfaces playback errors in the UI. */
     } finally {
       if (sequenceRunRef.current === runId) {
         setIsPlayingAll(false)
@@ -258,7 +258,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
     void play(
       sound.id,
       nextPitch === 1 ? { spatial: coords } : { pitch: nextPitch, spatial: coords },
-    ).catch(console.error)
+    ).catch(() => {})
   }
 
   function stepSound(delta: -1 | 1, event: MouseEvent<HTMLButtonElement>) {
@@ -298,7 +298,7 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
         : lastCoords
           ? { pitch, spatial: lastCoords }
           : { pitch }
-    void play(selected.id, options).catch(console.error)
+    void play(selected.id, options).catch(() => {})
   }
 
   const snippet = playCode(selected.id, pitch)

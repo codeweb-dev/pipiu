@@ -91,7 +91,6 @@ export const projectPages: Record<
             title: "terminal",
             language: "sh",
             code: `pnpm install --frozen-lockfile
-python3 docs/components/sync.py --check
 pnpm docs:check
 pnpm format:check
 pnpm lint
@@ -235,7 +234,7 @@ packages/react    # React hooks & components
 packages/next     # SSR-safe Next.js provider & navigation cleanup
 packages/vue      # Vue 3 plugin, composables, SoundButton, v-sound directive
 packages/nuxt     # SSR-safe Nuxt 3/4 plugin, composables & directive
-brand/            # Canonical no-mascot brand SVGs, favicons, social cards & guidelines
+brand/            # Canonical brand SVGs, favicons, social cards & guidelines
 apps/web          # Studio website, Sound Library, Playground, Docs & internal sound demos`,
           },
         ],

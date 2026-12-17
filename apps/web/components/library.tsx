@@ -442,7 +442,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
               preview={current}
               status={playbackText(current, configuration.volume)}
               onPlay={(event) => {
-                void play(sound.id, { spatial: spatialFromEvent(event) }).catch(console.error)
+                void play(sound.id, { spatial: spatialFromEvent(event) }).catch(() => {})
               }}
             />
           )

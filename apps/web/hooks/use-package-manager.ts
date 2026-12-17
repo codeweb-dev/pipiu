@@ -5,8 +5,8 @@ import { useCallback, useEffect, useSyncExternalStore } from "react"
 export const PACKAGE_MANAGERS = ["npm", "pnpm", "yarn", "bun"] as const
 export type PackageManager = (typeof PACKAGE_MANAGERS)[number]
 
-export const PACKAGE_MANAGER_STORAGE_KEY = "pipiu-package-manager"
-export const DEFAULT_PACKAGE_MANAGER: PackageManager = "npm"
+const PACKAGE_MANAGER_STORAGE_KEY = "pipiu-package-manager"
+const DEFAULT_PACKAGE_MANAGER: PackageManager = "npm"
 
 let currentManager: PackageManager = DEFAULT_PACKAGE_MANAGER
 let hasHydratedStorage = false
@@ -51,7 +51,7 @@ function hydrateFromStorage() {
   }
 }
 
-export function setStoredPackageManager(next: PackageManager) {
+function setStoredPackageManager(next: PackageManager) {
   hasHydratedStorage = true
   if (currentManager !== next) {
     currentManager = next

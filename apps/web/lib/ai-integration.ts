@@ -6,7 +6,6 @@ import { buildAiIntegrationPrompt, getAgentsGuideUrl, getSiteUrl } from "./site"
 export const AI_INTEGRATION_HEADING = "Add Pipiu with one prompt."
 export const AI_INTEGRATION_DESCRIPTION =
   "Paste one prompt into Codex, Claude Code, Cursor, or Antigravity to install and wire Pipiu automatically."
-export const AI_COMPATIBLE_AGENTS = ["Codex", "Claude Code", "Cursor", "Antigravity"] as const
 
 const noopSubscribe = () => () => {}
 

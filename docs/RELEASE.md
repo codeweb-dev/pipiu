@@ -10,7 +10,7 @@ Version `0.1.0` of all five public sound packages ([`@pipiu/core`](https://www.n
 - Verified live HTTP `200` browser-compatible CDN bundles on jsDelivr and unpkg:
   - ESM: `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs` and `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
   - Global (`window.Pipiu`): `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js` and `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
-- Removed unpublished and release-pending package notices across the website, `/docs/`, `/docs/<id>.md` (Copy Page, View as Markdown, Open in ChatGPT, Open in Claude), Home FAQ, Playground/Home code exports, `/agents.md`, `/llms.txt`, `/llms-full.txt`, `README.md`, `CHANGELOG.md`, `NPM_RELEASE.md`, and `PRODUCTION_READINESS.md`.
+- Removed unpublished and release-pending package notices across the website, `/docs/`, `/docs/<id>.md` (Copy Page, View as Markdown, Open in ChatGPT, Open in Claude), Home FAQ, Playground/Home code exports, `/agents.md`, `/llms.txt`, `/llms-full.txt`, `README.md`, `CHANGELOG.md`, and `NPM_RELEASE.md`.
 - Added official npm links across website, docs, and AI guides, plus dynamic npm version and download badges to `README.md`.
 - Kept workspace root, `apps/web`, `packages/ui`, and all 24 internal animated SVG sound icons strictly private.
 

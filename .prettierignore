@@ -1,10 +1,2 @@
 pnpm-lock.yaml
 apps/web/public/docs/
-# Preserve the approved design handoff, generated proof sheets and planning documents.
-docs/components/
-docs/foundations/
-docs/pages/
-docs/BRANDING.md
-docs/DESIGN_SYSTEM.md
-docs/PRD.md
-docs/SOUND_GUIDELINES.md

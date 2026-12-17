@@ -3,13 +3,13 @@
 **Product:** Pipiu  
 **Tagline:** Little sounds. Big feelings.  
 **Creator:** Allen Labrague  
-**Visual Identity:** Minimalist monochrome, light-mode only, no mascot
+**Visual Identity:** Minimalist monochrome, light-mode only
 
 ---
 
 ## 1. Brand Assets Inventory
 
-All canonical brand files live in `/brand/` at the repository root and are synced into `apps/web/public/` during build and development startup via `apps/web/scripts/prepare.ts`.
+All canonical brand files live in `/brand/` at the repository root and are synced into `apps/web/public/` during development and build via `apps/web/scripts/prepare.ts`. Favicons and app icons can be regenerated with `python3 apps/web/scripts/generate-brand-assets.py`; the 1200×630 social preview cards in `brand/` are maintained directly as canonical raster masters.
 
 | Asset            | File                                                                                           | Purpose                                                                                     |
 | ---------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ All canonical brand files live in `/brand/` at the repository root and are synce
 | Browser favicons | `brand/favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`                                  | Multi-size `.ico` (16/32/48) and PNG browser tab icons                                      |
 | Apple touch icon | `brand/apple-icon.png`                                                                         | 180×180 iOS home screen icon (`#FFFFFF` canvas, 10% padding)                                |
 | Manifest icons   | `brand/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`                                  | PWA & web manifest icons (including 20% safe-zone maskable variant)                         |
-| Social cards     | `brand/og-image.png`, `twitter-image.png`, `og-sounds.png`, `og-playground.png`, `og-docs.png` | 1200×630 Open Graph and X/Twitter cards                                                     |
+| Social cards     | `brand/og-image.png`, `twitter-image.png`, `og-sounds.png`, `og-playground.png`, `og-docs.png` | Canonical 1200×630 Open Graph and X/Twitter preview images                                  |
 
 ---
 
@@ -33,18 +33,17 @@ All canonical brand files live in `/brand/` at the repository root and are synce
   - Primary lockup (`pipiu-logo.svg`): minimum `100px` wide in web UI; inline `<PipiuLogo />` pairs the `22×22` sound mark with `16px` Geist Semibold (`600`) `"Pipiu"`.
   - Standalone wordmark (`pipiu-wordmark.svg`): minimum `64px` wide.
 - **Do not**:
-  - Reuse the retired chunky cartoon wordmark or three-ray spark lettering.
   - Add gradients, drop shadows, outlines, neon glows, or non-monochrome colors.
-  - Stretch, rotate, skew, or rearrange the bars/dot inside the mark.
-  - Introduce or pair a mascot character with the brand identity.
+  - Stretch, rotate, skew, or rearrange the bars and dot inside the sound mark.
+  - Substitute alternate letterforms or decorative illustrations for the Pipiu lockup.
 
 ---
 
 ## 3. Icon Usage
 
-- **Brand mark (`pipiu-icon.svg`)**: Reserved exclusively to identify Pipiu as a product (favicons, header mark, social cards, and documentation references). It animates subtly when a preview sound plays on the website.
+- **Brand mark (`pipiu-icon.svg`)**: Reserved exclusively to identify Pipiu as a product (favicons, header and footer mark, social cards, and documentation references). It animates subtly when a preview sound plays on the website.
 - **24 website sound icons (`apps/web/components/sound-icons/`)**: Bold, rounded, filled monochrome SVGs on a `32×32` grid using `fill="currentColor"`.
-  - Used exclusively as internal website visual assets to demonstrate each sound on the Pipiu website (not distributed as a public icon library).
+  - Used exclusively as internal website visual assets to demonstrate each sound on the Pipiu website (never distributed as a public icon library).
   - Keep surfaces steady (do not invert button backgrounds to black during playback).
   - Animate the icon geometry itself using GPU-composited `transform` and `opacity` keyframes.
 
@@ -52,15 +51,15 @@ All canonical brand files live in `/brand/` at the repository root and are synce
 
 ## 4. Typography
 
-Pipiu uses a strict, calm, single-size UI typography scale so hierarchy relies on font weight, ink contrast, and spacing rather than oversized headings.
+Pipiu uses a calm, single-size UI typography scale so hierarchy relies on font weight, ink contrast, and spacing rather than oversized headings.
 
-- **Primary UI font**: `Geist` (self-hosted variable WOFF2, SIL OFL 1.1)
+- **Primary UI font**: `Geist` (self-hosted variable WOFF2 in `packages/ui/src/fonts/`, SIL OFL 1.1)
   - Default size: `16px` (`1rem`)
   - Default weight: `500` (Medium)
-  - Emphasis & headings (`h1`–`h4`, `strong`, `b`): `600` (Semibold) at `16px`
+  - Emphasis & headings (`h1` to `h4`, `strong`, `b`): `600` (Semibold) at `16px`
   - Line height: `1.5` (`24px`)
   - Letter spacing: `normal` (`0`)
-- **Code & technical metadata font**: `Geist Mono` (self-hosted WOFF2, SIL OFL 1.1)
+- **Code & technical metadata font**: `Geist Mono` (self-hosted WOFF2 in `packages/ui/src/fonts/`, SIL OFL 1.1)
   - Size: `13px` (`0.8125rem`)
   - Weight: `400` (Regular)
   - Line height: `21px` (`1.615`)
@@ -70,7 +69,7 @@ Pipiu uses a strict, calm, single-size UI typography scale so hierarchy relies o
 
 ## 5. Color System (Light Mode Only)
 
-Pipiu operates exclusively in light mode (`color-scheme: only light`) using neutral monochrome tokens defined in `docs/foundations/tokens.json`:
+Pipiu operates exclusively in light mode (`color-scheme: only light`) using neutral monochrome tokens defined in `packages/ui/src/tokens/tokens.json`:
 
 | Token   | Hex       | Role                                                                           |
 | ------- | --------- | ------------------------------------------------------------------------------ |
@@ -90,7 +89,7 @@ Pipiu operates exclusively in light mode (`color-scheme: only light`) using neut
 ## 6. Spacing & Layout
 
 - **Spacing scale**: `0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96` px.
-- **Core column width**: `640px` (`max-w-[640px]`) centered reading column for Home, Sound Library, Playground, and legal pages.
+- **Core column width**: `640px` (`max-w-[640px]`) centered reading column for Home, Sound Library, Playground, Sponsor, and legal pages.
 - **Documentation layout**: `960px` (`max-w-[960px]`) two-column layout (`240px` sticky sidebar + `640px` content column).
 - **Border radii**: `4px` (`xs`), `6px` (`sm`), `10px` (`md`), `12px` (`lg`), `14px` (`xl`), `18px` (`2xl`), `24px` (`3xl`), `9999px` (`full` pills).
 - **Borders**: Crisp `1px` hairline borders (`rgba(0, 0, 0, 0.06–0.08)`), minimal elevation shadows, generous whitespace (`mt-20 sm:mt-24` between home sections).

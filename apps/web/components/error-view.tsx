@@ -38,7 +38,7 @@ export function ErrorView({
 
   function audition(event: MouseEvent<HTMLButtonElement>) {
     setPlayCount((count) => count + 1)
-    void play(errorSound.id, { spatial: spatialFromEvent(event) }).catch(console.error)
+    void play(errorSound.id, { spatial: spatialFromEvent(event) }).catch(() => {})
   }
 
   return (

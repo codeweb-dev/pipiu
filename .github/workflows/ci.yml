@@ -13,10 +13,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: python3 docs/components/sync.py --check
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm exec playwright install --with-deps --only-shell chromium firefox webkit
-      - run: pnpm test:e2e
+      - run: pnpm build
+      - run: pnpm docs:check

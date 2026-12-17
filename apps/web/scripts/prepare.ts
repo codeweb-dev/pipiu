@@ -4,7 +4,6 @@ import {
   existsSync,
   mkdirSync,
   readdirSync,
-  rmSync,
   unlinkSync,
   writeFileSync,
 } from "node:fs"
@@ -63,16 +62,17 @@ for (const item of flatDocItems) {
 const generatedTokensPath = resolve(root, "packages/ui/src/tokens/generated.css")
 writeFileSync(generatedTokensPath, tokenCss())
 
-// Remove retired mascot public directory if present from earlier phases.
-rmSync(resolve(publicDir, "mascot"), { recursive: true, force: true })
-
-function copyFromDocs(source: string, directory: string, files: string[]) {
-  const target = resolve(publicDir, directory)
+function syncDirectory(sourceDir: string, targetSubdir: string, files: readonly string[]) {
+  const target = resolve(publicDir, targetSubdir)
   mkdirSync(target, { recursive: true })
   for (const file of readdirSync(target)) {
-    if (!files.includes(file) && /\.(woff2|txt|svg)$/.test(file)) unlinkSync(resolve(target, file))
+    if (!files.includes(file) && /\.(woff2|txt|svg)$/.test(file)) {
+      unlinkSync(resolve(target, file))
+    }
   }
-  for (const file of files) copyFileSync(resolve(root, "docs", source, file), resolve(target, file))
+  for (const file of files) {
+    copyFileSync(resolve(root, sourceDir, file), resolve(target, file))
+  }
 }
 
 function copyBrandFiles(directory: string, mapping: Record<string, string>) {
@@ -91,7 +91,7 @@ function copyBrandFiles(directory: string, mapping: Record<string, string>) {
   }
 }
 
-copyFromDocs("components/fonts", "fonts", [
+syncDirectory("packages/ui/src/fonts", "fonts", [
   "Geist.woff2",
   "Geist-OFL.txt",
   "GeistMono.woff2",
@@ -103,10 +103,6 @@ copyBrandFiles("brand", {
   "pipiu-wordmark.svg": "pipiu-wordmark.svg",
   "pipiu-logo.svg": "pipiu-logo.svg",
   "pipiu-logo-inverted.svg": "pipiu-logo-inverted.svg",
-})
-
-copyBrandFiles("branding", {
-  "favicon.svg": "pipiu-icon.svg",
 })
 
 copyBrandFiles("", {
@@ -132,6 +128,6 @@ for (const requiredAsset of [
 ]) {
   const assetPath = resolve(root, requiredAsset)
   if (!existsSync(assetPath)) {
-    throw new Error(`Missing required CSS asset before starting web app: ${requiredAsset}`)
+    throw new Error(`Missing required asset before starting web app: ${requiredAsset}`)
   }
 }

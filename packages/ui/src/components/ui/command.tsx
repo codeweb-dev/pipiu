@@ -166,19 +166,6 @@ function CommandItem({
   )
 }
 
-function CommandShortcut({ className, ...props }: ComponentProps<"kbd">) {
-  return (
-    <kbd
-      data-slot="command-shortcut"
-      className={cn(
-        "ml-auto shrink-0 rounded-md border border-black/[0.08] bg-[#FAFAFA] px-1.5 py-0.5 font-code text-[11px] leading-4 text-muted-foreground",
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
 function CommandFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
@@ -201,5 +188,4 @@ export {
   CommandInput,
   CommandItem,
   CommandList,
-  CommandShortcut,
 }

@@ -85,6 +85,17 @@ export function DocPageActions({
     window.open(getDocMarkdownPath(pageId), "_blank", "noopener,noreferrer")
   }
 
+  async function copyPromptToClipboard(prompt: string) {
+    const ok = await copyTextToClipboard(prompt)
+    if (ok) {
+      setCopyStatus("copied-prompt")
+      playUi("success", copyButtonRef.current)
+      return
+    }
+    setCopyStatus("error")
+    playUi("error", copyButtonRef.current)
+  }
+
   async function handleOpenAi(providerId: AiProviderId) {
     skipNextCloseSoundRef.current = true
     const markdownUrl = getDocMarkdownUrl(pageId, window.location.origin)
@@ -99,28 +110,13 @@ export function DocPageActions({
       }
     }
 
-    const ok = await copyTextToClipboard(prompt)
-    if (ok) {
-      setCopyStatus("copied-prompt")
-      playUi("success", copyButtonRef.current)
-      return
-    }
-    setCopyStatus("error")
-    playUi("error", copyButtonRef.current)
+    await copyPromptToClipboard(prompt)
   }
 
   async function handleCopyPrompt() {
     skipNextCloseSoundRef.current = true
     const markdownUrl = getDocMarkdownUrl(pageId, window.location.origin)
-    const prompt = buildAiDocsPrompt(markdownUrl)
-    const ok = await copyTextToClipboard(prompt)
-    if (ok) {
-      setCopyStatus("copied-prompt")
-      playUi("success", copyButtonRef.current)
-      return
-    }
-    setCopyStatus("error")
-    playUi("error", copyButtonRef.current)
+    await copyPromptToClipboard(buildAiDocsPrompt(markdownUrl))
   }
 
   function handleMenuOpenChange(nextOpen: boolean) {

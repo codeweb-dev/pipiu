@@ -1,4 +1,5 @@
 import type { Preset, SoundId, SoundOptions } from "@pipiu/core"
+import { SITE_CDN_ESM_URL } from "./site"
 
 export const playgroundHref = (id: SoundId) => `/playground/?sound=${id}`
 export function playCode(id: SoundId, pitchOrOptions?: number | SoundOptions) {
@@ -12,14 +13,6 @@ export function playCode(id: SoundId, pitchOrOptions?: number | SoundOptions) {
 }
 const onClick = `document.querySelector("#sound-button")
   ?.addEventListener("click", play)`
-
-export const buttonCode = (id: SoundId, pitch = 1) => `import { pipiu } from "@pipiu/core"
-
-async function play() {
-  ${playCode(id, pitch)}
-}
-
-${onClick}`
 
 export function integrationExamples(id: SoundId, options: SoundOptions) {
   const optionsCode = JSON.stringify(options, null, 2)
@@ -108,7 +101,7 @@ const { play } = useSound(${preset}${inline("")})
 <button id="sound-button">Play sound</button>
 
 <script type="module">
-  import { pipiu } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+  import { pipiu } from "${SITE_CDN_ESM_URL}"
 
   document.querySelector("#sound-button")?.addEventListener("click", () => {
     void pipiu.play(${preset}${inline("    ")})

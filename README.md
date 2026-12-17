@@ -165,7 +165,7 @@ export function App() {
 
 ### Local workspace development
 
-Prerequisites: **Node.js 22.18+**, **pnpm 12.29.0**, and **Python 3**.
+Prerequisites: **Node.js 22.18+** and **pnpm 12.29.0**.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -193,16 +193,15 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 
 ## Commands
 
-| Command                                   | Result                                                                               |
-| ----------------------------------------- | ------------------------------------------------------------------------------------ |
-| `pnpm dev`                                | Prepare brand/font/token assets and start the local Next.js server                   |
-| `pnpm build:packages`                     | Build all 5 public sound packages and browser bundles                                |
-| `pnpm build`                              | Build all packages, statically export `apps/web/out`, and verify Node SSR imports    |
-| `pnpm docs:check`                         | Verify `agents.md`, `llms.txt`, `llms-full.txt`, and `API_REFERENCE.md` match source |
-| `pnpm lint`                               | Run ESLint across source, scripts, and tooling (`--max-warnings=0`)                  |
-| `pnpm typecheck`                          | Run strict TypeScript type checking across workspaces                                |
-| `pnpm format:check`                       | Check Prettier formatting                                                            |
-| `python3 docs/components/sync.py --check` | Verify design proof sync against canonical tokens                                    |
+| Command               | Result                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| `pnpm dev`            | Prepare brand/font/token assets and start the local Next.js server                   |
+| `pnpm build:packages` | Build all 5 public sound packages and browser bundles                                |
+| `pnpm build`          | Build all packages, statically export `apps/web/out`, and verify Node SSR imports    |
+| `pnpm docs:check`     | Verify `agents.md`, `llms.txt`, `llms-full.txt`, and `API_REFERENCE.md` match source |
+| `pnpm lint`           | Run ESLint across source, scripts, and tooling (`--max-warnings=0`)                  |
+| `pnpm typecheck`      | Run strict TypeScript type checking across workspaces                                |
+| `pnpm format:check`   | Check Prettier formatting                                                            |
 
 ---
 
@@ -220,7 +219,6 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 | [Deployment Guide](docs/DEPLOYMENT.md)            | Environment variables, security headers, and static deployment                                        |
 | [npm Release Runbook](NPM_RELEASE.md)             | Published `v0.1.0` registry record, GitHub Release notes, and future release workflow                 |
 | [Release Checklist](docs/RELEASE.md)              | Release status, verified CDN paths, and website launch gates                                          |
-| [Production Readiness](PRODUCTION_READINESS.md)   | Launch readiness summary, verification matrix, and manual launch checklist                            |
 | [Changelog](CHANGELOG.md)                         | Official `v0.1.0` release notes and engineering history                                               |
 
 ---

@@ -1,12 +1,12 @@
 # Pipiu production sounds
 
-All 24 production presets use tactile, ASMR-inspired procedural synthesis with colored noise (`white`, `pink`, `brown`), dynamic low-pass/band-pass filter sweeps, rounded ADSR envelopes, and per-preset spatial profiles (`room`, `depthBias`, and 3D trajectory). The previous preset definitions are preserved internally in [the legacy archive](../packages/core/src/presets/legacy/index.ts) for reference or comparison.
+All 24 production presets use tactile, ASMR-inspired procedural synthesis with colored noise (`white`, `pink`, `brown`), dynamic low-pass/band-pass filter sweeps, rounded ADSR envelopes, and per-preset spatial profiles (`room`, `depthBias`, and 3D trajectory).
 
 ## Recipes
 
 All presets use pitch `1×` and their own combination of oscillators, colored textures, dynamic filters, and gain curves by default. Gain is linear. ADSR lists attack and decay in ms, sustain as a fraction, and release in ms.
 
-Every preset supports volume `0–1`, pitch `0.5–2`, duration `40–1000` ms, sine or triangle waveform override, attack/decay/release `0–1000` ms, and sustain `0–1`. Pitch also scales noise filter cutoffs. See [the engine contract](ENGINE.md) for the typed catalog and [design principles](SOUND_GUIDELINES.md) for the family relationships.
+Every preset supports volume `0–1`, pitch `0.5–2`, duration `40–1000` ms, sine or triangle waveform override, attack/decay/release `0–1000` ms, and sustain `0–1`. Pitch also scales noise filter cutoffs. See [the engine contract](ENGINE.md) for the typed catalog and input ranges.
 
 ### [Interaction](../packages/core/src/presets/defs/interaction.ts)
 

@@ -1,0 +1,9 @@
+{
+  "player": {
+    "peakHeight": "space.48",
+    "playhead": "color.waveformActive"
+  },
+  "range": {
+    "level": "color.text"
+  }
+}

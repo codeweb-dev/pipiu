@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 export const SITE_NAME = "Pipiu"
-export const SITE_TAGLINE = "Little sounds. Big feelings."
 export const SITE_DEFAULT_TITLE = "Pipiu · Little sounds. Big feelings."
 export const SITE_TITLE_TEMPLATE = "%s · Pipiu"
 export const SITE_DESCRIPTION =
@@ -13,14 +12,8 @@ export const SITE_GITHUB_ISSUES_URL = `${SITE_GITHUB_URL}/issues`
 export const SITE_GITHUB_LICENSE_URL = "https://github.com/codeweb-dev/pipiu/blob/main/LICENSE"
 export const SITE_GITHUB_SPONSORS_URL = "https://github.com/sponsors/codeweb-dev"
 export const SITE_NPM_CORE_URL = "https://www.npmjs.com/package/@pipiu/core"
-export const SITE_NPM_REACT_URL = "https://www.npmjs.com/package/@pipiu/react"
-export const SITE_NPM_NEXT_URL = "https://www.npmjs.com/package/@pipiu/next"
-export const SITE_NPM_VUE_URL = "https://www.npmjs.com/package/@pipiu/vue"
-export const SITE_NPM_NUXT_URL = "https://www.npmjs.com/package/@pipiu/nuxt"
 export const SITE_CDN_ESM_URL =
   "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
-export const SITE_CDN_GLOBAL_URL =
-  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js"
 export const SITE_X_URL = "https://x.com/a11endev"
 export const SITE_X_HANDLE = "@a11endev"
 export const SITE_THEME_COLOR = "#FFFFFF"
@@ -54,7 +47,7 @@ export function getSponsorUrl(): string {
   }
 }
 
-export function normalizePath(path: string): string {
+function normalizePath(path: string): string {
   if (!path || path === "/") return "/"
   const withLeading = path.startsWith("/") ? path : `/${path}`
   return withLeading.endsWith("/") ? withLeading : `${withLeading}/`

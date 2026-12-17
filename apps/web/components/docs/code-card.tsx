@@ -106,7 +106,7 @@ export function DocCodeCard({
   )
 }
 
-export type DocCodeTab = Pick<
+type DocCodeTab = Pick<
   CodeSnippetTab,
   "id" | "label" | "code" | "language" | "filename" | "highlightLines"
 >

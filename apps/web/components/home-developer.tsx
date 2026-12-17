@@ -1,6 +1,7 @@
 "use client"
 
 import { PageSection, SectionHeader } from "@pipiu/ui"
+import { SITE_CDN_ESM_URL } from "../lib/site"
 import { CodeSnippetTabs, type CodeSnippetTab } from "./code-snippet-tabs"
 import { SoundLink } from "./sound-link"
 
@@ -94,7 +95,7 @@ const { muted, toggleMute } = usePipiuControls()
 </button>
 
 <script type="module">
-  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+  import { bindSounds } from "${SITE_CDN_ESM_URL}"
 
   bindSounds(document)
 </script>`,
@@ -120,12 +121,7 @@ export function HomeDeveloper() {
         description="Works in React, Next.js, Vue, Nuxt, JavaScript, or plain HTML."
       />
 
-      <CodeSnippetTabs
-        tabs={developerTabs}
-        ariaLabel="Code example"
-        copyWrapperClassName="home-dev-copy"
-        className="mt-6"
-      />
+      <CodeSnippetTabs tabs={developerTabs} ariaLabel="Code example" className="mt-6" />
 
       <div className="mt-5">
         <SoundLink cue="tap" href="/docs/" variant="default" arrow="right">

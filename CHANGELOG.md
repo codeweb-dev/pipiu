@@ -10,11 +10,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Completed pre-launch repository cleanup and organization:
+  - Moved canonical design tokens (`tokens.json`, `component-tokens.json`) and self-hosted `Geist` and `Geist Mono` font files into `packages/ui/src/tokens/` and `packages/ui/src/fonts/`, removing retired mascot tokens and legacy design handoff prototypes.
+  - Updated `apps/web/scripts/generate-brand-assets.py` to generate favicons and app icons only so the redesigned 1200x630 Open Graph and Twitter masters in `brand/` are never overwritten.
+  - Removed obsolete legacy development files, phase logs, diagnostic audio tools, archived pre-ASMR presets, unused `@pipiu/ui` primitives and icon re-exports, dead legacy CSS in `apps/web/styles/site.css`, and unused devDependencies.
 - Updated Pipiu brand assets and social sharing previews:
-  - Retired the legacy chunky cartoon wordmark with three rays and replaced `brand/pipiu-wordmark.svg` (`248×108`), `brand/pipiu-logo.svg` (`240×96`), and `brand/pipiu-logo-inverted.svg` (`240×96`) with outlined Geist Semibold (`600`) vector lockups matching the website's inline `<PipiuLogo />`, updated `README.md` and `brand/BRAND_GUIDELINES.md`, and pruned stale legacy assets in `apps/web/public/branding/` during `prepare.ts`.
-  - Redesigned and regenerated all five `1200×630` social sharing cards (`twitter-image.png`, `og-image.png`, `og-sounds.png`, `og-playground.png`, `og-docs.png`) with a clean full-bleed monochrome layout, modern `[icon] Pipiu` lockup, tracked Geist display typography, and floating real-waveform concentric spatial rings.
+  - Replaced `brand/pipiu-wordmark.svg` (`248×108`), `brand/pipiu-logo.svg` (`240×96`), and `brand/pipiu-logo-inverted.svg` (`240×96`) with outlined Geist Semibold (`600`) vector lockups matching the website's inline `<PipiuLogo />`, and updated `README.md` and `brand/BRAND_GUIDELINES.md`.
+  - Updated all five `1200×630` social sharing cards (`twitter-image.png`, `og-image.png`, `og-sounds.png`, `og-playground.png`, `og-docs.png`) in `brand/`.
 - Prepared the Pipiu website and documentation for official launch following confirmed `v0.1.0` npm publication:
-  - Removed all unpublished and release-pending package notices across `/docs/`, `/docs/<id>.md` (Copy Page, View as Markdown, Open in ChatGPT, Open in Claude), Home FAQ, Home Developer snippets, Playground code exports, `/agents.md`, `/llms.txt`, `/llms-full.txt`, `README.md`, `NPM_RELEASE.md`, and `PRODUCTION_READINESS.md`.
+  - Removed all unpublished and release-pending package notices across `/docs/`, `/docs/<id>.md` (Copy Page, View as Markdown, Open in ChatGPT, Open in Claude), Home FAQ, Home Developer snippets, Playground code exports, `/agents.md`, `/llms.txt`, `/llms-full.txt`, `README.md`, and `NPM_RELEASE.md`.
   - Updated No Build Step HTML examples and Playground/Home HTML snippets to use verified live jsDelivr and unpkg CDN URLs (`dist/browser/pipiu.mjs` and `dist/browser/pipiu.global.js`).
   - Added official npm package links across the website footer, Home open-source bar, Docs framework/installation/changelog/GitHub pages, structured data, and AI integration guides, plus dynamic npm version and download badges in `README.md`.
   - Updated repository `packages/*/README.md` files with live CDN URLs and npm links (queued to appear on npmjs.com in a future `0.1.1` patch release).

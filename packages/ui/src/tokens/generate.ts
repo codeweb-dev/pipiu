@@ -1,5 +1,5 @@
-import base from "../../../../docs/foundations/tokens.json" with { type: "json" }
-import components from "../../../../docs/components/component-tokens.json" with { type: "json" }
+import base from "./tokens.json" with { type: "json" }
+import components from "./component-tokens.json" with { type: "json" }
 
 const kebab = (name: string) => name.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())
 const px = (value: number) => value + "px"

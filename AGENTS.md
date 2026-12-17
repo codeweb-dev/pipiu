@@ -1,19 +1,19 @@
 # Working on Pipiu
 
-- Read `README.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`, and the relevant specification before editing. Inspect the workspace for existing changes and preserve work outside the task.
-- Maintain Pipiu's identity: monochrome, light-mode-only (`color-scheme: only light`), Geist `16px` Medium `500` (`600` for emphasis, `1.5` line height), `Geist Mono` for code, no mascot, all 24 procedural sounds, native default spatial audio, and the 24 internal animated website icons (positioned strictly as a UI sound library, not an animated icon library).
+- Read `README.md`, `docs/ARCHITECTURE.md`, and the relevant specification before editing. Inspect the workspace for existing changes and preserve work outside the task.
+- Maintain Pipiu's identity: monochrome, light-mode-only (`color-scheme: only light`), Geist `16px` Medium `500` (`600` for emphasis, `1.5` line height), `Geist Mono` for code, minimal rounded-square sound mark and Geist wordmark, all 24 procedural ASMR-inspired sounds, native default spatial audio, and the 24 internal animated website icons (positioned strictly as a UI sound library, not an animated icon library).
 - Use original artwork and synthesis. Never copy reference assets, code, layouts, or sounds, and never distribute restricted fonts.
-- Keep `docs/PRD.md`, `docs/ROADMAP.md`, `CHANGELOG.md`, and `docs/DECISIONS.md` in sync with scope and significant decisions.
+- Keep `CHANGELOG.md` and relevant technical docs (`docs/ARCHITECTURE.md`, `docs/API_REFERENCE.md`, `docs/ENGINE.md`, `docs/CATALOG.md`, `docs/SPATIAL_AUDIO.md`) in sync with scope and significant changes.
 - Use the pinned pnpm workspace (`pnpm@12.29.0`) and strict TypeScript. Keep modules small, reuse tokens and components, and avoid speculative dependencies. Only the five public sound packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) are publishable (`0.1.0`); keep the workspace root, `apps/web`, `packages/ui`, internal animated icons, and dev tools `"private": true`.
 - Workspace packages:
   - `packages/core` (`@pipiu/core`): framework-independent engine, 24 sounds, spatializer, DOM helpers, WAV export, browser bundles. Keep free of React/UI dependencies.
   - `packages/react` (`@pipiu/react`), `packages/next` (`@pipiu/next`), `packages/vue` (`@pipiu/vue`), `packages/nuxt` (`@pipiu/nuxt`).
-  - `packages/ui` (`@pipiu/ui`): internal UI primitives and generated CSS tokens.
+  - `packages/ui` (`@pipiu/ui`): internal UI primitives, canonical design tokens (`packages/ui/src/tokens/`), self-hosted Geist/Geist Mono fonts (`packages/ui/src/fonts/`), and generated CSS tokens.
   - `apps/web` (`@pipiu/web`): static Next.js website, including internal animated sound icons (`apps/web/components/sound-icons/` and `apps/web/styles/sound-icons.css`) used solely on the website (`docs/pipiu-icons.md` is internal owner-only documentation).
 - Canonical design & brand files:
-  - Edit design tokens in `docs/foundations/` and `docs/components/`. Run `python3 docs/components/sync.py --check` to verify proof sync.
-  - Edit brand masters in `brand/` and regenerate raster icons/social cards via `python3 apps/web/scripts/generate-brand-assets.py`.
-  - Never edit generated CSS (`packages/ui/src/tokens/generated.css`), `apps/web/public/{brand,branding,docs,fonts,*.png,*.ico,icon.svg}`, or build output by hand (`apps/web/scripts/prepare.ts` syncs them).
+  - Edit design tokens in `packages/ui/src/tokens/tokens.json` and `packages/ui/src/tokens/component-tokens.json`.
+  - Edit brand masters in `brand/`. Regenerate raster favicons and app icons via `python3 apps/web/scripts/generate-brand-assets.py`; the 1200x630 Open Graph and Twitter PNGs in `brand/` are canonical masters and must not be overwritten.
+  - Never edit generated CSS (`packages/ui/src/tokens/generated.css`), `apps/web/public/{brand,docs,fonts,*.png,*.ico,icon.svg}`, or build output by hand (`apps/web/scripts/prepare.ts` syncs them).
 - SEO & domain rules:
   - Never hardcode or invent a production domain. Read `NEXT_PUBLIC_SITE_URL` via `apps/web/lib/site.ts`. Keep indexing disabled unless `NEXT_PUBLIC_SITE_URL` is configured in production (and not preview/`NEXT_PUBLIC_NOINDEX=true`).
   - Never fabricate verification codes, CDN URLs, ratings, download counts, or unapproved license permissions.
@@ -21,4 +21,4 @@
   - Never initialize `AudioContext` or read `window`/`localStorage` on module import, SSR, render, navigation, or hydration.
   - Share scheduling between live preview and offline WAV rendering. Validate inputs, bound voices, and release audio nodes.
   - Preserve keyboard access, visible focus, text equivalents, status announcements, reduced motion, and light-mode AA contrast. No essential information may depend on hearing a sound.
-- Static checks: `python3 docs/components/sync.py --check`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, and `pnpm build` (includes static export and `apps/web/scripts/check-exports.ts`). Do not publish, deploy, push, or choose/modify legal terms without owner approval.
+- Static checks: `pnpm docs:check`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, and `pnpm build` (includes static export and `apps/web/scripts/check-exports.ts`). Do not publish, deploy, push, or choose/modify legal terms without owner approval.

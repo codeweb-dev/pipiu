@@ -1,17 +1,5 @@
 import type { ComponentProps } from "react"
-import { cn } from "../lib/utils"
-import { Button, buttonVariants, type ButtonProps } from "./ui/button"
-
-export { Button, buttonVariants, type ButtonProps }
-
-export function actionClass(
-  variant: NonNullable<ButtonProps["variant"]> = "ghost",
-  className = "",
-  size: ButtonProps["size"] = "md",
-  shape: ButtonProps["shape"] = "pill",
-) {
-  return cn(buttonVariants({ variant, size, shape }), className)
-}
+import { Button, type ButtonProps } from "./ui/button"
 
 type IconButtonSize =
   | "2xs"
@@ -60,28 +48,5 @@ export function IconButton({
       className={className}
       {...props}
     />
-  )
-}
-
-export function CodeBlock({
-  label,
-  text,
-  className,
-}: {
-  label: string
-  text: string
-  className?: string
-}) {
-  return (
-    <pre
-      tabIndex={0}
-      aria-label={label}
-      className={cn(
-        "m-0 rounded-xl border border-black/[0.06] bg-[#FAFAFA] p-4 font-code text-code text-foreground",
-        className,
-      )}
-    >
-      <code className="border-0 bg-transparent p-0">{text}</code>
-    </pre>
   )
 }

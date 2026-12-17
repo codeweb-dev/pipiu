@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type PointerEventHandler, type ReactNode } from "react"
 import { Check, Copy } from "lucide-react"
 import { cn } from "../lib/utils"
-import { Button, CodeBlock, IconButton, type ButtonProps } from "./actions"
+import { IconButton } from "./actions"
+import { Button, type ButtonProps } from "./ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip"
 
 export function CodeCopy({
@@ -115,7 +116,15 @@ export function CodeCopy({
         {status === "copied" && "Copied to clipboard."}
         {status === "manual" && "Clipboard unavailable. Select and copy this code."}
       </div>
-      {status === "manual" && <CodeBlock label="Code for manual copy" text={text} />}
+      {status === "manual" && (
+        <pre
+          tabIndex={0}
+          aria-label="Code for manual copy"
+          className="m-0 rounded-xl border border-black/[0.06] bg-[#FAFAFA] p-4 font-code text-code text-foreground"
+        >
+          <code className="border-0 bg-transparent p-0">{text}</code>
+        </pre>
+      )}
     </>
   )
 }

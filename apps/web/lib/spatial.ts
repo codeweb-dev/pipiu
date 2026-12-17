@@ -1,10 +1,10 @@
 import { spatialFromScreen, type SpatialOptions } from "@pipiu/core"
 
-export const previewStorageKey = "pipiu-preview"
+const previewStorageKey = "pipiu-preview"
 export const WEBSITE_DEFAULT_VOLUME = 1
 const PREFERENCES_VERSION = 2
 
-export interface PreviewPreferences {
+interface PreviewPreferences {
   muted?: boolean
   volume?: number
 }

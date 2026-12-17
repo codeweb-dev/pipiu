@@ -1,6 +1,6 @@
 const f = (n: number) => Number(n.toFixed(2))
 
-export function sparklePath(cx: number, cy: number, r: number): string {
+function sparklePath(cx: number, cy: number, r: number): string {
   return `M ${cx} ${cy - r} Q ${cx} ${cy} ${cx + r} ${cy} Q ${cx} ${cy} ${cx} ${cy + r} Q ${cx} ${cy} ${cx - r} ${cy} Q ${cx} ${cy} ${cx} ${cy - r} Z`
 }
 

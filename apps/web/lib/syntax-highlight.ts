@@ -1,4 +1,4 @@
-export type SyntaxTokenKind =
+type SyntaxTokenKind =
   | "plain"
   | "comment"
   | "string"
@@ -11,12 +11,12 @@ export type SyntaxTokenKind =
   | "command"
   | "punctuation"
 
-export interface SyntaxToken {
+interface SyntaxToken {
   kind: SyntaxTokenKind
   value: string
 }
 
-export type HighlightLanguage =
+type HighlightLanguage =
   "ts" | "tsx" | "js" | "jsx" | "vue" | "html" | "sh" | "json" | "css" | "text"
 
 const JS_KEYWORDS = new Set([
@@ -94,7 +94,7 @@ const LANGUAGE_LABELS: Record<string, string> = {
   css: "CSS",
 }
 
-export function normalizeLanguage(language?: string): HighlightLanguage {
+function normalizeLanguage(language?: string): HighlightLanguage {
   const key = (language ?? "text").trim().toLowerCase()
   switch (key) {
     case "ts":

@@ -19,7 +19,7 @@ Configure these variables in the Vercel project dashboard before enabling public
 ## 2. Build & Output Configuration (`vercel.json`)
 
 - **Install command:** `pnpm install --frozen-lockfile`
-- **Build command:** `pnpm build` (builds all 6 packages, runs `prepare.ts`, exports static HTML/CSS/JS/assets to `apps/web/out`, and runs SSR import verification)
+- **Build command:** `pnpm build` (builds all workspace packages, runs `prepare.ts`, exports static HTML/CSS/JS/assets to `apps/web/out`, and runs SSR import verification)
 - **Output directory:** `apps/web/out`
 - **Trailing slashes:** Enabled (`trailingSlash: true`) matching Next.js static directory indexes (`/sounds/index.html`, `/playground/index.html`, `/docs/index.html`, `/sponsor/index.html`, `/terms/index.html`, `/privacy/index.html`, `/license/index.html`, `404.html`).
 

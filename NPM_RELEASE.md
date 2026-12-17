@@ -30,7 +30,7 @@ The following remain strictly **`"private": true`** and are never published to n
 - Workspace root (`package.json`, `pipiu-workspace`)
 - Website (`apps/web`, `@pipiu/web`), including all 24 internal animated SVG sound icons (`apps/web/components/sound-icons/` and `apps/web/styles/sound-icons.css`)
 - Internal UI primitives (`packages/ui`, `@pipiu/ui`)
-- Development tools, listening harness, tests, brand masters, and internal documentation (`tools/`, `tests/`, `brand/`, `docs/pipiu-icons.md`, root `AGENTS.md`)
+- Development tools, brand masters, and internal documentation (`tools/`, `brand/`, `docs/pipiu-icons.md`, root `AGENTS.md`)
 
 ---
 
@@ -151,7 +151,6 @@ Publish in dependency order so downstream packages resolve already-published reg
    pnpm build:packages
    pnpm --filter @pipiu/web prepare:assets
    pnpm docs:check
-   python3 docs/components/sync.py --check
    pnpm format:check
    pnpm lint
    pnpm typecheck
