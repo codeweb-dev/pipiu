@@ -3,16 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { usePipiu } from "@pipiu/react"
-import {
-  AudioLines,
-  Button,
-  Code2,
-  LinkArrow,
-  Lock,
-  MessageCircle,
-  PageContainer,
-  cn,
-} from "@pipiu/ui"
+import { AudioLines, Button, Code2, LinkArrow, Lock, MessageCircle, PageContainer } from "@pipiu/ui"
 import { useUiSound } from "../hooks/use-ui-sound"
 import { SITE_GITHUB_URL, SITE_NPM_CORE_URL, SITE_X_URL } from "../lib/site"
 import { dispatchDocsNavigate, resolveDocPageId } from "./docs/navigation"
@@ -173,17 +164,21 @@ export function SiteFooter() {
 
           <nav
             aria-label="Footer"
-            className="mt-10 grid grid-cols-2 items-start gap-x-8 gap-y-8 sm:grid-cols-4 sm:gap-x-6"
+            className="mt-10 grid grid-cols-2 items-start gap-x-8 gap-y-8 sm:flex sm:items-start sm:justify-between sm:gap-8"
           >
             {columns.map((column) => {
               const Icon = column.icon
               return (
-                <div key={column.id} className="min-w-0">
+                <div key={column.id} className="min-w-0 sm:w-fit sm:shrink-0">
                   <div
                     id={column.id}
                     className="inline-flex items-center gap-2 font-semibold text-foreground"
                   >
-                    <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <Icon
+                      className="size-4 shrink-0 text-foreground"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
                     <span>{column.title}</span>
                   </div>
                   <ul aria-labelledby={column.id} className="mt-3 flex flex-col gap-2">
@@ -194,7 +189,7 @@ export function SiteFooter() {
                             <ExternalLink
                               href={item.href}
                               variant="plain"
-                              className="py-0.5 active:scale-[0.98]"
+                              className="active:scale-[0.98]"
                             >
                               {item.label}
                             </ExternalLink>
@@ -208,7 +203,7 @@ export function SiteFooter() {
                             <a
                               href={item.href}
                               onClick={(event) => playUi("tap", event)}
-                              className="inline-flex w-fit items-center py-0.5 text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+                              className="inline-flex w-fit items-center text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                             >
                               {item.label}
                             </a>
@@ -230,12 +225,7 @@ export function SiteFooter() {
                             aria-current={isCurrent ? "page" : undefined}
                             onNavigate={stop}
                             onClick={(event) => handleInternalLinkClick(item.href, event, "tap")}
-                            className={cn(
-                              "inline-flex w-fit items-center py-0.5 no-underline transition-[color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
-                              isCurrent
-                                ? "text-foreground"
-                                : "text-muted-foreground hover:text-foreground",
-                            )}
+                            className="inline-flex w-fit items-center text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                           >
                             {item.label}
                           </Link>
