@@ -54,9 +54,6 @@ export function HomeOpenSource() {
                   <SoundIcon id="success" playId={codePulse} className="size-5" />
                 </span>
               </button>
-              <span className="rounded-full border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-0.5 font-code text-code text-muted-foreground">
-                MIT
-              </span>
             </div>
 
             <h3 className="mt-3.5 font-semibold text-foreground">MIT-licensed code</h3>
@@ -77,9 +74,6 @@ export function HomeOpenSource() {
                   <SoundIcon id="sparkle" playId={audioPulse} className="size-5" />
                 </span>
               </button>
-              <span className="rounded-full border border-black/[0.07] bg-[#FAFAFA] px-2.5 py-0.5 font-code text-code text-muted-foreground">
-                24 cues
-              </span>
             </div>
 
             <h3 className="mt-3.5 font-semibold text-foreground">Exported audio</h3>
