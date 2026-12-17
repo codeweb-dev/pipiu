@@ -4,14 +4,12 @@ import { HomeDeveloper } from "../components/home-developer"
 import { HomeExperience } from "../components/home-experience"
 import { HomeFaq } from "../components/home-faq"
 import { HomeFeatures } from "../components/home-features"
+import { HomeFeedback } from "../components/home-feedback"
 import { HomeOpenSource } from "../components/home-open-source"
 import { HomeSponsors } from "../components/home-sponsors"
-import { HomeUpdates } from "../components/home-updates"
 import { JsonLd } from "../components/json-ld"
 import { Sampler } from "../components/sampler"
-import { blogPosts } from "../lib/blog"
 import { homeFaqItems } from "../lib/faq"
-import { releases } from "../lib/releases"
 import { SITE_DESCRIPTION, createPageMetadata } from "../lib/site"
 import { sponsors } from "../lib/sponsors"
 import { buildFaqJsonLd } from "../lib/structured-data"
@@ -36,8 +34,8 @@ export default function Home() {
         <HomeAiIntegration />
         <HomeOpenSource />
         <HomeSponsors sponsors={sponsors} />
-        <HomeUpdates entries={releases} posts={blogPosts} />
         <HomeFaq items={homeFaqItems} />
+        <HomeFeedback />
       </div>
     </>
   )

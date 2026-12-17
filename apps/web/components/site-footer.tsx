@@ -54,7 +54,6 @@ const columns: readonly FooterColumn[] = [
       { label: "AI integration", href: "/docs/#ai-integration" },
       { label: "agents.md", href: "/agents.md", rawFile: true },
       { label: "Playback", href: "/docs/#playback" },
-      { label: "Releases", href: "/releases/" },
     ],
   },
   {
@@ -62,8 +61,8 @@ const columns: readonly FooterColumn[] = [
     title: "Connect",
     icon: MessageCircle,
     links: [
-      { label: "Blog", href: "/blog/" },
       { label: "Sponsor", href: "/sponsor/" },
+      { label: "Feedback", href: "/#feedback" },
       { label: "GitHub", href: "https://github.com/codeweb-dev/pipiu", external: true },
       { label: "X", href: "https://x.com/a11endev", external: true },
     ],

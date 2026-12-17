@@ -1,4 +1,3 @@
-import type { BlogPost } from "./blog"
 import type { FaqItem } from "./faq"
 import {
   SITE_CREATOR,
@@ -81,31 +80,6 @@ export function buildBreadcrumbJsonLd(
       name: item.name,
       item: absoluteUrl(item.path),
     })),
-  }
-}
-
-export function buildBlogPostingJsonLd(post: BlogPost): JsonLdObject | null {
-  const siteUrl = getSiteUrl()
-  if (!siteUrl) return null
-
-  const baseUrl = `${siteUrl.origin}/`
-  const creatorId = `${baseUrl}#creator`
-  const postUrl = absoluteUrl(`/blog/${post.slug}/`)
-  const publishedIso = `${post.date}T00:00:00.000Z`
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: publishedIso,
-    dateModified: publishedIso,
-    inLanguage: SITE_LANGUAGE,
-    ...(postUrl ? { url: postUrl, mainEntityOfPage: postUrl } : {}),
-    author: { "@id": creatorId },
-    publisher: { "@id": creatorId },
-    isPartOf: { "@id": `${baseUrl}#website` },
-    keywords: [post.topic, "Pipiu", "UI sounds"],
   }
 }
 

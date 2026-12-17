@@ -9,6 +9,7 @@ export const SITE_DESCRIPTION =
 export const SITE_CREATOR = "Allen Labrague"
 export const SITE_CREATOR_URL = "https://www.madebyallen.fun/"
 export const SITE_GITHUB_URL = "https://github.com/codeweb-dev/pipiu"
+export const SITE_GITHUB_ISSUES_URL = `${SITE_GITHUB_URL}/issues`
 export const SITE_GITHUB_LICENSE_URL = "https://github.com/codeweb-dev/pipiu/blob/main/LICENSE"
 export const SITE_GITHUB_SPONSORS_URL = "https://github.com/sponsors/codeweb-dev"
 export const SITE_X_URL = "https://x.com/a11endev"
@@ -114,9 +115,6 @@ export function createPageMetadata({
   twitterImage,
   ogAlt = "Pipiu — Little sounds. Big feelings. Free and open-source UI sounds.",
   noIndex = false,
-  type = "website",
-  publishedTime,
-  authors,
 }: {
   title?: string
   description: string
@@ -125,9 +123,6 @@ export function createPageMetadata({
   twitterImage?: string
   ogAlt?: string
   noIndex?: boolean
-  type?: "website" | "article"
-  publishedTime?: string
-  authors?: readonly string[]
 }): Metadata {
   const resolvedTitle = title ? `${title} — ${SITE_NAME}` : SITE_DEFAULT_TITLE
   const canonical = absoluteUrl(path)
@@ -142,12 +137,10 @@ export function createPageMetadata({
     openGraph: {
       title: resolvedTitle,
       description,
-      type,
+      type: "website",
       siteName: SITE_NAME,
       locale: SITE_LOCALE,
       ...(canonical ? { url: canonical } : {}),
-      ...(type === "article" && publishedTime ? { publishedTime } : {}),
-      ...(type === "article" && authors?.length ? { authors: [...authors] } : {}),
       images: [
         {
           url: resolvedOgImage,

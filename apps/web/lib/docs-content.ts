@@ -78,16 +78,6 @@ const strong = (content: string | readonly DocInline[]): DocInline => ({
   type: "strong",
   content,
 })
-const link = (
-  label: string,
-  href: string,
-  options?: { external?: boolean; docId?: DocPageId },
-): DocInline => ({
-  type: "link",
-  label,
-  href,
-  ...options,
-})
 
 export const docPages: Record<DocPageId, DocPageDefinition> = {
   introduction: {
@@ -1852,9 +1842,7 @@ if (result.status === "started") {
     description: [
       "Pre-launch engineering milestones tracked in ",
       code("CHANGELOG.md"),
-      " and published on the ",
-      link("Releases", "/releases/"),
-      " page. All packages remain private in the workspace until owner release authorization.",
+      ". All packages remain private in the workspace until owner release authorization.",
     ],
     blocks: [
       {
@@ -1879,18 +1867,6 @@ if (result.status === "started") {
               [
                 "Complete SEO, structured data, brand kit, accessibility, security headers, and docs.",
               ],
-            ],
-          },
-          {
-            type: "links",
-            topPadding: true,
-            items: [
-              {
-                label: "View the Releases page",
-                href: "/releases/",
-                emphasized: true,
-                arrow: "right",
-              },
             ],
           },
         ],

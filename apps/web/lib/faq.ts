@@ -56,9 +56,6 @@ export const homeFaqItems: readonly FaqItem[] = [
     question: "Can I use Pipiu and exported sounds in commercial projects?",
     answer:
       "Pipiu's sound library source code and technical documentation are under the MIT License, and exported audio files may be used and edited in personal and commercial projects. Brand assets, bundled fonts, and website-only animated icons carry separate terms, and workspace packages currently remain private at 0.1.0 in GitHub pending public npm release.",
-    links: [
-      { label: "License & permissions", href: "/terms/#code-license" },
-      { label: "Releases", href: "/releases/" },
-    ],
+    links: [{ label: "License & permissions", href: "/terms/#code-license" }],
   },
 ]

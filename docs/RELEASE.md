@@ -13,7 +13,7 @@ All five workspace sound packages (`pipiu`, `@pipiu/react`, `@pipiu/next`, `@pip
 ## 2. Package Publication Steps (When Authorized)
 
 1. Remove `"private": true` only on the approved publishable sound packages (`packages/core`, `packages/react`, `packages/next`, `packages/vue`, `packages/nuxt`). Keep `"private": true` on root, `apps/web`, and `packages/ui`.
-2. Bump versions consistently across package manifests, update `CHANGELOG.md` from `[Unreleased]` to the release tag (e.g. `[0.1.0] - YYYY-MM-DD`), and prepend the corresponding release entry in `apps/web/lib/releases.ts` (updating `currentWorkspacePackages` if versions or privacy flags changed).
+2. Bump versions consistently across package manifests and update `CHANGELOG.md` from `[Unreleased]` to the release tag (e.g. `[0.1.0] - YYYY-MM-DD`).
 3. Build and validate every package:
    ```sh
    pnpm build:packages

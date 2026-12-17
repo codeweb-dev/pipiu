@@ -47,7 +47,7 @@ pnpm build:packages
 pnpm dev
 ```
 
-Open `http://127.0.0.1:3000/` for Home, `/sounds/` for the Sound Library, `/playground/` for live customization and WAV export, `/docs/` for developer documentation, `/releases/` for release notes and updates, `/blog/` for articles on sound design and Web Audio engineering, and `/sponsor/` for sponsorship information.
+Open `http://127.0.0.1:3000/` for Home, `/sounds/` for the Sound Library, `/playground/` for live customization and WAV export, `/docs/` for developer documentation, and `/sponsor/` for sponsorship information.
 
 ### JavaScript / TypeScript
 
@@ -163,7 +163,7 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 
 Pipiu is free and open source under the MIT License. If Pipiu improves your product, consider supporting ongoing sound design, spatial audio R&D, and framework maintenance on [GitHub Sponsors](https://github.com/sponsors/codeweb-dev):
 
-- **Partner (`$100 / mo`):** Large featured card on the Home screen and `/sponsor/`, featured spotlight in `/docs/`, top placement here, major `/releases/` shoutouts, and roadmap input.
+- **Partner (`$100 / mo`):** Large featured card on the Home screen and `/sponsor/`, featured spotlight in `/docs/`, top placement here, major changelog shoutouts, and roadmap input.
 - **Backer (`$25 / mo`):** Compact studio/team card on the Home screen and `/sponsor/`, recognition here, and early listening previews.
 - **Supporter (`$5 one-time`):** GitHub profile listed in the Supporters strip on the Home screen and `/sponsor/`.
 

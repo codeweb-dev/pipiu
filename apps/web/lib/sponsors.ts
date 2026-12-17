@@ -169,7 +169,7 @@ export const sponsorTiers: readonly SponsorTier[] = [
     perks: [
       "Large featured full-width card with name, description, and link at the top of the home screen Sponsors section and /sponsor/",
       "Featured Partner spotlight in Documentation (/docs/) and top placement in README.md",
-      "Shoutout in major /releases/ notes while active",
+      "Shoutout in major changelog and release notes while active",
       "Direct input on roadmap priorities, framework integrations, and invoice support",
     ],
   },
