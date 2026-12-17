@@ -6,12 +6,13 @@ Pipiu’s website (`apps/web`) is a statically exported Next.js App Router appli
 
 Configure these variables in the Vercel project dashboard before enabling public search indexing:
 
-| Variable                               | Purpose                                                  | Behavior when unset                                                                                                     |
-| -------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                 | Canonical production origin (e.g. `https://example.com`) | Indexing stays `noindex, nofollow`; `robots.txt` disallows crawling; `sitemap.xml` is empty; canonical URLs are omitted |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console meta tag token                     | Verification meta tag omitted                                                                                           |
-| `NEXT_PUBLIC_BING_SITE_VERIFICATION`   | Bing Webmaster Tools `msvalidate.01` token               | Verification meta tag omitted                                                                                           |
-| `NEXT_PUBLIC_NOINDEX`                  | Set `"true"` to force `noindex` even in production       | Follows production indexing rules                                                                                       |
+| Variable                               | Purpose                                                     | Behavior when unset                                                                                                     |
+| -------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                 | Canonical production origin (e.g. `https://example.com`)    | Indexing stays `noindex, nofollow`; `robots.txt` disallows crawling; `sitemap.xml` is empty; canonical URLs are omitted |
+| `NEXT_PUBLIC_SPONSOR_URL`              | Optional direct sponsorship checkout or GitHub Sponsors URL | Sponsor page falls back to creator X and GitHub inquiry links                                                           |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console meta tag token                        | Verification meta tag omitted                                                                                           |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION`   | Bing Webmaster Tools `msvalidate.01` token                  | Verification meta tag omitted                                                                                           |
+| `NEXT_PUBLIC_NOINDEX`                  | Set `"true"` to force `noindex` even in production          | Follows production indexing rules                                                                                       |
 
 > **Preview deployments:** When `VERCEL_ENV === "preview"`, `apps/web/lib/site.ts` automatically forces `noindex, nofollow` and `Disallow: /` in `robots.txt`.
 
@@ -20,7 +21,7 @@ Configure these variables in the Vercel project dashboard before enabling public
 - **Install command:** `pnpm install --frozen-lockfile`
 - **Build command:** `pnpm build` (builds all 6 packages, runs `prepare.ts`, exports static HTML/CSS/JS/assets to `apps/web/out`, and runs SSR import verification)
 - **Output directory:** `apps/web/out`
-- **Trailing slashes:** Enabled (`trailingSlash: true`) matching Next.js static directory indexes (`/sounds/index.html`, `/playground/index.html`, `/docs/index.html`, `/terms/index.html`, `/privacy/index.html`, `/license/index.html`, `404.html`).
+- **Trailing slashes:** Enabled (`trailingSlash: true`) matching Next.js static directory indexes (`/sounds/index.html`, `/playground/index.html`, `/docs/index.html`, `/sponsor/index.html`, `/terms/index.html`, `/privacy/index.html`, `/license/index.html`, `404.html`).
 
 ## 3. Security & Caching Headers
 

@@ -107,6 +107,15 @@ export function HomeOpenSource() {
 
             <SoundLink
               cue="tap"
+              href="/sponsor/"
+              onNavigate={stop}
+              className="text-muted-foreground underline decoration-black/15 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+            >
+              Sponsor Pipiu
+            </SoundLink>
+
+            <SoundLink
+              cue="tap"
               href="/terms/#code-license"
               className="text-muted-foreground underline decoration-black/15 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
             >

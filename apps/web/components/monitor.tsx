@@ -116,24 +116,24 @@ export function SoundToggle() {
         <Toggle
           ref={toggleRef}
           variant="outline"
+          size="icon-round"
           pressed={soundOn}
           onPointerEnter={onIconHover}
           onPressedChange={(nextOn) => toggleSound(nextOn, toggleRef.current)}
           aria-label={soundOn ? "Sound on. Turn sound off" : "Sound off. Turn sound on"}
           className={cn(
-            "min-h-9 rounded-full px-2.5 py-1.5 shadow-none transition-[color,background-color,border-color,transform] duration-150 min-[480px]:px-3",
+            "size-9 rounded-full p-0 shadow-none transition-[color,background-color,border-color,transform] duration-150",
             "border-black/[0.08] bg-muted/70 text-muted-foreground hover:border-black/[0.12] hover:bg-muted hover:text-foreground",
             "data-[state=on]:border-black/[0.08] data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:hover:border-black/[0.14] data-[state=on]:hover:bg-muted/60",
           )}
         >
           <span key={soundOn ? "on" : "off"} className="icon-swap inline-flex">
             {soundOn ? (
-              <Volume2 className="size-3.5 text-foreground" aria-hidden="true" />
+              <Volume2 className="size-4 text-foreground" aria-hidden="true" />
             ) : (
-              <VolumeX className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              <VolumeX className="size-4 text-muted-foreground" aria-hidden="true" />
             )}
           </span>
-          <span className="hidden min-[480px]:inline">{soundOn ? "Sound on" : "Sound off"}</span>
         </Toggle>
       </TooltipTrigger>
       <TooltipContent sideOffset={6}>{soundOn ? "Turn sound off" : "Turn sound on"}</TooltipContent>

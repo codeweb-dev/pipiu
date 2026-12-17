@@ -109,9 +109,10 @@ export function buildBlogPostingJsonLd(post: BlogPost): JsonLdObject | null {
   }
 }
 
-export function buildFaqJsonLd(items: readonly FaqItem[]): JsonLdObject {
+export function buildFaqJsonLd(items: readonly FaqItem[], anchorPath = "/#faq"): JsonLdObject {
   const siteUrl = getSiteUrl()
-  const faqUrl = siteUrl ? `${siteUrl.origin}/#faq` : undefined
+  const normalizedAnchor = anchorPath.startsWith("/") ? anchorPath : `/${anchorPath}`
+  const faqUrl = siteUrl ? `${siteUrl.origin}${normalizedAnchor}` : undefined
 
   return {
     "@context": "https://schema.org",

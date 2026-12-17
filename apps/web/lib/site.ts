@@ -29,6 +29,18 @@ export function getSiteUrl(): URL | undefined {
   }
 }
 
+export function getSponsorUrl(): string | undefined {
+  const raw = process.env.NEXT_PUBLIC_SPONSOR_URL?.trim()
+  if (!raw) return undefined
+  try {
+    const parsed = new URL(raw)
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return undefined
+    return parsed.toString()
+  } catch {
+    return undefined
+  }
+}
+
 export function normalizePath(path: string): string {
   if (!path || path === "/") return "/"
   const withLeading = path.startsWith("/") ? path : `/${path}`

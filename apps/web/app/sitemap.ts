@@ -11,6 +11,7 @@ const publicRoutes = [
   { path: "/docs/", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/releases/", changeFrequency: "weekly" as const, priority: 0.7 },
   { path: "/blog/", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/sponsor/", changeFrequency: "monthly" as const, priority: 0.6 },
   { path: "/terms/", changeFrequency: "monthly" as const, priority: 0.4 },
   { path: "/privacy/", changeFrequency: "monthly" as const, priority: 0.4 },
   { path: "/license/", changeFrequency: "monthly" as const, priority: 0.4 },

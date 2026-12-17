@@ -673,7 +673,8 @@ input[type="search"]::-webkit-search-cancel-button {
 .docs-page :not(pre) > code,
 .legal-page :not(pre) > code,
 .releases-page :not(pre) > code,
-.blog-page :not(pre) > code {
+.blog-page :not(pre) > code,
+.sponsor-page :not(pre) > code {
   border: 0;
   background: transparent;
   padding: 0;
@@ -683,7 +684,8 @@ input[type="search"]::-webkit-search-cancel-button {
 .docs-page [data-slot="table-container"],
 .legal-page [data-slot="table-container"],
 .releases-page [data-slot="table-container"],
-.blog-page [data-slot="table-container"] {
+.blog-page [data-slot="table-container"],
+.sponsor-page [data-slot="table-container"] {
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -914,7 +916,8 @@ body:has(
   .docs-page,
   .legal-page,
   .releases-page,
-  .blog-page
+  .blog-page,
+  .sponsor-page
 ) {
   min-height: 100dvh;
   display: flex;
@@ -927,7 +930,8 @@ body:has(
     .docs-page,
     .legal-page,
     .releases-page,
-    .blog-page
+    .blog-page,
+    .sponsor-page
   )
   main.frame {
   width: 100%;

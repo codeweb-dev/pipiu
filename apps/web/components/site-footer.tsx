@@ -63,6 +63,7 @@ const columns: readonly FooterColumn[] = [
     icon: MessageCircle,
     links: [
       { label: "Blog", href: "/blog/" },
+      { label: "Sponsor", href: "/sponsor/" },
       { label: "GitHub", href: "https://github.com/codeweb-dev/pipiu", external: true },
       { label: "X", href: "https://x.com/a11endev", external: true },
     ],
