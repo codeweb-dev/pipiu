@@ -48,6 +48,7 @@ export function SoundToggle() {
           onPressedChange={(nextOn) => toggleSound(nextOn, toggleRef.current)}
           aria-label={soundOn ? "Sound on. Turn sound off" : "Sound off. Turn sound on"}
           className={cn(
+            "relative touch-manipulation [-webkit-tap-highlight-color:transparent] before:absolute before:-inset-1 before:rounded-full before:content-['']",
             "border-black/[0.08] bg-muted/70 text-muted-foreground hover:border-black/[0.12] hover:bg-muted hover:text-foreground",
             "data-[state=on]:border-black/[0.08] data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:hover:border-black/[0.14] data-[state=on]:hover:bg-muted/60",
           )}
