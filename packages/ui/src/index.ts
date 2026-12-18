@@ -1,6 +1,7 @@
 export { cn } from "./lib/utils"
 export { IconButton, type IconButtonProps } from "./components/actions"
 export { CodeCopy, CodeFrame } from "./components/copy"
+export { Avatar, AvatarFallback, AvatarImage } from "./components/ui/avatar"
 export { Badge, type BadgeProps } from "./components/ui/badge"
 export { Button, type ButtonProps } from "./components/ui/button"
 export { Checkbox } from "./components/ui/checkbox"

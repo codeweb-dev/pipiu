@@ -27,7 +27,7 @@ Configure these variables in the Vercel project dashboard before enabling public
 
 `vercel.json` configures:
 
-- Strict `Content-Security-Policy` (`default-src 'self'`, `script-src 'self' 'unsafe-inline'`, `connect-src 'self'`, `font-src 'self'`, `media-src 'self' blob:`, `img-src 'self' data: blob:`, `frame-ancestors 'none'`, `upgrade-insecure-requests`) compatible with Web Audio, Blob WAV downloads, Next.js static inline scripts/styles, and first-party Vercel Web Analytics (`/_vercel/insights/*`) and Speed Insights (`/_vercel/speed-insights/*`) endpoints.
+- Strict `Content-Security-Policy` (`default-src 'self'`, `script-src 'self' 'unsafe-inline'`, `connect-src 'self' https://api.github.com`, `font-src 'self'`, `media-src 'self' blob:`, `img-src 'self' data: blob: https://avatars.githubusercontent.com https://github.com`, `frame-ancestors 'none'`, `upgrade-insecure-requests`) compatible with Web Audio, Blob WAV downloads, Next.js static inline scripts/styles, cached public GitHub repository star counts and approved GitHub sponsor avatars, and first-party Vercel Web Analytics (`/_vercel/insights/*`) and Speed Insights (`/_vercel/speed-insights/*`) endpoints.
 - `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
 - Immutable caching (`max-age=31536000, immutable`) for `/fonts/*` and `/_next/static/*`.
 

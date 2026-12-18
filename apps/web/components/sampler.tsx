@@ -11,6 +11,7 @@ import {
   useState,
   type MouseEvent,
   type PointerEventHandler,
+  type ReactNode,
 } from "react"
 import { usePipiu, type Preview } from "@pipiu/react"
 import {
@@ -110,7 +111,13 @@ const SamplerPad = memo(function SamplerPad({
   )
 })
 
-export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
+export function Sampler({
+  sounds,
+  communityBar,
+}: {
+  sounds: readonly Preset[]
+  communityBar?: ReactNode
+}) {
   const defaultSound = sounds.find((sound) => sound.id === "receive") ?? sounds[0]!
   const [selected, setSelected] = useState<Preset>(defaultSound)
   const [pitch, setPitch] = useState<PitchOption>(1)
@@ -485,7 +492,12 @@ export function Sampler({ sounds }: { sounds: readonly Preset[] }) {
         </p>
       </section>
 
-      <section className="home-studio mt-8" aria-label="Interactive sound sampler">
+      {communityBar}
+
+      <section
+        className={cn("home-studio", communityBar ? "mt-7" : "mt-8")}
+        aria-label="Interactive sound sampler"
+      >
         <Surface
           variant="subtle"
           padding="none"

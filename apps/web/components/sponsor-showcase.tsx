@@ -1,12 +1,25 @@
-import { Badge, LinkArrow, Surface } from "@pipiu/ui"
+import { Button, LinkArrow, Surface } from "@pipiu/ui"
 import {
-  getSponsorHref,
+  formatTierPriceLabel,
+  getTierById,
+  getTierCheckoutUrl,
   getVisibleSponsors,
-  sponsorTierLabels,
   type SponsorRecord,
 } from "../lib/sponsors"
 import { SoundAnchor } from "./interactive-primitives"
 import { ExternalLink, SoundLink } from "./sound-link"
+import { BackerCard, PartnerCard, SponsorAvatarGroup } from "./sponsors"
+
+const partnerTier = getTierById("partner")
+const backerTier = getTierById("backer")
+const supporterTier = getTierById("supporter")
+
+const backerPlaceholderSlots = [
+  { id: "slot-1", nameWidth: "w-24", subtitleWidth: "w-16" },
+  { id: "slot-2", nameWidth: "w-28", subtitleWidth: "w-20" },
+  { id: "slot-3", nameWidth: "w-20", subtitleWidth: "w-14" },
+  { id: "slot-4", nameWidth: "w-24", subtitleWidth: "w-16" },
+] as const
 
 export function SponsorShowcase({
   sponsors,
@@ -21,206 +34,120 @@ export function SponsorShowcase({
   const backers = getVisibleSponsors(sponsors, "backer")
   const supporters = getVisibleSponsors(sponsors, "supporter")
 
+  const partnerHref = slotExternal ? getTierCheckoutUrl(partnerTier, slotHref) : slotHref
+  const backerHref = slotExternal ? getTierCheckoutUrl(backerTier, slotHref) : slotHref
+  const supporterHref = slotExternal ? getTierCheckoutUrl(supporterTier, slotHref) : slotHref
+
   return (
-    <div className="grid gap-4">
-      <div className="grid gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-semibold text-foreground">Partners</span>
-          <span className="font-code text-code text-muted-foreground">$100 / mo · Home + Docs</span>
+    <div className="grid gap-6">
+      <div className="grid gap-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-semibold text-foreground">Partners</h3>
+          <span className="text-muted-foreground tabular-nums">
+            {formatTierPriceLabel(partnerTier)}
+          </span>
         </div>
 
         {partners.length > 0 ? (
-          <div className="grid gap-2.5">
-            {partners.map((sponsor) => {
-              const href = getSponsorHref(sponsor)
-              return (
-                <Surface key={sponsor.id} variant="elevated" padding="lg">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      {sponsor.logo && (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={sponsor.logo.src}
-                          alt={sponsor.logo.alt}
-                          width={sponsor.logo.width}
-                          height={sponsor.logo.height}
-                          loading="lazy"
-                          decoding="async"
-                          className="max-h-6 w-auto shrink-0 object-contain"
-                        />
-                      )}
-                      {href ? (
-                        <ExternalLink href={href} sponsored className="font-semibold">
-                          {sponsor.name}
-                        </ExternalLink>
-                      ) : (
-                        <span className="font-semibold text-foreground">{sponsor.name}</span>
-                      )}
-                    </div>
-
-                    <Badge variant="subtle" size="md" mono>
-                      {sponsorTierLabels[sponsor.tier]}
-                    </Badge>
-                  </div>
-
-                  {sponsor.tagline && <p className="mt-2 text-secondary-text">{sponsor.tagline}</p>}
-                </Surface>
-              )
-            })}
-          </div>
+          <Surface variant="default" padding="none" radius="2xl" divided={partners.length > 1}>
+            {partners.map((partner) => (
+              <PartnerCard key={partner.id} partner={partner} bare />
+            ))}
+          </Surface>
         ) : (
-          <Surface
-            variant="dashed"
-            padding="lg"
-            className="flex flex-wrap items-center justify-between gap-3"
-          >
-            <div className="min-w-0">
-              <span className="block font-semibold text-foreground">Featured partner spot</span>
-              <span className="mt-1 block text-muted-foreground">
-                Featured placement on Home, Docs, and Sponsor.
-              </span>
-            </div>
+          <PartnerCard ctaHref={partnerHref} ctaExternal={slotExternal} surfaceVariant="default" />
+        )}
+      </div>
 
+      <div className="grid gap-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-semibold text-foreground">Backers</h3>
+          <span className="text-muted-foreground tabular-nums">
+            {formatTierPriceLabel(backerTier)}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {backers.length > 0
+            ? backers.map((sponsor) => <BackerCard key={sponsor.id} sponsor={sponsor} />)
+            : backerPlaceholderSlots.map((slot) => (
+                <BackerCard
+                  key={slot.id}
+                  placeholderNameWidthClass={slot.nameWidth}
+                  placeholderSubtitleWidthClass={slot.subtitleWidth}
+                />
+              ))}
+        </div>
+
+        <div className="pt-0.5">
+          {slotExternal ? (
+            <ExternalLink href={backerHref} variant="muted" hoverSound>
+              Become a backer
+            </ExternalLink>
+          ) : (
+            <SoundLink
+              cue="tap"
+              hoverSound
+              href={backerHref}
+              stopOnNavigate
+              variant="muted"
+              arrow="right"
+            >
+              Become a backer
+            </SoundLink>
+          )}
+        </div>
+      </div>
+
+      <div className="grid gap-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-semibold text-foreground">Supporters</h3>
+          <span className="text-muted-foreground tabular-nums">
+            {formatTierPriceLabel(supporterTier)}
+          </span>
+        </div>
+
+        <Surface
+          variant="default"
+          padding="md"
+          radius="2xl"
+          className="flex flex-wrap items-center justify-between gap-4"
+        >
+          <SponsorAvatarGroup
+            sponsors={supporters}
+            placeholderCount={5}
+            size="lg"
+            layout="wrap"
+            showTooltips
+            preferGithubHref
+            ariaLabel="Supporters"
+          />
+
+          <Button
+            asChild
+            variant="outline"
+            size="md"
+            className="group shrink-0 bg-background px-4 no-underline"
+          >
             {slotExternal ? (
-              <ExternalLink href={slotHref} size="md" className="shrink-0">
-                Become a partner
-              </ExternalLink>
-            ) : (
-              <SoundLink
-                cue="tap"
-                href={slotHref}
-                stopOnNavigate
-                variant="default"
-                size="md"
-                className="shrink-0"
+              <SoundAnchor
+                cue="click"
+                hoverSound
+                href={supporterHref}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                Become a partner
+                Become a supporter
+                <LinkArrow direction="up-right" tone="muted" />
+              </SoundAnchor>
+            ) : (
+              <SoundLink cue="click" hoverSound href={supporterHref} stopOnNavigate>
+                Become a supporter
+                <LinkArrow direction="right" tone="muted" />
               </SoundLink>
             )}
-          </Surface>
-        )}
-      </div>
-
-      <div className="grid gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-semibold text-foreground">Backers</span>
-          <span className="font-code text-code text-muted-foreground">
-            $25 / mo · Studios &amp; teams
-          </span>
-        </div>
-
-        {backers.length > 0 ? (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {backers.map((sponsor) => {
-              const href = getSponsorHref(sponsor)
-              return (
-                <Surface key={sponsor.id} variant="default" padding="xs" radius="xl">
-                  <div className="flex items-center gap-2">
-                    {sponsor.logo && (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={sponsor.logo.src}
-                        alt={sponsor.logo.alt}
-                        width={sponsor.logo.width}
-                        height={sponsor.logo.height}
-                        loading="lazy"
-                        decoding="async"
-                        className="max-h-5 w-auto shrink-0 object-contain"
-                      />
-                    )}
-                    {href ? (
-                      <ExternalLink href={href} sponsored className="font-semibold">
-                        {sponsor.name}
-                      </ExternalLink>
-                    ) : (
-                      <span className="font-semibold text-foreground">{sponsor.name}</span>
-                    )}
-                  </div>
-
-                  {sponsor.tagline && (
-                    <p className="mt-0.5 text-muted-foreground">{sponsor.tagline}</p>
-                  )}
-                </Surface>
-              )
-            })}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <Surface
-              variant="dashed"
-              padding="xs"
-              radius="xl"
-              className="border-black/[0.12] bg-background/70"
-            >
-              <span className="block font-medium text-foreground">Backer slot</span>
-              <span className="block text-muted-foreground">Compact studio card</span>
-            </Surface>
-            <Surface
-              variant="dashed"
-              padding="xs"
-              radius="xl"
-              className="border-black/[0.12] bg-background/70"
-            >
-              <span className="block font-medium text-foreground">Backer slot</span>
-              <span className="block text-muted-foreground">Compact studio card</span>
-            </Surface>
-          </div>
-        )}
-      </div>
-
-      <div className="grid gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-semibold text-foreground">Supporters</span>
-          <span className="font-code text-code text-muted-foreground">
-            $5 one-time · GitHub profiles
-          </span>
-        </div>
-
-        {supporters.length > 0 ? (
-          <div className="flex flex-wrap gap-2">
-            {supporters.map((sponsor) => {
-              const href = getSponsorHref(sponsor)
-              const label = sponsor.github ? `@${sponsor.github.replace(/^@/, "")}` : sponsor.name
-              return href ? (
-                <Badge
-                  key={sponsor.id}
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="group no-underline hover:border-black/[0.16]"
-                >
-                  <SoundAnchor
-                    cue="click"
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                  >
-                    <span className={sponsor.github ? "font-code text-code" : undefined}>
-                      {label}
-                    </span>
-                    <LinkArrow direction="up-right" tone="muted" />
-                  </SoundAnchor>
-                </Badge>
-              ) : (
-                <Badge key={sponsor.id} variant="outline" size="lg">
-                  {label}
-                </Badge>
-              )
-            })}
-          </div>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="dashed" size="lg" mono>
-              @your-github
-            </Badge>
-            <Badge variant="dashed" size="lg" mono>
-              @supporter
-            </Badge>
-            <Badge variant="dashed" size="lg" mono>
-              @supporter
-            </Badge>
-          </div>
-        )}
+          </Button>
+        </Surface>
       </div>
     </div>
   )

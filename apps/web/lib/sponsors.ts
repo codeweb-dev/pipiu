@@ -11,8 +11,8 @@ import { SITE_GITHUB_SPONSORS_URL } from "./site"
  *    When omitted, buttons link directly to `SPONSOR_CONFIG.profileUrl`.
  * 2. To recognize a real sponsor after receiving explicit permission:
  *    - Append a `SponsorRecord` entry to `sponsors` below with `publicConsent: true` and `active: true`.
- *    - Place any approved monochrome/brand logo under `apps/web/public/sponsors/` and reference it
- *      via a local `/sponsors/<file>` path.
+ *    - Place any approved monochrome/brand logo or avatar under `apps/web/public/sponsors/` and reference it
+ *      via a local `/sponsors/<file>` path (or provide `github` to load their approved GitHub avatar).
  *    - Never list private or anonymous sponsors, and never store tokens or private billing details here.
  *    - Mirror approved Partner and Backer recognition in root `README.md`.
  *
@@ -85,6 +85,8 @@ export type SponsorRecord = {
   url?: string
   github?: string
   tagline?: string
+  /** Optional approved profile image path (`/sponsors/<file>`) or verified HTTPS URL. */
+  avatar?: string
   logo?: SponsorLogo
 }
 
@@ -175,6 +177,24 @@ export const sponsorTierLabels: Record<SponsorTierId, string> = {
 
 export const sponsors: readonly SponsorRecord[] = []
 
+const sponsorTierOrder: Record<SponsorTierId, number> = {
+  partner: 0,
+  backer: 1,
+  supporter: 2,
+}
+
+export function getTierById(id: SponsorTierId): SponsorTier {
+  const tier = sponsorTiers.find((entry) => entry.id === id)
+  if (!tier) {
+    throw new Error(`Unknown sponsor tier: ${id}`)
+  }
+  return tier
+}
+
+export function formatTierPriceLabel(tier: SponsorTier): string {
+  return tier.frequency === "monthly" ? `$${tier.amountUsd}/month` : `$${tier.amountUsd} one-time`
+}
+
 export function getVisibleSponsors(
   records: readonly SponsorRecord[] = sponsors,
   tier?: SponsorTierId,
@@ -185,6 +205,58 @@ export function getVisibleSponsors(
     if (tier !== undefined && record.tier !== tier) return false
     return true
   })
+}
+
+export function getOrderedPublicSponsors(
+  records: readonly SponsorRecord[] = sponsors,
+): readonly SponsorRecord[] {
+  return [...getVisibleSponsors(records)].sort(
+    (a, b) => sponsorTierOrder[a.tier] - sponsorTierOrder[b.tier],
+  )
+}
+
+export function getSponsorGithubHandle(sponsor: SponsorRecord): string | undefined {
+  if (!sponsor.github) return undefined
+  const handle = sponsor.github.replace(/^@/, "").trim()
+  if (!/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(handle)) return undefined
+  return handle
+}
+
+export function getSponsorGithubUrl(sponsor: SponsorRecord): string | undefined {
+  const handle = getSponsorGithubHandle(sponsor)
+  return handle ? `https://github.com/${handle}` : undefined
+}
+
+export function getSponsorAvatarUrl(sponsor: SponsorRecord, size = 96): string | undefined {
+  if (sponsor.avatar) {
+    const trimmed = sponsor.avatar.trim()
+    if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+      return trimmed
+    }
+    try {
+      const parsed = new URL(trimmed)
+      if (parsed.protocol === "https:") {
+        return parsed.toString()
+      }
+    } catch {
+      /* Ignore invalid avatar URL and fall through to GitHub avatar when available. */
+    }
+  }
+
+  const handle = getSponsorGithubHandle(sponsor)
+  if (handle) {
+    const safeSize = Math.max(32, Math.min(256, Math.round(size)))
+    return `https://avatars.githubusercontent.com/${handle}?s=${safeSize}`
+  }
+
+  return undefined
+}
+
+export function getSponsorInitials(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean)
+  if (words.length === 0) return "?"
+  if (words.length === 1) return words[0]!.slice(0, 2).toUpperCase()
+  return `${words[0]![0] ?? ""}${words[words.length - 1]![0] ?? ""}`.toUpperCase()
 }
 
 export function getSponsorHref(sponsor: SponsorRecord): string | undefined {
@@ -198,13 +270,7 @@ export function getSponsorHref(sponsor: SponsorRecord): string | undefined {
       return undefined
     }
   }
-  if (sponsor.github) {
-    const handle = sponsor.github.replace(/^@/, "").trim()
-    if (/^[a-zA-Z0-9-]+$/.test(handle)) {
-      return `https://github.com/${handle}`
-    }
-  }
-  return undefined
+  return getSponsorGithubUrl(sponsor)
 }
 
 export function getTierCheckoutUrl(
