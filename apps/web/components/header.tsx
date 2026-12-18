@@ -12,6 +12,7 @@ import { useWebAudioActions } from "./providers"
 const routes = [
   ["Sounds", "/sounds/"],
   ["Playground", "/playground/"],
+  ["Demo", "/demo/"],
   ["Docs", "/docs/"],
   ["Sponsor", "/sponsor/"],
 ] as const

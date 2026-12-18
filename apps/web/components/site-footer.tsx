@@ -38,6 +38,7 @@ const columns: readonly FooterColumn[] = [
       { label: "Sampler", href: "/" },
       { label: "Library", href: "/sounds/" },
       { label: "Playground", href: "/playground/" },
+      { label: "Live Demo", href: "/demo/" },
       { label: "WAV export", href: "/docs/#wav-export" },
     ],
   },

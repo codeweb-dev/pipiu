@@ -14,6 +14,8 @@
   - Edit design tokens in `packages/ui/src/tokens/tokens.json` and `packages/ui/src/tokens/component-tokens.json`.
   - Edit brand masters in `brand/`. Regenerate raster favicons and app icons via `python3 apps/web/scripts/generate-brand-assets.py`; the 1200x630 Open Graph and Twitter PNGs in `brand/` are canonical masters and must not be overwritten.
   - Never edit generated CSS (`packages/ui/src/tokens/generated.css`), `apps/web/public/{brand,docs,fonts,*.png,*.ico,icon.svg}`, or build output by hand (`apps/web/scripts/prepare.ts` syncs them).
+- Copywriting rules:
+  - Never use em dashes (U+2014) in user-facing copy, including website pages, Live Demo content and seed data, tooltips, dialogs, toasts, empty states, SEO metadata, `README.md`, and public documentation. Use natural punctuation (commas, periods, colons, or parentheses) and rewrite sentences as needed so writing reads naturally.
 - SEO & domain rules:
   - Never hardcode or invent a production domain. Read `NEXT_PUBLIC_SITE_URL` via `apps/web/lib/site.ts`. Keep indexing disabled unless `NEXT_PUBLIC_SITE_URL` is configured in production (and not preview/`NEXT_PUBLIC_NOINDEX=true`).
   - Never fabricate verification codes, CDN URLs, ratings, download counts, or unapproved license permissions.

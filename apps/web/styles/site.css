@@ -1074,3 +1074,26 @@ body:has(.home-page, .sounds-page, .playground-page, .docs-page, .legal-page, .s
     display: none;
   }
 }
+
+/* Interactive Admin Dashboard Demo Shell */
+.demo-shell main.demo-main {
+  padding-block: 0;
+}
+.demo-shell p {
+  color: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-toast-in {
+    animation: demo-toast-in 180ms var(--motion-ease-out);
+  }
+  @keyframes demo-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}

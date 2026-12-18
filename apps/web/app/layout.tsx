@@ -2,11 +2,9 @@ import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { Header } from "../components/header"
 import { JsonLd } from "../components/json-ld"
 import { Providers } from "../components/providers"
-import { ScrollBlur } from "../components/scroll-blur"
-import { SiteFooter } from "../components/site-footer"
+import { SiteShell } from "../components/site-shell"
 import {
   SITE_CREATOR,
   SITE_CREATOR_URL,
@@ -127,13 +125,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <JsonLd data={buildRootJsonLd()} />
         <Providers>
-          <Header />
-          <main id="main" tabIndex={-1} className="frame">
-            {children}
-          </main>
-          <SiteFooter />
+          <SiteShell>{children}</SiteShell>
         </Providers>
-        <ScrollBlur />
         {telemetryEnabled ? (
           <>
             <Analytics />
