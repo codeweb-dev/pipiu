@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Redesigned the documentation Partners section (`DocsPartnerSpotlight` in `apps/web/components/docs/docs-partner-spotlight.tsx`) across all `/docs/` pages into a single centered, monochrome skeleton-inspired placeholder card with a static logo slot, `Geist` `16px` Medium (`500`) typography, shadcn/ui `Button` CTA with Pipiu interaction sounds, `$100/month` pricing label, and reusable active-partner rendering powered by `apps/web/lib/sponsors.ts`.
 - Updated the website Privacy Policy (`/privacy/`), `SECURITY.md`, `docs/ARCHITECTURE.md`, and `docs/DEPLOYMENT.md` to accurately disclose cookie-free Vercel Web Analytics and Speed Insights on production pages while clarifying that published `@pipiu/*` packages contain zero telemetry.
 
 - Completed a production performance optimization pass across `apps/web`, `packages/ui`, and brand assets (keeping all five published `v0.1.0` public packages untouched):
