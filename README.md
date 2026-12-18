@@ -1,15 +1,24 @@
 <p align="left">
-  <img src="brand/pipiu-logo.svg" alt="Pipiu" width="120" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/pipiu-logo-inverted.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="brand/pipiu-logo.svg" />
+    <img src="brand/pipiu-logo.svg" alt="Pipiu" width="120" />
+  </picture>
 </p>
 
 # Pipiu
 
 **Little sounds. Big feelings.**
 
+[![Live Website](https://img.shields.io/badge/Website-pipiu.madebyallen.fun-111111)](https://pipiu.madebyallen.fun/)
 [![@pipiu/core on npm](https://img.shields.io/npm/v/@pipiu/core?label=%40pipiu%2Fcore&color=111111)](https://www.npmjs.com/package/@pipiu/core)
 [![npm monthly downloads](https://img.shields.io/npm/dm/@pipiu/core?label=downloads&color=111111)](https://www.npmjs.com/package/@pipiu/core)
 [![MIT License](https://img.shields.io/npm/l/@pipiu/core?color=111111)](LICENSE)
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-111111)](https://github.com/sponsors/codeweb-dev)
+
+[![Interactive preview of the Pipiu website showing the 24-sound Studio Sampler, animated monochrome sound icons, live waveform playback, pitch controls, and spatial audio feedback](assets/pipiu-preview.gif)](https://pipiu.madebyallen.fun/)
+
+_Click the preview above to audition all 24 procedural spatial UI sounds live at [pipiu.madebyallen.fun](https://pipiu.madebyallen.fun/)._
 
 Pipiu is a free, open-source UI sound library featuring **24 procedurally synthesized, ASMR-inspired sounds**, **native Web Audio spatial audio**, real-time customization, and offline **16-bit PCM WAV export**, created by [Allen Labrague](https://www.madebyallen.fun/).
 
