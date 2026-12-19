@@ -1,6 +1,6 @@
 {
   "name": "@pipiu/next",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SSR-safe Next.js App Router and Pages Router integration for the Pipiu UI sound library.",
   "keywords": [
     "pipiu",

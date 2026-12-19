@@ -37,9 +37,9 @@ Pipiu is a free, open-source UI sound library featuring **24 procedurally synthe
 
 ---
 
-## Packages (`0.1.0`)
+## Packages (`0.1.1`)
 
-All five public sound packages below are published on npm at version `0.1.0` under the MIT License. The workspace root, website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and development tooling remain strictly private (`"private": true`).
+All five public sound packages below target version `0.1.1` on npm under the MIT License (`0.1.0` is currently published; `0.1.1` is prepared for release). The workspace root, website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and development tooling remain strictly private (`"private": true`).
 
 | Package                                                      | Version                                                                                                             | Downloads                                                                                                                  | Path             | Purpose                                                                                                             |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -85,23 +85,23 @@ npm install @pipiu/core @pipiu/vue
 npm install @pipiu/core @pipiu/nuxt
 ```
 
-> In `v0.1.0`, register `@pipiu/nuxt` via a Nuxt plugin (`plugins/pipiu.ts` using `createPipiuNuxtPlugin` or `plugins: ["@pipiu/nuxt/plugin"]` in `nuxt.config.ts`) rather than `modules`.
+> In `v0.1.1`, register `@pipiu/nuxt` via a Nuxt plugin (`plugins/pipiu.ts` using `createPipiuNuxtPlugin` or `plugins: ["@pipiu/nuxt/plugin"]` in `nuxt.config.ts`) rather than `modules`.
 
 ### No-build HTML & CDN browser bundles
 
-`@pipiu/core@0.1.0` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`, served directly via **jsDelivr** and **unpkg**:
+`@pipiu/core@0.1.1` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`, served via **jsDelivr** and **unpkg** (once `0.1.1` is published):
 
 - **Native ES module (`<script type="module">`):**
-  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
-  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`
+  - `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`
 - **Global `window.Pipiu` IIFE (`<script>`, also package default on jsDelivr & unpkg):**
-  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
-  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`
+  - `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`
 
 ```html
 <button data-pipiu-sound="pop">Pop</button>
 <script type="module">
-  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs"
   bindSounds(document)
 </script>
 ```
@@ -110,7 +110,7 @@ Or load the classic global bundle:
 
 ```html
 <button id="click-btn">Click</button>
-<script src="https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js"></script>
 <script>
   const { attachSound } = window.Pipiu
   attachSound(document.getElementById("click-btn"), "click")
@@ -226,9 +226,9 @@ Read <your-site-origin>/agents.md and follow its instructions to install Pipiu a
 | [Contributing](CONTRIBUTING.md)                   | Workspace setup, conventions, and pull request workflow                                               |
 | [Security Policy](SECURITY.md)                    | Responsible vulnerability reporting                                                                   |
 | [Deployment Guide](docs/DEPLOYMENT.md)            | Environment variables, security headers, and static deployment                                        |
-| [npm Release Runbook](NPM_RELEASE.md)             | Published `v0.1.0` registry record, GitHub Release notes, and future release workflow                 |
-| [Release Checklist](docs/RELEASE.md)              | Release status, verified CDN paths, and website launch gates                                          |
-| [Changelog](CHANGELOG.md)                         | Official `v0.1.0` release notes and engineering history                                               |
+| [npm Release Runbook](NPM_RELEASE.md)             | `v0.1.1` release preparation, published `v0.1.0` record, and release workflow                         |
+| [Release Checklist](docs/RELEASE.md)              | Release status, CDN paths, and website launch gates                                                   |
+| [Changelog](CHANGELOG.md)                         | Official `v0.1.1` and `v0.1.0` release notes and engineering history                                  |
 
 ---
 

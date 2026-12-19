@@ -6,7 +6,7 @@ SSR-safe Nuxt 3 and Nuxt 4 plugin, composables, directive, and components for th
 
 ## Installation
 
-Peer dependencies: `@pipiu/core` (`^0.1.0`), `vue` (`^3.3.0`), and optional `nuxt` (`^3.0.0 || ^4.0.0`).
+Peer dependencies: `@pipiu/core` (`^0.1.1`), `vue` (`^3.3.0`), and optional `nuxt` (`^3.0.0 || ^4.0.0`).
 
 ```sh
 npm install @pipiu/core @pipiu/nuxt

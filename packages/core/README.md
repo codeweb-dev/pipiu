@@ -91,21 +91,21 @@ const unbind = bindSounds(document)
 
 ## No build step (HTML & CDN browser bundles)
 
-The `@pipiu/core@0.1.0` package includes two standalone, zero-dependency minified browser bundles in `dist/browser/`, served directly from **jsDelivr** and **unpkg**:
+The `@pipiu/core@0.1.1` package includes two standalone, zero-dependency minified browser bundles in `dist/browser/`, served directly from **jsDelivr** and **unpkg**:
 
 - **Native ES module (`<script type="module">`):**
-  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
-  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`
+  - `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`
 - **Global `window.Pipiu` IIFE (`<script>`, also package default on jsDelivr & unpkg):**
-  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
-  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`
+  - `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`
 
 ### Native ES module
 
 ```html
 <button data-pipiu-sound="bubble">Play Bubble</button>
 <script type="module">
-  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs"
   bindSounds(document)
 </script>
 ```
@@ -114,7 +114,7 @@ The `@pipiu/core@0.1.0` package includes two standalone, zero-dependency minifie
 
 ```html
 <button id="click-btn">Click</button>
-<script src="https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js"></script>
 <script>
   const { attachSound } = window.Pipiu
   attachSound(document.getElementById("click-btn"), "click")

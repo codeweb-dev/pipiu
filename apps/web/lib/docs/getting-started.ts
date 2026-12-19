@@ -13,7 +13,7 @@ export const gettingStartedPages: Record<
     keywords: ["install", "npm", "pnpm", "yarn", "bun", "cdn", "jsdelivr", "unpkg", "packages"],
     description: [
       "All five Pipiu packages (",
-      code("0.1.0"),
+      code("0.1.1"),
       ") are live on npm. Pick your package manager below, or load a standalone CDN bundle in plain HTML.",
     ],
     blocks: [
@@ -122,13 +122,13 @@ export const gettingStartedPages: Record<
             type: "paragraph",
             content: [
               "Load self-contained browser bundles for ",
-              code("@pipiu/core@0.1.0"),
+              code("@pipiu/core@0.1.1"),
               " directly from jsDelivr or unpkg:",
             ],
           },
           {
             type: "table",
-            caption: "Verified browser CDN URLs for @pipiu/core@0.1.0",
+            caption: "Browser CDN URLs for @pipiu/core@0.1.1",
             columns: ["Format", "CDN", "URL"],
             codeColumns: [2],
             rows: [
@@ -136,28 +136,28 @@ export const gettingStartedPages: Record<
                 cells: [
                   "ES Module",
                   "jsDelivr",
-                  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs",
+                  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs",
                 ],
               },
               {
                 cells: [
                   "ES Module",
                   "unpkg",
-                  "https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs",
+                  "https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.mjs",
                 ],
               },
               {
                 cells: [
                   "Global (window.Pipiu)",
                   "jsDelivr",
-                  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js",
+                  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js",
                 ],
               },
               {
                 cells: [
                   "Global (window.Pipiu)",
                   "unpkg",
-                  "https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js",
+                  "https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.global.js",
                 ],
               },
             ],
@@ -377,7 +377,7 @@ import { SoundButton } from "@pipiu/vue"
                 highlightLines: [1, 3, 4],
                 code: `<button data-pipiu-sound="bubble">Pop bubble</button>
 <script type="module">
-  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs"
   bindSounds(document)
 </script>`,
               },
@@ -488,7 +488,7 @@ muteButton?.addEventListener("click", () => {
       " or any ",
       code("/docs/<id>.md"),
       " page so they install the published ",
-      code("0.1.0"),
+      code("0.1.1"),
       " packages accurately.",
     ],
     blocks: [
@@ -553,7 +553,7 @@ muteButton?.addEventListener("click", () => {
               [
                 strong("Packages & CDN URLs:"),
                 " All five ",
-                code("0.1.0"),
+                code("0.1.1"),
                 " packages, install commands, and verified jsDelivr/unpkg bundles.",
               ],
               [

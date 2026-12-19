@@ -6,7 +6,7 @@ Vue 3 plugin, composables, directive, and components for the [`@pipiu/core`](htt
 
 ## Installation
 
-Peer dependencies: `@pipiu/core` (`^0.1.0`) and `vue` (`^3.3.0`).
+Peer dependencies: `@pipiu/core` (`^0.1.1`) and `vue` (`^3.3.0`).
 
 ```sh
 npm install @pipiu/core @pipiu/vue

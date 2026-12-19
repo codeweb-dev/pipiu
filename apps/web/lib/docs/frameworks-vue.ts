@@ -40,7 +40,7 @@ export const vueFrameworkPages: Record<"vue" | "nuxt", DocPageDefinition> = {
               "Requires ",
               code("vue ^3.3"),
               " and ",
-              code("@pipiu/core ^0.1.0"),
+              code("@pipiu/core ^0.1.1"),
               ". Reactive state uses Vue ",
               code("ComputedRef"),
               " with automatic ",
@@ -373,7 +373,7 @@ async function submit(event: MouseEvent) {
               ", Vue ",
               code("^3.3"),
               ", and ",
-              code("@pipiu/core ^0.1.0"),
+              code("@pipiu/core ^0.1.1"),
               ".",
             ],
           },
@@ -385,7 +385,7 @@ async function submit(event: MouseEvent) {
           {
             type: "callout",
             tone: "note",
-            title: "Plugin registration in v0.1.0",
+            title: "Plugin registration in v0.1.1",
             content: [
               "Register ",
               code("@pipiu/nuxt"),
@@ -397,7 +397,7 @@ async function submit(event: MouseEvent) {
               code("nuxt.config.ts"),
               ". Direct ",
               code("modules"),
-              " registration is not supported in v0.1.0.",
+              " registration is not supported in v0.1.1.",
             ],
           },
           {
@@ -568,7 +568,7 @@ async function saveItem(event: MouseEvent) {
               ],
               [
                 strong("Register in plugins, not modules:"),
-                " In v0.1.0, always use ",
+                " In v0.1.1, always use ",
                 code("plugins/pipiu.ts"),
                 " or ",
                 code('plugins: ["@pipiu/nuxt/plugin"]'),

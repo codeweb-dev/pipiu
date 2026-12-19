@@ -1,6 +1,6 @@
 # Pipiu API Reference
 
-Complete reference for the public APIs across all five published npm sound packages ([`@pipiu/core`](https://www.npmjs.com/package/@pipiu/core), [`@pipiu/react`](https://www.npmjs.com/package/@pipiu/react), [`@pipiu/next`](https://www.npmjs.com/package/@pipiu/next), [`@pipiu/vue`](https://www.npmjs.com/package/@pipiu/vue), and [`@pipiu/nuxt`](https://www.npmjs.com/package/@pipiu/nuxt)) at version `0.1.0`. The website (`apps/web`), `@pipiu/ui`, and internal animated icons remain private.
+Complete reference for the public APIs across all five published npm sound packages ([`@pipiu/core`](https://www.npmjs.com/package/@pipiu/core), [`@pipiu/react`](https://www.npmjs.com/package/@pipiu/react), [`@pipiu/next`](https://www.npmjs.com/package/@pipiu/next), [`@pipiu/vue`](https://www.npmjs.com/package/@pipiu/vue), and [`@pipiu/nuxt`](https://www.npmjs.com/package/@pipiu/nuxt)) at version `0.1.1`. The website (`apps/web`), `@pipiu/ui`, and internal animated icons remain private.
 
 > For external AI coding agents integrating Pipiu into another project, see [apps/web/public/agents.md](../apps/web/public/agents.md) (served at `/agents.md`).
 
@@ -104,11 +104,11 @@ Each `SoundModule` exposes: `id`, `name`, `description`, `category`, `tags`, `de
 ### Browser Bundles (`@pipiu/core/browser`, `@pipiu/core/browser/global`)
 
 - `dist/browser/pipiu.mjs`: Standalone minified browser ES module (`<script type="module">`):
-  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
-  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`
+  - `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`
 - `dist/browser/pipiu.global.js`: Classic minified IIFE exposing `window.Pipiu` (`<script>`, also resolved as the default entry via `jsdelivr` and `unpkg`):
-  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
-  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`
+  - `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`
 
 ---
 
@@ -145,5 +145,5 @@ Re-exports all `@pipiu/react` hooks/components plus SSR-safe providers:
 ## 5. Nuxt 3 / 4 (`@pipiu/nuxt`)
 
 - **`createPipiuNuxtPlugin(options?)`** & **`@pipiu/nuxt/plugin`**: SSR-safe Nuxt plugin that skips Web Audio and `localStorage` on server renders, hydrates preferences on client mount, and stops active sounds on route navigation. Register via `plugins/pipiu.ts` or `plugins: ["@pipiu/nuxt/plugin"]` in `nuxt.config.ts`.
-- **`pipiuNuxtModule`**: Metadata and `createPlugin()` helper object (direct `modules: ["@pipiu/nuxt"]` registration is not supported in `v0.1.0`).
+- **`pipiuNuxtModule`**: Metadata and `createPlugin()` helper object (direct `modules: ["@pipiu/nuxt"]` registration is not supported in `v0.1.1`).
 - Re-exports **`useSound`**, **`usePipiuControls`**, **`usePipiu`**, **`SoundButton`**, **`vSound`**, `isServer()`, and `isClient()`.

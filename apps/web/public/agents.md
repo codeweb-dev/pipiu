@@ -5,7 +5,7 @@
 > **Community:** https://github.com/codeweb-dev/pipiu/discussions  
 > **Sponsors:** https://github.com/sponsors/codeweb-dev  
 > **Creator:** Allen Labrague (https://www.madebyallen.fun/, X: https://x.com/a11endev)  
-> **Status:** Version `0.1.0` published on npm (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`); website, `@pipiu/ui`, and internal animated icons remain private
+> **Status:** Version `0.1.1` prepared across all five public npm packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`; `0.1.0` currently published on npm); website, `@pipiu/ui`, and internal animated icons remain private
 
 This guide is for external developers and AI coding agents integrating **Pipiu** into another project. (Internal repository contributors should follow the separate root `AGENTS.md`.)
 
@@ -25,25 +25,25 @@ This guide is for external developers and AI coding agents integrating **Pipiu**
    - Always pair sound cues with visible UI feedback and provide a persistent mute / Sound on/off control. While muted (`muted: true` or `volume === 0`), Pipiu skips `AudioContext` creation and processing.
    - Browser limits: iOS Safari honors the hardware silent switch for standard Web Audio and may interrupt contexts during phone calls, Siri, or backgrounding; offline WAV export and `pause()`/`resume()` require `OfflineAudioContext`. Profile overlapping cues on real mobile devices before switching away from default `"hrtf"`.
    - Respect `prefers-reduced-motion` and keep `getAudioSupport()` checks before exposing `OfflineAudioContext` features like WAV export.
-5. **Chaining & Combining Sounds (Live Playback):** Combine action and outcome cues (for example, `send` followed by `success` or `error`) directly in `0.1.0`:
+5. **Chaining & Combining Sounds (Live Playback):** Combine action and outcome cues (for example, `send` followed by `success` or `error`) directly in `0.1.1`:
    - **Async UI flow:** Play the first cue inside the click handler (which unlocks `AudioContext`), capture `spatialFromInteraction(event)`, then play the outcome cue once async work settles.
    - **Back-to-back sequence:** Check `first.status === "started" && (await first.playback.finished) === "ended"` before playing the second cue (works under default `overlap: false`).
    - **Fixed-timing schedule:** Pass `delay` (`0` to `5000` ms) with `overlap: true` (for example on a dedicated `createPipiu({ overlap: true })` engine) so the delayed cue does not replace the first.
-   - **WAV export note:** Combining applies to live playback only; `renderSound()` and `exportWav()` render one cue per call in `0.1.0`.
+   - **WAV export note:** Combining applies to live playback only; `renderSound()` and `exportWav()` render one cue per call in `0.1.1`.
 
 ---
 
-## 2. Public Sound Packages (`0.1.0`) & Installation
+## 2. Public Sound Packages (`0.1.1`) & Installation
 
-All five public sound packages below are published on npm at version `0.1.0` under the MIT License:
+All five public sound packages below target version `0.1.1` on npm under the MIT License (`0.1.0` currently published):
 
 | Package        | Version | npm                                        | Purpose & Peer Dependencies                                                                                                                                                       |
 | -------------- | ------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@pipiu/core`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/core  | Zero-dependency core engine, 24 sounds, spatializer, `@pipiu/core/sounds/<id>`, DOM helpers, WAV export, browser bundles (Peers: None)                                            |
-| `@pipiu/react` | `0.1.0` | https://www.npmjs.com/package/@pipiu/react | React hooks, provider & components (Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`)                                                                                    |
-| `@pipiu/next`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/next  | SSR-safe Next.js App Router & Pages Router providers (Depends on `@pipiu/react@^0.1.0`; Peers: `@pipiu/core@^0.1.0`, `react@^18.0.0 \|\| ^19.0.0`, optional `next@>=14.0.0`)      |
-| `@pipiu/vue`   | `0.1.0` | https://www.npmjs.com/package/@pipiu/vue   | Vue 3 plugin, composables, `v-sound` directive, `SoundButton` (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`)                                                                         |
-| `@pipiu/nuxt`  | `0.1.0` | https://www.npmjs.com/package/@pipiu/nuxt  | SSR-safe Nuxt 3/4 plugin (`createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`), composables & directive (Peers: `@pipiu/core@^0.1.0`, `vue@^3.3.0`, optional `nuxt@^3.0.0 \|\| ^4.0.0`) |
+| `@pipiu/core`  | `0.1.1` | https://www.npmjs.com/package/@pipiu/core  | Zero-dependency core engine, 24 sounds, spatializer, `@pipiu/core/sounds/<id>`, DOM helpers, WAV export, browser bundles (Peers: None)                                            |
+| `@pipiu/react` | `0.1.1` | https://www.npmjs.com/package/@pipiu/react | React hooks, provider & components (Peers: `@pipiu/core@^0.1.1`, `react@^18.0.0 \|\| ^19.0.0`)                                                                                    |
+| `@pipiu/next`  | `0.1.1` | https://www.npmjs.com/package/@pipiu/next  | SSR-safe Next.js App Router & Pages Router providers (Depends on `@pipiu/react@^0.1.1`; Peers: `@pipiu/core@^0.1.1`, `react@^18.0.0 \|\| ^19.0.0`, optional `next@>=14.0.0`)      |
+| `@pipiu/vue`   | `0.1.1` | https://www.npmjs.com/package/@pipiu/vue   | Vue 3 plugin, composables, `v-sound` directive, `SoundButton` (Peers: `@pipiu/core@^0.1.1`, `vue@^3.3.0`)                                                                         |
+| `@pipiu/nuxt`  | `0.1.1` | https://www.npmjs.com/package/@pipiu/nuxt  | SSR-safe Nuxt 3/4 plugin (`createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`), composables & directive (Peers: `@pipiu/core@^0.1.1`, `vue@^3.3.0`, optional `nuxt@^3.0.0 \|\| ^4.0.0`) |
 
 ### Package installation commands
 
@@ -75,19 +75,19 @@ All five public sound packages below are published on npm at version `0.1.0` und
 
 ### Browser bundles (no build step / verified CDN URLs)
 
-`@pipiu/core@0.1.0` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`, served directly from jsDelivr and unpkg:
+`@pipiu/core@0.1.1` ships two standalone, zero-dependency minified browser bundles in `dist/browser/`, served directly from jsDelivr and unpkg:
 
 - **Native ES module (`<script type="module">`):**
-  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
-  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`
+  - `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`
 - **Global IIFE (`window.Pipiu`, `<script>`, also the default package entry on jsDelivr & unpkg):**
-  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
-  - `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`
+  - `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`
+  - `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`
 
 ```html
 <button data-pipiu-sound="pop">Pop</button>
 <script type="module">
-  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+  import { bindSounds } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs"
   bindSounds(document)
 </script>
 ```
@@ -153,7 +153,7 @@ All five public sound packages below are published on npm at version `0.1.0` und
 - **`@pipiu/react`:** `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, `SoundTrigger`
 - **`@pipiu/next`:** `PipiuAppProvider` (`@pipiu/next/navigation`), `PipiuNextProvider`, `createNextSoundHandler`, `isServer`, `isBrowser`, plus React re-exports
 - **`@pipiu/vue`:** `PipiuPlugin`, `createPipiuPlugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`
-- **`@pipiu/nuxt`:** `createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`, `isServer`, `isClient`, `pipiuNuxtModule` (metadata/helper; in `v0.1.0`, register Pipiu via Nuxt `plugins`, not `modules`)
+- **`@pipiu/nuxt`:** `createPipiuNuxtPlugin`, `@pipiu/nuxt/plugin`, `useSound`, `usePipiuControls`, `usePipiu`, `SoundButton`, `vSound`, `isServer`, `isClient`, `pipiuNuxtModule` (metadata/helper; in `v0.1.1`, register Pipiu via Nuxt `plugins`, not `modules`)
 
 ---
 

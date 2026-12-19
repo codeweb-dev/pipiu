@@ -109,7 +109,7 @@ const file = new Blob([await exportWav("bubble", options)], { type: "audio/wav" 
 
 ## React adapter
 
-`@pipiu/react` is a published React 18/19 package (`0.1.0`) providing `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, and `SoundTrigger`. Mount one `PipiuProvider` for a listening surface; imports, server rendering, and hydration stay silent until an explicit user gesture triggers playback.
+`@pipiu/react` is a published React 18/19 package (`0.1.1`) providing `PipiuProvider`, `usePipiu`, `useSound`, `usePipiuControls`, `SoundButton`, and `SoundTrigger`. Mount one `PipiuProvider` for a listening surface; imports, server rendering, and hydration stay silent until an explicit user gesture triggers playback.
 
 ```tsx
 import { PipiuProvider, useSound } from "@pipiu/react"

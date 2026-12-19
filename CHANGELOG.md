@@ -4,7 +4,7 @@ All notable changes and release milestones in this repository are documented in 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the five public sound packages ([`@pipiu/core`](https://www.npmjs.com/package/@pipiu/core), [`@pipiu/react`](https://www.npmjs.com/package/@pipiu/react), [`@pipiu/next`](https://www.npmjs.com/package/@pipiu/next), [`@pipiu/vue`](https://www.npmjs.com/package/@pipiu/vue), and [`@pipiu/nuxt`](https://www.npmjs.com/package/@pipiu/nuxt)) follow [Semantic Versioning](https://semver.org/).
 
-> **Release status:** Version `0.1.0` of all five public sound packages is published and live on npm (see [`NPM_RELEASE.md`](NPM_RELEASE.md)). The workspace root, website (`apps/web`), internal UI primitives (`packages/ui`), and internal website animated icons remain private.
+> **Release status:** Version `0.1.0` of all five public sound packages is published and live on npm, and version `0.1.1` is prepared locally (pending owner approval to publish; see [`NPM_RELEASE.md`](NPM_RELEASE.md)). The workspace root, website (`apps/web`), internal UI primitives (`packages/ui`), and internal website animated icons remain private.
 
 ## [Unreleased]
 
@@ -18,16 +18,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Integrated the Pipiu launch motion graphic (`apps/web/public/videos/pipiu-launch.mp4`) on the homepage directly below the interactive sound sampler via `HomeLaunchVideo` (continuous muted autoplay loop with no poster or player controller, a centered **Watch with sound** / **Sound on** toggle that restarts playback from `0:00` to the end with audio before returning to muted looping, and playback-aware suppression of Pipiu's global UI interaction sounds while unmuted without altering saved user sound preferences).
 - Integrated the official Pipiu GitHub Discussions community (`https://github.com/codeweb-dev/pipiu/discussions`) across the website footer (`Community` under `Connect`), Home feedback routing (routing sound ideas and general feedback to GitHub Discussions and reproducible bugs to GitHub Issues), website developer docs (`Contributing`, `GitHub`, and `Troubleshooting`), `README.md`, `CONTRIBUTING.md`, AI reference guides (`/agents.md`, `/llms.txt`, `/llms-full.txt`), and GitHub issue templates (keeping all five published `v0.1.0` public sound packages untouched).
 - Integrated Vercel Web Analytics (`@vercel/analytics/next`) and Vercel Speed Insights (`@vercel/speed-insights/next`) into `apps/web/app/layout.tsx` for production builds (omitted in local development and Vercel preview deployments), keeping all five published `v0.1.0` public sound packages untouched and completely free of analytics or telemetry.
-
-### Fixed
-
-- Audited and hardened `@pipiu/core` audio engine lifecycle, autoplay unlocking, spatial mode configurability, and node cleanup (queued for the next patch release; `0.1.0` remains published on npm):
-  - Deduplicated pending `AudioContext.resume()` unlock attempts with a shared promise, added immediate settlement on `detach()`, `dispose()`, and `pagehide`, upgraded stalled non-gesture attempts when a trusted user gesture arrives, and guarded against legacy `webkitAudioContext` option `TypeError`s and void `resume()` return values.
-  - Preserved cold-start `navigator.userActivation.isActive` checks while allowing recovery of previously running contexts when `navigator.userActivation.hasBeenActive` is true, and added lazy `visibilitychange` (visible), `pagehide`, and bfcache `pageshow` listeners attached only after context creation and removed on detach/dispose.
-  - Handled `"suspended"`, `"interrupted"` (Safari / iOS Safari), and `"closed"` states cleanly, attached rejection handlers to all internal `resume()` and `close()` calls to prevent unhandled rejections, and removed the `await ctx.close()` race window if output setup fails during initialization.
-  - Fixed a negative gain ramp bug in `output.ts` when stopping or rebalancing delayed voices (`delay > 0`) before their scheduled start time, made voice `release()` idempotent, ramped `master.gain` to `0` when muted, guarded `source.stop()` calls in `schedule.ts` against repeated or unstarted stops, and prevented a synchronous `ended` TDZ issue in `runtime.ts`.
-  - Extended `SpatialMode` to `"hrtf" | "stereo" | "off"` (preserving native `"hrtf"` as default), added optional `Configuration.spatialMode` and `SpatialOptions.mode` plus `data-pipiu-spatial="hrtf" | "stereo" | "off"` support in `bindSounds()`, preserved `mode` in `validateSoundOptions()`, skipped element geometry reads in `dom.ts`, `@pipiu/react` (`useSound`), and `@pipiu/next` (`createNextSoundHandler`) when `mode === "off"`, cached `AudioListener` configuration once per `BaseAudioContext` via a `WeakSet`, allocated compensation gain nodes only in branches that use them, and disconnected partially built spatial branch nodes on setup errors.
-  - Updated `packages/react/src/use-controls.ts` SSR `serverConfig` to include `spatialMode: "hrtf"`, and synced `docs/API_REFERENCE.md`, `docs/ENGINE.md`, `docs/SPATIAL_AUDIO.md`, `apps/web/public/agents.md`, and website docs source (`apps/web/lib/docs/audio.ts`, `apps/web/lib/docs/reference.ts`) with audio unlocking, spatial modes, browser limitations, and mobile profiling guidance.
 
 ### Changed
 
@@ -62,14 +52,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - Added official npm package links across the website footer, Home open-source bar, Docs framework/installation/changelog/GitHub pages, structured data, and AI integration guides, plus dynamic npm version and download badges in `README.md`.
   - Updated repository `packages/*/README.md` files with live CDN URLs and npm links (queued to appear on npmjs.com in a future `0.1.1` patch release).
 
-### Noted for future patch release (`0.1.1`)
+### Noted for future patch releases
 
-- Publish updated `packages/*/README.md` files (live jsDelivr/unpkg CDN URLs and cross-linked npm URLs) to npmjs.com in the next patch release.
 - Consider adding a standard Nuxt Kit `setup()` hook to `pipiuNuxtModule` in `@pipiu/nuxt` for direct `modules: ["@pipiu/nuxt"]` registration alongside the existing `plugins: ["@pipiu/nuxt/plugin"]` and `createPipiuNuxtPlugin()` flows.
-- Package-level performance improvements audited for `0.1.1` (without changing `0.1.0` public APIs):
-  - `@pipiu/core`: Merge dual `tsup` configs to eliminate duplicated core engine chunks across main and subpath imports; decouple offline `render`/`exportWav` helpers from `defineSound()` for smaller per-sound tree-shaking; cache deterministic noise `AudioBuffer`s per `BaseAudioContext`; configure `AudioListener` once per context via a `WeakSet`; cache normalized frozen trajectories and bypass no-op elevation filters when elevation is zero; add `O(1)` `Map` lookup in `getSound()`; consider optional idle `AudioContext` auto-suspend.
+- Package-level performance improvements audited for future releases (profile on real mobile devices before altering DSP):
+  - `@pipiu/core`: Merge dual `tsup` configs to eliminate duplicated core engine chunks across main and subpath imports; decouple offline `render`/`exportWav` helpers from `defineSound()` for smaller per-sound tree-shaking; cache deterministic noise `AudioBuffer`s per `BaseAudioContext`; cache normalized frozen trajectories and bypass no-op elevation filters when elevation is zero; add `O(1)` `Map` lookup in `getSound()`; consider optional idle `AudioContext` auto-suspend.
   - `@pipiu/react` & `@pipiu/next`: Add an action-only hook (`usePipiuActions`) decoupled from preview state transitions, avoid preview subscriptions in `SoundButton`/`SoundTrigger` and `NextLifecycleBridge`, and avoid eager full-catalog import in `@pipiu/next`.
   - `@pipiu/vue` & `@pipiu/nuxt`: Replace redundant `computed(() => state.value)` wrappers with `readonly(state)` and share adapter internals between `@pipiu/nuxt` and `@pipiu/vue`.
+
+## [0.1.1] - 2026-12-19
+
+Patch release prepared locally across all five public npm sound packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) following the audio engine reliability and performance audit.
+
+### Fixed
+
+- Fixed concurrent `AudioContext` unlocking by deduplicating pending `resume()` calls behind a shared promise, assigning `pending` before invoking `resume()` to avoid synchronous `statechange` re-entrancy races, and upgrading stalled non-gesture attempts when a trusted user gesture arrives.
+- Improved audio recovery after browser interruptions (`suspended`, `"interrupted"`, `closed`, `visibilitychange`, `pagehide`, and bfcache `pageshow`) with lazy listeners removed on `detach()` / `dispose()`, immediate pending-unlock settlement, and no delayed playback of interrupted cues.
+- Fixed negative gain ramps in `output.ts` when stopping or rebalancing delayed voices (`delay > 0`) before their scheduled start time, and guarded `source.stop()` calls in `schedule.ts` against repeated or unstarted stops.
+- Improved browser compatibility handling across `navigator.userActivation` (`isActive` cold-start guard plus `hasBeenActive` recovery for previously running contexts), legacy `webkitAudioContext` option `TypeError` fallbacks and void `resume()` return values, and unhandled promise rejection prevention on all internal `resume()` and `close()` calls.
+- Fixed a potential synchronous `ended` TDZ issue in `runtime.ts` and removed the `await ctx.close()` race window if output setup throws during initialization.
+
+### Added
+
+- Added configurable `"hrtf"` (default), `"stereo"`, and `"off"` spatial audio modes via `Configuration.spatialMode`, `SpatialOptions.mode`, `SpatialMode`, and `data-pipiu-spatial="hrtf" | "stereo" | "off"` in `bindSounds()`, preserving `mode` in `validateSoundOptions()` and skipping element geometry reads in `dom.ts`, `@pipiu/react` (`useSound`), and `@pipiu/next` (`createNextSoundHandler`) when `mode === "off"`.
+- Added the 16-case `@pipiu/core` audio engine regression suite in `packages/core/tests/engine.test.mjs` (`pnpm test`).
+
+### Changed
+
+- Improved audio node cleanup and polyphony management with idempotent voice `release()`, master gain ramped to `0` when muted, once-per-context `AudioListener` caching via a `WeakSet`, compensation gain allocation only in spatial branches that use it, and disconnection of partial branch nodes on setup errors.
+- Preserved all 24 original sound presets, their sound quality, and offline WAV export at 44.1 kHz and 48 kHz.
+- Refreshed all five `packages/*/README.md` files with jsDelivr/unpkg `@pipiu/core@0.1.1` CDN URLs and npmjs.com cross-links, updated `packages/react/src/use-controls.ts` SSR `serverConfig` to include `spatialMode: "hrtf"`, and synced documentation (`docs/API_REFERENCE.md`, `docs/ENGINE.md`, `docs/SPATIAL_AUDIO.md`, `apps/web/public/agents.md`, and website docs source).
 
 ## [0.1.0] - 2026-12-17
 

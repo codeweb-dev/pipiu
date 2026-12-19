@@ -1,6 +1,6 @@
 {
   "name": "@pipiu/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-independent procedural UI sound library with 24 synthesized cues, native Web Audio spatialization, and offline WAV export.",
   "keywords": [
     "pipiu",
@@ -194,6 +194,7 @@
   },
   "scripts": {
     "build": "tsup",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/engine.test.mjs"
   }
 }

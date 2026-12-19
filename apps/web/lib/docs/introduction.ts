@@ -94,7 +94,7 @@ export const introductionPage: DocPageDefinition = {
     },
     {
       type: "section",
-      heading: "Published packages (v0.1.0)",
+      heading: "Published packages (v0.1.1)",
       blocks: [
         {
           type: "paragraph",
@@ -106,7 +106,7 @@ export const introductionPage: DocPageDefinition = {
         },
         {
           type: "table",
-          caption: "Official Pipiu v0.1.0 npm packages",
+          caption: "Official Pipiu v0.1.1 npm packages",
           columns: ["Package", "Environment", "Includes"],
           codeColumns: [0],
           rows: [

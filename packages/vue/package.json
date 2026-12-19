@@ -1,6 +1,6 @@
 {
   "name": "@pipiu/vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue 3 composables, plugin, directive, and components for the Pipiu UI sound library.",
   "keywords": [
     "pipiu",

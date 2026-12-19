@@ -6,7 +6,7 @@ React hooks, context provider, and accessible components for the [`@pipiu/core`]
 
 ## Installation
 
-Peer dependencies: `@pipiu/core` (`^0.1.0`) and `react` (`^18.0.0 || ^19.0.0`).
+Peer dependencies: `@pipiu/core` (`^0.1.1`) and `react` (`^18.0.0 || ^19.0.0`).
 
 ```sh
 npm install @pipiu/core @pipiu/react

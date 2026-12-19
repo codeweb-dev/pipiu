@@ -1,6 +1,6 @@
 # Workspace architecture
 
-Pipiu is a pnpm monorepo containing five publishable sound library packages (`0.1.0`), a private internal UI package, and a statically exported Next.js website. See [README.md](../README.md) for installation and development commands.
+Pipiu is a pnpm monorepo containing five publishable sound library packages (`0.1.1`), a private internal UI package, and a statically exported Next.js website. See [README.md](../README.md) for installation and development commands.
 
 | Workspace                         | Responsibility                                                                                                                               |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |

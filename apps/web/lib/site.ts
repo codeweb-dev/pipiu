@@ -14,7 +14,7 @@ export const SITE_GITHUB_LICENSE_URL = "https://github.com/codeweb-dev/pipiu/blo
 export const SITE_GITHUB_SPONSORS_URL = "https://github.com/sponsors/codeweb-dev"
 export const SITE_NPM_CORE_URL = "https://www.npmjs.com/package/@pipiu/core"
 export const SITE_CDN_ESM_URL =
-  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs"
 export const SITE_X_URL = "https://x.com/a11endev"
 export const SITE_X_HANDLE = "@a11endev"
 export const SITE_THEME_COLOR = "#FFFFFF"

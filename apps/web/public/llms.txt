@@ -14,17 +14,17 @@
 - **Native Spatial Audio:** Enabled by default via Web Audio `HRTF` `PannerNode` with automatic `StereoPannerNode`, equal-power matrix, and distance-gain fallbacks.
 - **Product Positioning:** Pipiu provides UI sounds, not icons. Developers pair Pipiu sounds with their own icons, buttons, and interface components; the animated icons on the Pipiu website are internal visual assets used solely to demonstrate each sound and are never published as a package.
 - **Framework Support:** Zero-dependency core (`@pipiu/core`, plus tree-shakeable `@pipiu/core/sounds/<id>` and standalone browser bundles served on jsDelivr and unpkg at `dist/browser/pipiu.mjs` / `dist/browser/pipiu.global.js`), `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, and `@pipiu/nuxt`.
-- **Distribution Status:** Version `0.1.0` of all five public sound packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`) is published on npm. The website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and workspace root remain private.
+- **Distribution Status:** Version `0.1.1` is prepared across all five public sound packages (`@pipiu/core`, `@pipiu/react`, `@pipiu/next`, `@pipiu/vue`, `@pipiu/nuxt`; `0.1.0` currently published on npm). The website (`apps/web`), internal UI primitives (`packages/ui`), internal animated icons, and workspace root remain private.
 
-## Published npm Packages (`0.1.0`)
+## Published npm Packages (`0.1.1`)
 
 - `@pipiu/core`: https://www.npmjs.com/package/@pipiu/core
 - `@pipiu/react`: https://www.npmjs.com/package/@pipiu/react
 - `@pipiu/next`: https://www.npmjs.com/package/@pipiu/next
 - `@pipiu/vue`: https://www.npmjs.com/package/@pipiu/vue
 - `@pipiu/nuxt`: https://www.npmjs.com/package/@pipiu/nuxt
-- **CDN (ESM):** `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs` (or `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs`)
-- **CDN (Global `window.Pipiu`):** `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js` (or `https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js`)
+- **CDN (ESM):** `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs` (or `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`)
+- **CDN (Global `window.Pipiu`):** `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js` (or `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`)
 
 ## Documentation & Links
 

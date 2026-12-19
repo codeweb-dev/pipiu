@@ -46,7 +46,7 @@ export function buildRootJsonLd(): JsonLdObject {
         name: SITE_NAME,
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Web Browser",
-        softwareVersion: "0.1.0",
+        softwareVersion: "0.1.1",
         description: SITE_DESCRIPTION,
         inLanguage: SITE_LANGUAGE,
         isAccessibleForFree: true,

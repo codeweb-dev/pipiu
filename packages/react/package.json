@@ -1,6 +1,6 @@
 {
   "name": "@pipiu/react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React hooks, provider, and accessible components for the Pipiu UI sound library.",
   "keywords": [
     "pipiu",

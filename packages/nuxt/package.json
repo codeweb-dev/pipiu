@@ -1,6 +1,6 @@
 {
   "name": "@pipiu/nuxt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SSR-safe Nuxt 3 and Nuxt 4 plugin, composables, and directive for the Pipiu UI sound library.",
   "keywords": [
     "pipiu",

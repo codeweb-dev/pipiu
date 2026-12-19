@@ -1,8 +1,9 @@
-# Pipiu npm Release Record & Runbook (`v0.1.0`)
+# Pipiu npm Release Record & Runbook (`v0.1.1` prepared, `v0.1.0` published)
 
-Release record for Pipiu's published `v0.1.0` packages under npm account **`allenlabrague`**, plus verified CDN paths, official GitHub Release notes, and instructions for future releases.
+Release record for Pipiu's published `v0.1.0` packages and prepared `v0.1.1` patch release under npm account **`allenlabrague`**, plus CDN paths, official GitHub Release notes, and instructions for future releases.
 
-- **Current published version:** `0.1.0` (published & confirmed on npm on `2026-12-17`)
+- **Prepared release version:** `0.1.1` (prepared locally on `2026-12-19`, pending owner approval to publish)
+- **Current published version on npm:** `0.1.0` (published & confirmed on npm on `2026-12-17`)
 - **npm account:** `allenlabrague`
 - **npm scope:** `@pipiu`
 - **GitHub repository:** https://github.com/codeweb-dev/pipiu
@@ -10,6 +11,37 @@ Release record for Pipiu's published `v0.1.0` packages under npm account **`alle
 - **Package manager:** `pnpm@12.29.0` (Node.js `22.18+`)
 
 > **Important for future releases:** Always publish with **`pnpm`** (not raw `npm publish` inside individual package folders). `pnpm publish` automatically rewrites `"workspace:^"` to `"^x.y.z"` and `"workspace:*"` to `"x.y.z"` inside the uploaded package manifests.
+
+---
+
+## 0. Prepared `v0.1.1` Release (Pending Owner Approval)
+
+The five public packages are bumped locally to **`0.1.1`** with `"workspace:^"` / `"workspace:*"` preserved in the workspace manifests (`pnpm publish` rewrites `"workspace:^"` to `"^0.1.1"`). Expected CDN URLs once published (not yet live until publication):
+
+- ESM: `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs` and `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.mjs`
+- Global (`window.Pipiu`): `https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js` and `https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.global.js`
+
+### Official Copy-Ready GitHub Release Notes (`v0.1.1`)
+
+```markdown
+## Pipiu v0.1.1: Audio Engine Reliability and Performance Audit
+
+Patch release improving Web Audio lifecycle reliability, browser recovery, spatial mode configurability, and node cleanup while preserving all 24 existing sound presets and public APIs.
+
+### Release notes
+
+- Fixed concurrent `AudioContext` unlocking by deduplicating pending `resume()` calls behind a shared promise, preventing synchronous `statechange` re-entrancy races, and upgrading stalled non-gesture attempts when a trusted user gesture arrives.
+- Improved audio recovery after browser interruptions (`suspended`, `"interrupted"`, `closed`, `visibilitychange`, `pagehide`, and bfcache `pageshow`) with immediate pending-unlock settlement and no delayed playback of interrupted cues.
+- Added configurable `"hrtf"` (default), `"stereo"`, and `"off"` spatial audio modes (`Configuration.spatialMode`, `SpatialOptions.mode`, and `data-pipiu-spatial`), skipping element geometry reads when disabled.
+- Improved audio node cleanup and polyphony management with idempotent release, once-per-context `AudioListener` caching, lazy compensation gain allocation, partial-branch disconnect on setup failure, and zero master gain when muted.
+- Fixed negative gain ramps when stopping or rebalancing delayed voices (`delay > 0`) before their scheduled start time, and guarded `source.stop()` calls during cleanup.
+- Preserved all 24 original sound presets, their sound quality, and offline WAV export at 44.1 kHz and 48 kHz.
+- Improved browser compatibility handling for `navigator.userActivation`, legacy `webkitAudioContext` constructor options and void `resume()` calls, and unhandled promise rejection prevention.
+
+### Verification note
+
+Automated mocked Web Audio regression tests (`packages/core/tests/engine.test.mjs`), documentation checks, formatting, ESLint, TypeScript checks, production builds, and npm publish dry runs pass. Real-device testing on physical iOS Safari and Android devices remains recommended to confirm hardware autoplay, silent-switch, interruption recovery, and overlapping-voice performance.
+```
 
 ---
 
@@ -112,12 +144,10 @@ If Pipiu improves your product, consider supporting ongoing sound design, spatia
 
 ---
 
-## 5. Package Notes Queued for a Future Patch Release (`0.1.1`)
+## 5. Package Notes from `0.1.0` Addressed / Remaining for `0.1.1+`
 
-No blocking runtime or manifest issues were found in the published `0.1.0` packages. Minor non-blocking items documented for a future `0.1.1` patch release:
-
-1. **npmjs.com README refresh:** The `0.1.0` package READMEs on npmjs.com currently display relative `./dist/browser/...` paths in `@pipiu/core` and GitHub directory links in the adapter READMEs. The repository `packages/*/README.md` files have been updated with verified live jsDelivr/unpkg CDN URLs and official npmjs.com cross-links and will take effect on npmjs.com when `0.1.1` is published.
-2. **Nuxt `modules` option (optional enhancement):** `pipiuNuxtModule` in `@pipiu/nuxt` currently provides `{ meta, defaults, createPlugin }` rather than a Nuxt Kit `setup()` hook. Registering via `plugins: ["@pipiu/nuxt/plugin"]` or `createPipiuNuxtPlugin()` is the supported `0.1.0` setup; adding a Nuxt Kit `setup()` hook can be considered for `0.1.x` / `0.2.0`.
+1. **npmjs.com README refresh (included in `0.1.1`):** Repository `packages/*/README.md` files now use jsDelivr/unpkg CDN URLs (`@pipiu/core@0.1.1`) and official npmjs.com cross-links, taking effect on npmjs.com when `0.1.1` is published.
+2. **Nuxt `modules` option (optional future enhancement):** `pipiuNuxtModule` in `@pipiu/nuxt` currently provides `{ meta, defaults, createPlugin }` rather than a Nuxt Kit `setup()` hook. Registering via `plugins: ["@pipiu/nuxt/plugin"]` or `createPipiuNuxtPlugin()` remains the supported setup in `0.1.1`; adding a Nuxt Kit `setup()` hook can be considered for `0.1.x` / `0.2.0`.
 
 ---
 

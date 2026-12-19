@@ -28,7 +28,7 @@ export const homeFaqItems: readonly FaqItem[] = [
     id: "frameworks",
     question: "Which frameworks and runtimes are supported?",
     answer:
-      "The core engine (@pipiu/core) has zero runtime dependencies and works in JavaScript, TypeScript, and no-build HTML via jsDelivr or unpkg CDN bundles (dist/browser/pipiu.mjs and dist/browser/pipiu.global.js). SSR-safe adapters for React (@pipiu/react), Next.js (@pipiu/next), Vue (@pipiu/vue), and Nuxt (@pipiu/nuxt) are published on npm at v0.1.0 alongside tree-shakeable single-sound imports (@pipiu/core/sounds/<id>).",
+      "The core engine (@pipiu/core) has zero runtime dependencies and works in JavaScript, TypeScript, and no-build HTML via jsDelivr or unpkg CDN bundles (dist/browser/pipiu.mjs and dist/browser/pipiu.global.js). SSR-safe adapters for React (@pipiu/react), Next.js (@pipiu/next), Vue (@pipiu/vue), and Nuxt (@pipiu/nuxt) are published on npm at v0.1.1 alongside tree-shakeable single-sound imports (@pipiu/core/sounds/<id>).",
     links: [{ label: "Framework docs", href: "/docs/#react" }],
   },
   {

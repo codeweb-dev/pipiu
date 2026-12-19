@@ -6,7 +6,7 @@ SSR-safe Next.js integration for the [`@pipiu/core`](https://www.npmjs.com/packa
 
 ## Installation
 
-Peer dependencies: `@pipiu/core` (`^0.1.0`), `react` (`^18.0.0 || ^19.0.0`), and optional `next` (`>=14.0.0`). `@pipiu/react` is installed automatically as a dependency.
+Peer dependencies: `@pipiu/core` (`^0.1.1`), `react` (`^18.0.0 || ^19.0.0`), and optional `next` (`>=14.0.0`). `@pipiu/react` is installed automatically as a dependency.
 
 ```sh
 npm install @pipiu/core @pipiu/next

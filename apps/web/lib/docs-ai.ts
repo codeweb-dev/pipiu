@@ -31,7 +31,7 @@ export function getDocMarkdownUrl(pageId: DocPageId, runtimeOrigin?: string): st
 }
 
 export function buildAiDocsPrompt(markdownUrl: string): string {
-  return `Read the Pipiu documentation at ${markdownUrl} and help me integrate this feature into my project using the official published @pipiu/* npm packages (v0.1.0). Follow the documented API and implementation guidelines.`
+  return `Read the Pipiu documentation at ${markdownUrl} and help me integrate this feature into my project using the official published @pipiu/* npm packages (v0.1.1). Follow the documented API and implementation guidelines.`
 }
 
 export const AI_PROVIDERS: Record<AiProviderId, AiProviderConfig> = {

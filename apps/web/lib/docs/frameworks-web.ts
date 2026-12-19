@@ -496,7 +496,7 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
     ],
     description: [
       "Use Pipiu in plain HTML without npm or a bundler. Load ",
-      code("@pipiu/core@0.1.0"),
+      code("@pipiu/core@0.1.1"),
       " as a browser ",
       term("ES module", 'Loaded with <script type="module"> using standard import syntax.'),
       " (",
@@ -520,7 +520,7 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
           },
           {
             type: "table",
-            caption: "Verified CDN URLs for @pipiu/core@0.1.0",
+            caption: "CDN URLs for @pipiu/core@0.1.1",
             columns: ["Bundle", "CDN", "URL"],
             codeColumns: [2],
             rows: [
@@ -528,28 +528,28 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
                 cells: [
                   "ES Module",
                   "jsDelivr",
-                  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs",
+                  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs",
                 ],
               },
               {
                 cells: [
                   "ES Module",
                   "unpkg",
-                  "https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs",
+                  "https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.mjs",
                 ],
               },
               {
                 cells: [
                   "Global (window.Pipiu)",
                   "jsDelivr",
-                  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js",
+                  "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js",
                 ],
               },
               {
                 cells: [
                   "Global (window.Pipiu)",
                   "unpkg",
-                  "https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.global.js",
+                  "https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.global.js",
                 ],
               },
             ],
@@ -607,7 +607,7 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
         bindSounds,
         sparkle,
         toggleMute,
-      } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+      } from "https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.mjs"
 
       bindSounds(document)
 
@@ -637,7 +637,7 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
     <button id="btn">Click sound</button>
     <button id="mute">Mute</button>
 
-    <script src="https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.0/dist/browser/pipiu.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@pipiu/core@0.1.1/dist/browser/pipiu.global.js"></script>
     <script>
       const { attachSound, toggleMute } = window.Pipiu
 
@@ -663,7 +663,7 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
     <button data-pipiu-sound="bubble">Bubble</button>
 
     <script type="module">
-      import { bindSounds } from "https://unpkg.com/@pipiu/core@0.1.0/dist/browser/pipiu.mjs"
+      import { bindSounds } from "https://unpkg.com/@pipiu/core@0.1.1/dist/browser/pipiu.mjs"
 
       bindSounds(document)
     </script>
@@ -700,9 +700,9 @@ export async function renderClickWav(sampleRate: SampleRate = 44100): Promise<Ar
                 ".",
               ],
               [
-                strong("Pin version 0.1.0:"),
+                strong("Pin version 0.1.1:"),
                 " Always pin ",
-                code("@pipiu/core@0.1.0"),
+                code("@pipiu/core@0.1.1"),
                 " in production CDN URLs.",
               ],
             ],
