@@ -13,9 +13,9 @@ export function createRuntime(initialConfig?: Partial<Configuration>) {
   const voices = new Map<ReturnType<typeof startPlayback>, string>()
   const listeners = new Set<ConfigurationListener>()
   let generation = 0
-  const audio = lifecycle(() => stopAll("interrupted"))
-  const initialize = () => audio.initialize(config.volume)
   const isMuted = () => config.muted || config.volume === 0
+  const audio = lifecycle(() => stopAll("interrupted"), isMuted)
+  const initialize = () => audio.initialize(config.volume)
 
   function notify() {
     const snapshot = Object.freeze({ ...config })
@@ -53,7 +53,7 @@ export function createRuntime(initialConfig?: Partial<Configuration>) {
     config = configure(config, patch)
     if (isMuted()) stopAll("muted")
     else trim(config.overlap ? config.maxPolyphony : 1)
-    audio.current?.volume(config.volume)
+    audio.current?.volume(config.muted ? 0 : config.volume)
     notify()
   }
 
@@ -61,7 +61,7 @@ export function createRuntime(initialConfig?: Partial<Configuration>) {
     sound: Definition
     config: Recipe["config"]
   }): Promise<PlayResult> {
-    const spatial = resolveSpatial(resolved.config.spatial, config.spatial)
+    const spatial = resolveSpatial(resolved.config.spatial, config.spatial, config.spatialMode)
     const recipe: Recipe = spatial ? { ...resolved, spatial } : resolved
     if (audio.disposed) return Promise.resolve({ status: "disposed" })
     if (isMuted()) return Promise.resolve({ status: "muted" })
@@ -78,17 +78,23 @@ export function createRuntime(initialConfig?: Partial<Configuration>) {
       }
       trim(config.overlap ? config.maxPolyphony - 1 : 0)
       try {
-        const voice = startPlayback(
+        let active = true
+        const ref: { voice?: ReturnType<typeof startPlayback> } = {}
+        const started = startPlayback(
           device,
           recipe,
           () => {
-            voice.finish("replaced")
+            started.finish("replaced")
             return playResolved(resolved)
           },
-          () => voices.delete(voice),
+          () => {
+            active = false
+            if (ref.voice) voices.delete(ref.voice)
+          },
         )
-        voices.set(voice, resolved.sound.id)
-        return { status: "started", playback: voice.playback }
+        ref.voice = started
+        if (active) voices.set(started, resolved.sound.id)
+        return { status: "started", playback: started.playback }
       } catch {
         return { status: "failed" }
       }

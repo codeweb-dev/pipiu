@@ -15,11 +15,15 @@ This guide is for external developers and AI coding agents integrating **Pipiu**
 
 1. **UI Sound Library Only (Not an Icon Library):** Pipiu provides procedural UI sounds and Web Audio adapters. Preserve the host project's existing UI, typography, layout, and icon library (or native controls). Never copy Pipiu's brand assets or the 24 internal website animated icons.
 2. **Meaningful Interaction Mapping:** Add sounds only to intentional user actions and clear outcomes (button clicks, toggles, selections, modal open/close, async `success`/`error` completions). Keep continuous scrolling, streaming tokens, background timers, and passive renders silent.
-3. **Native Spatial Audio by Default:** Spatialization is enabled natively (`spatial: true`). Pass `spatialFromInteraction(event)` (or `spatialFromScreen` / `spatialFromElement`) so cues pan naturally from the interacted control, or pass `spatial: false` to opt out.
+3. **Native Spatial Audio by Default:** Spatialization is enabled natively (`spatial: true`, `spatialMode: "hrtf"`). Pass `spatialFromInteraction(event)` (or `spatialFromScreen` / `spatialFromElement`) so cues pan naturally from the interacted control. Configure `spatialMode: "stereo"` (lighter `StereoPannerNode` panning) or `spatialMode: "off"` (bypass spatial stage) globally via `configure({ spatialMode })` or per cue via `spatial: { mode }`, or pass `spatial: false` to opt out.
 4. **SSR, Autoplay & Accessibility:**
    - Never initialize `AudioContext` or read `window`, `document`, or `localStorage` on module import, SSR, or initial render.
-   - Call `play()` directly inside active user gesture handlers (`click`, `keydown`, `pointerdown`). `play()` never throws on autoplay blocks; inspect `result.status`.
-   - Always pair sound cues with visible UI feedback and provide a persistent mute / Sound on/off control.
+   - Call `play()` directly inside active user gesture handlers (`click`, `keydown`, `pointerdown` / `touchend`). `play()` never throws on autoplay blocks and avoids unhandled promise rejections; inspect `result.status`.
+   - Use the default shared `pipiu` runtime (and `@pipiu/core/sounds/<id>`, `playSound`, `attachSound`, `bindSounds`) so default playback reuses one `AudioContext`. Reserve `createPipiu()` and `createSoundPlayer()` for intentionally isolated engines, and call `stopAll()` (not `dispose()`) on route changes.
+   - Concurrent `play()` or `initialize()` calls share a single pending unlock promise guarded by a `1200 ms` watchdog. If a non-gesture attempt stalls, a subsequent trusted user gesture re-invokes `resume()` while sharing that promise.
+   - `suspended`, `"interrupted"` (Safari / iOS Safari), and `"closed"` states stop active and pending cues immediately so sounds never fire late on resume. When returning to a visible tab or restoring from bfcache, Pipiu attempts silent best-effort recovery only if the context has previously run and is unmuted, without blocking the next user gesture.
+   - Always pair sound cues with visible UI feedback and provide a persistent mute / Sound on/off control. While muted (`muted: true` or `volume === 0`), Pipiu skips `AudioContext` creation and processing.
+   - Browser limits: iOS Safari honors the hardware silent switch for standard Web Audio and may interrupt contexts during phone calls, Siri, or backgrounding; offline WAV export and `pause()`/`resume()` require `OfflineAudioContext`. Profile overlapping cues on real mobile devices before switching away from default `"hrtf"`.
    - Respect `prefers-reduced-motion` and keep `getAudioSupport()` checks before exposing `OfflineAudioContext` features like WAV export.
 5. **Chaining & Combining Sounds (Live Playback):** Combine action and outcome cues (for example, `send` followed by `success` or `error`) directly in `0.1.0`:
    - **Async UI flow:** Play the first cue inside the click handler (which unlocks `AudioContext`), capture `spatialFromInteraction(event)`, then play the outcome cue once async work settles.
@@ -132,6 +136,7 @@ All five public sound packages below are published on npm at version `0.1.0` und
   maxPolyphony: 4,
   overlap: false,
   spatial: true,
+  spatialMode: "hrtf",
 }
 ```
 

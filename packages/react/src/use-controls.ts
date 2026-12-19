@@ -16,6 +16,7 @@ const serverConfig: Readonly<Configuration> = Object.freeze({
   maxPolyphony: 4,
   overlap: false,
   spatial: true,
+  spatialMode: "hrtf",
 })
 
 let standaloneConfig: Readonly<Configuration> = serverConfig

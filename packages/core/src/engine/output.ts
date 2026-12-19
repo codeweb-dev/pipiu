@@ -9,7 +9,8 @@ function fader(node: GainNode, initial: number) {
     start = 0
   node.gain.value = initial
   return (target: number, now: number) => {
-    from += (to - from) * Math.min(1, (now - start) / fade)
+    const progress = Math.max(0, Math.min(1, (now - start) / fade))
+    from += (to - from) * progress
     start = now
     to = target
     node.gain.cancelScheduledValues(now)
@@ -34,7 +35,10 @@ export function output(ctx: AudioContext, volume: number) {
     node.connect(master)
     const at = ctx.currentTime + seconds(offset > 0 ? 0 : (recipe.config.delay ?? 0))
     let graph: ReturnType<typeof schedule>
+    let released = false
     function release() {
+      if (released) return
+      released = true
       fading.delete(release)
       graph.disconnect()
       node.disconnect()

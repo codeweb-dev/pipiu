@@ -1,5 +1,7 @@
 export interface SpatialOptions {
   enabled?: boolean
+  /** Spatial rendering mode: "hrtf" (default), "stereo", or "off". */
+  mode?: SpatialMode
   /** Horizontal position: -1 (left) to 1 (right). Default 0. */
   x?: number
   /** Vertical position: -1 (down) to 1 (up). Default 0. */
@@ -11,6 +13,7 @@ export interface SpatialOptions {
 }
 
 export interface ResolvedSpatial {
+  mode: "hrtf" | "stereo"
   x: number
   y: number
   distance: number
@@ -31,7 +34,7 @@ export interface SpatialProfile {
   room?: number
 }
 
-export type SpatialMode = "hrtf" | "stereo"
+export type SpatialMode = "hrtf" | "stereo" | "off"
 
 export interface ScreenPoint {
   clientX: number
@@ -49,6 +52,7 @@ export const spatialBounds = Object.freeze({
 
 export const spatialDefaults: Readonly<Required<SpatialOptions>> = Object.freeze({
   enabled: true,
+  mode: "hrtf",
   x: 0,
   y: 0,
   distance: 0.35,
@@ -76,10 +80,12 @@ function round2(value: number) {
 export function resolveSpatial(
   option: boolean | SpatialOptions | undefined,
   globalEnabled: boolean,
+  globalMode: SpatialMode = "hrtf",
 ): ResolvedSpatial | undefined {
   if (option === false) return undefined
   if (option === true) {
     return {
+      mode: globalMode === "off" ? "hrtf" : globalMode,
       x: spatialDefaults.x,
       y: spatialDefaults.y,
       distance: spatialDefaults.distance,
@@ -87,22 +93,23 @@ export function resolveSpatial(
     }
   }
   if (option && typeof option === "object") {
-    if (option.enabled === false) return undefined
+    if (option.enabled === false || option.mode === "off") return undefined
     return {
+      mode: option.mode ?? (globalMode === "off" ? "hrtf" : globalMode),
       x: option.x ?? spatialDefaults.x,
       y: option.y ?? spatialDefaults.y,
       distance: option.distance ?? spatialDefaults.distance,
       intensity: option.intensity ?? spatialDefaults.intensity,
     }
   }
-  return globalEnabled
-    ? {
-        x: spatialDefaults.x,
-        y: spatialDefaults.y,
-        distance: spatialDefaults.distance,
-        intensity: spatialDefaults.intensity,
-      }
-    : undefined
+  if (!globalEnabled || globalMode === "off") return undefined
+  return {
+    mode: globalMode,
+    x: spatialDefaults.x,
+    y: spatialDefaults.y,
+    distance: spatialDefaults.distance,
+    intensity: spatialDefaults.intensity,
+  }
 }
 
 export function spatialFromScreen(
@@ -133,7 +140,10 @@ function setParam(param: AudioParam | undefined, value: number, time: number) {
   else param.value = value
 }
 
+const configuredListeners = new WeakSet<BaseAudioContext>()
+
 export function configureListener(ctx: BaseAudioContext) {
+  if (configuredListeners.has(ctx)) return
   const listener = ctx.listener
   if (!listener) return
   try {
@@ -165,6 +175,8 @@ export function configureListener(ctx: BaseAudioContext) {
     legacy.setOrientation?.(0, 0, -1, 0, 1, 0)
   } catch {
     /* Listener defaults are already centered at the origin when readonly or restricted. */
+  } finally {
+    configuredListeners.add(ctx)
   }
 }
 
@@ -317,7 +329,7 @@ export function createSpatialStage(
     dryGain.gain.setValueAtTime(1.25 * first.distanceGain, at)
     airFilter.connect(dryGain)
     dryGain.connect(destination)
-    return { input: airFilter, nodes: [airFilter, dryGain], mode: "stereo" }
+    return { input: airFilter, nodes: [airFilter, dryGain], mode: "off" }
   }
 
   const elevationLow = ctx.createBiquadFilter()
@@ -354,102 +366,128 @@ export function createSpatialStage(
     stageNodes,
   )
 
-  const compensation = ctx.createGain()
-
-  try {
-    if (typeof ctx.createPanner === "function") {
-      const panner = ctx.createPanner()
-      panner.panningModel = "HRTF"
-      panner.distanceModel = "inverse"
-      panner.refDistance = 0.85
-      panner.maxDistance = 12
-      panner.rolloffFactor = 0.65
-      panner.coneInnerAngle = 360
-      panner.coneOuterAngle = 360
-      panner.coneOuterGain = 0
+  function disconnectAll(nodes: AudioNode[]) {
+    for (const node of nodes) {
       try {
-        panner.channelCount = 1
-        panner.channelCountMode = "explicit"
+        node.disconnect()
       } catch {
-        /* Some browser implementations lock panner channel count. */
+        /* Node may not be connected when a branch fails mid-setup. */
       }
-      configureListener(ctx)
+    }
+  }
 
-      for (let idx = 0; idx < points.length; idx++) {
-        const pt = points[idx]!
-        const time = at + pt.t * duration
-        const comp = 1.65 + 0.38 * Math.min(1, pt.ed * 1.4)
-        automateValue(compensation.gain, comp, time, idx === 0)
-      }
+  if (spatial.mode === "hrtf") {
+    const branchNodes: AudioNode[] = []
+    try {
+      if (typeof ctx.createPanner === "function") {
+        const compensation = ctx.createGain()
+        const panner = ctx.createPanner()
+        branchNodes.push(compensation, panner)
+        panner.panningModel = "HRTF"
+        panner.distanceModel = "inverse"
+        panner.refDistance = 0.85
+        panner.maxDistance = 12
+        panner.rolloffFactor = 0.65
+        panner.coneInnerAngle = 360
+        panner.coneOuterAngle = 360
+        panner.coneOuterGain = 0
+        try {
+          panner.channelCount = 1
+          panner.channelCountMode = "explicit"
+        } catch {
+          /* Some browser implementations lock panner channel count. */
+        }
+        configureListener(ctx)
 
-      if ("positionX" in panner && panner.positionX) {
         for (let idx = 0; idx < points.length; idx++) {
           const pt = points[idx]!
           const time = at + pt.t * duration
-          automateValue(panner.positionX, pt.px, time, idx === 0)
-          automateValue(panner.positionY, pt.py, time, idx === 0)
-          automateValue(panner.positionZ, pt.pz, time, idx === 0)
+          const comp = 1.65 + 0.38 * Math.min(1, pt.ed * 1.4)
+          automateValue(compensation.gain, comp, time, idx === 0)
         }
-      } else {
-        panner.setPosition(first.px, first.py, first.pz)
-      }
 
-      elevationHigh.connect(compensation)
-      compensation.connect(panner)
-      panner.connect(destination)
-      stageNodes.push(compensation, panner)
-      return { input: airFilter, nodes: stageNodes, mode: "hrtf" }
+        if ("positionX" in panner && panner.positionX) {
+          for (let idx = 0; idx < points.length; idx++) {
+            const pt = points[idx]!
+            const time = at + pt.t * duration
+            automateValue(panner.positionX, pt.px, time, idx === 0)
+            automateValue(panner.positionY, pt.py, time, idx === 0)
+            automateValue(panner.positionZ, pt.pz, time, idx === 0)
+          }
+        } else {
+          panner.setPosition(first.px, first.py, first.pz)
+        }
+
+        elevationHigh.connect(compensation)
+        compensation.connect(panner)
+        panner.connect(destination)
+        stageNodes.push(...branchNodes)
+        return { input: airFilter, nodes: stageNodes, mode: "hrtf" }
+      }
+    } catch {
+      disconnectAll(branchNodes)
+      /* Fall back to StereoPannerNode when HRTF PannerNode is unsupported or fails. */
     }
-  } catch {
-    /* Fall back to StereoPannerNode when HRTF PannerNode is unsupported or fails. */
   }
 
-  try {
-    if (typeof ctx.createStereoPanner === "function") {
-      const stereo = ctx.createStereoPanner()
-      for (let idx = 0; idx < points.length; idx++) {
-        const pt = points[idx]!
-        const time = at + pt.t * duration
-        const comp = (1.45 + 0.28 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
-        automateValue(stereo.pan, pt.pan, time, idx === 0)
-        automateValue(compensation.gain, comp, time, idx === 0)
-      }
+  {
+    const branchNodes: AudioNode[] = []
+    try {
+      if (typeof ctx.createStereoPanner === "function") {
+        const compensation = ctx.createGain()
+        const stereo = ctx.createStereoPanner()
+        branchNodes.push(compensation, stereo)
+        for (let idx = 0; idx < points.length; idx++) {
+          const pt = points[idx]!
+          const time = at + pt.t * duration
+          const comp = (1.45 + 0.28 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
+          automateValue(stereo.pan, pt.pan, time, idx === 0)
+          automateValue(compensation.gain, comp, time, idx === 0)
+        }
 
-      elevationHigh.connect(compensation)
-      compensation.connect(stereo)
-      stereo.connect(destination)
-      stageNodes.push(compensation, stereo)
-      return { input: airFilter, nodes: stageNodes, mode: "stereo" }
+        elevationHigh.connect(compensation)
+        compensation.connect(stereo)
+        stereo.connect(destination)
+        stageNodes.push(...branchNodes)
+        return { input: airFilter, nodes: stageNodes, mode: "stereo" }
+      }
+    } catch {
+      disconnectAll(branchNodes)
+      /* Fall back to equal-power stereo matrix if StereoPannerNode is unavailable. */
     }
-  } catch {
-    /* Fall back to equal-power stereo matrix if StereoPannerNode is unavailable. */
   }
 
-  try {
-    if (typeof ctx.createChannelMerger === "function") {
-      const leftGain = ctx.createGain()
-      const rightGain = ctx.createGain()
-      const merger = ctx.createChannelMerger(2)
-      for (let idx = 0; idx < points.length; idx++) {
-        const pt = points[idx]!
-        const time = at + pt.t * duration
-        const angle = ((pt.pan + 1) * Math.PI) / 4
-        const level = (1.45 + 0.28 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
-        automateValue(leftGain.gain, Math.cos(angle) * level, time, idx === 0)
-        automateValue(rightGain.gain, Math.sin(angle) * level, time, idx === 0)
+  {
+    const branchNodes: AudioNode[] = []
+    try {
+      if (typeof ctx.createChannelMerger === "function") {
+        const leftGain = ctx.createGain()
+        const rightGain = ctx.createGain()
+        const merger = ctx.createChannelMerger(2)
+        branchNodes.push(leftGain, rightGain, merger)
+        for (let idx = 0; idx < points.length; idx++) {
+          const pt = points[idx]!
+          const time = at + pt.t * duration
+          const angle = ((pt.pan + 1) * Math.PI) / 4
+          const level = (1.45 + 0.28 * Math.min(1, pt.ed * 1.4)) * pt.distanceGain
+          automateValue(leftGain.gain, Math.cos(angle) * level, time, idx === 0)
+          automateValue(rightGain.gain, Math.sin(angle) * level, time, idx === 0)
+        }
+        elevationHigh.connect(leftGain)
+        elevationHigh.connect(rightGain)
+        leftGain.connect(merger, 0, 0)
+        rightGain.connect(merger, 0, 1)
+        merger.connect(destination)
+        stageNodes.push(...branchNodes)
+        return { input: airFilter, nodes: stageNodes, mode: "stereo" }
       }
-      elevationHigh.connect(leftGain)
-      elevationHigh.connect(rightGain)
-      leftGain.connect(merger, 0, 0)
-      rightGain.connect(merger, 0, 1)
-      merger.connect(destination)
-      stageNodes.push(leftGain, rightGain, merger)
-      return { input: airFilter, nodes: stageNodes, mode: "stereo" }
+    } catch {
+      disconnectAll(branchNodes)
+      /* Fall back to mono distance gain if channel merger is unavailable. */
     }
-  } catch {
-    /* Fall back to mono distance gain if channel merger is unavailable. */
   }
 
+  const compensation = ctx.createGain()
   for (let idx = 0; idx < points.length; idx++) {
     const pt = points[idx]!
     automateValue(compensation.gain, 1.25 * pt.distanceGain, at + pt.t * duration, idx === 0)

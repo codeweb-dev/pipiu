@@ -176,7 +176,13 @@ export function schedule(
     for (const node of nodes) node.disconnect()
   }
   function stop(time: number) {
-    for (const source of sources) source.stop(time)
+    for (const source of sources) {
+      try {
+        source.stop(time)
+      } catch {
+        /* Source may already be stopped, ended, or unstarted in legacy implementations. */
+      }
+    }
   }
   try {
     if (buffer) {

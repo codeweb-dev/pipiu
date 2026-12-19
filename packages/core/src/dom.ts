@@ -84,7 +84,7 @@ function mergeSpatialOptions(
 ): SoundOptions {
   if (!useSpatialFromEvent || base?.spatial === false) return base ?? {}
   if (base?.spatial && typeof base.spatial === "object") {
-    if (base.spatial.enabled === false) return base
+    if (base.spatial.enabled === false || base.spatial.mode === "off") return base
     if (base.spatial.x !== undefined || base.spatial.y !== undefined) return base
   }
   const spatialBase =
@@ -178,6 +178,9 @@ export function bindSounds(
     if (duration !== undefined) base.duration = duration
     if (delay !== undefined) base.delay = delay
     if (spatialAttr === "false") base.spatial = false
+    else if (spatialAttr === "hrtf" || spatialAttr === "stereo" || spatialAttr === "off") {
+      base.spatial = { mode: spatialAttr }
+    }
 
     const merged = mergeSpatialOptions(base, event, useSpatial)
     try {

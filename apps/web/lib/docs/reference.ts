@@ -140,7 +140,7 @@ export const referencePages: Record<
                 cells: [
                   "configuration",
                   "Readonly<Configuration>",
-                  "Current { volume, muted, maxPolyphony, overlap, spatial }.",
+                  "Current { volume, muted, maxPolyphony, overlap, spatial, spatialMode }.",
                 ],
               },
               { cells: ["activeCount", "number", "Count of active voices."] },
@@ -149,7 +149,7 @@ export const referencePages: Record<
                 cells: [
                   "configure",
                   "(patch: Partial<Configuration>) => void",
-                  "Updates volume (0..1), muted, maxPolyphony (1..8), overlap, or spatial.",
+                  "Updates volume (0..1), muted, maxPolyphony (1..8), overlap, spatial, or spatialMode.",
                 ],
               },
               {
@@ -257,7 +257,7 @@ export const referencePages: Record<
                 cells: [
                   "spatialBounds / spatialDefaults",
                   "Readonly constants",
-                  "x/y [-1, 1], distance/intensity [0, 1]; defaults { enabled: true, x: 0, y: 0, distance: 0.35, intensity: 0.75 }.",
+                  'x/y [-1, 1], distance/intensity [0, 1]; defaults { enabled: true, mode: "hrtf", x: 0, y: 0, distance: 0.35, intensity: 0.75 }.',
                 ],
               },
               {
@@ -706,15 +706,19 @@ export const referencePages: Record<
   | "notification" | "send" | "receive" | "message"
 
 interface Configuration {
-  volume: number       // 0..1 (default 0.4)
-  muted: boolean       // default false
-  maxPolyphony: number // integer 1..8 (default 4)
-  overlap: boolean     // default false
-  spatial: boolean     // default true
+  volume: number             // 0..1 (default 0.4)
+  muted: boolean             // default false
+  maxPolyphony: number       // integer 1..8 (default 4)
+  overlap: boolean           // default false
+  spatial: boolean           // default true
+  spatialMode?: SpatialMode  // "hrtf" | "stereo" | "off" (default "hrtf")
 }
+
+type SpatialMode = "hrtf" | "stereo" | "off"
 
 interface SpatialOptions {
   enabled?: boolean    // default true
+  mode?: SpatialMode   // default "hrtf"
   x?: number           // -1 (left) to 1 (right), default 0
   y?: number           // -1 (down) to 1 (up), default 0
   distance?: number    // 0 (close) to 1 (far), default 0.35
@@ -914,8 +918,26 @@ if (support.offlineAudio) {
                 " Audio stays suspended until the first tap and follows the hardware silent switch.",
               ],
               [
-                strong("Background tabs:"),
-                " Pipiu resumes suspended contexts automatically on the next user gesture.",
+                strong("Background tabs & interruptions:"),
+                " Active and pending cues stop immediately on ",
+                code("suspended"),
+                ", ",
+                code("interrupted"),
+                " (Safari / iOS Safari), ",
+                code("closed"),
+                ", and ",
+                code("pagehide"),
+                " transitions so sounds never play late. Pipiu attempts best-effort recovery when returning to a visible tab (if already unlocked) and resumes on the next user gesture.",
+              ],
+              [
+                strong("Spatial performance on mobile:"),
+                " Native HRTF remains the default. Profile overlapping cues on real devices before switching; if needed, opt into ",
+                code('spatialMode: "stereo"'),
+                " (lighter ",
+                code("StereoPannerNode"),
+                ") or ",
+                code('spatialMode: "off"'),
+                ".",
               ],
               [
                 strong("Zero network requests:"),

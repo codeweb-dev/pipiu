@@ -28,6 +28,9 @@ export function validateSoundOptions(id: SoundId, options: SoundOptions = {}): S
       result.spatial = false
     } else {
       const diff: SpatialOptions = {}
+      if (config.spatial.mode !== undefined && config.spatial.mode !== spatialDefaults.mode) {
+        diff.mode = config.spatial.mode
+      }
       for (const key of spatialKeys) {
         const value = config.spatial[key]
         if (value !== undefined && value !== spatialDefaults[key]) diff[key] = value

@@ -14,22 +14,42 @@ Every sound passes through `createSpatialStage()` (`packages/core/src/engine/spa
 4. **Elevation shelving**: Subtle low-shelf (`320 Hz`) and high-shelf (`1400 Hz`) curves provide vertical height cues along the `y` axis (`-1..1`).
 5. **Stereo early reflections**: Duration-neutral, click-free early left/right reflection taps (`320 Hz–2.8 kHz`) scaled by `room` add subtle spatial presence without lengthening cues or sounding reverberant.
 6. **Hardware panning with automatic fallbacks**:
-   - **Primary**: `PannerNode` with `panningModel = "HRTF"`, `distanceModel = "inverse"`, and `configureListener(ctx)`.
-   - **Fallback 1**: `StereoPannerNode` if `createPanner` is unavailable or fails.
-   - **Fallback 2**: Equal-power stereo `ChannelMergerNode` (`cos`/`sin` gain matrix).
+   - **Primary (`spatialMode: "hrtf"`, default)**: `PannerNode` with `panningModel = "HRTF"`, `distanceModel = "inverse"`, and `configureListener(ctx)` (cached once per `BaseAudioContext` via a `WeakSet` to avoid redundant listener automation events).
+   - **Stereo mode / Fallback 1 (`spatialMode: "stereo"`)**: `StereoPannerNode` when HRTF is bypassed via config/options or when `createPanner` is unavailable or fails.
+   - **Fallback 2**: Equal-power stereo `ChannelMergerNode` (`cos`/`sin` gain matrix matching `StereoPannerNode` law).
    - **Fallback 3**: Mono distance-attenuated gain.
+
+Partially initialized branch nodes are disconnected immediately if a browser throws during stage setup, and `compensation` gain nodes are allocated only in branches that use them.
 
 ---
 
-## 2. Coordinate System
+## 2. Modes & Coordinate System
 
-| Property    | Range       | Default | Meaning                                                                 |
-| ----------- | ----------- | ------- | ----------------------------------------------------------------------- |
-| `x`         | `-1` to `1` | `0`     | Horizontal position (`-1` = left, `0` = center, `1` = right)            |
-| `y`         | `-1` to `1` | `0`     | Vertical elevation (`-1` = down, `0` = center, `1` = up)                |
-| `distance`  | `0` to `1`  | `0.35`  | Perceived depth (`0` = close, `1` = far)                                |
-| `intensity` | `0` to `1`  | `0.75`  | Spatial effect strength (`0` = dry/centered, `1` = full 3D)             |
-| `enabled`   | `boolean`   | `true`  | Set `spatial: false` (or `{ enabled: false }`) to bypass spatialization |
+| Property    | Range                         | Default  | Meaning                                                                    |
+| ----------- | ----------------------------- | -------- | -------------------------------------------------------------------------- |
+| `enabled`   | `boolean`                     | `true`   | Set `spatial: false` (or `{ enabled: false }`) to bypass spatialization    |
+| `mode`      | `"hrtf" \| "stereo" \| "off"` | `"hrtf"` | Choose HRTF 3D panning, lighter `StereoPannerNode` panning, or full bypass |
+| `x`         | `-1` to `1`                   | `0`      | Horizontal position (`-1` = left, `0` = center, `1` = right)               |
+| `y`         | `-1` to `1`                   | `0`      | Vertical elevation (`-1` = down, `0` = center, `1` = up)                   |
+| `distance`  | `0` to `1`                    | `0.35`   | Perceived depth (`0` = close, `1` = far)                                   |
+| `intensity` | `0` to `1`                    | `0.75`   | Spatial effect strength (`0` = dry/centered, `1` = full 3D)                |
+
+### Configuring spatial mode
+
+Set `spatialMode` globally via `configure({ spatialMode })` or per cue via `spatial: { mode }`. Native `"hrtf"` stays the default. Apps that profile overlapping sounds on lower-power mobile devices and measure elevated CPU from HRTF convolution can opt into `"stereo"` (keeping air filtering, elevation shelving, and early reflections) or `"off"` (bypassing all 12 spatial stage nodes per voice) without changing presets.
+
+```ts
+import { pipiu } from "@pipiu/core"
+
+// Global opt-in to lighter stereo panning
+pipiu.configure({ spatialMode: "stereo" })
+
+// Per-cue override
+await pipiu.play("click", { spatial: { mode: "hrtf", x: -0.4 } })
+await pipiu.play("click", { spatial: { mode: "off" } })
+```
+
+> Measure overlapping cues (`overlap: true`, `maxPolyphony`) on physical mobile hardware (especially iOS Safari and mid-range Android devices) before switching away from `"hrtf"` or changing DSP stages.
 
 ---
 

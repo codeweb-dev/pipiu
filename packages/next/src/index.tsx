@@ -142,17 +142,20 @@ export function createNextSoundHandler(
   return (event?: Event | SyntheticEvent) => {
     if (isServer()) return
     const native = event && "nativeEvent" in event ? event.nativeEvent : event
-    const coords = spatialFromEvent ? spatialFromInteraction(native) : undefined
-    const merged: SoundOptions | undefined =
-      coords && options?.spatial !== false
-        ? {
-            ...options,
-            spatial:
-              options?.spatial && typeof options.spatial === "object"
-                ? { ...coords, ...options.spatial }
-                : coords,
-          }
-        : options
+    const existingSpatial =
+      options?.spatial && typeof options.spatial === "object" ? options.spatial : undefined
+    const skipSpatial =
+      !spatialFromEvent ||
+      options?.spatial === false ||
+      existingSpatial?.enabled === false ||
+      existingSpatial?.mode === "off"
+    const coords = !skipSpatial ? spatialFromInteraction(native) : undefined
+    const merged: SoundOptions | undefined = coords
+      ? {
+          ...options,
+          spatial: existingSpatial ? { ...coords, ...existingSpatial } : coords,
+        }
+      : options
     if (typeof sound === "string") void pipiu.play(sound, merged)
     else void sound.play(merged)
   }

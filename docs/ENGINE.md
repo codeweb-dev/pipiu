@@ -55,24 +55,25 @@ For rapid interactions, update completion UI only if the active handle still own
 - `stop()` is idempotent. `await replay()` replaces the handle if active and returns a new play result using the original validated snapshot and current listening settings.
 - `finished` resolves once to the terminal state: `ended`, `stopped`, `replaced`, `muted`, `interrupted`, `failed`, or `disposed`. Cancellation releases ownership immediately with a short fade to prevent clicks.
 - Default `overlap: false` replaces every previous voice. Opt in with `configure({ overlap: true, maxPolyphony: 4 })`. At capacity, the oldest handle is replaced first. Reducing `maxPolyphony` trims excess voices immediately.
-- Never initialize on import, navigation, hydration, or render. [Context management](../packages/core/src/engine/context.ts) checks transient user activation where supported, reuses one context until closed, shares concurrent unlock attempts, and bounds pending browser resume with a 1.2 s watchdog.
+- Never initialize on import, navigation, hydration, or render. [Context management](../packages/core/src/engine/context.ts) guards cold creation with `navigator.userActivation.isActive` when available, falls back cleanly on legacy `webkitAudioContext` option errors, reuses one context until closed, deduplicates concurrent unlocks with a shared promise (re-invoking `resume()` if a non-gesture stall is upgraded by a trusted gesture), attaches lazy `visibilitychange` / `pagehide` / `pageshow` recovery listeners while a context exists, handles `"interrupted"` and `"closed"` states by interrupting active and pending cues, settles pending unlocks immediately on `detach()` / `dispose()` / `pagehide`, attaches rejection handlers to prevent unhandled rejections, and bounds pending browser resume with a 1.2 s watchdog.
 
 ## Input contract
 
 [Validation](../packages/core/src/engine/settings.ts) accepts plain objects with supported own enumerable keys. Missing settings inherit preset defaults. Invalid values throw synchronously without clamping or coercion (`RangeError` for unknown IDs, nonfinite numbers, or out-of-range values; `TypeError` for invalid objects, unsupported keys, wrong types, or explicit `undefined` fields).
 
-| Setting                       | Range and default                                                                                                                                 |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Global volume, muted, overlap | Linear gain `0-1` (default `0.4`). `muted` and `overlap` are booleans defaulting to `false`.                                                      |
-| `spatial` (config)            | Boolean defaulting to `true`. Sets default spatial behavior when `options.spatial` is omitted.                                                    |
-| `spatial` (sound)             | `boolean` or `{ enabled?, x?, y?, distance?, intensity? }`. `x` and `y` span `[-1, 1]`; `distance` and `intensity` span `[0, 1]`. Default active. |
-| `maxPolyphony`                | Integer `1-8`, default `4`. Applies when `overlap: true`.                                                                                         |
-| Sound volume, pitch           | Gain `0-1`, pitch multiplier `0.5-2` (default `1`). Pitch scales oscillator frequencies and noise filter cutoffs.                                 |
-| `duration`                    | Total `40-1000` ms, including tail. Defaults vary by preset.                                                                                      |
-| `waveform`                    | Omit to retain each layer's original timbre. `"sine"` or `"triangle"` overrides tonal layers. Pure noise rejects waveform overrides.              |
-| `attack`, `decay`, `release`  | Each `0-1000` ms. See [preset defaults](CATALOG.md).                                                                                              |
-| `sustain`                     | Gain `0-1`, preset-specific default.                                                                                                              |
-| `delay`                       | Delay before scheduling, `0-5000` ms (default `0`).                                                                                               |
+| Setting                       | Range and default                                                                                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Global volume, muted, overlap | Linear gain `0-1` (default `0.4`). `muted` and `overlap` are booleans defaulting to `false`.                                                                           |
+| `spatial` (config)            | Boolean defaulting to `true`. Sets default spatial behavior when `options.spatial` is omitted.                                                                         |
+| `spatialMode` (config)        | `"hrtf" \| "stereo" \| "off"`, defaulting to `"hrtf"`. Optional in TypeScript `Configuration` literals for backward compatibility.                                     |
+| `spatial` (sound)             | `boolean` or `{ enabled?, mode?, x?, y?, distance?, intensity? }`. `x` and `y` span `[-1, 1]`; `distance` and `intensity` span `[0, 1]`. Default active with `"hrtf"`. |
+| `maxPolyphony`                | Integer `1-8`, default `4`. Applies when `overlap: true`.                                                                                                              |
+| Sound volume, pitch           | Gain `0-1`, pitch multiplier `0.5-2` (default `1`). Pitch scales oscillator frequencies and noise filter cutoffs.                                                      |
+| `duration`                    | Total `40-1000` ms, including tail. Defaults vary by preset.                                                                                                           |
+| `waveform`                    | Omit to retain each layer's original timbre. `"sine"` or `"triangle"` overrides tonal layers. Pure noise rejects waveform overrides.                                   |
+| `attack`, `decay`, `release`  | Each `0-1000` ms. See [preset defaults](CATALOG.md).                                                                                                                   |
+| `sustain`                     | Gain `0-1`, preset-specific default.                                                                                                                                   |
+| `delay`                       | Delay before scheduling, `0-5000` ms (default `0`).                                                                                                                    |
 
 Muting or setting global gain to `0` fades active voices, clears paused voices, and suppresses new plays. Sound volume `0` is a valid silent recipe. Offline rendering bypasses live listening gain and mute.
 
@@ -85,7 +86,7 @@ The [scheduler](../packages/core/src/engine/schedule.ts) accepts any `BaseAudioC
 - Supports `sine`, `triangle`, `square`, and seeded deterministic `noise` (`white`, `pink`, `brown`) with decorrelated per-layer seeds.
 - Supports low-pass, high-pass, and band-pass (`q`) filters, including dynamic time-varying filter curves (`FilterValue = number | Curve`) and exponential pitch curves.
 - ADSR reserves up to `2 ms` or a quarter note length at each edge (whichever is shorter) and scales remaining segments proportionally to prevent clicks. Layers may also specify a custom `0-1` amplitude curve.
-- Live sources feed filters, envelope gain, spatial stage, a [voice fader, and master gain](../packages/core/src/engine/output.ts) with `4 ms` gain ramps and automatic node disconnection on `ended`, interruption, or disposal.
+- Live sources feed filters, envelope gain, spatial stage, a [voice fader, and master gain](../packages/core/src/engine/output.ts) with `4 ms` clamped gain ramps, idempotent release, safe `source.stop()` guards, master gain `0` when muted, and automatic node disconnection on `ended`, interruption, or disposal.
 - [Pause](../packages/core/src/engine/playback.ts) records the audio-clock offset and retires the live voice; first resume renders the same recipe offline and starts a buffer source at the saved offset.
 
 ## Offline rendering and WAV

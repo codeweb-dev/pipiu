@@ -1,4 +1,4 @@
-import { spatialBounds, spatialDefaults, type SpatialOptions } from "./spatial"
+import { spatialBounds, spatialDefaults, type SpatialMode, type SpatialOptions } from "./spatial"
 
 export interface Configuration {
   volume: number
@@ -6,6 +6,8 @@ export interface Configuration {
   maxPolyphony: number
   overlap: boolean
   spatial: boolean
+  /** Spatial rendering mode: "hrtf" (default), "stereo", or "off". */
+  spatialMode?: SpatialMode
 }
 
 export interface Envelope {
@@ -34,6 +36,11 @@ export const defaults: Configuration = {
   maxPolyphony: 4,
   overlap: false,
   spatial: true,
+  spatialMode: "hrtf",
+}
+
+function isSpatialMode(value: unknown): value is SpatialMode {
+  return value === "hrtf" || value === "stereo" || value === "off"
 }
 
 export function range(name: string, value: number, min: number, max: number) {
@@ -75,6 +82,8 @@ export function configure(current: Configuration, patch: Partial<Configuration>)
     typeof next.spatial !== "boolean"
   )
     throw new TypeError("muted, overlap and spatial must be boolean")
+  if (!isSpatialMode(next.spatialMode))
+    throw new TypeError("spatialMode must be hrtf, stereo, or off")
   return next
 }
 
@@ -102,6 +111,8 @@ export function settings(base: Settings, patch: SoundOptions) {
       const checked = snapshot(spatial as SpatialOptions, spatialDefaults)
       if (Object.hasOwn(checked, "enabled") && typeof checked.enabled !== "boolean")
         throw new TypeError("spatial.enabled must be boolean")
+      if (Object.hasOwn(checked, "mode") && !isSpatialMode(checked.mode))
+        throw new TypeError("spatial.mode must be hrtf, stereo, or off")
       for (const key of Object.keys(spatialBounds) as (keyof typeof spatialBounds)[]) {
         if (!Object.hasOwn(checked, key)) continue
         const [min, max] = spatialBounds[key]

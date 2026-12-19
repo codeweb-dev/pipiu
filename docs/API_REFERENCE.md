@@ -20,15 +20,15 @@ Zero runtime dependencies. Safe to import in Node.js, SSR, and browser contexts 
 
 #### `PipiuEngine<Id>` Methods & Properties
 
-| Member          | Signature                                                 | Description                                                          |
-| --------------- | --------------------------------------------------------- | -------------------------------------------------------------------- |
-| `play`          | `(id: Id, options?: SoundOptions) => Promise<PlayResult>` | Synthesizes and plays a cue inside a user gesture                    |
-| `configure`     | `(patch: Partial<Configuration>) => void`                 | Updates `volume`, `muted`, `maxPolyphony`, `overlap`, or `spatial`   |
-| `configuration` | `Configuration` (getter)                                  | Returns a shallow copy of current engine configuration               |
-| `available`     | `() => boolean`                                           | Returns `true` if `AudioContext` or `webkitAudioContext` exists      |
-| `initialize`    | `() => Promise<Initialization>`                           | Explicitly unlocks/initializes the underlying `AudioContext`         |
-| `stopAll`       | `() => void`                                              | Stops all active voices with reason `"stopped"`                      |
-| `dispose`       | `() => Promise<"disposed" \| "failed">`                   | Stops all voices, disconnects audio graph, and closes `AudioContext` |
+| Member          | Signature                                                 | Description                                                                       |
+| --------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `play`          | `(id: Id, options?: SoundOptions) => Promise<PlayResult>` | Synthesizes and plays a cue inside a user gesture                                 |
+| `configure`     | `(patch: Partial<Configuration>) => void`                 | Updates `volume`, `muted`, `maxPolyphony`, `overlap`, `spatial`, or `spatialMode` |
+| `configuration` | `Configuration` (getter)                                  | Returns a shallow copy of current engine configuration                            |
+| `available`     | `() => boolean`                                           | Returns `true` if `AudioContext` or `webkitAudioContext` exists                   |
+| `initialize`    | `() => Promise<Initialization>`                           | Explicitly unlocks/initializes the underlying `AudioContext`                      |
+| `stopAll`       | `() => void`                                              | Stops all active voices with reason `"stopped"`                                   |
+| `dispose`       | `() => Promise<"disposed" \| "failed">`                   | Stops all voices, disconnects audio graph, and closes `AudioContext`              |
 
 ### Global Shared Helpers
 
@@ -56,15 +56,22 @@ const wavBuffer = await bubble.exportWav({ pitch: 0.9 }, 48000)
 
 Each `SoundModule` exposes: `id`, `name`, `description`, `category`, `tags`, `defaults`, `spatial`, `definition`, `play(options?)`, `render(options?, sampleRate?)`, `exportWav(options?, sampleRate?)`. You can also pass a `SoundModule` or raw `Definition` directly to `playSound(sound, options?)`.
 
+### AudioContext Lifecycle & Unlocking
+
+- **Shared default runtime:** `pipiu`, `playSound()`, all `@pipiu/core/sounds/<id>` modules, `attachSound()`, and `bindSounds()` share `sharedRuntime` (`Symbol.for("pipiu.core.sharedRuntime")`), which owns one lazy `AudioContext`. `createPipiu()` and `createSoundPlayer()` intentionally create isolated engines with their own `AudioContext` and `dispose()` lifecycle.
+- **Deduplicated unlock:** Concurrent `play()` or `initialize()` calls share a single pending unlock promise instead of creating duplicate contexts or issuing conflicting `resume()` calls. If an earlier non-gesture attempt is stalling and a new call arrives inside a trusted user gesture, Pipiu re-invokes `resume()` inside that gesture while keeping the shared promise.
+- **Autoplay & browser state handling:** Cold initialization checks `navigator.userActivation.isActive` when available so background calls return `"blocked"` without allocating a dangling context. After a context has reached `"running"` once, Pipiu can attempt recovery on subsequent calls when `navigator.userActivation.hasBeenActive` is true and on `visibilitychange` (visible) or bfcache `pageshow` events (without blocking the next user gesture). `suspended`, `"interrupted"` (Safari / iOS Safari), and `"closed"` transitions interrupt active and pending voices immediately to prevent unexpected delayed sounds, and a `1200 ms` watchdog prevents hung `resume()` promises.
+- **No unhandled rejections:** All internal `resume()` and `close()` promises attach rejection handlers. `play()` resolves to a `PlayResult` union instead of rejecting on autoplay blocks.
+
 ### Spatial & DOM Helpers
 
-- `spatialBounds` (`x`, `y` in `[-1, 1]`; `distance`, `intensity` in `[0, 1]`) and `spatialDefaults` (`{ enabled: true, x: 0, y: 0, distance: 0.35, intensity: 0.75 }`)
+- `spatialBounds` (`x`, `y` in `[-1, 1]`; `distance`, `intensity` in `[0, 1]`) and `spatialDefaults` (`{ enabled: true, mode: "hrtf", x: 0, y: 0, distance: 0.35, intensity: 0.75 }`)
 - `spatialFromScreen(point: ScreenPoint, options?: Pick<SpatialOptions, "distance" | "intensity">): SpatialOptions`
 - `spatialFromElement(element: Element, options?: Pick<SpatialOptions, "distance" | "intensity">): SpatialOptions`
 - `spatialFromInteraction(source?: SpatialInteractionSource, options?: Pick<SpatialOptions, "distance" | "intensity">): SpatialOptions | undefined`
 - `attachSound(target: EventTarget, sound: SoundId | SoundModule, config?: AttachSoundOptions): () => void`
 - `bindSounds(root?: Document | Element | null, config?: BindSoundsOptions): () => void`
-  - Reads `data-pipiu-sound`, `data-pipiu-event`, `data-pipiu-pitch`, `data-pipiu-volume`, `data-pipiu-duration`, `data-pipiu-delay`, and `data-pipiu-spatial`.
+  - Reads `data-pipiu-sound`, `data-pipiu-event`, `data-pipiu-pitch`, `data-pipiu-volume`, `data-pipiu-duration`, `data-pipiu-delay`, and `data-pipiu-spatial` (`"false"`, `"off"`, `"stereo"`, or `"hrtf"`).
 
 ### Offline Rendering & WAV Export
 
@@ -75,9 +82,13 @@ Each `SoundModule` exposes: `id`, `name`, `description`, `category`, `tags`, `de
 
 ### Configuration & Option Types
 
-- **`Configuration`**: `{ volume: number; muted: boolean; maxPolyphony: number; overlap: boolean; spatial: boolean }`
-  - Defaults: `{ volume: 0.4, muted: false, maxPolyphony: 4, overlap: false, spatial: true }`
-  - `maxPolyphony`: integer `1..8`, `volume`: `0..1`
+- **`Configuration`**: `{ volume: number; muted: boolean; maxPolyphony: number; overlap: boolean; spatial: boolean; spatialMode?: SpatialMode }`
+  - Defaults: `{ volume: 0.4, muted: false, maxPolyphony: 4, overlap: false, spatial: true, spatialMode: "hrtf" }`
+  - `maxPolyphony`: integer `1..8`, `volume`: `0..1`, `spatialMode`: `"hrtf" | "stereo" | "off"` (optional on the type for backward compatibility; `"hrtf"` is the default)
+- **`SpatialMode`**: `"hrtf" | "stereo" | "off"`
+  - `"hrtf"` (default): Native `PannerNode` (`panningModel = "HRTF"`) with automatic `StereoPannerNode`, equal-power `ChannelMergerNode`, and mono distance-gain fallbacks.
+  - `"stereo"`: Starts at `StereoPannerNode` (skipping HRTF binaural processing) with equal-power `ChannelMergerNode` and mono distance-gain fallbacks.
+  - `"off"`: Bypasses the spatial stage completely.
 - **`SoundOptions`**: `Partial<Settings>`
   - `volume`: `0..1`
   - `pitch`: `0.5..2`
@@ -86,7 +97,7 @@ Each `SoundModule` exposes: `id`, `name`, `description`, `category`, `tags`, `de
   - `attack`, `decay`, `release`: `0..1000` (ms)
   - `sustain`: `0..1`
   - `waveform`: `"sine" | "triangle"`
-  - `spatial`: `boolean | SpatialOptions` (`x: -1..1`, `y: -1..1`, `distance: 0..1`, `intensity: 0..1`)
+  - `spatial`: `boolean | SpatialOptions` (`enabled?: boolean`, `mode?: SpatialMode`, `x: -1..1`, `y: -1..1`, `distance: 0..1`, `intensity: 0..1`)
 - **`PlayResult`**: `{ status: "started"; playback: Playback } | { status: "unavailable" | "blocked" | "failed" | "disposed" | "muted" | "cancelled" }`
 - **`Playback`**: `{ state, position, finished, stop(), replay(), pause(), resume() }`
 

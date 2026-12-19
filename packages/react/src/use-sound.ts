@@ -28,7 +28,10 @@ function mergeOptions(
       merged.spatial && typeof merged.spatial === "object" ? merged.spatial : undefined
     if (
       !existing ||
-      (existing.enabled !== false && existing.x === undefined && existing.y === undefined)
+      (existing.enabled !== false &&
+        existing.mode !== "off" &&
+        existing.x === undefined &&
+        existing.y === undefined)
     ) {
       const coords = spatialFromInteraction(source, existing)
       if (coords) {
