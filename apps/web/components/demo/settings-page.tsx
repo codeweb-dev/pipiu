@@ -36,7 +36,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export function SettingsPage() {
   const { state, updatePreferences, resetPreferences, resetDemo, simulateNotification, pushToast } =
     useDemo()
-  const { muted, volume, spatial } = usePipiuControls()
+  const { muted, volume, spatial, configure } = usePipiuControls()
   const { playSound, toggleMute, setVolumeLevel, setSpatialEnabled } = useDemoSound({
     hoverEnabled: state.preferences.soundHoverCues,
     celebrationsEnabled: state.preferences.soundCelebrations,
@@ -56,6 +56,12 @@ export function SettingsPage() {
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
   const workspaceRef = useRef<HTMLInputElement>(null)
+  const soundMasterSwitchRef = useRef<HTMLButtonElement>(null)
+  const spatialSwitchRef = useRef<HTMLButtonElement>(null)
+  const hoverSwitchRef = useRef<HTMLButtonElement>(null)
+  const celebrationsSwitchRef = useRef<HTMLButtonElement>(null)
+  const autoReplySwitchRef = useRef<HTMLButtonElement>(null)
+  const notifySwitchRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
   const activePatch = draftState.version === state.resetVersion ? draftState.patch : {}
   const draft: DemoPreferences = { ...state.preferences, ...activePatch }
@@ -97,7 +103,7 @@ export function SettingsPage() {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors)
-      playSound("error", event.currentTarget, { label: "Settings validation error" })
+      playSound("warning", event.currentTarget, { label: "Settings validation error" })
       if (nextErrors.profileName || nextErrors.profileEmail) {
         setTab("profile")
         window.requestAnimationFrame(() => {
@@ -135,7 +141,7 @@ export function SettingsPage() {
 
   function handleResetPreferences(event: React.MouseEvent<HTMLButtonElement>) {
     resetPreferences()
-    setSpatialEnabled(true, event)
+    configure({ spatial: true })
     setVolumeLevel(1)
     setErrors({})
     playSound("back", event, { label: "Preferences restored to defaults" })
@@ -378,14 +384,21 @@ export function SettingsPage() {
                     <p className="text-[14px] leading-5 text-muted-foreground">{item.desc}</p>
                   </div>
                   <Switch
+                    ref={(node) => {
+                      notifySwitchRefs.current[item.key] = node
+                    }}
                     aria-label={item.title}
                     checked={draft[item.key]}
                     onCheckedChange={(checked) => {
                       setDraft((prev) => ({ ...prev, [item.key]: checked }))
                       updatePreferences({ [item.key]: checked })
-                      playSound(checked ? "toggle-on" : "toggle-off", undefined, {
-                        label: `${item.title} ${checked ? "on" : "off"}`,
-                      })
+                      playSound(
+                        checked ? "toggle-on" : "toggle-off",
+                        notifySwitchRefs.current[item.key],
+                        {
+                          label: `${item.title} ${checked ? "on" : "off"}`,
+                        },
+                      )
                     }}
                   />
                 </div>
@@ -413,9 +426,10 @@ export function SettingsPage() {
                   </div>
                 </div>
                 <Switch
+                  ref={soundMasterSwitchRef}
                   aria-label="Enable Pipiu audio feedback"
                   checked={soundOn}
-                  onCheckedChange={(checked) => toggleMute(checked)}
+                  onCheckedChange={(checked) => toggleMute(checked, soundMasterSwitchRef.current)}
                 />
               </div>
 
@@ -452,9 +466,12 @@ export function SettingsPage() {
                     </p>
                   </div>
                   <Switch
+                    ref={spatialSwitchRef}
                     aria-label="Native spatial audio"
                     checked={spatial}
-                    onCheckedChange={(checked) => setSpatialEnabled(checked)}
+                    onCheckedChange={(checked) =>
+                      setSpatialEnabled(checked, spatialSwitchRef.current)
+                    }
                   />
                 </div>
 
@@ -467,12 +484,13 @@ export function SettingsPage() {
                     </p>
                   </div>
                   <Switch
+                    ref={hoverSwitchRef}
                     aria-label="Soft hover cues"
                     checked={draft.soundHoverCues}
                     onCheckedChange={(checked) => {
                       setDraft((prev) => ({ ...prev, soundHoverCues: checked }))
                       updatePreferences({ soundHoverCues: checked })
-                      playSound(checked ? "toggle-on" : "toggle-off", undefined, {
+                      playSound(checked ? "toggle-on" : "toggle-off", hoverSwitchRef.current, {
                         label: `Hover cues ${checked ? "enabled" : "disabled"}`,
                       })
                     }}
@@ -487,14 +505,19 @@ export function SettingsPage() {
                     </p>
                   </div>
                   <Switch
+                    ref={celebrationsSwitchRef}
                     aria-label="Milestone and delight cues"
                     checked={draft.soundCelebrations}
                     onCheckedChange={(checked) => {
                       setDraft((prev) => ({ ...prev, soundCelebrations: checked }))
                       updatePreferences({ soundCelebrations: checked })
-                      playSound(checked ? "toggle-on" : "toggle-off", undefined, {
-                        label: `Celebration cues ${checked ? "enabled" : "disabled"}`,
-                      })
+                      playSound(
+                        checked ? "toggle-on" : "toggle-off",
+                        celebrationsSwitchRef.current,
+                        {
+                          label: `Celebration cues ${checked ? "enabled" : "disabled"}`,
+                        },
+                      )
                     }}
                   />
                 </div>
@@ -677,12 +700,13 @@ export function SettingsPage() {
                   </p>
                 </div>
                 <Switch
+                  ref={autoReplySwitchRef}
                   aria-label="Simulated Inbox replies"
                   checked={draft.inboxAutoReply}
                   onCheckedChange={(checked) => {
                     setDraft((prev) => ({ ...prev, inboxAutoReply: checked }))
                     updatePreferences({ inboxAutoReply: checked })
-                    playSound(checked ? "toggle-on" : "toggle-off", undefined, {
+                    playSound(checked ? "toggle-on" : "toggle-off", autoReplySwitchRef.current, {
                       label: `Inbox auto-replies ${checked ? "on" : "off"}`,
                     })
                   }}

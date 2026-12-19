@@ -1,4 +1,4 @@
-import { spatialFromScreen, type SpatialOptions } from "@pipiu/core"
+import { spatialFromScreen, type Configuration, type SpatialOptions } from "@pipiu/core"
 
 const previewStorageKey = "pipiu-preview"
 export const WEBSITE_DEFAULT_VOLUME = 1
@@ -83,6 +83,39 @@ export function spatialFromEvent(
     clientY = 0.5
   }
   return spatialFromScreen({ clientX, clientY }, options)
+}
+
+/**
+ * Ensures explicit spatial coordinate objects respect global `spatial` and `spatialMode`
+ * configuration instead of bypassing `spatial: false` or `spatialMode: "off"`.
+ */
+export function applySpatialConfig(
+  spatial: boolean | SpatialOptions | undefined,
+  config: Pick<Configuration, "spatial" | "spatialMode">,
+): boolean | SpatialOptions | undefined {
+  if (spatial === false) return false
+  if (!config.spatial || config.spatialMode === "off") return false
+  const effectiveMode = config.spatialMode ?? "hrtf"
+  if (spatial === undefined || spatial === true) {
+    return { mode: effectiveMode }
+  }
+  if (spatial.enabled === false || spatial.mode === "off") return false
+  return {
+    ...spatial,
+    mode: spatial.mode ?? effectiveMode,
+  }
+}
+
+export function resolveSpatialForConfig(
+  source: SpatialSource,
+  config: Pick<Configuration, "spatial" | "spatialMode">,
+  options?: Pick<SpatialOptions, "distance" | "intensity">,
+): boolean | SpatialOptions {
+  if (!config.spatial || config.spatialMode === "off") return false
+  return {
+    ...spatialFromEvent(source, options),
+    mode: config.spatialMode ?? "hrtf",
+  }
 }
 
 export function formatHorizontal(x: number) {

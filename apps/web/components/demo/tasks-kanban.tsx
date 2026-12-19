@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type DragEvent } from "react"
+import { useRef, useState, type DragEvent } from "react"
 import {
   Avatar,
   AvatarFallback,
@@ -37,6 +37,7 @@ export function TasksKanbanBoard({
   onDeleteTask,
   onQuickAdd,
   onDragStartCue,
+  onMenuToggle,
 }: {
   tasks: readonly DemoTask[]
   memberMap: ReadonlyMap<string, DemoMember>
@@ -53,9 +54,11 @@ export function TasksKanbanBoard({
   onDeleteTask: (task: DemoTask) => void
   onQuickAdd: (status: TaskStatus, event: React.MouseEvent<HTMLButtonElement>) => void
   onDragStartCue: (event: DragEvent<HTMLElement>) => void
+  onMenuToggle?: (open: boolean) => void
 }) {
   const [draggingId, setDraggingId] = useState<string | null>(null)
   const [overColumn, setOverColumn] = useState<TaskStatus | null>(null)
+  const skipMenuCloseCueRef = useRef(false)
 
   function handleDragStart(event: DragEvent<HTMLElement>, task: DemoTask) {
     setDraggingId(task.id)
@@ -163,7 +166,20 @@ export function TasksKanbanBoard({
                           </span>
                         </div>
 
-                        <DropdownMenu>
+                        <DropdownMenu
+                          onOpenChange={(open) => {
+                            if (open) {
+                              skipMenuCloseCueRef.current = false
+                              onMenuToggle?.(true)
+                              return
+                            }
+                            if (skipMenuCloseCueRef.current) {
+                              skipMenuCloseCueRef.current = false
+                              return
+                            }
+                            onMenuToggle?.(false)
+                          }}
+                        >
                           <DropdownMenuTrigger asChild>
                             <IconButton
                               size="sm"
@@ -176,16 +192,32 @@ export function TasksKanbanBoard({
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             {COLUMNS.filter((c) => c !== task.status).map((dest) => (
-                              <DropdownMenuItem key={dest} onSelect={() => onMoveTask(task, dest)}>
+                              <DropdownMenuItem
+                                key={dest}
+                                onSelect={() => {
+                                  skipMenuCloseCueRef.current = true
+                                  onMoveTask(task, dest)
+                                }}
+                              >
                                 Move to {dest}
                               </DropdownMenuItem>
                             ))}
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem onSelect={() => onEditTask(task)}>
+                            <DropdownMenuItem
+                              onSelect={() => {
+                                skipMenuCloseCueRef.current = true
+                                onEditTask(task)
+                              }}
+                            >
                               <Pencil className="size-4 text-muted-foreground" aria-hidden="true" />
                               Edit task
                             </DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => onDeleteTask(task)}>
+                            <DropdownMenuItem
+                              onSelect={() => {
+                                skipMenuCloseCueRef.current = true
+                                onDeleteTask(task)
+                              }}
+                            >
                               <Trash2 className="size-4 text-muted-foreground" aria-hidden="true" />
                               Delete task
                             </DropdownMenuItem>

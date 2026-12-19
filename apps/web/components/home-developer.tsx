@@ -122,7 +122,7 @@ export function HomeDeveloper() {
       <CodeSnippetTabs tabs={developerTabs} ariaLabel="Code example" className="mt-6" />
 
       <div className="mt-5">
-        <SoundLink cue="tap" href="/docs/" variant="default" arrow="right">
+        <SoundLink cue="tap" hoverSound href="/docs/" variant="default" arrow="right">
           Read the documentation
         </SoundLink>
       </div>

@@ -32,7 +32,7 @@ export function SponsorView({
     <article className="sponsor-page">
       <header className={pageContainerVariants({ size: "md" })}>
         <div className="flex items-center gap-3">
-          <AuditionTileButton soundId="heart" label="Play heart cue" size="sm" hoverSound />
+          <AuditionTileButton soundId="heart" label="Play heart cue" size="sm" />
           <h1 tabIndex={-1} className="text-foreground">
             Sponsor Pipiu
           </h1>
@@ -44,7 +44,13 @@ export function SponsorView({
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Button asChild variant="default" size="md" className="group">
-            <SoundAnchor cue="click" href={sponsorUrl} target="_blank" rel="noopener noreferrer">
+            <SoundAnchor
+              cue="click"
+              hoverSound
+              href={sponsorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Sponsor on GitHub
               <LinkArrow direction="up-right" tone="on-primary" />
             </SoundAnchor>
@@ -78,7 +84,6 @@ export function SponsorView({
                   soundId={area.soundId}
                   label={`Play ${area.soundId} cue for ${area.title}`}
                   size="sm"
-                  hoverSound
                 />
 
                 <h3 className="mt-3.5 font-semibold text-foreground">{area.title}</h3>
@@ -136,6 +141,7 @@ export function SponsorView({
         <Surface variant="subtle" padding="none" divided className="mt-6 border-black/[0.06]">
           <SoundAnchor
             cue="click"
+            hoverSound
             href={SITE_GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -152,6 +158,7 @@ export function SponsorView({
 
           <SoundLink
             cue="tap"
+            hoverSound
             href="/docs/#contributing"
             stopOnNavigate
             className="group flex items-center justify-between gap-4 px-4 py-3.5 no-underline transition-colors duration-150 hover:bg-black/[0.02] sm:px-5"
@@ -167,6 +174,7 @@ export function SponsorView({
 
           <SoundAnchor
             cue="click"
+            hoverSound
             href={SITE_X_URL}
             target="_blank"
             rel="noopener noreferrer"

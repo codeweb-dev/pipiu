@@ -115,6 +115,7 @@ export function ProjectsPage() {
   const [errors, setErrors] = useState<{ name?: string; code?: string; dueDate?: string }>({})
   const nameInputRef = useRef<HTMLInputElement>(null)
   const codeInputRef = useRef<HTMLInputElement>(null)
+  const skipMenuCloseCueRef = useRef(false)
 
   // Delete dialog state
   const [deleteTarget, setDeleteTarget] = useState<DemoProject | null>(null)
@@ -198,7 +199,7 @@ export function ProjectsPage() {
     setTagsText("workspace, q1")
     setDescription("")
     setErrors({})
-    playSound("open", event, { label: "Open create project dialog" })
+    playSound("pop", event, { label: "Open create project dialog" })
     setFormOpen(true)
   }
 
@@ -214,7 +215,7 @@ export function ProjectsPage() {
     setTagsText(project.tags.join(", "))
     setDescription(project.description)
     setErrors({})
-    playSound("open", event, { label: `Edit ${project.code}` })
+    playSound("pop", event, { label: `Edit ${project.code}` })
     setFormOpen(true)
   }
 
@@ -227,7 +228,7 @@ export function ProjectsPage() {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors)
-      playSound("error", event.currentTarget, { label: "Project validation failed" })
+      playSound("warning", event.currentTarget, { label: "Project validation failed" })
       if (nextErrors.name) nameInputRef.current?.focus()
       else if (nextErrors.code) codeInputRef.current?.focus()
       return
@@ -850,7 +851,7 @@ export function ProjectsPage() {
                   event.preventDefault()
                   if (!noteDraft.trim()) {
                     setNoteError("Write a short note before posting.")
-                    playSound("error", event.currentTarget, { label: "Empty project note" })
+                    playSound("warning", event.currentTarget, { label: "Empty project note" })
                     return
                   }
                   addProjectNote(selectedProject.id, noteDraft)
@@ -1164,8 +1165,16 @@ export function ProjectsPage() {
                         </button>
                         <DropdownMenu
                           onOpenChange={(open) => {
-                            if (open)
-                              playSound("open", undefined, { label: "Project actions menu" })
+                            if (open) {
+                              skipMenuCloseCueRef.current = false
+                              playSound("pop", undefined, { label: "Project actions menu" })
+                              return
+                            }
+                            if (skipMenuCloseCueRef.current) {
+                              skipMenuCloseCueRef.current = false
+                              return
+                            }
+                            playSound("close", undefined, { label: "Close project actions menu" })
                           }}
                         >
                           <DropdownMenuTrigger asChild>
@@ -1180,6 +1189,7 @@ export function ProjectsPage() {
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem
                               onSelect={() => {
+                                skipMenuCloseCueRef.current = true
                                 playSound("open", undefined, { label: `Open ${project.code}` })
                                 setSelectedProjectId(project.id)
                               }}
@@ -1190,13 +1200,19 @@ export function ProjectsPage() {
                               />
                               Open details
                             </DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => openEditDialog(project)}>
+                            <DropdownMenuItem
+                              onSelect={() => {
+                                skipMenuCloseCueRef.current = true
+                                openEditDialog(project)
+                              }}
+                            >
                               <Pencil className="size-4 text-muted-foreground" aria-hidden="true" />
                               Edit project
                             </DropdownMenuItem>
                             {project.status === "Archived" ? (
                               <DropdownMenuItem
                                 onSelect={() => {
+                                  skipMenuCloseCueRef.current = true
                                   restoreProject(project.id)
                                   playSound("success", undefined, {
                                     label: `Restored ${project.code}`,
@@ -1218,6 +1234,7 @@ export function ProjectsPage() {
                             ) : (
                               <DropdownMenuItem
                                 onSelect={() => {
+                                  skipMenuCloseCueRef.current = true
                                   archiveProject(project.id)
                                   playSound("swipe", undefined, {
                                     label: `Archived ${project.code}`,
@@ -1238,7 +1255,12 @@ export function ProjectsPage() {
                               </DropdownMenuItem>
                             )}
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem onSelect={() => handleRequestDelete(project)}>
+                            <DropdownMenuItem
+                              onSelect={() => {
+                                skipMenuCloseCueRef.current = true
+                                handleRequestDelete(project)
+                              }}
+                            >
                               <Trash2 className="size-4 text-muted-foreground" aria-hidden="true" />
                               Delete project
                             </DropdownMenuItem>
@@ -1302,8 +1324,9 @@ export function ProjectsPage() {
             pageSize={PAGE_SIZE}
             itemLabel="projects"
             onPageChange={(nextPage, event) => {
+              const directionCue = nextPage < safePage ? "back" : "swipe"
               setPage(nextPage)
-              playSound("click", event, { label: `Projects page ${nextPage}` })
+              playSound(directionCue, event, { label: `Projects page ${nextPage}` })
             }}
           />
         </Surface>
@@ -1417,8 +1440,9 @@ export function ProjectsPage() {
             pageSize={PAGE_SIZE}
             itemLabel="projects"
             onPageChange={(nextPage, event) => {
+              const directionCue = nextPage < safePage ? "back" : "swipe"
               setPage(nextPage)
-              playSound("click", event, { label: `Projects page ${nextPage}` })
+              playSound(directionCue, event, { label: `Projects page ${nextPage}` })
             }}
           />
         </Surface>

@@ -98,7 +98,7 @@ const RealWorldPatternsDemo = dynamic(
 type NavigateFn = (
   id: DocPageId,
   event?: React.MouseEvent<HTMLElement>,
-  cue?: "tap" | "back",
+  cue?: "tap" | "back" | "swipe",
   sectionId?: string,
 ) => void
 

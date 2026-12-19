@@ -125,7 +125,7 @@ export const PlaygroundSettings = memo(function PlaygroundSettings({
 }) {
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [resetSpin, setResetSpin] = useState(0)
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
   const advancedTriggerRef = useRef<HTMLButtonElement>(null)
 
   const modifiedCount = Object.keys(options).length
@@ -204,6 +204,7 @@ export const PlaygroundSettings = memo(function PlaygroundSettings({
                 size="sm"
                 className="group px-3"
                 disabled={!change || !modifiedCount}
+                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   setResetSpin((count) => count + 1)
                   change?.({})
@@ -244,6 +245,7 @@ export const PlaygroundSettings = memo(function PlaygroundSettings({
               ref={advancedTriggerRef}
               variant="ghost"
               size="sm"
+              onPointerEnter={onIconHover}
               className="group -ml-2 px-2.5 text-secondary-text"
             >
               <ChevronRight

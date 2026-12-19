@@ -16,7 +16,7 @@ import { SmoothHashLink } from "./interactive-primitives"
 export function LegalSummaryCollapsible({ summary }: { summary: readonly string[] }) {
   const [summaryOpen, setSummaryOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   function handleSummaryChange(nextOpen: boolean) {
     setSummaryOpen(nextOpen)
@@ -30,6 +30,7 @@ export function LegalSummaryCollapsible({ summary }: { summary: readonly string[
           <button
             ref={triggerRef}
             type="button"
+            onPointerEnter={onIconHover}
             className="group flex min-h-9 w-full cursor-pointer items-center justify-between gap-3 text-left text-foreground"
           >
             <span>Plain-language summary</span>
@@ -59,7 +60,9 @@ export function LegalTocNav({ items }: { items: ReadonlyArray<{ id: string; titl
     <nav aria-label="On this page" className="mt-6 flex flex-wrap items-center gap-1.5">
       {items.map((section) => (
         <Chip key={section.id} asChild variant="soft" size="md">
-          <SmoothHashLink targetId={section.id}>{section.title}</SmoothHashLink>
+          <SmoothHashLink hoverSound targetId={section.id}>
+            {section.title}
+          </SmoothHashLink>
         </Chip>
       ))}
     </nav>

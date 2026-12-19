@@ -343,6 +343,7 @@ export function HomeFeatures() {
                   variant="solid"
                   size="md"
                   active={outputMode === "code"}
+                  onPointerEnter={onIconHover}
                   onClick={(event) => selectOutput("code", event)}
                 >
                   <Code2 className="size-3.5" aria-hidden="true" />
@@ -352,6 +353,7 @@ export function HomeFeatures() {
                   variant="solid"
                   size="md"
                   active={outputMode === "wav"}
+                  onPointerEnter={onIconHover}
                   onClick={(event) => selectOutput("wav", event)}
                 >
                   <Download className="size-3.5" aria-hidden="true" />

@@ -48,7 +48,11 @@ export function DocPageActions({
   pageTitle: string
   prevItem?: DocItem
   nextItem?: DocItem
-  onNavigate: (id: DocPageId, event?: React.MouseEvent<HTMLElement>, cue?: "tap" | "back") => void
+  onNavigate: (
+    id: DocPageId,
+    event?: React.MouseEvent<HTMLElement>,
+    cue?: "tap" | "back" | "swipe",
+  ) => void
   sounds: readonly Preset[]
 }) {
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle")
@@ -123,7 +127,7 @@ export function DocPageActions({
   function handleMenuOpenChange(nextOpen: boolean) {
     setMenuOpen(nextOpen)
     if (nextOpen) {
-      playUi("open", menuTriggerRef.current)
+      playUi("pop", menuTriggerRef.current)
       return
     }
     if (skipNextCloseSoundRef.current) {
@@ -280,7 +284,7 @@ export function DocPageActions({
                 variant="subtle"
                 size="xs"
                 shape="square"
-                onClick={(event) => onNavigate(nextItem.id, event, "tap")}
+                onClick={(event) => onNavigate(nextItem.id, event, "swipe")}
                 onPointerEnter={onIconHover}
                 aria-label={`Next page: ${nextItem.label}`}
               >

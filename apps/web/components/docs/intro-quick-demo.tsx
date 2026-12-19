@@ -4,7 +4,6 @@ import { useMemo, useState, type MouseEvent, type ReactNode } from "react"
 import { usePipiu } from "@pipiu/react"
 import { Button, Surface, cn } from "@pipiu/ui"
 import type { Preset } from "@pipiu/core"
-import { useUiSound } from "../../hooks/use-ui-sound"
 import { formatHorizontal, spatialFromEvent } from "../../lib/spatial"
 import { BubbleIcon, SparkleIcon } from "../sound-icons/delight"
 import { SuccessIcon } from "../sound-icons/feedback"
@@ -31,7 +30,6 @@ export function IntroQuickDemo({ sounds }: { sounds: readonly Preset[] }) {
     [sounds],
   )
   const { play, preview } = usePipiu()
-  const { onIconHover } = useUiSound()
   const [counts, setCounts] = useState<Partial<Record<FeaturedId, number>>>({})
   const [lastInfo, setLastInfo] = useState("Click any pad to hear live synthesis")
 
@@ -59,7 +57,6 @@ export function IntroQuickDemo({ sounds }: { sounds: readonly Preset[] }) {
               variant="outline"
               size="lg"
               shape="rounded"
-              onPointerEnter={onIconHover}
               onClick={(event) => trigger(sound, event)}
               className={cn(
                 "w-full min-w-0 justify-start px-3 py-2.5 text-left shadow-none hover:bg-background",

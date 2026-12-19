@@ -12,7 +12,7 @@ import {
 import { PipiuProvider, usePipiu } from "@pipiu/react"
 import type { Configuration } from "@pipiu/core"
 import { TooltipProvider } from "@pipiu/ui"
-import { WEBSITE_DEFAULT_VOLUME } from "../lib/spatial"
+import { WEBSITE_DEFAULT_VOLUME, applySpatialConfig } from "../lib/spatial"
 
 type PipiuValue = ReturnType<typeof usePipiu>
 
@@ -73,13 +73,31 @@ function WebAudioBridge({ children }: { children: ReactNode }) {
 
     const playCueWithMediaCheck: PipiuValue["playCue"] = (id, options, cueOptions) => {
       pauseActiveMedia()
-      return playCue(id, options, cueOptions)
+      const resolvedSpatial = applySpatialConfig(options?.spatial, configRef.current)
+      const nextOptions =
+        options !== undefined
+          ? { ...options, spatial: resolvedSpatial }
+          : resolvedSpatial === false
+            ? { spatial: false as const }
+            : { spatial: resolvedSpatial }
+      return playCue(id, nextOptions, cueOptions)
+    }
+
+    const setMutedWithConfig: PipiuValue["setMutedWithCue"] = (nextMuted, options) => {
+      const resolvedSpatial = applySpatialConfig(options?.spatial, configRef.current)
+      const nextOptions =
+        options !== undefined
+          ? { ...options, spatial: resolvedSpatial }
+          : resolvedSpatial === false
+            ? { spatial: false as const }
+            : { spatial: resolvedSpatial }
+      return setMutedWithCue(nextMuted, nextOptions)
     }
 
     return {
       play: playWithMediaCheck,
       playCue: playCueWithMediaCheck,
-      setMutedWithCue,
+      setMutedWithCue: setMutedWithConfig,
       stop,
       pause,
       resume,

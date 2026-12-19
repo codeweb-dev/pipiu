@@ -34,7 +34,6 @@ export function SponsorTiersGrid({
                 soundId={tier.soundId}
                 label={`Play ${tier.soundId} cue for ${tier.name} tier`}
                 size="sm"
-                hoverSound
                 className={
                   isPartner
                     ? "border-white/[0.15] bg-white/[0.08] text-white shadow-none hover:border-white/[0.3] hover:bg-white/[0.14] hover:shadow-none"

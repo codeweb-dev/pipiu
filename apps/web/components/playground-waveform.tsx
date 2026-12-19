@@ -4,6 +4,7 @@ import { memo, useEffect, useRef, useState } from "react"
 import type { Preview } from "@pipiu/react"
 import { Button } from "@pipiu/ui"
 import type { SoundId, SoundOptions } from "@pipiu/core"
+import { useUiSound } from "../hooks/use-ui-sound"
 import { getCachedWaveformBars, loadSoundWaveformBars } from "../lib/offline"
 import waveforms from "../lib/waveforms.json"
 import { Waveform } from "./sound"
@@ -41,6 +42,7 @@ export const PlaygroundWaveform = memo(function PlaygroundWaveform({
   const [attempt, retry] = useState(0)
   const playheadRef = useRef<HTMLSpanElement>(null)
   const progressRef = useRef<HTMLSpanElement>(null)
+  const { playUi, onIconHover } = useUiSound()
 
   const cachedCustomBars =
     edited && !original ? getCachedWaveformBars(id, options, "amplitude") : undefined
@@ -108,7 +110,9 @@ export const PlaygroundWaveform = memo(function PlaygroundWaveform({
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => {
+          onPointerEnter={onIconHover}
+          onClick={(event) => {
+            playUi("click", event)
             setResult(undefined)
             retry(attempt + 1)
           }}

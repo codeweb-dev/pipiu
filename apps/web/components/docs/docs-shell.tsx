@@ -76,7 +76,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
 
   const articleRef = useRef<HTMLElement>(null)
   const pendingSectionRef = useRef<{ id: string; mode: "auto" | "smooth" } | null>(null)
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   useEffect(() => {
     if (getLoadedDocPage(activeId)) return
@@ -104,15 +104,15 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
     (event?: React.MouseEvent<HTMLElement>) => {
       setMobileOpen(false)
       setCommandOpen(true)
-      playUi("open", event)
+      playUi("pop", event)
     },
     [playUi],
   )
 
   const handleCommandOpenChange = useCallback(
-    (nextOpen: boolean) => {
+    (nextOpen: boolean, options?: { silent?: boolean }) => {
       setCommandOpen(nextOpen)
-      if (!nextOpen) {
+      if (!nextOpen && !options?.silent) {
         playUi("close")
       }
     },
@@ -123,7 +123,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
     (
       id: DocPageId,
       event?: React.MouseEvent<HTMLElement>,
-      cue: "tap" | "back" = "tap",
+      cue: "tap" | "back" | "swipe" = "tap",
       sectionId?: string,
     ) => {
       const samePage = id === activeId
@@ -269,7 +269,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
         setMobileOpen(false)
         setCommandOpen((prev) => {
           const next = !prev
-          playUi(next ? "open" : "close")
+          playUi(next ? "pop" : "close")
           return next
         })
         return
@@ -286,7 +286,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
         event.preventDefault()
         setMobileOpen(false)
         setCommandOpen(true)
-        playUi("open")
+        playUi("pop")
       }
     }
 
@@ -316,7 +316,10 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                   <a
                     href={`#${item.id}`}
                     aria-current={isCurrent ? "page" : undefined}
-                    onPointerEnter={() => prefetchDocPage(item.id)}
+                    onPointerEnter={(event) => {
+                      prefetchDocPage(item.id)
+                      onIconHover(event)
+                    }}
                     onFocus={() => prefetchDocPage(item.id)}
                     onClick={(event) => {
                       event.preventDefault()
@@ -348,7 +351,10 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
           <div className="grid gap-5 p-1 pr-3 pb-8">
             <button
               type="button"
-              onPointerEnter={() => void loadCommandSearch()}
+              onPointerEnter={(event) => {
+                void loadCommandSearch()
+                onIconHover(event)
+              }}
               onFocus={() => void loadCommandSearch()}
               onClick={openCommand}
               aria-label="Search documentation (Command+K)"
@@ -378,6 +384,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
               type="button"
               aria-expanded={mobileOpen}
               aria-controls="docs-mobile-nav"
+              onPointerEnter={onIconHover}
               onClick={(event) => {
                 const next = !mobileOpen
                 setMobileOpen(next)
@@ -409,6 +416,7 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
               size="lg"
               shape="rounded"
               aria-label="Search documentation"
+              onPointerEnter={onIconHover}
               onClick={openCommand}
               className="size-11 shrink-0 rounded-xl border-black/[0.08] bg-[#FAFAFA]"
             >
@@ -468,7 +476,10 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                 >
                   <a
                     href={`#${prevItem.id}`}
-                    onPointerEnter={() => prefetchDocPage(prevItem.id)}
+                    onPointerEnter={(event) => {
+                      prefetchDocPage(prevItem.id)
+                      onIconHover(event)
+                    }}
                     onFocus={() => prefetchDocPage(prevItem.id)}
                     onClick={(event) => {
                       event.preventDefault()
@@ -496,11 +507,14 @@ export function DocsShell({ sounds }: { sounds: readonly Preset[] }) {
                 >
                   <a
                     href={`#${nextItem.id}`}
-                    onPointerEnter={() => prefetchDocPage(nextItem.id)}
+                    onPointerEnter={(event) => {
+                      prefetchDocPage(nextItem.id)
+                      onIconHover(event)
+                    }}
                     onFocus={() => prefetchDocPage(nextItem.id)}
                     onClick={(event) => {
                       event.preventDefault()
-                      selectPage(nextItem.id, event, "tap")
+                      selectPage(nextItem.id, event, "swipe")
                     }}
                   >
                     <span className="inline-flex items-center gap-1.5 text-muted-foreground">

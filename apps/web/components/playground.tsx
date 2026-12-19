@@ -75,7 +75,7 @@ export function PlaygroundView({
   choose?: (id: Preset["id"]) => void
 }) {
   const { stop } = useWebAudioActions()
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
   const soundTriggerRef = useRef<HTMLButtonElement>(null)
   const soundJustSelectedRef = useRef(false)
 
@@ -90,7 +90,7 @@ export function PlaygroundView({
     const next = sounds[nextIndex]
     if (!next) return
     stop()
-    playUi("tap", event)
+    playUi(delta < 0 ? "back" : "swipe", event)
     choose(next.id)
   }
 
@@ -114,6 +114,7 @@ export function PlaygroundView({
                 variant="subtle"
                 disabled={!choose}
                 aria-label="Previous sound"
+                onPointerEnter={onIconHover}
                 onClick={(event) => stepSound(-1, event)}
                 className="text-muted-foreground hover:bg-background hover:text-foreground"
               >
@@ -129,7 +130,7 @@ export function PlaygroundView({
             onOpenChange={(open) => {
               if (open) {
                 soundJustSelectedRef.current = false
-                playUi("open", soundTriggerRef.current)
+                playUi("pop", soundTriggerRef.current)
               } else if (!soundJustSelectedRef.current) {
                 playUi("close", soundTriggerRef.current)
               }
@@ -148,6 +149,7 @@ export function PlaygroundView({
               size="md"
               shape="pill"
               aria-label="Sound"
+              onPointerEnter={onIconHover}
               className="w-48 max-w-full px-3"
             >
               <span className="flex min-w-0 items-center gap-2">
@@ -171,6 +173,7 @@ export function PlaygroundView({
                 variant="subtle"
                 disabled={!choose}
                 aria-label="Next sound"
+                onPointerEnter={onIconHover}
                 onClick={(event) => stepSound(1, event)}
                 className="text-muted-foreground hover:bg-background hover:text-foreground"
               >
@@ -203,6 +206,7 @@ export function PlaygroundView({
       <Button asChild variant="ghost" size="sm" className="return group mt-8 -ml-3 no-underline">
         <Link
           href={`/sounds/#${sound.id}`}
+          onPointerEnter={onIconHover}
           onClick={(event) => {
             stop()
             playUi("back", event)
@@ -336,7 +340,6 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
                   playId={iconPlayId}
                   duration={duration}
                   disabled={!ready}
-                  onPointerEnter={onIconHover}
                   onPlay={() => listen()}
                 />
                 <div key={sound.id} className="selection-reveal min-w-0">
@@ -375,7 +378,6 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
                 sound={sound}
                 preview={current}
                 describedBy="editor-status"
-                onPointerEnter={onIconHover}
                 onPlay={() => listen()}
                 disabled={!ready}
               />
@@ -454,6 +456,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
                 variant="outline"
                 size="sm"
                 disabled={!active}
+                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   stop()
                   playUi("click", event)
@@ -480,6 +483,7 @@ function Editor({ sound, ready }: { sound: Preset; ready: boolean }) {
                       size="sm"
                       className="selection-reveal"
                       disabled={!ready}
+                      onPointerEnter={onIconHover}
                       onClick={resetAll}
                     >
                       Reset all

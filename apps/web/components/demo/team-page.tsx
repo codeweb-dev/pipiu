@@ -94,6 +94,7 @@ export function TeamPage() {
   const [editErrors, setEditErrors] = useState<{ name?: string; email?: string }>({})
   const editNameRef = useRef<HTMLInputElement>(null)
   const editEmailRef = useRef<HTMLInputElement>(null)
+  const skipMenuCloseCueRef = useRef(false)
 
   // Remove confirmation
   const [removeTarget, setRemoveTarget] = useState<DemoMember | null>(null)
@@ -150,7 +151,7 @@ export function TeamPage() {
     setInviteLocation("Remote")
     setInviteBio("")
     setInviteErrors({})
-    playSound("open", event, { label: "Open invite member dialog" })
+    playSound("pop", event, { label: "Open invite member dialog" })
     setInviteOpen(true)
   }
 
@@ -169,7 +170,7 @@ export function TeamPage() {
 
     if (Object.keys(nextErrors).length > 0) {
       setInviteErrors(nextErrors)
-      playSound("error", event.currentTarget, { label: "Invite validation failed" })
+      playSound("warning", event.currentTarget, { label: "Invite validation failed" })
       if (nextErrors.name) inviteNameRef.current?.focus()
       else if (nextErrors.email) inviteEmailRef.current?.focus()
       return
@@ -203,7 +204,7 @@ export function TeamPage() {
     setEditLocation(member.location)
     setEditBio(member.bio)
     setEditErrors({})
-    playSound("open", undefined, { label: `Edit ${member.name}` })
+    playSound("pop", undefined, { label: `Edit ${member.name}` })
   }
 
   function handleEditSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -216,7 +217,7 @@ export function TeamPage() {
 
     if (Object.keys(nextErrors).length > 0) {
       setEditErrors(nextErrors)
-      playSound("error", event.currentTarget, { label: "Member edit validation failed" })
+      playSound("warning", event.currentTarget, { label: "Member edit validation failed" })
       if (nextErrors.name) editNameRef.current?.focus()
       else if (nextErrors.email) editEmailRef.current?.focus()
       return
@@ -488,7 +489,20 @@ export function TeamPage() {
                       {formatDemoDate(member.joinedAt, state.preferences.dateFormat)}
                     </TableCell>
                     <TableCell className="text-right">
-                      <DropdownMenu>
+                      <DropdownMenu
+                        onOpenChange={(open) => {
+                          if (open) {
+                            skipMenuCloseCueRef.current = false
+                            playSound("pop", undefined, { label: "Open member actions menu" })
+                            return
+                          }
+                          if (skipMenuCloseCueRef.current) {
+                            skipMenuCloseCueRef.current = false
+                            return
+                          }
+                          playSound("close", undefined, { label: "Close member actions menu" })
+                        }}
+                      >
                         <DropdownMenuTrigger asChild>
                           <IconButton
                             size="sm"
@@ -499,13 +513,19 @@ export function TeamPage() {
                           </IconButton>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem onSelect={() => openEditDialog(member)}>
+                          <DropdownMenuItem
+                            onSelect={() => {
+                              skipMenuCloseCueRef.current = true
+                              openEditDialog(member)
+                            }}
+                          >
                             <Pencil className="size-4 text-muted-foreground" aria-hidden="true" />
                             Edit details
                           </DropdownMenuItem>
                           {member.status === "Invited" && (
                             <DropdownMenuItem
                               onSelect={() => {
+                                skipMenuCloseCueRef.current = true
                                 playSound("send", undefined, {
                                   label: `Resent simulated invite to ${member.name}`,
                                 })
@@ -525,6 +545,7 @@ export function TeamPage() {
                           <DropdownMenuItem
                             disabled={isLastOwner}
                             onSelect={() => {
+                              skipMenuCloseCueRef.current = true
                               playSound("warning", undefined, {
                                 label: `Remove member warning for ${member.name}`,
                               })
@@ -549,8 +570,9 @@ export function TeamPage() {
             pageSize={PAGE_SIZE}
             itemLabel="members"
             onPageChange={(nextPage, event) => {
+              const directionCue = nextPage < safePage ? "back" : "swipe"
               setPage(nextPage)
-              playSound("click", event, { label: `Team page ${nextPage}` })
+              playSound(directionCue, event, { label: `Team page ${nextPage}` })
             }}
           />
         </Surface>

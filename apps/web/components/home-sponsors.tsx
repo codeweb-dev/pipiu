@@ -21,7 +21,14 @@ export function HomeSponsors({
           title="Sponsors."
           description="Support independent sound design and open-source maintenance."
           action={
-            <SoundLink cue="tap" href="/sponsor/" stopOnNavigate variant="muted" arrow="right">
+            <SoundLink
+              cue="tap"
+              hoverSound
+              href="/sponsor/"
+              stopOnNavigate
+              variant="muted"
+              arrow="right"
+            >
               Sponsor details
             </SoundLink>
           }

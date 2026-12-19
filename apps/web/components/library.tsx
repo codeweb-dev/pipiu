@@ -61,7 +61,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
     animated: boolean
   } | null>(null)
   const { play, preview, configuration, stop } = usePipiu()
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
   const deferredQuery = useDeferredValue(query)
 
   const { options, indexedSounds } = useMemo(() => {
@@ -207,6 +207,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                 )}
                 aria-label="Grid layout"
                 pressed={!list}
+                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   if (!list) return
                   setList(false)
@@ -234,6 +235,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
                 )}
                 aria-label="List layout"
                 pressed={list}
+                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   if (list) return
                   setList(true)
@@ -281,7 +283,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
             onChange={(event) => updateFilters(event.currentTarget.value, category)}
             onKeyDown={(event) => {
               if (event.key === "Enter" && matches.length === 0) {
-                playUi("error", event)
+                playUi("warning", event)
               }
             }}
             className="pr-10 pl-10"
@@ -451,6 +453,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
               <Button
                 variant="ghost"
                 size="xs"
+                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   playUi("deselect", event)
                   clear("")
@@ -498,6 +501,7 @@ export function Library({ sounds }: { sounds: readonly Preset[] }) {
             variant="outline"
             size="sm"
             className="mt-4"
+            onPointerEnter={onIconHover}
             onClick={(event) => {
               playUi("deselect", event)
               clear("")

@@ -36,7 +36,7 @@ export function DocsCommandSearch({
 }: {
   open: boolean
   activeId: DocPageId
-  onOpenChange: (open: boolean) => void
+  onOpenChange: (open: boolean, options?: { silent?: boolean }) => void
   onSelect: (pageId: DocPageId, sectionId?: string, event?: React.MouseEvent<HTMLElement>) => void
 }) {
   const [query, setQuery] = useState("")
@@ -123,7 +123,7 @@ export function DocsCommandSearch({
   function handleChoose(entry: CommandEntry, event?: React.MouseEvent<HTMLElement>) {
     setQuery("")
     setSelectedIndex(0)
-    onOpenChange(false)
+    onOpenChange(false, { silent: true })
     onSelect(entry.pageId, entry.sectionId, event)
   }
 

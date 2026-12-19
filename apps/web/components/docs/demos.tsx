@@ -486,7 +486,6 @@ export function NoBuildInteractiveDemo() {
 
 export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
   const { play, preview } = usePipiu()
-  const { onIconHover } = useUiSound()
   const [selected, setSelected] = useState<Preset>(
     sounds.find((s) => s.id === "bubble") ?? sounds[0]!,
   )
@@ -508,7 +507,6 @@ export function SoundLibraryDemo({ sounds }: { sounds: readonly Preset[] }) {
               size="md"
               shape="rounded"
               aria-pressed={isSelected}
-              onPointerEnter={onIconHover}
               onClick={(event) => {
                 setSelected(sound)
                 setCounts((prev) => ({ ...prev, [sound.id]: (prev[sound.id] ?? 0) + 1 }))
@@ -725,6 +723,7 @@ export function SpatialAudioDemo() {
 
 export function CustomizationDemo() {
   const { play, preview } = usePipiu()
+  const { playUi } = useUiSound()
   const [pitch, setPitch] = useState(1.1)
   const [duration, setDuration] = useState(180)
   const [delay, setDelay] = useState(0)
@@ -800,7 +799,10 @@ export function CustomizationDemo() {
               variant="surface"
               size="sm"
               active={waveform === wave}
-              onClick={() => setWaveform(wave)}
+              onClick={(event) => {
+                setWaveform(wave)
+                playUi("select", event)
+              }}
             >
               {wave}
             </Chip>
@@ -812,7 +814,11 @@ export function CustomizationDemo() {
                 size="sm"
                 active={delay > 0}
                 className="tabular-nums"
-                onClick={() => setDelay((prev) => (prev === 0 ? 150 : 0))}
+                onClick={(event) => {
+                  const nextDelay = delay === 0 ? 150 : 0
+                  setDelay(nextDelay)
+                  playUi(nextDelay > 0 ? "select" : "deselect", event)
+                }}
               >
                 Delay: {delay} ms
               </Chip>
@@ -855,6 +861,7 @@ export function CustomizationDemo() {
 export function PlaybackControlsDemo() {
   const { configuration, preview, configure, play, pause, resume, stop } = usePipiu()
   const { toggleSound } = useUiSound()
+  const muteSwitchRef = useRef<HTMLButtonElement>(null)
   const [pulse, setPulse] = useState(0)
 
   const state = preview?.id === "achievement" ? preview.state : "idle"
@@ -894,9 +901,10 @@ export function PlaybackControlsDemo() {
             />
           </span>
           <Switch
+            ref={muteSwitchRef}
             aria-label="Global mute"
             checked={configuration.muted}
-            onCheckedChange={(checked) => toggleSound(!checked)}
+            onCheckedChange={(checked) => toggleSound(!checked, muteSwitchRef.current)}
           />
         </Surface>
       </div>
@@ -960,6 +968,8 @@ export function RealWorldPatternsDemo() {
   const chainSeqRef = useRef(0)
   const chainOutcomeTimerRef = useRef<number | undefined>(undefined)
   const chainResetTimerRef = useRef<number | undefined>(undefined)
+  const alertsSwitchRef = useRef<HTMLButtonElement>(null)
+  const confirmCheckboxRef = useRef<HTMLButtonElement>(null)
 
   function clearChainTimers() {
     if (chainOutcomeTimerRef.current !== undefined) {
@@ -1079,6 +1089,7 @@ export function RealWorldPatternsDemo() {
               className="inline-flex cursor-pointer items-center gap-2 text-secondary-text"
             >
               <Switch
+                ref={alertsSwitchRef}
                 id="docs-rw-switch"
                 checked={notificationsOn}
                 onCheckedChange={(checked) => {
@@ -1086,6 +1097,7 @@ export function RealWorldPatternsDemo() {
                   fire(
                     checked ? "toggle-on" : "toggle-off",
                     checked ? "Alerts enabled" : "Alerts paused",
+                    alertsSwitchRef.current,
                   )
                 }}
               />
@@ -1096,12 +1108,17 @@ export function RealWorldPatternsDemo() {
               className="inline-flex cursor-pointer items-center gap-2 text-secondary-text"
             >
               <Checkbox
+                ref={confirmCheckboxRef}
                 id="docs-rw-check"
                 checked={termsChecked}
                 onCheckedChange={(checked) => {
                   const next = checked === true
                   setTermsChecked(next)
-                  fire(next ? "select" : "deselect", next ? "Selected option" : "Deselected option")
+                  fire(
+                    next ? "select" : "deselect",
+                    next ? "Selected option" : "Deselected option",
+                    confirmCheckboxRef.current,
+                  )
                 }}
               />
               <span>Confirm</span>

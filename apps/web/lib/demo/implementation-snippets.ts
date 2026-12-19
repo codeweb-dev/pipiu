@@ -93,8 +93,13 @@ export function QuickActionBar() {
       "Favorite hearts and row actions read the exact bounding box of the clicked row button so right-aligned actions gently localize to the right.",
     sounds: [
       {
+        id: "pop",
+        interaction: "Open dialog or actions menu",
+        why: "Light buoyant cue when a floating surface appears.",
+      },
+      {
         id: "open",
-        interaction: "Open project detail or dialog",
+        interaction: "Open project detail view",
         why: "Airy rise signals entering a focused view.",
       },
       {
@@ -104,8 +109,13 @@ export function QuickActionBar() {
       },
       {
         id: "back",
-        interaction: "Return to projects list",
+        interaction: "Return or previous page",
         why: "Reverse pull reinforces backward navigation.",
+      },
+      {
+        id: "swipe",
+        interaction: "Next page or archive project",
+        why: "Silky directional sweep matches forward movement.",
       },
       {
         id: "heart",
@@ -118,14 +128,9 @@ export function QuickActionBar() {
         why: "Harmonious two-note confirmation on valid submit.",
       },
       {
-        id: "error",
-        interaction: "Invalid project form submit",
-        why: "Muted double wood knock calls attention without alarm.",
-      },
-      {
         id: "warning",
-        interaction: "Open delete confirmation",
-        why: "Hollow two-beat pulse signals destructive caution.",
+        interaction: "Validation warning or delete prompt",
+        why: "Hollow two-beat pulse signals caution before acting.",
       },
       {
         id: "achievement",
@@ -245,9 +250,9 @@ export function handleColumnDrop(
         why: "Clean selection tick for role updates.",
       },
       {
-        id: "open",
+        id: "pop",
         interaction: "Open Invite or Edit dialog",
-        why: "Smooth unfolding cue for modal entry.",
+        why: "Light buoyant cue when a modal dialog opens.",
       },
       {
         id: "success",
@@ -261,13 +266,8 @@ export function handleColumnDrop(
       },
       {
         id: "warning",
-        interaction: "Confirm member removal",
-        why: "Distinct hollow warning before destructive action.",
-      },
-      {
-        id: "error",
-        interaction: "Invalid email or duplicate invite",
-        why: "Soft wood knock paired with inline error focus.",
+        interaction: "Validation warning or remove prompt",
+        why: "Distinct hollow warning for form issues or destructive actions.",
       },
     ],
     filename: "invite-member-form.tsx",
@@ -308,8 +308,8 @@ export function useInviteFeedback() {
     sounds: [
       {
         id: "message",
-        interaction: "Open unread thread",
-        why: "Playful double bubble pop marks opening unread mail.",
+        interaction: "Open conversation thread",
+        why: "Playful double bubble pop marks opening a conversation.",
       },
       {
         id: "send",

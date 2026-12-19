@@ -23,7 +23,7 @@ export function PackageManagerTabs({
 }) {
   const { manager, setManager } = usePackageManager()
   const listRef = useRef<HTMLDivElement>(null)
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   const activeCommand = formatInstallCommand(manager, packages)
 
@@ -48,7 +48,13 @@ export function PackageManagerTabs({
               variant="pill"
             >
               {PACKAGE_MANAGERS.map((pm) => (
-                <TabsTrigger key={pm} value={pm} variant="pill" className="font-code text-code">
+                <TabsTrigger
+                  key={pm}
+                  value={pm}
+                  variant="pill"
+                  onPointerEnter={onIconHover}
+                  className="font-code text-code"
+                >
                   {pm}
                 </TabsTrigger>
               ))}

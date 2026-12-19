@@ -33,17 +33,23 @@ export function SoundAnchor({
 export function SoundTextAnchor({
   href,
   cue = "tap",
+  hoverSound = false,
   arrow = false,
   children,
 }: {
   href: string
   cue?: UiSoundKind
+  hoverSound?: boolean
   arrow?: boolean
   children: ReactNode
 }) {
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
   return (
-    <TextLink href={href} onClick={(event) => playUi(cue, event)}>
+    <TextLink
+      href={href}
+      onPointerEnter={hoverSound ? onIconHover : undefined}
+      onClick={(event) => playUi(cue, event)}
+    >
       {children}
       {arrow && <LinkArrow direction="right" />}
     </TextLink>
@@ -83,15 +89,16 @@ export function SmoothHashLink({
 }
 
 export function ScrollTopButton() {
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
   return (
     <Button
       variant="ghost"
       size="sm"
+      onPointerEnter={onIconHover}
       onClick={(event) => {
         playUi("back", event)
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+        window.scrollTo({ top: 0, left: 0, behavior: reduced ? "auto" : "smooth" })
       }}
     >
       Back to top

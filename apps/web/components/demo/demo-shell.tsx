@@ -142,6 +142,11 @@ export function DemoShell({ children }: { children: ReactNode }) {
   const [resetDialogOpen, setResetDialogOpen] = useState(false)
 
   const soundButtonRef = useRef<HTMLButtonElement>(null)
+  const notificationsButtonRef = useRef<HTMLButtonElement>(null)
+  const profileTriggerRef = useRef<HTMLButtonElement>(null)
+  const spatialSwitchRef = useRef<HTMLButtonElement>(null)
+  const hoverSwitchRef = useRef<HTMLButtonElement>(null)
+  const skipProfileCloseCueRef = useRef(false)
   const activeSection = resolveSection(pathname)
   const soundOn = !muted && volume > 0
 
@@ -175,7 +180,7 @@ export function DemoShell({ children }: { children: ReactNode }) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault()
         setCommandOpen(!commandOpen)
-        playSound(!commandOpen ? "open" : "close", undefined, {
+        playSound(!commandOpen ? "pop" : "close", undefined, {
           label: !commandOpen ? "Open command palette" : "Close command palette",
         })
       }
@@ -296,10 +301,11 @@ export function DemoShell({ children }: { children: ReactNode }) {
                 variant="ghost"
                 aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
                 aria-expanded={!sidebarCollapsed}
+                onPointerEnter={(event) => onSoftHover(event, "Hover sidebar toggle")}
                 onClick={(event) => {
                   const next = !sidebarCollapsed
                   setSidebarCollapsed(next)
-                  playSound("swipe", event, {
+                  playSound(next ? "close" : "open", event, {
                     label: next ? "Collapse sidebar" : "Expand sidebar",
                   })
                 }}
@@ -332,8 +338,9 @@ export function DemoShell({ children }: { children: ReactNode }) {
                     shape="rounded"
                     aria-label="View Pipiu implementation"
                     className="mx-auto"
+                    onPointerEnter={(event) => onSoftHover(event, "Hover implementation button")}
                     onClick={(event) => {
-                      playSound("open", event, { label: "Open implementation panel" })
+                      playSound("pop", event, { label: "Open implementation panel" })
                       setInspectorOpen(true)
                     }}
                   >
@@ -368,8 +375,9 @@ export function DemoShell({ children }: { children: ReactNode }) {
             <>
               <button
                 type="button"
+                onPointerEnter={(event) => onSoftHover(event, "Hover implementation button")}
                 onClick={(event) => {
-                  playSound("open", event, { label: "Open implementation panel" })
+                  playSound("pop", event, { label: "Open implementation panel" })
                   setInspectorOpen(true)
                 }}
                 className="flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-black/[0.07] bg-[#FAFAFA] px-3 py-1.5 text-left text-[14px] leading-5 font-medium text-secondary-text transition-[border-color,background-color,color] duration-150 hover:border-black/[0.15] hover:bg-[#F3F3F3] hover:text-foreground"
@@ -416,7 +424,7 @@ export function DemoShell({ children }: { children: ReactNode }) {
               fullWidth
               onClick={(event) => {
                 setMobileNavOpen(false)
-                playSound("open", event, { label: "Open implementation panel" })
+                playSound("pop", event, { label: "Open implementation panel" })
                 setInspectorOpen(true)
               }}
             >
@@ -477,7 +485,7 @@ export function DemoShell({ children }: { children: ReactNode }) {
               aria-label="Open workspace navigation"
               className="lg:hidden"
               onClick={(event) => {
-                playSound("open", event, { label: "Open navigation menu" })
+                playSound("pop", event, { label: "Open navigation menu" })
                 setMobileNavOpen(true)
               }}
             >
@@ -536,8 +544,9 @@ export function DemoShell({ children }: { children: ReactNode }) {
             {/* Global Search Trigger */}
             <button
               type="button"
+              onPointerEnter={(event) => onSoftHover(event, "Hover search")}
               onClick={(event) => {
-                playSound("open", event, { label: "Open global search" })
+                playSound("pop", event, { label: "Open global search" })
                 setCommandOpen(true)
               }}
               aria-label="Open global search"
@@ -570,6 +579,7 @@ export function DemoShell({ children }: { children: ReactNode }) {
                       variant="outline"
                       size="sm"
                       shape="rounded"
+                      onPointerEnter={(event) => onSoftHover(event, "Hover sound controls")}
                       aria-label={
                         soundOn
                           ? `Sound controls · On at ${formatPercent(volume)}`
@@ -637,9 +647,10 @@ export function DemoShell({ children }: { children: ReactNode }) {
                       </span>
                     </div>
                     <Switch
+                      ref={spatialSwitchRef}
                       aria-label="Toggle native spatial audio"
                       checked={spatial}
-                      onCheckedChange={(next) => setSpatialEnabled(next, soundButtonRef.current)}
+                      onCheckedChange={(next) => setSpatialEnabled(next, spatialSwitchRef.current)}
                     />
                   </div>
                   <div className="flex items-center justify-between gap-3">
@@ -652,11 +663,12 @@ export function DemoShell({ children }: { children: ReactNode }) {
                       </span>
                     </div>
                     <Switch
+                      ref={hoverSwitchRef}
                       aria-label="Toggle soft hover cues"
                       checked={state.preferences.soundHoverCues}
                       onCheckedChange={(next) => {
                         updatePreferences({ soundHoverCues: next })
-                        playSound(next ? "toggle-on" : "toggle-off", undefined, {
+                        playSound(next ? "toggle-on" : "toggle-off", hoverSwitchRef.current, {
                           label: next ? "Hover cues enabled" : "Hover cues disabled",
                         })
                       }}
@@ -671,7 +683,7 @@ export function DemoShell({ children }: { children: ReactNode }) {
               open={notificationsOpen}
               onOpenChange={(next) => {
                 setNotificationsOpen(next)
-                playSound(next ? "pop" : "close", undefined, {
+                playSound(next ? "pop" : "close", notificationsButtonRef.current, {
                   label: next ? "Open notifications" : "Close notifications",
                 })
               }}
@@ -680,9 +692,11 @@ export function DemoShell({ children }: { children: ReactNode }) {
                 <TooltipTrigger asChild>
                   <PopoverTrigger asChild>
                     <Button
+                      ref={notificationsButtonRef}
                       variant="outline"
                       size="icon-md"
                       shape="rounded"
+                      onPointerEnter={(event) => onSoftHover(event, "Hover notifications")}
                       aria-label={
                         unreadNotifications > 0
                           ? `Notifications (${unreadNotifications} unread)`
@@ -799,8 +813,9 @@ export function DemoShell({ children }: { children: ReactNode }) {
                   size="sm"
                   shape="rounded"
                   className="hidden h-9 gap-1.5 px-2.5 md:inline-flex"
+                  onPointerEnter={(event) => onSoftHover(event, "Hover implementation button")}
                   onClick={(event) => {
-                    playSound("open", event, { label: "Open implementation panel" })
+                    playSound("pop", event, { label: "Open implementation panel" })
                     setInspectorOpen(true)
                   }}
                 >
@@ -819,6 +834,7 @@ export function DemoShell({ children }: { children: ReactNode }) {
                   size="icon-md"
                   shape="rounded"
                   aria-label="Reset demo data"
+                  onPointerEnter={(event) => onSoftHover(event, "Hover reset demo")}
                   onClick={(event) => openResetConfirm(event)}
                 >
                   <RotateCcw className="size-4" aria-hidden="true" />
@@ -830,12 +846,23 @@ export function DemoShell({ children }: { children: ReactNode }) {
             {/* Profile Dropdown */}
             <DropdownMenu
               onOpenChange={(open) => {
-                if (open) playSound("open", undefined, { label: "Open profile menu" })
+                if (open) {
+                  skipProfileCloseCueRef.current = false
+                  playSound("pop", profileTriggerRef.current, { label: "Open profile menu" })
+                  return
+                }
+                if (skipProfileCloseCueRef.current) {
+                  skipProfileCloseCueRef.current = false
+                  return
+                }
+                playSound("close", profileTriggerRef.current, { label: "Close profile menu" })
               }}
             >
               <DropdownMenuTrigger asChild>
                 <button
+                  ref={profileTriggerRef}
                   type="button"
+                  onPointerEnter={(event) => onSoftHover(event, "Hover account menu")}
                   aria-label={`Account menu for ${state.preferences.profileName}`}
                   className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-black/[0.08] bg-background py-1 pr-2.5 pl-1 transition-[border-color,background-color] duration-150 hover:border-black/[0.16] hover:bg-[#FAFAFA]"
                 >
@@ -861,7 +888,8 @@ export function DemoShell({ children }: { children: ReactNode }) {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onSelect={() => {
-                    playSound("tap", undefined, { label: "Open profile settings" })
+                    skipProfileCloseCueRef.current = true
+                    playSound("tap", profileTriggerRef.current, { label: "Open profile settings" })
                     router.push("/demo/settings/")
                   }}
                 >
@@ -870,7 +898,8 @@ export function DemoShell({ children }: { children: ReactNode }) {
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={() => {
-                    playSound("open", undefined, { label: "Open command palette" })
+                    skipProfileCloseCueRef.current = true
+                    playSound("pop", profileTriggerRef.current, { label: "Open command palette" })
                     setCommandOpen(true)
                   }}
                 >
@@ -879,7 +908,10 @@ export function DemoShell({ children }: { children: ReactNode }) {
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={() => {
-                    playSound("open", undefined, { label: "Open implementation panel" })
+                    skipProfileCloseCueRef.current = true
+                    playSound("pop", profileTriggerRef.current, {
+                      label: "Open implementation panel",
+                    })
                     setInspectorOpen(true)
                   }}
                 >
@@ -887,14 +919,20 @@ export function DemoShell({ children }: { children: ReactNode }) {
                   View Pipiu implementation
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => openResetConfirm()}>
+                <DropdownMenuItem
+                  onSelect={() => {
+                    skipProfileCloseCueRef.current = true
+                    openResetConfirm()
+                  }}
+                >
                   <RotateCcw className="size-4 text-muted-foreground" aria-hidden="true" />
                   Reset demo data
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={() => {
+                    skipProfileCloseCueRef.current = true
                     stop()
-                    playSound("back", undefined, { label: "Back to Pipiu" })
+                    playSound("back", profileTriggerRef.current, { label: "Back to Pipiu" })
                     router.push("/")
                   }}
                 >
@@ -994,11 +1032,13 @@ export function DemoShell({ children }: { children: ReactNode }) {
       {/* Reset Demo Confirmation Dialog */}
       <ConfirmDialog
         open={resetDialogOpen}
-        onOpenChange={setResetDialogOpen}
+        onOpenChange={(next) => {
+          if (!next) playSound("close", undefined, { label: "Cancel demo reset" })
+          setResetDialogOpen(next)
+        }}
         title="Reset demo data?"
         description="This restores all 12 projects, 30 tasks, 8 team members, 15 messages, 10 notifications, and preferences back to the original seed dataset."
         confirmLabel="Reset demo"
-        onCancel={() => playSound("close", undefined, { label: "Cancel demo reset" })}
         onConfirm={(event) => {
           setResetDialogOpen(false)
           resetDemo()

@@ -530,7 +530,7 @@ const DraggableSticker = memo(function DraggableSticker({
 
 export function FrameworkDock() {
   const { playCue, stop } = useWebAudioActions()
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   const stageRef = useRef<HTMLDivElement>(null)
   const zCounterRef = useRef(10)
@@ -619,6 +619,7 @@ export function FrameworkDock() {
           {hasMoved && (
             <button
               type="button"
+              onPointerEnter={onIconHover}
               onClick={handleReset}
               className="cursor-pointer font-code text-code text-muted-foreground underline decoration-black/20 underline-offset-4 transition-colors hover:text-foreground"
             >
@@ -637,6 +638,7 @@ export function FrameworkDock() {
         </div>
         <SoundLink
           cue="tap"
+          hoverSound
           href={active.href}
           stopOnNavigate
           variant="default"

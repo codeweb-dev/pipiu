@@ -137,7 +137,6 @@ export function Sampler({
   const { play, playCue, stop, preview, configuration, configure } = usePipiu()
   const { onMediaPlaybackStart, pauseActiveMedia } = useWebAudioActions()
   const { playUi, onIconHover } = useUiSound()
-  const hoverHandler = isPlayingAll ? undefined : onIconHover
 
   useEffect(() => {
     if (!configuration.muted && configuration.volume > 0) return
@@ -401,7 +400,6 @@ export function Sampler({
                     variant="subtle"
                     shape="compact"
                     aria-label="Play a random sound cue"
-                    onPointerEnter={hoverHandler}
                     onClick={auditionRandom}
                     className="bg-[#F5F5F5] hover:bg-[#EFEFEF]"
                   >
@@ -427,7 +425,6 @@ export function Sampler({
                     variant="subtle"
                     size="xs"
                     aria-label="Hear native spatial audio pan"
-                    onPointerEnter={hoverHandler}
                     onClick={auditionIntroSpatial}
                     className="h-6 min-h-0 min-w-6 bg-[#F5F5F5] px-2 py-0 hover:bg-[#EFEFEF]"
                   >
@@ -469,6 +466,7 @@ export function Sampler({
           Audition any sound below, shape it in the{" "}
           <SoundLink
             cue="tap"
+            hoverSound
             href={playgroundHref(selected.id)}
             variant="default"
             className="inline decoration-black/25"
@@ -480,6 +478,7 @@ export function Sampler({
             <span className="inline-flex items-center gap-1.5">
               <TextLink
                 href={AGENTS_GUIDE_PATH}
+                onPointerEnter={onIconHover}
                 onClick={(event) => playUi("tap", event)}
                 className="inline decoration-black/25"
               >
@@ -512,7 +511,6 @@ export function Sampler({
                   preview={selectedPreview}
                   playId={stagePlayId}
                   duration={selected.defaults.duration}
-                  onPointerEnter={hoverHandler}
                   onPlay={(event) => audition(selected, { source: event })}
                 />
 
@@ -546,7 +544,6 @@ export function Sampler({
               <PlayButton
                 sound={selected}
                 preview={selectedPreview}
-                onPointerEnter={hoverHandler}
                 onPlay={(event) => audition(selected, { source: event })}
               />
 
@@ -642,7 +639,6 @@ export function Sampler({
                     aria-label={
                       isPlayingAll ? "Stop playing all sounds" : `Play all ${sounds.length} sounds`
                     }
-                    onPointerEnter={hoverHandler}
                     onClick={togglePlayAll}
                     className={cn(
                       "whitespace-nowrap",
@@ -685,7 +681,6 @@ export function Sampler({
                       current={current}
                       isSelected={selected.id === sound.id}
                       playCount={padPlayCounts[sound.id] ?? 0}
-                      onPointerEnter={hoverHandler}
                       onAudition={handlePadAudition}
                       registerRef={registerPadRef}
                     />
@@ -738,13 +733,21 @@ export function Sampler({
 
       <div className="mt-7 flex flex-wrap items-center gap-3">
         <Button asChild variant="default" size="md" className="group px-5">
-          <Link href="/sounds/" onClick={(event) => playUi("click", event)}>
+          <Link
+            href="/sounds/"
+            onPointerEnter={onIconHover}
+            onClick={(event) => playUi("click", event)}
+          >
             Explore sounds
             <LinkArrow direction="right" tone="on-primary" />
           </Link>
         </Button>
         <Button asChild variant="outline" size="md" className="px-5">
-          <Link href={playgroundHref(selected.id)} onClick={(event) => playUi("click", event)}>
+          <Link
+            href={playgroundHref(selected.id)}
+            onPointerEnter={onIconHover}
+            onClick={(event) => playUi("click", event)}
+          >
             <SlidersHorizontal className="size-3.5 text-muted-foreground" aria-hidden="true" />
             Playground
           </Link>

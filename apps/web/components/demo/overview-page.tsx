@@ -184,7 +184,7 @@ export function OverviewPage() {
     event.preventDefault()
     if (projectName.trim().length < 2) {
       setProjectError("Enter a project name with at least 2 characters.")
-      playSound("error", event.currentTarget, { label: "Invalid project form" })
+      playSound("warning", event.currentTarget, { label: "Invalid project form" })
       projectNameRef.current?.focus()
       return
     }
@@ -217,7 +217,7 @@ export function OverviewPage() {
     event.preventDefault()
     if (taskTitle.trim().length < 3) {
       setTaskError("Enter a task title with at least 3 characters.")
-      playSound("error", event.currentTarget, { label: "Invalid task form" })
+      playSound("warning", event.currentTarget, { label: "Invalid task form" })
       taskTitleRef.current?.focus()
       return
     }
@@ -403,7 +403,7 @@ export function OverviewPage() {
           size="sm"
           shape="rounded"
           onClick={(event) => {
-            playSound("open", event, { label: "Open quick create project" })
+            playSound("pop", event, { label: "Open quick create project" })
             setNewProjectOpen(true)
           }}
         >
@@ -415,7 +415,7 @@ export function OverviewPage() {
           size="sm"
           shape="rounded"
           onClick={(event) => {
-            playSound("open", event, { label: "Open quick create task" })
+            playSound("pop", event, { label: "Open quick create task" })
             setNewTaskOpen(true)
           }}
         >

@@ -112,7 +112,7 @@ export function Header() {
       if (nextOpen) {
         closingForNavigationRef.current = false
         setOpenPath(path)
-        playUi("open", menuTriggerRef.current)
+        playUi("pop", menuTriggerRef.current)
         return
       }
       openedByPointerRef.current = false
@@ -204,6 +204,7 @@ export function Header() {
         aria-label="Pipiu home"
         aria-current={path === "/" ? "page" : undefined}
         onNavigate={stop}
+        onPointerEnter={path !== "/" ? onIconHover : undefined}
         onClick={(event) => {
           if (path !== "/") playUi("tap", event)
         }}
@@ -242,6 +243,7 @@ export function Header() {
                   href={href}
                   aria-current={isCurrent ? "page" : undefined}
                   onNavigate={stop}
+                  onPointerEnter={onIconHover}
                   onClick={(event) => handleRouteClick(href, isCurrent, event, false)}
                 >
                   {label}
@@ -316,6 +318,7 @@ export function Header() {
                       href={href}
                       aria-current={isCurrent ? "page" : undefined}
                       onNavigate={stop}
+                      onPointerEnter={onIconHover}
                       onClick={(event) => handleRouteClick(href, isCurrent, event, true)}
                       className={cn(
                         "group flex min-h-11 w-full touch-manipulation select-none items-center gap-3 rounded-lg px-3 py-2 text-base leading-6 font-medium tracking-normal no-underline [-webkit-tap-highlight-color:transparent] transition-[background-color,color,transform] duration-150 ease-[var(--motion-ease-out)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",

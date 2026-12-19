@@ -377,6 +377,7 @@ export function HomeExperience() {
                       size="sm"
                       variant="ghost"
                       aria-label="Dismiss notification"
+                      onPointerEnter={hoverHandler}
                       onClick={(event) => {
                         setNotificationOpen(false)
                         triggerCue("close", event)

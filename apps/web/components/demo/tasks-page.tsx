@@ -119,6 +119,7 @@ export function TasksPage() {
   const [tagsText, setTagsText] = useState("")
   const [errors, setErrors] = useState<{ title?: string; dueDate?: string }>({})
   const titleInputRef = useRef<HTMLInputElement>(null)
+  const skipMenuCloseCueRef = useRef(false)
 
   // Task Detail & Comments Dialog
   const [detailTaskId, setDetailTaskId] = useState<string | null>(null)
@@ -182,7 +183,7 @@ export function TasksPage() {
     setDueDate("2026-12-28")
     setTagsText("workspace")
     setErrors({})
-    playSound("open", event, { label: "Open create task dialog" })
+    playSound("pop", event, { label: "Open create task dialog" })
     setFormOpen(true)
   }
 
@@ -197,7 +198,7 @@ export function TasksPage() {
     setDueDate(task.dueDate)
     setTagsText(task.tags.join(", "))
     setErrors({})
-    playSound("open", undefined, { label: `Edit ${task.key}` })
+    playSound("pop", undefined, { label: `Edit ${task.key}` })
     setFormOpen(true)
   }
 
@@ -209,7 +210,7 @@ export function TasksPage() {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors)
-      playSound("error", event.currentTarget, { label: "Task form validation error" })
+      playSound("warning", event.currentTarget, { label: "Task form validation error" })
       if (nextErrors.title) titleInputRef.current?.focus()
       return
     }
@@ -608,7 +609,7 @@ export function TasksPage() {
           onMoveTask={handleMoveTask}
           onToggleComplete={handleToggleComplete}
           onOpenTask={(task, event) => {
-            playSound("open", event, { label: `Open ${task.key}` })
+            playSound("pop", event, { label: `Open ${task.key}` })
             setDetailTaskId(task.id)
           }}
           onEditTask={openEditDialog}
@@ -619,6 +620,11 @@ export function TasksPage() {
           onQuickAdd={(col, event) => openCreateDialog(col, event)}
           onDragStartCue={(event) =>
             playAtCoordinates("click", event.clientX, event.clientY, "Picked up task card")
+          }
+          onMenuToggle={(open) =>
+            playSound(open ? "pop" : "close", undefined, {
+              label: open ? "Open task actions menu" : "Close task actions menu",
+            })
           }
         />
       ) : (
@@ -692,7 +698,7 @@ export function TasksPage() {
                       <button
                         type="button"
                         onClick={(event) => {
-                          playSound("open", event, { label: `Open ${task.key}` })
+                          playSound("pop", event, { label: `Open ${task.key}` })
                           setDetailTaskId(task.id)
                         }}
                         className="cursor-pointer text-left"
@@ -788,7 +794,20 @@ export function TasksPage() {
                       {formatDemoDate(task.dueDate, state.preferences.dateFormat)}
                     </TableCell>
                     <TableCell className="text-right">
-                      <DropdownMenu>
+                      <DropdownMenu
+                        onOpenChange={(open) => {
+                          if (open) {
+                            skipMenuCloseCueRef.current = false
+                            playSound("pop", undefined, { label: "Open task actions menu" })
+                            return
+                          }
+                          if (skipMenuCloseCueRef.current) {
+                            skipMenuCloseCueRef.current = false
+                            return
+                          }
+                          playSound("close", undefined, { label: "Close task actions menu" })
+                        }}
+                      >
                         <DropdownMenuTrigger asChild>
                           <IconButton
                             size="sm"
@@ -801,7 +820,8 @@ export function TasksPage() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem
                             onSelect={() => {
-                              playSound("open", undefined, { label: `Inspect ${task.key}` })
+                              skipMenuCloseCueRef.current = true
+                              playSound("pop", undefined, { label: `Inspect ${task.key}` })
                               setDetailTaskId(task.id)
                             }}
                           >
@@ -811,13 +831,19 @@ export function TasksPage() {
                             />
                             Inspect &amp; comments
                           </DropdownMenuItem>
-                          <DropdownMenuItem onSelect={() => openEditDialog(task)}>
+                          <DropdownMenuItem
+                            onSelect={() => {
+                              skipMenuCloseCueRef.current = true
+                              openEditDialog(task)
+                            }}
+                          >
                             <Pencil className="size-4 text-muted-foreground" aria-hidden="true" />
                             Edit task
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             onSelect={() => {
+                              skipMenuCloseCueRef.current = true
                               playSound("warning", undefined, {
                                 label: `Delete warning ${task.key}`,
                               })
@@ -842,8 +868,9 @@ export function TasksPage() {
             pageSize={PAGE_SIZE}
             itemLabel="tasks"
             onPageChange={(nextPage, event) => {
+              const directionCue = nextPage < safePage ? "back" : "swipe"
               setPage(nextPage)
-              playSound("click", event, { label: `Tasks page ${nextPage}` })
+              playSound(directionCue, event, { label: `Tasks page ${nextPage}` })
             }}
           />
         </Surface>
@@ -1143,7 +1170,7 @@ export function TasksPage() {
                       event.preventDefault()
                       if (!commentDraft.trim()) {
                         setCommentError("Enter a comment before posting.")
-                        playSound("error", event.currentTarget, { label: "Empty task comment" })
+                        playSound("warning", event.currentTarget, { label: "Empty task comment" })
                         return
                       }
                       addTaskComment(detailTask.id, commentDraft)

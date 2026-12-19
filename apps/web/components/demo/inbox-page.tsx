@@ -144,10 +144,12 @@ export function InboxPage() {
     setReplyError("")
     if (wasUnread) {
       markMessageRead(msg.id, true)
-      playSound("message", event, { label: `Opened unread thread: ${msg.subject}` })
-    } else {
-      playSound("open", event, { label: `Opened thread: ${msg.subject}` })
     }
+    playSound("message", event, {
+      label: wasUnread
+        ? `Opened unread thread: ${msg.subject}`
+        : `Opened conversation: ${msg.subject}`,
+    })
   }
 
   function handleSendReply(event: React.FormEvent<HTMLFormElement>) {
@@ -155,7 +157,7 @@ export function InboxPage() {
     if (!activeMessage) return
     if (!replyDraft.trim()) {
       setReplyError("Write a reply before sending.")
-      playSound("error", event.currentTarget, { label: "Empty reply validation" })
+      playSound("warning", event.currentTarget, { label: "Empty reply validation" })
       return
     }
     const targetName = activeMessage.senderName
@@ -181,7 +183,7 @@ export function InboxPage() {
 
     if (Object.keys(nextErrors).length > 0) {
       setComposeErrors(nextErrors)
-      playSound("error", event.currentTarget, { label: "Compose validation failed" })
+      playSound("warning", event.currentTarget, { label: "Compose validation failed" })
       if (nextErrors.subject) subjectInputRef.current?.focus()
       else if (nextErrors.body) bodyInputRef.current?.focus()
       return
@@ -285,7 +287,7 @@ export function InboxPage() {
             shape="rounded"
             onClick={(event) => {
               setComposeErrors({})
-              playSound("open", event, { label: "Open compose dialog" })
+              playSound("pop", event, { label: "Open compose dialog" })
               setComposeOpen(true)
             }}
           >
@@ -508,8 +510,9 @@ export function InboxPage() {
                 pageSize={PAGE_SIZE}
                 itemLabel="messages"
                 onPageChange={(nextPage, event) => {
+                  const directionCue = nextPage < safePage ? "back" : "swipe"
                   setPage(nextPage)
-                  playSound("click", event, { label: `Inbox page ${nextPage}` })
+                  playSound(directionCue, event, { label: `Inbox page ${nextPage}` })
                 }}
               />
             </>

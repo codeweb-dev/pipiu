@@ -50,6 +50,7 @@ export function HomeOpenSource() {
           <Button asChild variant="default" size="md" className="group">
             <SoundAnchor
               cue="click"
+              hoverSound
               href={SITE_GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -59,11 +60,11 @@ export function HomeOpenSource() {
             </SoundAnchor>
           </Button>
 
-          <ExternalLink href={SITE_NPM_CORE_URL} variant="muted" size="md">
+          <ExternalLink href={SITE_NPM_CORE_URL} variant="muted" size="md" hoverSound>
             View on npm
           </ExternalLink>
 
-          <SoundLink cue="tap" href="/terms/#code-license" variant="muted">
+          <SoundLink cue="tap" hoverSound href="/terms/#code-license" variant="muted">
             License
           </SoundLink>
         </div>

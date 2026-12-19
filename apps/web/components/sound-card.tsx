@@ -23,7 +23,7 @@ export const SoundCard = memo(function SoundCard({
   onPlay: (soundId: SoundId, event: MouseEvent<HTMLElement>) => void
 }) {
   const [playCount, setPlayCount] = useState(0)
-  const { playUi, onIconHover } = useUiSound()
+  const { playUi } = useUiSound()
   const title = "title-" + sound.id
   const output = "preview-" + sound.id
   const label = playLabel(sound.name, preview)
@@ -61,7 +61,6 @@ export const SoundCard = memo(function SoundCard({
         describedBy={output}
         dataState={preview?.state}
         className="play sounds-tile"
-        onPointerEnter={onIconHover}
         onClick={handlePlay}
       />
 
@@ -120,7 +119,12 @@ export const SoundCard = memo(function SoundCard({
             </TooltipTrigger>
             <TooltipContent>Customize in Playground</TooltipContent>
           </Tooltip>
-          <SiteCopy iconOnly label={`Copy ${sound.name} code`} text={playCode(sound.id)} />
+          <SiteCopy
+            iconOnly
+            hoverSound={false}
+            label={`Copy ${sound.name} code`}
+            text={playCode(sound.id)}
+          />
           <WavDownload sound={sound} iconOnly />
         </div>
       </div>

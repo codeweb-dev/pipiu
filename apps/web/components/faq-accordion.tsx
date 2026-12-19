@@ -22,7 +22,7 @@ export function FaqAccordion({
 }) {
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({})
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({})
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   function handleOpenChange(id: string, nextOpen: boolean) {
     setOpenItems((prev) => ({ ...prev, [id]: nextOpen }))
@@ -54,6 +54,7 @@ export function FaqAccordion({
                     triggerRefs.current[item.id] = node
                   }}
                   type="button"
+                  onPointerEnter={onIconHover}
                   className={cn(
                     "group flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left font-medium text-foreground transition-colors duration-150 hover:bg-black/[0.02] sm:px-5",
                     isFirst && "rounded-t-[15px]",
@@ -85,6 +86,7 @@ export function FaqAccordion({
                     <SoundLink
                       key={link.href}
                       cue="tap"
+                      hoverSound
                       href={link.href}
                       stopOnNavigate
                       variant="default"

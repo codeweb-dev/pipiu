@@ -15,7 +15,7 @@ export function HomeAiIntegration() {
       <AiPromptCard className="mt-6" />
 
       <div className="mt-5">
-        <SoundTextAnchor href={AGENTS_GUIDE_PATH} arrow>
+        <SoundTextAnchor href={AGENTS_GUIDE_PATH} hoverSound arrow>
           View agents.md
         </SoundTextAnchor>
       </div>

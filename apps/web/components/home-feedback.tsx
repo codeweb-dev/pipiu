@@ -30,7 +30,7 @@ export function HomeFeedback() {
   const [statusMessage, setStatusMessage] = useState("")
 
   const textareaRef = useRef<HTMLTextAreaElement>(null)
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   const activeTopic = feedbackTopics.find((topic) => topic.id === topicId) ?? feedbackTopics[0]!
   const feedbackUrl = buildFeedbackUrl(activeTopic, message)
@@ -56,7 +56,7 @@ export function HomeFeedback() {
     if (!message.trim()) {
       setValidationError(true)
       setStatusMessage("Write a short note first.")
-      playUi("error", textareaRef.current)
+      playUi("warning", textareaRef.current)
       return
     }
 
@@ -72,7 +72,7 @@ export function HomeFeedback() {
       setValidationError(true)
       setStatusMessage("Write a short note first.")
       textareaRef.current?.focus()
-      playUi("error", event)
+      playUi("warning", event)
       return
     }
 
@@ -98,6 +98,7 @@ export function HomeFeedback() {
                 variant="subtle"
                 size="lg"
                 active={topic.id === topicId}
+                onPointerEnter={onIconHover}
                 onClick={(event) => handleSelectTopic(topic.id, event)}
               >
                 <SoundIcon
@@ -142,6 +143,7 @@ export function HomeFeedback() {
                 href={feedbackUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onPointerEnter={onIconHover}
                 onClick={handleOpenGithub}
               >
                 {activeTopic.actionLabel}
@@ -149,7 +151,7 @@ export function HomeFeedback() {
               </a>
             </Button>
 
-            <ExternalLink href={SITE_X_URL} variant="muted" size="md">
+            <ExternalLink href={SITE_X_URL} variant="muted" size="md" hoverSound>
               Message {SITE_X_HANDLE} on X
             </ExternalLink>
           </div>

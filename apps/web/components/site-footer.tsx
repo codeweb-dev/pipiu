@@ -99,7 +99,7 @@ function scrollWindowToTop() {
 export function SiteFooter() {
   const path = usePathname()
   const { stop } = useWebAudioActions()
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   const cleanPath = path.replace(/\/$/, "")
   const isDocs = cleanPath === "/docs"
@@ -149,6 +149,7 @@ export function SiteFooter() {
                 href="/"
                 aria-label="Pipiu home"
                 onNavigate={stop}
+                onPointerEnter={onIconHover}
                 onClick={(event) => handleInternalLinkClick("/", event, "tap")}
                 className="group inline-flex min-h-[36px] items-center rounded-full text-foreground no-underline transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
               >
@@ -161,6 +162,7 @@ export function SiteFooter() {
               <Link
                 href="/sounds/"
                 onNavigate={stop}
+                onPointerEnter={onIconHover}
                 onClick={(event) => handleInternalLinkClick("/sounds/", event, "click")}
               >
                 Explore sounds
@@ -196,6 +198,7 @@ export function SiteFooter() {
                             <ExternalLink
                               href={item.href}
                               variant="plain"
+                              hoverSound
                               className="active:scale-[0.98]"
                             >
                               {item.label}
@@ -209,6 +212,7 @@ export function SiteFooter() {
                           <li key={item.href}>
                             <a
                               href={item.href}
+                              onPointerEnter={onIconHover}
                               onClick={(event) => playUi("tap", event)}
                               className="inline-flex w-fit items-center text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                             >
@@ -231,6 +235,7 @@ export function SiteFooter() {
                             href={item.href}
                             aria-current={isCurrent ? "page" : undefined}
                             onNavigate={stop}
+                            onPointerEnter={onIconHover}
                             onClick={(event) => handleInternalLinkClick(item.href, event, "tap")}
                             className="inline-flex w-fit items-center text-muted-foreground no-underline transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                           >
@@ -248,7 +253,7 @@ export function SiteFooter() {
           <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted-foreground">
             <span>
               © 2026 Pipiu by{" "}
-              <ExternalLink href="https://www.madebyallen.fun/" arrow={false}>
+              <ExternalLink href="https://www.madebyallen.fun/" arrow={false} hoverSound>
                 Allen Labrague
               </ExternalLink>
             </span>

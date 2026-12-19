@@ -105,7 +105,7 @@ export const SpatialPreview = memo(function SpatialPreview({
     top: 50,
   })
   const [resetSpin, setResetSpin] = useState(0)
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
   const dragRef = useRef<{
     pointerId: number
     startX: number
@@ -210,7 +210,7 @@ export const SpatialPreview = memo(function SpatialPreview({
 
     event.preventDefault()
     if (isMove && nextX === spatial.x && nextY === spatial.y) {
-      playUi("error", stageRef.current)
+      playUi("warning", stageRef.current)
       return
     }
     const next: SpatialOptions = { ...spatial, x: nextX, y: nextY }
@@ -247,6 +247,7 @@ export const SpatialPreview = memo(function SpatialPreview({
                 size="sm"
                 className="group px-3"
                 disabled={disabled || !canReset}
+                onPointerEnter={onIconHover}
                 onClick={(event) => {
                   setResetSpin((count) => count + 1)
                   onReset()

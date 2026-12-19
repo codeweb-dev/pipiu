@@ -21,7 +21,15 @@ export function PageEndNav({
         className,
       )}
     >
-      <SoundLink cue="tap" href={href} stopOnNavigate variant="default" size="md" arrow="right">
+      <SoundLink
+        cue="tap"
+        hoverSound
+        href={href}
+        stopOnNavigate
+        variant="default"
+        size="md"
+        arrow="right"
+      >
         {label}
       </SoundLink>
 

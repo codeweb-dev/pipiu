@@ -58,7 +58,7 @@ export function CodeSnippetTabs({
   const [active, setActive] = useState(tabs[0]?.id ?? "")
   const railRef = useRef<ScrollableRailHandle>(null)
   const listRef = useRef<HTMLDivElement>(null)
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   const activeTab = tabs.find((tab) => tab.id === active) ?? tabs[0]
   if (!activeTab) return null
@@ -80,7 +80,12 @@ export function CodeSnippetTabs({
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <TabsList ref={listRef} aria-label={ariaLabel} variant="minimal">
             {tabs.map((tab) => (
-              <TabsTrigger key={tab.id} value={tab.id} variant="minimal">
+              <TabsTrigger
+                key={tab.id}
+                value={tab.id}
+                variant="minimal"
+                onPointerEnter={onIconHover}
+              >
                 {tab.label}
               </TabsTrigger>
             ))}
@@ -121,7 +126,12 @@ export function CodeSnippetTabs({
                 >
                   <TabsList ref={listRef} aria-label={ariaLabel} variant="rail">
                     {tabs.map((tab) => (
-                      <TabsTrigger key={tab.id} value={tab.id} variant="pill">
+                      <TabsTrigger
+                        key={tab.id}
+                        value={tab.id}
+                        variant="pill"
+                        onPointerEnter={onIconHover}
+                      >
                         {tab.label}
                       </TabsTrigger>
                     ))}
@@ -131,7 +141,12 @@ export function CodeSnippetTabs({
                 <div className="max-w-full overflow-x-auto">
                   <TabsList ref={listRef} aria-label={ariaLabel} variant="pill">
                     {tabs.map((tab) => (
-                      <TabsTrigger key={tab.id} value={tab.id} variant="pill">
+                      <TabsTrigger
+                        key={tab.id}
+                        value={tab.id}
+                        variant="pill"
+                        onPointerEnter={onIconHover}
+                      >
                         {tab.label}
                       </TabsTrigger>
                     ))}

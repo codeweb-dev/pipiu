@@ -47,7 +47,7 @@ export function ErrorView({
 }) {
   const [playCount, setPlayCount] = useState(0)
   const { play, preview, configuration, stop } = usePipiu()
-  const { playUi } = useUiSound()
+  const { playUi, onIconHover } = useUiSound()
 
   const current = preview?.id === "error" ? preview : undefined
   const isPlaying = current?.state === "playing"
@@ -167,6 +167,7 @@ export function ErrorView({
                     variant="default"
                     size="md"
                     className="group px-5"
+                    onPointerEnter={onIconHover}
                     onClick={(event) => {
                       playUi("click", event)
                       onReset()
@@ -176,7 +177,12 @@ export function ErrorView({
                     Try again
                   </Button>
                   <Button asChild variant="secondary" size="md" className="group px-5">
-                    <Link href="/" onNavigate={stop} onClick={(event) => playUi("tap", event)}>
+                    <Link
+                      href="/"
+                      onNavigate={stop}
+                      onPointerEnter={onIconHover}
+                      onClick={(event) => playUi("tap", event)}
+                    >
                       <LinkArrow direction="left" tone="muted" className="size-4" />
                       Back home
                     </Link>
@@ -185,7 +191,12 @@ export function ErrorView({
               ) : (
                 <>
                   <Button asChild variant="default" size="md" className="group px-5">
-                    <Link href="/" onNavigate={stop} onClick={(event) => playUi("tap", event)}>
+                    <Link
+                      href="/"
+                      onNavigate={stop}
+                      onPointerEnter={onIconHover}
+                      onClick={(event) => playUi("tap", event)}
+                    >
                       <LinkArrow direction="left" tone="on-primary" className="size-4" />
                       Back home
                     </Link>
@@ -194,6 +205,7 @@ export function ErrorView({
                     <Link
                       href="/sounds/"
                       onNavigate={stop}
+                      onPointerEnter={onIconHover}
                       onClick={(event) => playUi("click", event)}
                     >
                       Browse sounds
@@ -211,7 +223,12 @@ export function ErrorView({
               <nav aria-label="Quick navigation" className="flex flex-wrap items-center gap-1.5">
                 {quickLinks.map(([quickLabel, href]) => (
                   <Chip key={href} asChild variant="default" size="sm">
-                    <Link href={href} onNavigate={stop} onClick={(event) => playUi("tap", event)}>
+                    <Link
+                      href={href}
+                      onNavigate={stop}
+                      onPointerEnter={onIconHover}
+                      onClick={(event) => playUi("tap", event)}
+                    >
                       {quickLabel}
                     </Link>
                   </Chip>

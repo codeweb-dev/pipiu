@@ -1,94 +1,27 @@
 "use client"
 
 import { useCallback, type PointerEvent, type SyntheticEvent } from "react"
-import { spatialFromScreen, type SoundId } from "@pipiu/core"
+import { spatialFromScreen, type SoundId, type SpatialOptions } from "@pipiu/core"
 import { useWebAudioActions } from "../providers"
 import {
   WEBSITE_DEFAULT_VOLUME,
+  resolveSpatialForConfig,
   savePreviewPreferences,
-  spatialFromEvent,
   type SpatialSource,
 } from "../../lib/spatial"
+import {
+  UI_SOUND_PROFILES,
+  canPlayHoverForPointer,
+  canTriggerCue,
+  canTriggerHover,
+  claimInteractionEvent,
+  markActionTimestamp,
+  resolveInteractionSound,
+  toSpatialSource,
+} from "../../lib/ui-sounds"
 import { recordDemoSound } from "./sound-telemetry"
 
-interface SoundProfile {
-  volume: number
-  distance: number
-  intensity: number
-}
-
-const DEMO_SOUND_PROFILES: Record<SoundId, SoundProfile> = {
-  click: { volume: 0.46, distance: 0.18, intensity: 0.72 },
-  tap: { volume: 0.46, distance: 0.18, intensity: 0.72 },
-  hover: { volume: 0.24, distance: 0.26, intensity: 0.6 },
-  pop: { volume: 0.54, distance: 0.18, intensity: 0.76 },
-  success: { volume: 0.7, distance: 0.18, intensity: 0.76 },
-  error: { volume: 0.62, distance: 0.18, intensity: 0.74 },
-  warning: { volume: 0.64, distance: 0.18, intensity: 0.76 },
-  complete: { volume: 0.74, distance: 0.18, intensity: 0.78 },
-  open: { volume: 0.54, distance: 0.2, intensity: 0.76 },
-  close: { volume: 0.5, distance: 0.2, intensity: 0.76 },
-  back: { volume: 0.52, distance: 0.18, intensity: 0.78 },
-  swipe: { volume: 0.62, distance: 0.18, intensity: 0.8 },
-  "toggle-on": { volume: 0.52, distance: 0.18, intensity: 0.76 },
-  "toggle-off": { volume: 0.48, distance: 0.18, intensity: 0.76 },
-  select: { volume: 0.48, distance: 0.18, intensity: 0.74 },
-  deselect: { volume: 0.42, distance: 0.2, intensity: 0.72 },
-  sparkle: { volume: 0.68, distance: 0.18, intensity: 0.8 },
-  bubble: { volume: 0.58, distance: 0.18, intensity: 0.76 },
-  heart: { volume: 0.64, distance: 0.18, intensity: 0.78 },
-  achievement: { volume: 0.76, distance: 0.18, intensity: 0.8 },
-  notification: { volume: 0.66, distance: 0.2, intensity: 0.78 },
-  send: { volume: 0.58, distance: 0.18, intensity: 0.76 },
-  receive: { volume: 0.62, distance: 0.2, intensity: 0.78 },
-  message: { volume: 0.6, distance: 0.18, intensity: 0.76 },
-}
-
-const HOVER_COOLDOWN_MS = 165
-const SAME_TARGET_HOVER_COOLDOWN_MS = 380
-const POST_ACTION_HOVER_QUIET_MS = 240
-const SAME_CUE_COOLDOWN_MS = 45
-
-const handledEvents = new WeakSet<Event>()
-const lastHoverByTarget = new WeakMap<EventTarget, number>()
-let lastHoverAt = 0
-let lastActionAt = 0
-let lastCueId: SoundId | undefined
-let lastCueAt = 0
-
 export type DemoSpatialInput = SpatialSource | SyntheticEvent<Element>
-
-function extractNativeEvent(source: DemoSpatialInput): Event | null {
-  if (!source || typeof source !== "object") return null
-  if ("nativeEvent" in source && source.nativeEvent instanceof Event) {
-    return source.nativeEvent
-  }
-  if (source instanceof Event) return source
-  return null
-}
-
-function toSpatialSource(source: DemoSpatialInput): SpatialSource {
-  if (!source) return undefined
-  if (typeof Element !== "undefined" && source instanceof Element) return source
-  if (typeof source === "object" && "nativeEvent" in source) {
-    const native = source.nativeEvent
-    if (
-      native &&
-      "clientX" in native &&
-      typeof (native as MouseEvent).clientX === "number" &&
-      typeof (native as MouseEvent).clientY === "number"
-    ) {
-      const m = native as MouseEvent
-      return {
-        clientX: m.clientX,
-        clientY: m.clientY,
-        currentTarget: source.currentTarget,
-      }
-    }
-    return { currentTarget: source.currentTarget }
-  }
-  return source as SpatialSource
-}
 
 export function useDemoSound(options?: { hoverEnabled?: boolean; celebrationsEnabled?: boolean }) {
   const { playCue, setMutedWithCue, configure, getConfiguration, isMediaPlaybackActive } =
@@ -107,44 +40,46 @@ export function useDemoSound(options?: { hoverEnabled?: boolean; celebrationsEna
         return
       }
 
-      const nativeEvent = extractNativeEvent(source)
-      if (nativeEvent) {
-        if (handledEvents.has(nativeEvent)) return
-        handledEvents.add(nativeEvent)
-      }
+      if (!claimInteractionEvent(source)) return
 
+      const resolvedId = meta?.force ? id : resolveInteractionSound(id, source)
       const now = Date.now()
-      if (!meta?.force && id === lastCueId && now - lastCueAt < SAME_CUE_COOLDOWN_MS) return
-      lastCueId = id
-      lastCueAt = now
-      if (id !== "hover") lastActionAt = now
+      if (!canTriggerCue(resolvedId, now, meta?.force)) return
 
       const cfg = getConfiguration()
-      const profile = DEMO_SOUND_PROFILES[id]
-      const spatial =
-        meta?.xOverride !== undefined
+      const profile = UI_SOUND_PROFILES[resolvedId]
+      const spatialEnabled = cfg.spatial && cfg.spatialMode !== "off"
+      const spatial: boolean | SpatialOptions = !spatialEnabled
+        ? false
+        : meta?.xOverride !== undefined
           ? {
               x: meta.xOverride,
               y: 0,
               distance: profile.distance,
               intensity: profile.intensity,
+              mode: cfg.spatialMode ?? "hrtf",
             }
-          : spatialFromEvent(toSpatialSource(source), {
+          : resolveSpatialForConfig(toSpatialSource(source), cfg, {
               distance: profile.distance,
               intensity: profile.intensity,
             })
 
+      const recordedCoords =
+        spatial && typeof spatial === "object"
+          ? { x: spatial.x ?? 0, y: spatial.y ?? 0 }
+          : { x: 0, y: 0 }
+
       recordDemoSound({
-        soundId: id,
-        label: meta?.label ?? id,
-        x: spatial.x ?? 0,
-        y: spatial.y ?? 0,
+        soundId: resolvedId,
+        label: meta?.label ?? resolvedId,
+        x: recordedCoords.x,
+        y: recordedCoords.y,
         at: now,
       })
 
       if (cfg.muted || cfg.volume === 0) return
 
-      void playCue(id, { volume: profile.volume, spatial }).catch(() => {})
+      void playCue(resolvedId, { volume: profile.volume, spatial }).catch(() => {})
     },
     [celebrationsEnabled, getConfiguration, isMediaPlaybackActive, playCue],
   )
@@ -153,22 +88,31 @@ export function useDemoSound(options?: { hoverEnabled?: boolean; celebrationsEna
     (id: SoundId, clientX: number, clientY: number, label?: string) => {
       if (isMediaPlaybackActive()) return
       const now = Date.now()
-      lastCueId = id
-      lastCueAt = now
-      lastActionAt = now
+      if (!canTriggerCue(id, now)) return
 
       const cfg = getConfiguration()
-      const profile = DEMO_SOUND_PROFILES[id]
-      const spatial = spatialFromScreen(
-        { clientX, clientY },
-        { distance: profile.distance, intensity: profile.intensity },
-      )
+      const profile = UI_SOUND_PROFILES[id]
+      const spatialEnabled = cfg.spatial && cfg.spatialMode !== "off"
+      const spatial: boolean | SpatialOptions = spatialEnabled
+        ? {
+            ...spatialFromScreen(
+              { clientX, clientY },
+              { distance: profile.distance, intensity: profile.intensity },
+            ),
+            mode: cfg.spatialMode ?? "hrtf",
+          }
+        : false
+
+      const recordedCoords =
+        spatial && typeof spatial === "object"
+          ? { x: spatial.x ?? 0, y: spatial.y ?? 0 }
+          : { x: 0, y: 0 }
 
       recordDemoSound({
         soundId: id,
         label: label ?? id,
-        x: spatial.x ?? 0,
-        y: spatial.y ?? 0,
+        x: recordedCoords.x,
+        y: recordedCoords.y,
         at: now,
       })
 
@@ -181,31 +125,30 @@ export function useDemoSound(options?: { hoverEnabled?: boolean; celebrationsEna
   const onSoftHover = useCallback(
     (event: PointerEvent<HTMLElement>, label = "Soft hover") => {
       if (!hoverEnabled) return
-      if (event.pointerType && event.pointerType !== "mouse") return
+      if (!canPlayHoverForPointer(event.pointerType)) return
       if (isMediaPlaybackActive()) return
       const cfg = getConfiguration()
       if (cfg.muted || cfg.volume === 0) return
 
-      const target = event.currentTarget
       const now = Date.now()
-      if (now - lastHoverAt < HOVER_COOLDOWN_MS) return
-      if (now - lastActionAt < POST_ACTION_HOVER_QUIET_MS) return
-      const targetLastAt = lastHoverByTarget.get(target)
-      if (targetLastAt !== undefined && now - targetLastAt < SAME_TARGET_HOVER_COOLDOWN_MS) return
-      lastHoverAt = now
-      lastHoverByTarget.set(target, now)
+      if (!canTriggerHover(event.currentTarget, now)) return
 
-      const profile = DEMO_SOUND_PROFILES.hover
-      const spatial = spatialFromEvent(event, {
+      const profile = UI_SOUND_PROFILES.hover
+      const spatial = resolveSpatialForConfig(event, cfg, {
         distance: profile.distance,
         intensity: profile.intensity,
       })
 
+      const recordedCoords =
+        spatial && typeof spatial === "object"
+          ? { x: spatial.x ?? 0, y: spatial.y ?? 0 }
+          : { x: 0, y: 0 }
+
       recordDemoSound({
         soundId: "hover",
         label,
-        x: spatial.x ?? 0,
-        y: spatial.y ?? 0,
+        x: recordedCoords.x,
+        y: recordedCoords.y,
         at: now,
       })
 
@@ -218,24 +161,29 @@ export function useDemoSound(options?: { hoverEnabled?: boolean; celebrationsEna
 
   const toggleMute = useCallback(
     (nextOn: boolean, source?: DemoSpatialInput) => {
-      lastActionAt = Date.now()
-      const currentVolume = getConfiguration().volume
+      markActionTimestamp()
+      const cfg = getConfiguration()
+      const currentVolume = cfg.volume
       const nextVolume = nextOn
         ? currentVolume > 0
           ? currentVolume
           : WEBSITE_DEFAULT_VOLUME
         : currentVolume
       savePreviewPreferences({ muted: !nextOn, volume: nextVolume })
-      const profile = nextOn ? DEMO_SOUND_PROFILES["toggle-on"] : DEMO_SOUND_PROFILES["toggle-off"]
-      const spatial = spatialFromEvent(toSpatialSource(source), {
+      const profile = nextOn ? UI_SOUND_PROFILES["toggle-on"] : UI_SOUND_PROFILES["toggle-off"]
+      const spatial = resolveSpatialForConfig(toSpatialSource(source), cfg, {
         distance: profile.distance,
         intensity: profile.intensity,
       })
+      const recordedCoords =
+        spatial && typeof spatial === "object"
+          ? { x: spatial.x ?? 0, y: spatial.y ?? 0 }
+          : { x: 0, y: 0 }
       recordDemoSound({
         soundId: nextOn ? "toggle-on" : "toggle-off",
         label: nextOn ? "Sound enabled" : "Sound muted",
-        x: spatial.x ?? 0,
-        y: spatial.y ?? 0,
+        x: recordedCoords.x,
+        y: recordedCoords.y,
         at: Date.now(),
       })
       if (isMediaPlaybackActive()) {
